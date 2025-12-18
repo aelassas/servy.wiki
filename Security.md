@@ -1,12 +1,20 @@
 ## Overview
 
-Servy securely encrypts stored passwords, environment variables and process parameters using AES encryption.
+Servy securely encrypts stored passwords, environment variables, and process parameters using AES encryption.
 
-The AES encryption key and initialization vector (IV) are protected using Windows DPAPI with the `LocalMachine` scope. This ensures the key and IV can only be decrypted and used on the same machine where they were created.
+The AES encryption key and initialization vector (IV) are protected using Windows Data Protection API (DPAPI) with the `LocalMachine` scope. This ensures the key material can only be decrypted on the same machine where it was created, and is protected by the operating system.
 
-Servy is officially signed with a trusted SignPath certificate provided by the [SignPath Foundation](https://signpath.org/?utm_source=foundation&utm_medium=github&utm_campaign=servy). This ensures that all Servy executables and installers are verified and secure, giving you peace of mind when using the tool.
+All official Servy executables and installers are digitally signed using a trusted code-signing certificate provided by the [SignPath Foundation](https://signpath.org/?utm_source=foundation&utm_medium=github&utm_campaign=servy). This allows users and automated systems to verify the authenticity and integrity of Servy binaries.
 
-Servy has been reviewed by Microsoft Security Intelligence and is confirmed safe. It performs only standard installation tasks and does not contain malware, adware, or unwanted software. Servy passes VirusTotal scans and is published in the Windows Package Manager (WinGet), Chocolatey, and Scoop. You can safely install it from GitHub, WinGet, Chocolatey, or Scoop.
+Servy has been reviewed by Microsoft Security Intelligence and is classified as safe. It performs only standard installation and service-management operations and does not include malware, adware, or unwanted software. Servy passes VirusTotal scans and is distributed through well-known package managers including Windows Package Manager (WinGet), Chocolatey, and Scoop. Official releases are available from GitHub and these package managers.
+
+## Supply Chain Security
+
+Servy publishes Software Bills of Materials (SBOMs) for official releases in CycloneDX format. These SBOMs document all production dependencies used to build Servy and allow users and organizations to independently assess supply-chain risk and license compliance.
+
+The Servy source repository uses GitHub Dependabot to monitor third-party dependencies for known security vulnerabilities. When vulnerabilities are identified, Dependabot creates automated pull requests to update affected dependencies, helping ensure that security fixes are applied promptly.
+
+Combined with reproducible builds, signed binaries, and trusted distribution channels, this provides transparency into Servy's dependency graph and reduces supply-chain risk.
 
 ## Security Model & Limitations
 
