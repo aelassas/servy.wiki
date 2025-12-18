@@ -4,6 +4,10 @@ Servy securely encrypts stored passwords, environment variables and process para
 
 The AES encryption key and initialization vector (IV) are protected using Windows DPAPI with the `LocalMachine` scope. This ensures the key and IV can only be decrypted and used on the same machine where they were created.
 
+Servy is officially signed with a trusted SignPath certificate. This ensures that all Servy executables and installers are verified and secure, giving you peace of mind when using the tool.
+
+Servy has been reviewed by Microsoft Security Intelligence and is confirmed safe. It performs only standard installation tasks and does not contain malware, adware, or unwanted software. Servy passes VirusTotal scans and is published in the Windows Package Manager (WinGet), Chocolatey, and Scoop. You can safely install it from GitHub, WinGet, Chocolatey, or Scoop.
+
 ## Security Model & Limitations
 
 Servy manages service definitions and related state in a shared configuration directory under `%ProgramData%\Servy`. All accounts running Servy services must have write access to `%ProgramData%\Servy`.
