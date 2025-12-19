@@ -13,8 +13,8 @@
 ## Introduction
 
 Servy is available in two versions to support different Windows environments, ensuring maximum compatibility:
-* .NET 10.0+ version: `servy-x.x-x64-installer.exe`
-* .NET Framework 4.8 version: `servy-x.x-net48-x64-installer.exe`
+* .NET 10.0+ version (modern systems): `servy-x.x-x64-installer.exe`
+* .NET Framework 4.8 version (older systems): `servy-x.x-net48-x64-installer.exe`
 
 <!--
 > Servy may be flagged as a Potentially Unwanted Application (PUA) by Microsoft Defender because it manages Windows services. The installer performs only standard installation tasks and does not contain malware, adware, or unwanted software. It passes VirusTotal scans and is published in the Windows Package Manager (WinGet), Chocolatey and Scoop. This is a known false positive. You can safely allow the installation if downloaded from GitHub, WinGet, Chocolatey, or Scoop.
