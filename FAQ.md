@@ -115,3 +115,32 @@ Windows services are still relevant in enterprise, regulated, and on-prem setups
 Servy is not about promoting Windows over other platforms. It is about solving a real, recurring problem for teams that already run on Windows and need reliable background processes with proper lifecycle management, logging, and recovery. For those environments, a Windows service is still the correct and supported solution.
 
 If someone is starting from scratch and targeting cloud native or cross-platform workloads, there are many great options outside the Windows ecosystem. Servy is for the cases where Windows is a requirement, not a choice.
+
+## Can we run OneDrive as a Service using Azure Login?
+
+Servy can run any executable as a Windows service, including OneDrive. However, OneDrive usually requires interactive login or OAuth tokens. Running it as a background service under a non-local account may fail, because Windows services cannot perform interactive logins.
+
+But what you can do is to create a PowerShell/Graph API script to handle synchronization and run it as a windows service with Servy. You can install it for example as follows:
+```
+servy-cli install `
+      --name="OneDriveSyncService" `
+      --path="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
+      --params="-NoProfile -ExecutionPolicy Bypass -File 'C:\Scripts\SyncOneDrive.ps1'" `
+      --startupDir="C:\Scripts" `
+      --env="CLIENT_ID=xxxx;CLIENT_SECRET=xxxx;TENANT_ID=xxxx;USER_EMAIL=xxxx" `
+      --startupType="Automatic"
+```
+
+## Can Servy run Windows Update from a PowerShell script as a service?
+
+Yes, it is possible but with caveats.
+
+Servy can run a PowerShell script as a Windows service, so in practice you can use it to host a PowerShell process that periodically checks for Windows Updates, downloads them, and installs them. From Servy’s perspective, this is no different than running any other long-running executable or script. You can configure the working directory, environment variables, execution policy arguments, restart behavior, logging, and dependencies, and let the service run unattended in the background.
+
+The main constraint is not Servy itself but how Windows Update is designed. Windows Update is already implemented as a set of system services such as wuauserv and TrustedInstaller that run with very specific privileges and orchestration rules. A PowerShell script that forces updates is really just a controller that calls into the Windows Update APIs or modules like PSWindowsUpdate. Those operations require administrative privileges and, in many cases, must run under LocalSystem or a highly privileged service account. Servy can run services under LocalSystem, so this requirement can be met.
+
+Another important consideration is service behavior. Windows services should not perform interactive actions or display UI, and Windows Update may trigger reboots. If your PowerShell script installs updates that require a reboot, the machine will restart regardless of the service wrapper. After reboot, Servy will simply restart the service and the script must be written to handle idempotency, resume logic, and post-reboot states cleanly.
+
+In terms of design, the recommended approach is to use Servy to run a long-lived PowerShell service or scheduled loop that periodically checks for updates, or to use a pre-launch or startup hook that runs a PowerShell update script before starting some other dependent service. Servy’s logging and restart controls help here, but the update logic itself should be conservative and well-tested, since forcibly installing updates can conflict with Windows Update policies, WSUS, or enterprise management tools.
+
+So yes, Servy can host and manage a PowerShell-based Windows Update automation service. It is technically feasible and supported by Servy’s model, but you should treat it as an advanced scenario and design the script carefully around Windows Update’s own service model, privilege requirements, and reboot behavior.
