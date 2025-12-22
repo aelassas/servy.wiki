@@ -99,3 +99,19 @@ The recommended approach is to set a pre-launch hook from Servy desktop app/CLI/
 Servy also exposes both a CLI and a PowerShell module, which makes this straightforward to automate. You can stop the service, update the executable or script that the service runs, and start it again using a few scripted commands. This works the same whether the service runs a compiled binary or a PowerShell script, and it does not require any interactive session.
 
 This approach works reliably in non-interactive environments, starts at boot, and fits well with automation and CI/CD pipelines. In practice, it gives you the same end result people expect from ClickOnce, automatic updates with minimal effort, but implemented in a way that is appropriate for always-running background services rather than desktop applications.
+
+Why not Topshelf or Microsoft.Extensions.Hosting.WindowsServices?
+
+## Topshelf and Microsoft.Extensions.Hosting.WindowsServices are aimed at apps that are designed to be Windows services. They work well if you are building a service from scratch or willing to refactor your app to follow the Windows service and hosting lifecycle. Topshelf is no longer actively maintained, which makes it a less attractive choice for new projects today.
+
+Servy, on the other hand, is for the opposite situation. It is meant for cases where you already have an app and you don't want to rewrite it just to run it as a Windows service. You point Servy to an exe, set its arguments, and it runs as a managed service without changing the app. On top of that, Servy adds practical operational features like logging, restart and recovery policies, pre-launch and post-launch hooks, environment variables, parameter management, more advanced lifecycle control, and CPU and RAM monitoring.
+
+So Servy is not trying to replace Microsoft.Extensions.Hosting.WindowsServices. It is a simpler and more flexible option when the goal is to reliably run existing apps as Windows services with minimal friction, without rewriting them as services and with advanced lifecycle management.
+
+## Why choose a Windows service instead of building outside the Windows ecosystem?
+
+Windows services are still relevant in enterprise, regulated, and on-prem setups where Windows remains the standard. A lot of production workloads are not cloud native and cannot easily be moved to containers or Linux.
+
+Servy is not about promoting Windows over other platforms. It is about solving a real, recurring problem for teams that already run on Windows and need reliable background processes with proper lifecycle management, logging, and recovery. For those environments, a Windows service is still the correct and supported solution.
+
+If someone is starting from scratch and targeting cloud native or cross-platform workloads, there are many great options outside the Windows ecosystem. Servy is for the cases where Windows is a requirement, not a choice.
