@@ -102,9 +102,9 @@ This approach works reliably in non-interactive environments, starts at boot, an
 
 ## Why not Topshelf or Microsoft.Extensions.Hosting.WindowsServices?
 
-Topshelf and Microsoft.Extensions.Hosting.WindowsServices are aimed at apps that are designed to be Windows services. They work well if you are building a service from scratch or willing to refactor your app to follow the Windows service and hosting lifecycle. Topshelf is no longer actively maintained, which makes it a less attractive choice for new projects today.
+Topshelf and Microsoft.Extensions.Hosting.WindowsServices are aimed at apps that are designed to be Windows services. They work well if you are building a service from scratch or willing to refactor your app to follow the Windows service and hosting lifecycle.
 
-Servy, on the other hand, is for the opposite situation. It is meant for cases where you already have an app and you don't want to rewrite it just to run it as a Windows service. You point Servy to an exe, set its arguments, and it runs as a managed service without changing the app. On top of that, Servy adds practical operational features like logging, restart and recovery policies, pre-launch and post-launch hooks, environment variables, parameter management, more advanced lifecycle control, and CPU and RAM monitoring.
+Servy, on the other hand, is for the opposite situation. It is meant for cases where you already have an app and you don't want to rewrite as a Windows service. You point Servy to an exe, set its arguments, and it runs as a managed service without changing the app. On top of that, Servy adds practical operational features like logging, restart and recovery policies, pre-launch and post-launch hooks, environment variables, parameter management, more advanced lifecycle control, and CPU and RAM monitoring.
 
 So Servy is not trying to replace Microsoft.Extensions.Hosting.WindowsServices. It is a simpler and more flexible option when the goal is to reliably run existing apps as Windows services with minimal friction, without rewriting them as services and with advanced lifecycle management.
 
