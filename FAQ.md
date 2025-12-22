@@ -120,7 +120,7 @@ If someone is starting from scratch and targeting cloud native or cross-platform
 
 Servy can run any executable as a Windows service, including OneDrive. However, OneDrive usually requires interactive login or OAuth tokens. Running it as a background service under a non-local account may fail, because Windows services cannot perform interactive logins.
 
-But what you can do is to create a PowerShell/Graph API script to handle synchronization and run it as a windows service with Servy. You can install it for example as follows:
+But what you can do is to create a PowerShell/Graph API script to handle synchronization and run it as a Windows service with Servy. You can install it for example as follows:
 ```
 servy-cli install `
     --name="OneDriveSyncService" `
