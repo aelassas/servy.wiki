@@ -116,19 +116,19 @@ Servy is not about promoting Windows over other platforms. It is about solving a
 
 If someone is starting from scratch and targeting cloud native or cross-platform workloads, there are many great options outside the Windows ecosystem. Servy is for the cases where Windows is a requirement, not a choice.
 
-## Can we run OneDrive as a Service using Azure Login?
+## Can Servy run OneDrive as a Service using Azure Login?
 
 Servy can run any executable as a Windows service, including OneDrive. However, OneDrive usually requires interactive login or OAuth tokens. Running it as a background service under a non-local account may fail, because Windows services cannot perform interactive logins.
 
 But what you can do is to create a PowerShell/Graph API script to handle synchronization and run it as a windows service with Servy. You can install it for example as follows:
 ```
 servy-cli install `
-      --name="OneDriveSyncService" `
-      --path="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
-      --params="-NoProfile -ExecutionPolicy Bypass -File 'C:\Scripts\SyncOneDrive.ps1'" `
-      --startupDir="C:\Scripts" `
-      --env="CLIENT_ID=xxxx;CLIENT_SECRET=xxxx;TENANT_ID=xxxx;USER_EMAIL=xxxx" `
-      --startupType="Automatic"
+    --name="OneDriveSyncService" `
+    --path="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
+    --params="-NoProfile -ExecutionPolicy Bypass -File 'C:\Scripts\SyncOneDrive.ps1'" `
+    --startupDir="C:\Scripts" `
+    --env="CLIENT_ID=xxxx;CLIENT_SECRET=xxxx;TENANT_ID=xxxx;USER_EMAIL=xxxx" `
+    --startupType="Automatic"
 ```
 
 ## Can Servy run Windows Update from a PowerShell script as a service?
