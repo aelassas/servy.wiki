@@ -48,6 +48,36 @@ Only replace these files if:
 - You are setting up a new Servy installation
 - You have a migration plan to re-enter or re-encrypt credentials
 
+## Exporting and recovering services
+
+Service configurations can be exported to XML or JSON for backup or migration purposes.
+
+Important considerations:
+
+* Passwords and other secrets are exported in plaintext
+* Exported files must be treated as highly sensitive
+* After importing services into a new installation, secrets are re-encrypted during service installation using the new system's DPAPI keys
+
+Because exported configuration files may contain secrets in plaintext:
+
+* Exports should be stored securely
+* Access to export files should be restricted
+* Export files should not be committed to source control or shared insecurely
+
+Once services are installed, secrets are protected at rest using DPAPI and are no longer stored in plaintext.
+
+## Windows reinstallation or machine migration
+
+Because DPAPI keys are tied to a specific Windows installation, encrypted secrets cannot be recovered after a clean OS reinstall.
+
+If you want to recover services from a previous Servy installation, you must:
+
+* Export services from the original installation
+* Import the exported services into the new installation
+* Install each service individually
+
+Service definitions and non-sensitive configuration are restored automatically.
+
 ## Best Practices
 
 * **Backup first:** Keep a secure backup of the existing key and IV before making changes
