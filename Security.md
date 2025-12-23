@@ -1,3 +1,15 @@
+## Table of Contents
+
+1. [Overview](#overview)
+2. [Supply Chain Security](#supply-chain-security)
+3. [Security Model & Limitations](#security-model--limitations)
+4. [File Locations](#file-locations)
+5. [Changing Keys](#changing-keys)
+6. [Exporting and Recovering Services](#exporting-and-recovering-services)
+7. [Windows Reinstallation or Machine Migration](#windows-reinstallation-or-machine-migration)
+8. [Best Practices](#best-practices)
+9. [Troubleshooting](#troubleshooting)
+
 ## Overview
 
 Servy securely encrypts stored passwords, environment variables, and process parameters using AES encryption.
