@@ -1,6 +1,6 @@
 ## Running an Executable as a Service
 
-**Important:** If the service runs under an account other than Local System, `NT AUTHORITY\NetworkService`, or `NT AUTHORITY\LocalService`, make sure to grant write access to `%ProgramData%\Servy` for the account running the service.
+**Important:** If the service runs under an account other than Local System, NT AUTHORITY\NetworkService, or NT AUTHORITY\LocalService, make sure to grant write access to `%ProgramData%\Servy` for the account running the service.
 
 1. Open **Servy**.  
 2. Fill in the service details:  
