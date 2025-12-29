@@ -39,8 +39,8 @@ For the `net48` version, the build must target the `x64` platform. `Any CPU` is 
 For the `main` version, `Any CPU` builds are fully supported.
 
 ### Running the applications
-* To run the GUI version: set the startup project to `apps/Servy` and run
-* To run the Manager: set the startup project to `apps/Servy.Manager` and run
-* To run the CLI version: set the startup project to `apps/Servy.CLI` and run
+* To run the desktop app: set the startup project to `apps/Servy` and run
+* To run the Manager app: set the startup project to `apps/Servy.Manager` and run
+* To run the CLI app: set the startup project to `apps/Servy.CLI` and run
 
 **Note:** You will need to run Visual Studio as **Administrator** to be able to manage Windows Services.
