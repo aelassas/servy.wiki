@@ -1,13 +1,11 @@
 ## Is Servy the same as Windows Task Scheduler?  
 Not exactly. While Task Scheduler can run tasks at boot, it's not as reliable or fully featured as a proper Windows service manager, which starts at boot, monitors the process, and handles restarts automatically.
 
-Servy continuously monitors the process and automatically restarts it if it stops, hangs or crashes. Beyond that, it provides real-time CPU and RAM tracking, live log monitoring, health checks, log redirection, environment variable management, pre-launch and post-launch hooks, service dependencies, and full control over startup type, process priority, and working directory. Essentially, it turns any server or app into a fully self-managing background service, far beyond what Task Scheduler is designed for.
-
 Where Servy differs is in intent and ergonomics rather than raw capability. Task Scheduler can be made to behave like a service, but doing so usually requires careful trigger configuration, credential management, recovery logic via additional tasks, and external monitoring. That works, but it’s not its primary design goal.
 
 Servy is purpose-built to manage a single long-running process as a Windows service. It starts at boot, runs under the Service Control Manager, continuously supervises the process, and applies restart, health, logging, and lifecycle rules in one place. Things like log redirection, live log viewing, resource tracking, health checks, dependencies, hooks, and consistent restart behavior are native concepts, not stitched together via events, extra tasks, or manual conventions.
 
-You can monitor CPU and RAM in Task Manager, set priority, trigger on events, and chain steps in Task Scheduler. That is still a collection of system tools working together. Servy’s goal is to reduce that surface area and operational overhead, especially on Windows Server machines where apps are expected to behave like first-class services and run unattended for long periods.
+You can monitor CPU and RAM in Task Manager, set priority, trigger on events, and chain steps in Task Scheduler. That is still a collection of system tools working together. Servy's goal is to reduce that surface area and operational overhead, especially on Windows Server machines where apps are expected to behave like first-class services and run unattended for long periods.
 
 The main goal of Servy is to have all of that centralized in a single place, without having to wire together multiple system tools.
 
