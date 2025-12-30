@@ -15,6 +15,17 @@ Servy is more than just a service wrapper like NSSM. While NSSM can run executab
 ## How does Servy compare to WinSW?  
 WinSW is a solid tool but lacks some flexibility. It doesn't have a graphical user interface and is primarily an XML-configured Windows service wrapper for running executables as services. While WinSW supports setting a working directory via its `<workingdirectory>` XML element, its health check and automatic recovery features are limited compared to Servy. WinSW's restart strategies rely mainly on exit codes or service failures but don't provide active health checks (like heartbeat monitoring) or advanced recovery options such as restarting the child process or the entire system after repeated failures. Servy adds more granular health monitoring, flexible recovery actions, and a modern UI for easier management, which WinSW lacks.
 
+## Should I run an app as a service or a tray app?
+
+Tray apps work well when the app is tied to an interactive user session, but a Windows service addresses a different set of needs. Services are useful when an app must run independently of a logged-in user. They start at system boot and continue running even when no one is signed in, which is important for background workloads or machines accessed over remote sessions.
+
+Services also integrate with SCM (Service Control Manager), which provides predictable startup and shutdown behavior, automatic restart on failure, and consistent handling during system updates or reboots. Tray apps often stop when a user logs out or a session disconnects, while services continue running uninterrupted. This makes them more reliable for long-running processes such as local APIs, background workers, schedulers, or monitoring agents.
+Security is another important factor. Services can run under dedicated accounts with limited permissions, which is not always practical for user-session applications. In practice, tray apps make sense for user-facing tools that require interaction, while services are better suited for infrastructure-style workloads that need to operate consistently regardless of who is logged in.
+
+Some examples of apps where running as a service is beneficial include local development servers or APIs such as Node.js and .NET applications, automation or scripting tools like Python or PowerShell background jobs, monitoring and logging agents such as Prometheus exporters or Grafana agents, and internal dashboards or proxies that require continuous uptime.
+
+Not all applications are designed to run as tray apps. Many background processes, internal tools, and server-like applications do not have a user interface and are intended to run continuously without interaction. For these types of workloads, running them as a Windows service ensures they start automatically, remain active across user sessions, and can be monitored and managed reliably.
+
 ## Why do I need admin privileges?  
 Creating and controlling Windows services requires elevated permissions.
 
