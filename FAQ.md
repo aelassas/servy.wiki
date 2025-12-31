@@ -171,3 +171,15 @@ Another important consideration is service behavior. Windows services should not
 In terms of design, the recommended approach is to use Servy to run a long-lived PowerShell service or scheduled loop that periodically checks for updates, or to use a pre-launch or startup hook that runs a PowerShell update script before starting some other dependent service. Servy’s logging and restart controls help here, but the update logic itself should be conservative and well-tested, since forcibly installing updates can conflict with Windows Update policies, WSUS, or enterprise management tools.
 
 So yes, Servy can host and manage a PowerShell-based Windows Update automation service. It is technically feasible and supported by Servy’s model, but you should treat it as an advanced scenario and design the script carefully around Windows Update’s own service model, privilege requirements, and reboot behavior.
+
+## Things that should be a service should just already be a service?
+
+Ideally, anything that is intended to run long term on a server should be implemented as a proper Windows service from the start.
+
+In practice, though, wrappers and service managers exist because real environments are not always ideal. A lot of software that ends up running on Windows Server was not originally written as a service. That includes legacy internal tools, third-party software where the source is not available, cross-platform apps that were designed to run as console processes, and vendor utilities that assume a Linux-style supervisor rather than the Windows Service Control Manager.
+
+This is not limited to any one language. Node.js, Python, Java, Go, and some legacy apps often start life as console applications because that is the most portable and simplest execution model. Rewriting them as native Windows services is not always feasible or cost-effective, especially when the application already works reliably and only needs predictable startup, shutdown, and recovery behavior.
+
+In those cases, service wrappers like Servy are usually a pragmatic compromise rather than an endorsement of poor development practices. They provide a way to integrate existing executables with the Service Control Manager so they behave correctly during boot, reboots, failures, and maintenance windows.
+
+Service wrappers should not be a substitute for good design when you control the codebase. But they remain useful for legacy systems, third-party binaries, and cross-platform workloads where rewriting is not realistic.
