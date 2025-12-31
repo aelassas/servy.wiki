@@ -46,6 +46,8 @@ Once installed, the CLI executable is available at:
 C:\Program Files\Servy\servy-cli.exe
 ```
 
+After installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli.exe` directly from any elevated Command Prompt or PowerShell session.
+
 ## Note on `--params` Usage
 
 **Note:** If the value of `--params` in `install` command includes arguments that start with `--`, use an equals sign (=) to prevent parsing issues. Example: `--params="--mode=production --port=7008"` Without the equals sign, the CLI might interpret `--mode` or `--port` as its own options instead of part of the service parameters.
