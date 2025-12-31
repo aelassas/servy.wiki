@@ -34,6 +34,19 @@ Some examples of apps where running as a service is beneficial include local dev
 
 Not all applications are designed to run as tray apps. Many background processes, internal tools, and server-like applications do not have a user interface and are intended to run continuously without interaction. For these types of workloads, running them as a Windows service ensures they start automatically, remain active across user sessions, and can be monitored and managed reliably.
 
+## Things that should be a service should just already be a service?
+
+Ideally, anything that is intended to run long term on a server should be implemented as a proper Windows service from the start.
+
+In practice, though, wrappers and service managers exist because real environments are not always ideal. A lot of software that ends up running on Windows Server was not originally written as a service. That includes legacy internal tools, third-party software where the source is not available, cross-platform apps that were designed to run as console processes, and vendor utilities that assume a Linux-style supervisor rather than the Windows Service Control Manager.
+
+This is not limited to any one language. Node.js, Python, Java, Go, and some legacy apps often start life as console applications because that is the most portable and simplest execution model. Rewriting them as native Windows services is not always feasible or cost-effective, especially when the application already works reliably and only needs predictable startup, shutdown, and recovery behavior.
+
+In those cases, service wrappers like Servy are usually a pragmatic compromise rather than an endorsement of poor development practices. They provide a way to integrate existing executables with the Service Control Manager so they behave correctly during boot, reboots, failures, and maintenance windows.
+
+Service wrappers should not be a substitute for good design when you control the codebase. But they remain useful for legacy systems, third-party binaries, and cross-platform workloads where rewriting is not realistic.
+
+
 ## Why do I need admin privileges?  
 Creating and controlling Windows services requires elevated permissions.
 
@@ -172,14 +185,3 @@ In terms of design, the recommended approach is to use Servy to run a long-lived
 
 So yes, Servy can host and manage a PowerShell-based Windows Update automation service. It is technically feasible and supported by Servy’s model, but you should treat it as an advanced scenario and design the script carefully around Windows Update’s own service model, privilege requirements, and reboot behavior.
 
-## Things that should be a service should just already be a service?
-
-Ideally, anything that is intended to run long term on a server should be implemented as a proper Windows service from the start.
-
-In practice, though, wrappers and service managers exist because real environments are not always ideal. A lot of software that ends up running on Windows Server was not originally written as a service. That includes legacy internal tools, third-party software where the source is not available, cross-platform apps that were designed to run as console processes, and vendor utilities that assume a Linux-style supervisor rather than the Windows Service Control Manager.
-
-This is not limited to any one language. Node.js, Python, Java, Go, and some legacy apps often start life as console applications because that is the most portable and simplest execution model. Rewriting them as native Windows services is not always feasible or cost-effective, especially when the application already works reliably and only needs predictable startup, shutdown, and recovery behavior.
-
-In those cases, service wrappers like Servy are usually a pragmatic compromise rather than an endorsement of poor development practices. They provide a way to integrate existing executables with the Service Control Manager so they behave correctly during boot, reboots, failures, and maintenance windows.
-
-Service wrappers should not be a substitute for good design when you control the codebase. But they remain useful for legacy systems, third-party binaries, and cross-platform workloads where rewriting is not realistic.
