@@ -15,6 +15,14 @@ Servy is more than just a service wrapper like NSSM. While NSSM can run executab
 ## How does Servy compare to WinSW?  
 WinSW is a solid tool but lacks some flexibility. It doesn't have a graphical user interface and is primarily an XML-configured Windows service wrapper for running executables as services. While WinSW supports setting a working directory via its `<workingdirectory>` XML element, its health check and automatic recovery features are limited compared to Servy. WinSW's restart strategies rely mainly on exit codes or service failures but don't provide active health checks (like heartbeat monitoring) or advanced recovery options such as restarting the child process or the entire system after repeated failures. Servy adds more granular health monitoring, flexible recovery actions, and a modern UI for easier management, which WinSW lacks.
 
+## How does Servy compare to SrvAny?
+
+SrvAny has been around for a long time and historically covered this use case. However, it is no longer maintained or recommended by Microsoft for modern versions of Windows.
+
+In more recent environments, SrvAny is quite limited in terms of operational control. It does not provide native support for configuring environment variables, service recovery behavior, or pre-launch and post-launch actions. There is also no built-in visibility into runtime characteristics such as CPU or RAM usage, and logging is minimal.
+
+For simple or legacy scenarios, SrvAny can still work. For setups that require clearer lifecycle management, recovery handling, and observability, more modern tooling like Servy tends to be easier to operate and maintain. Ultimately, the right choice depends on the operational requirements of the service.
+
 ## Should I run an app as a service or a tray app?
 
 Tray apps work well when the app is tied to an interactive user session, but a Windows service addresses a different set of needs. Services are useful when an app must run independently of a logged-in user. They start at system boot and continue running even when no one is signed in, which is important for background workloads or machines accessed over remote sessions.
