@@ -23,11 +23,11 @@ In more recent environments, SrvAny is quite limited in terms of operational con
 
 For simple or legacy scenarios, SrvAny can still work. For setups that require clearer lifecycle management, recovery handling, and observability, more modern tooling like Servy tends to be easier to operate and maintain. Ultimately, the right choice depends on the operational requirements of the service.
 
-For very simple scenarios, a quick and dirty approach can be perfectly acceptable, and SrvAny can still be sufficient when the goal is just to start a process and keep it running. 
+For very simple scenarios, a quick and dirty approach can be perfectly acceptable, and SrvAny can be sufficient when the goal is simply to start a process as a service and keep it running.
 
-Where the trade-offs tend to appear is around the service lifecycle and day-to-day operations. As soon as you care about clean startup and shutdown behavior, recovery actions after failures, consistent logging, or basic monitoring, the limitations of older tools become more visible. Having insight into CPU and memory usage and a central place to manage and observe these services also starts to matter once the setup is no longer purely temporary.
+The trade-offs tend to appear around the service lifecycle and day-to-day operations. Once clean startup and shutdown behavior, recovery actions after failures, consistent logging, or basic monitoring become important, the limitations start to show. At that point, having visibility into CPU and memory usage and a central place to manage and observe these services also becomes more relevant.
 
-So it's less about whether SrvAny works and more about what level of operational control is expected. For short-lived or low-risk workloads, simplicity can be an advantage. For longer-running services that need predictable behavior, recovery handling, and visibility, more structured solutions tend to be easier to operate over time.
+So it's less about whether SrvAny works and more about the level of operational control that's expected. For short-lived or low-risk workloads, simplicity can be an advantage. For longer-running services that need predictable behavior, recovery handling, and visibility, more structured solutions are often easier to operate over time.
 
 ## Should I run an app as a service or a tray app?
 
