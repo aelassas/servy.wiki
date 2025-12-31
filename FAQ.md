@@ -17,12 +17,6 @@ WinSW is a solid tool but lacks some flexibility. It doesn't have a graphical us
 
 ## How does Servy compare to SrvAny?
 
-SrvAny has been around for a long time and historically covered this use case. However, it is no longer maintained or recommended by Microsoft for modern versions of Windows.
-
-In more recent environments, SrvAny is quite limited in terms of operational control. It does not provide native support for configuring environment variables, service recovery behavior, or pre-launch and post-launch actions. There is also no built-in visibility into runtime characteristics such as CPU or RAM usage, and logging is minimal.
-
-For simple or legacy scenarios, SrvAny can still work. For setups that require clearer lifecycle management, recovery handling, and observability, more modern tooling like Servy tends to be easier to operate and maintain. Ultimately, the right choice depends on the operational requirements of the service.
-
 For very simple scenarios, a quick and dirty approach can be perfectly acceptable, and SrvAny can be sufficient when the goal is simply to start a process as a service and keep it running.
 
 The trade-offs tend to appear around the service lifecycle and day-to-day operations. Once clean startup and shutdown behavior, recovery actions after failures, consistent logging, or basic monitoring become important, the limitations start to show. At that point, having visibility into CPU and memory usage and a central place to manage and observe these services also becomes more relevant.
