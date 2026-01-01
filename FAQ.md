@@ -17,7 +17,7 @@ Servy is not trying to replace NSSM. It is solving a slightly different problem.
 
 Servy watches the process while it runs, including CPU and memory usage. In addition, Servy provides a user-friendly desktop app for creating and managing services, a PowerShell module for automation and scripting, and it is digitally signed with a trusted code-signing certificate. It also includes built-in monitoring, restart and recovery rules, actions before start and after stop, and log browsing with filtering.
 
-If your needs are simple and you prefer something lightweight, NSSM is still a good choice. If you want more visibility, control, and tooling around running long-lived Java applications on Windows, Servy may be a better fit.
+If your needs are simple and you prefer something lightweight, NSSM is still a good choice. If you want more visibility, control, and tooling around running long-lived applications on Windows, Servy may be a better fit.
 
 ## How does Servy compare to WinSW?  
 WinSW is a solid tool but lacks some flexibility. It doesn't have a graphical user interface and is primarily an XML-configured Windows service wrapper for running executables as services. While WinSW supports setting a working directory via its `<workingdirectory>` XML element, its health check and automatic recovery features are limited compared to Servy. WinSW's restart strategies rely mainly on exit codes or service failures but don't provide active health checks (like heartbeat monitoring) or advanced recovery options such as restarting the child process or the entire system after repeated failures. Servy adds more granular health monitoring, flexible recovery actions, and a modern UI for easier management, which WinSW lacks.
