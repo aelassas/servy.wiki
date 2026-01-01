@@ -11,7 +11,7 @@ The main goal of Servy is to have all of that centralized in a single place, wit
 
 ## How does Servy compare to NSSM?  
 
-Indeed, NSSM has been around for a long time, and that's why many people trust it. For simple cases like running an executable as a Windows service and keeping it alive, it still works well.
+NSSM has been around for a long time, and that's why many people trust it. For simple cases like running an executable as a Windows service and keeping it alive, it still works well.
 
 Servy is not trying to replace NSSM. It is solving a slightly different problem. NSSM mainly focuses on starting a process as a service. Servy focuses more on managing the service over its full lifetime.
 
