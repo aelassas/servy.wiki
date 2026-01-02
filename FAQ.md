@@ -53,6 +53,21 @@ In those cases, service wrappers like Servy are usually a pragmatic compromise r
 
 Service wrappers should not be a substitute for good design when you control the codebase. But they remain useful for legacy systems, third-party binaries, and cross-platform workloads where rewriting is not realistic.
 
+## Why not Microsoft.Extensions.Hosting.WindowsServices?
+
+`Microsoft.Extensions.Hosting.WindowsServices` is aimed at apps that are designed to be Windows services. It works well if you are building a service from scratch or willing to refactor your app to follow the Windows service and hosting lifecycle.
+
+Servy, on the other hand, is for the opposite situation. It is meant for cases where you already have an app and you can't or don't want to rewrite as a Windows service. You point Servy to an exe, set its arguments, and it runs as a managed service without changing the app. On top of that, Servy adds practical operational features like logging, restart and recovery policies, pre-launch and post-launch hooks, environment variables, parameter management, more advanced lifecycle control, and CPU and RAM monitoring.
+
+So Servy is not trying to replace `Microsoft.Extensions.Hosting.WindowsServices`. It is a simpler and more flexible option when the goal is to reliably run existing apps as Windows services with minimal friction, without rewriting them as services and with advanced lifecycle management.
+
+## Why choose a Windows service instead of building outside the Windows ecosystem?
+
+Windows services are still relevant in enterprise, regulated, and on-prem setups where Windows remains the standard. A lot of production workloads are not cloud native and cannot easily be moved to containers or Linux.
+
+Servy is not about promoting Windows over other platforms. It is about solving a real, recurring problem for teams that already run on Windows and need reliable background processes with proper lifecycle management, logging, and recovery. For those environments, a Windows service is still the correct and supported solution.
+
+If someone is starting from scratch and targeting cloud native or cross-platform workloads, there are many great options outside the Windows ecosystem. Servy is for the cases where Windows is a requirement, not a choice.
 
 ## Why do I need admin privileges?  
 Creating and controlling Windows services requires elevated permissions.
@@ -136,33 +151,6 @@ If a service is already installed, you can update its configuration, such as des
 ## How does Servy stop the app?
 If the child process is a console app, Servy sends a `Ctrl+C` signal to stop it gracefully. It waits 10 seconds for the process to exit; if it doesn't, Servy forces a kill of the entire process tree. If the child process is not a console app, `Ctrl+C` is not sent. Servy attempts a graceful shutdown by closing the app, waits 10 seconds, and then forces a kill of the entire process tree if it hasn't exited.
 
-
-## Does Servy support ClickOnce-like update behavior?
-
-Servy supports ClickOnce-like update behavior in a service-safe way. Because it controls the full service lifecycle, you can stop the service cleanly, replace or switch binaries, and start it again automatically. This can be driven by a PowerShell script, an external updater, or a pre-launch hook that checks for updates before the service starts.
-
-The recommended approach is to set a pre-launch hook from Servy desktop app/CLI/PowerSell module that checks for updates before the service starts. This ensures the update happens at a safe point, without file locking or race conditions, and without requiring a separate scheduled task or user session.
-
-Servy also exposes both a CLI and a PowerShell module, which makes this straightforward to automate. You can stop the service, update the executable or script that the service runs, and start it again using a few scripted commands. This works the same whether the service runs a compiled binary or a PowerShell script, and it does not require any interactive session.
-
-This approach works reliably in non-interactive environments, starts at boot, and fits well with automation and CI/CD pipelines. In practice, it gives you the same end result people expect from ClickOnce, automatic updates with minimal effort, but implemented in a way that is appropriate for always-running background services rather than desktop applications.
-
-## Why not Microsoft.Extensions.Hosting.WindowsServices?
-
-`Microsoft.Extensions.Hosting.WindowsServices` is aimed at apps that are designed to be Windows services. It works well if you are building a service from scratch or willing to refactor your app to follow the Windows service and hosting lifecycle.
-
-Servy, on the other hand, is for the opposite situation. It is meant for cases where you already have an app and you can't or don't want to rewrite as a Windows service. You point Servy to an exe, set its arguments, and it runs as a managed service without changing the app. On top of that, Servy adds practical operational features like logging, restart and recovery policies, pre-launch and post-launch hooks, environment variables, parameter management, more advanced lifecycle control, and CPU and RAM monitoring.
-
-So Servy is not trying to replace `Microsoft.Extensions.Hosting.WindowsServices`. It is a simpler and more flexible option when the goal is to reliably run existing apps as Windows services with minimal friction, without rewriting them as services and with advanced lifecycle management.
-
-## Why choose a Windows service instead of building outside the Windows ecosystem?
-
-Windows services are still relevant in enterprise, regulated, and on-prem setups where Windows remains the standard. A lot of production workloads are not cloud native and cannot easily be moved to containers or Linux.
-
-Servy is not about promoting Windows over other platforms. It is about solving a real, recurring problem for teams that already run on Windows and need reliable background processes with proper lifecycle management, logging, and recovery. For those environments, a Windows service is still the correct and supported solution.
-
-If someone is starting from scratch and targeting cloud native or cross-platform workloads, there are many great options outside the Windows ecosystem. Servy is for the cases where Windows is a requirement, not a choice.
-
 ## Can Servy run OneDrive as a Service using Azure Login?
 
 Servy can run any executable as a Windows service, including OneDrive. However, OneDrive usually requires interactive login or OAuth tokens. Running it as a background service under a non-local account may fail, because Windows services cannot perform interactive logins.
@@ -177,6 +165,16 @@ servy-cli install `
     --env="CLIENT_ID=xxxx;CLIENT_SECRET=xxxx;TENANT_ID=xxxx;USER_EMAIL=xxxx" `
     --startupType="Automatic"
 ```
+
+## Does Servy support ClickOnce-like update behavior?
+
+Servy supports ClickOnce-like update behavior in a service-safe way. Because it controls the full service lifecycle, you can stop the service cleanly, replace or switch binaries, and start it again automatically. This can be driven by a PowerShell script, an external updater, or a pre-launch hook that checks for updates before the service starts.
+
+The recommended approach is to set a pre-launch hook from Servy desktop app/CLI/PowerSell module that checks for updates before the service starts. This ensures the update happens at a safe point, without file locking or race conditions, and without requiring a separate scheduled task or user session.
+
+Servy also exposes both a CLI and a PowerShell module, which makes this straightforward to automate. You can stop the service, update the executable or script that the service runs, and start it again using a few scripted commands. This works the same whether the service runs a compiled binary or a PowerShell script, and it does not require any interactive session.
+
+This approach works reliably in non-interactive environments, starts at boot, and fits well with automation and CI/CD pipelines. In practice, it gives you the same end result people expect from ClickOnce, automatic updates with minimal effort, but implemented in a way that is appropriate for always-running background services rather than desktop applications.
 
 ## Can Servy run Windows Update from a PowerShell script as a service?
 
