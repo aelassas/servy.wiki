@@ -2,7 +2,7 @@
 
 **Important:** If the service runs under an account other than Local System, `NT AUTHORITY\NetworkService`, or `NT AUTHORITY\LocalService`, make sure to grant write access to `%ProgramData%\Servy` for the account running the service. 
 
-**Important:** If you installed Servy using Scoop and want to run a service under `NT AUTHORITY\NetworkService` or `NT AUTHORITY\LocalService`, you must grant write access to `%ProgramData%\Servy` for that account. This is necessary because Scoop only unpacks Servy and does not execute the installer, which normally sets the required permissions automatically.
+**Important:** If you installed Servy using Scoop and want to run a service under `NT AUTHORITY\NetworkService` or `NT AUTHORITY\LocalService`, you must grant write access to `%ProgramData%\Servy` for that account. This is necessary because Scoop only unpacks Servy and does not execute the installer, which sets the required permissions automatically for `NT AUTHORITY\NetworkService` and `NT AUTHORITY\LocalService`.
 
 1. Open **Servy**.  
 2. Fill in the service details:  
