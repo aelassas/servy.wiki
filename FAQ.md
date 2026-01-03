@@ -69,6 +69,10 @@ Servy is not about promoting Windows over other platforms. It is about solving a
 
 If someone is starting from scratch and targeting cloud native or cross-platform workloads, there are many great options outside the Windows ecosystem. Servy is for the cases where Windows is a requirement, not a choice.
 
+## Can Servy be used as part of an installer without requiring extra dependencies?
+
+Yes. The portable `servy-cli.exe` is only 39 MB, requires no additional frameworks or libraries, and can be bundled directly with your application in your installer. During installation, you can use it to register your application as a Windows service with all of Servy's features, including logging, recovery, pre-launch and post-launch actions, environment variables, service dependencies, and logon configuration. This makes it a lightweight and fully featured alternative to tools like NSSM, without requiring the user to install anything extra.
+
 ## Why do I need admin privileges?  
 Creating and controlling Windows services requires elevated permissions.
 
