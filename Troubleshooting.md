@@ -110,3 +110,35 @@ Possible causes & fixes:
 * Restarting the Windows service is required for config changes to take effect.
 * Cached configs: Some apps read config only at startup.
 * Ensure there are no trailing commas, broken JSON, or duplicated fields in your config file.
+
+### Check for updates not working on Windows 7
+
+Windows 7 (especially without updates) does not enable TLS 1.2 by default. That's the root cause.
+
+To fix this, Create a file named enable-tls12-win7.reg and run it as Administrator:
+```
+Windows Registry Editor Version 5.00
+
+; WinHTTP TLS 1.2
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\WinHttp]
+"DefaultSecureProtocols"=dword:00000a00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Internet Settings\WinHttp]
+"DefaultSecureProtocols"=dword:00000a00
+
+; SCHANNEL TLS 1.2 client
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Client]
+"Enabled"=dword:00000001
+"DisabledByDefault"=dword:00000000
+
+; .NET strong crypto
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\.NETFramework\v4.0.30319]
+"SchUseStrongCrypto"=dword:00000001
+"SystemDefaultTlsVersions"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Microsoft\.NETFramework\v4.0.30319]
+"SchUseStrongCrypto"=dword:00000001
+"SystemDefaultTlsVersions"=dword:00000001
+```
+
+Then reboot your machine.
