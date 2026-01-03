@@ -27,6 +27,8 @@ Servy is available in two versions to support different Windows environments, en
 - Published as a self-contained executable and does not require installing the .NET 10.0+ Desktop Runtime separately.
 - Supported OS: Windows 10, 11, or Windows Server (x64).
 
+This build may run on Windows 7 SP1 and Windows Server 2008, but it is not designed or supported for these systems and may stop working without notice. For these operating systems, use the .NET Framework 4.8 build instead, as it is officially supported on Windows 7 SP1 and Windows Server 2008 R2.
+
 <!--
 - If you choose to install or run the framework-dependent version, you must install the [.NET 10.0 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
 -->
