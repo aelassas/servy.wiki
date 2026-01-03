@@ -71,9 +71,11 @@ If someone is starting from scratch and targeting cloud native or cross-platform
 
 ## Can Servy be used as part of an installer without requiring extra dependencies?
 
-Yes. The portable `servy-cli.exe` is only 39 MB, requires no additional frameworks or libraries, and can be bundled directly with your application in your installer. During installation, you can use it to register your application as a Windows service with all of Servy's features, including logging, recovery, pre-launch and post-launch actions, environment variables, service dependencies, and logon configuration. This makes it a lightweight and fully featured alternative to tools like NSSM, without requiring the user to install anything extra.
+Yes. The portable `servy-cli.exe` is only 39 MB, requires no additional frameworks or libraries, and can be bundled directly with your application. During installation, it can register your application as a Windows service with all of Servy's features, including logging, recovery, pre-launch and post-launch hooks, environment variables, service dependencies, and logon configuration. This makes it a lightweight and fully featured alternative to tools like NSSM, without requiring the user to install anything extra.
 
-In addition, Servy is digitally signed with a trusted code signing certificate, making it fully trusted by Windows and security software. This gives an advantage over tools like NSSM and other service wrappers that are not signed, as it reduces warnings and increases trust for end users.
+In addition, If you want a central place to manage and monitor all services installed by Servy, you can install the desktop app and Servy Manager. Servy Manager allows you to view and filter logs, monitor CPU and RAM usage in real time, and manage services from a single interface.
+
+Finally, Servy is digitally signed with a trusted code signing certificate, making it fully trusted by Windows and security software. SBOMs (Software Bill of Materials) are published on GitHub, so Servy is transparent and auditable. All sensitive data is protected using AES encryption and DPAPI with LocalMachine scope, meaning the data is securely stored on the machine. This gives Servy an advantage over tools like NSSM and other unsigned service wrappers, as it reduces warnings, increases trust, and ensures sensitive information is handled safely.
 
 ## Why do I need admin privileges?  
 Creating and controlling Windows services requires elevated permissions.
