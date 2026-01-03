@@ -73,6 +73,8 @@ If someone is starting from scratch and targeting cloud native or cross-platform
 
 Yes. The portable `servy-cli.exe` is only 39 MB, requires no additional frameworks or libraries, and can be bundled directly with your application in your installer. During installation, you can use it to register your application as a Windows service with all of Servy's features, including logging, recovery, pre-launch and post-launch actions, environment variables, service dependencies, and logon configuration. This makes it a lightweight and fully featured alternative to tools like NSSM, without requiring the user to install anything extra.
 
+In addition, Servy is digitally signed with a trusted code signing certificate, making it fully trusted by Windows and security software. This gives an advantage over tools like NSSM and other service wrappers that are not signed, as it reduces warnings and increases trust for end users.
+
 ## Why do I need admin privileges?  
 Creating and controlling Windows services requires elevated permissions.
 
