@@ -115,7 +115,7 @@ Possible causes & fixes:
 
 Windows 7 (especially without updates) does not enable TLS 1.2 by default. That's the root cause.
 
-To fix this, Create a file named enable-tls12-win7.reg and run it as Administrator:
+To fix this, create a file named enable-tls12-win7.reg and run it as Administrator:
 ```
 Windows Registry Editor Version 5.00
 
