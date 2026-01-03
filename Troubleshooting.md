@@ -111,7 +111,7 @@ Possible causes & fixes:
 * Cached configs: Some apps read config only at startup.
 * Ensure there are no trailing commas, broken JSON, or duplicated fields in your config file.
 
-### Check for updates not working on Windows 7
+### Servy `Check for updates` not working on Windows 7
 
 Windows 7 (especially without updates) does not enable TLS 1.2 by default. That's the root cause.
 
