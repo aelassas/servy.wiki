@@ -2,7 +2,7 @@
 
 <img alt="servy-gui-services" src="https://github.com/user-attachments/assets/bed472ea-35b5-4b78-9f19-3377f2a73342" />
 
-<img alt="servy-manager-performance" src="https://github.com/user-attachments/assets/94d79f15-8ee3-4f21-b231-859b216400f1" />
+<img alt="servy-manager-performance" src="https://github.com/user-attachments/assets/9e54dc20-41ee-4fe7-aff5-a11634553b30" />
 
 <img alt="servy-gui-logs" src="https://github.com/user-attachments/assets/53eba82a-a879-4aa6-8af8-68928fa5aa5a" />
 
