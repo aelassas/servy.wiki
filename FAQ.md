@@ -30,6 +30,23 @@ The trade-offs tend to appear around the service lifecycle and day-to-day operat
 
 So it's less about whether SrvAny works and more about the level of operational control that's expected. For short-lived or low-risk workloads, simplicity can be an advantage. For longer-running services that need predictable behavior, recovery handling, and visibility, more structured solutions are often easier to operate over time.
 
+## How does Servy compare to Tanuki's wrapper and is it compatible with Waratek RASP?
+
+
+At a high level the goal is similar in that both aim to run non-service apps under the Windows Service Control Manager.
+
+The main difference is in scope and approach. Tanuki’s wrapper is tightly focused on the JVM and Java process lifecycle. It integrates deeply with how Java applications start, stop, and report health. Servy is more general-purpose and language-agnostic. It treats the target application as an external executable and focuses on service lifecycle management rather than application internals.
+
+Servy does not wrap, instrument, or modify the JVM. It does not inject code, alter bytecode, or interfere with Java internals. From Java’s point of view, the application is still started as a normal java.exe process with the same command line arguments, environment variables, and working directory you would use when launching it manually.
+
+Because Waratek RASP operates inside the JVM and hooks into it at startup, the key requirement is that the JVM is launched in a clean and predictable way. Servy’s role is limited to managing the service lifecycle around that process. It starts the JVM, stops it, and restarts it if needed, but it does not change how the JVM initializes itself.
+
+In scenarios where issues occur with RASP tools, the root cause is often a wrapper like Tanuki’s wrapper that injects native libraries, alters the startup sequence, or embeds itself into the JVM process. Servy avoids that class of problems by staying outside the JVM boundary.
+
+That said, compatibility still depends on how Waratek is configured. If Waratek relies on specific JVM options, environment variables, or startup timing, those need to be configured correctly in the service definition, just as they would be for a manual launch or any other supervisor.
+
+So in general, Servy can handle Java apps protected by Waratek RASP, because it treats them as regular executables and does not interfere with JVM internals. As always, testing in your specific environment is the right way to validate it.
+
 ## Should I run an app as a service or a tray app?
 
 Tray apps work well when the app is tied to an interactive user session, but a Windows service addresses a different set of needs. Services are useful when an app must run independently of a logged-in user. They start at system boot and continue running even when no one is signed in, which is important for background workloads or machines accessed over remote sessions.
