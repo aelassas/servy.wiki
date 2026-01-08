@@ -15,7 +15,7 @@ NSSM has been around for a long time, and that's why many people trust it. For s
 
 Servy is not trying to replace NSSM. They solve related but slightly different problems.
 
-NSSM is excellent at what it does: wrapping a process and running it as a Windows service. If all you need is a lightweight way to start and stop a process as a service, NSSM is a great choice and I still recommend it in those cases.
+NSSM is excellent at what it does: wrapping a process and running it as a Windows service. If all you need is a lightweight way to start and stop a process as a service, NSSM is a great choice.
 
 Servy focuses more on the full lifecycle of a long running service. It actively watches the process while it runs, including CPU and memory usage, and provides built in restart and recovery rules. It also supports actions before start and after stop, and includes log collection and browsing with filtering.
 
