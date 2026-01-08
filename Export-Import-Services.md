@@ -52,6 +52,8 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | Priority | int? | No | Process priority of the service (integer value from [Priority](#priority) table). |
 | StdoutPath | string? | No | Optional path for the standard output log. |
 | StderrPath | string? | No | Optional path for the standard error log. |
+| StartTimeout | int? | No | The timeout in seconds to wait for the process to start successfully before considering the startup as failed. |
+| StopTimeout | int? | No | The timeout in seconds to wait for the process to exit. |
 | EnableRotation | bool? | No | Whether size-based log rotation is enabled. |
 | RotationSize | int? | No | Maximum size of the log file in bytes before rotation. |
 | EnableDateRotation | bool? | No | Whether date-based log rotation is enabled. |
@@ -136,6 +138,8 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <Priority>1</Priority>
   <StdoutPath>C:\Logs\TestService_out.log</StdoutPath>
   <StderrPath>C:\Logs\TestService_err.log</StderrPath>
+  <StartTimeout>10</StartTimeout>
+  <StopTimeout>5</StopTimeout>
   <EnableRotation>true</EnableRotation>
   <RotationSize>1048576</RotationSize>
   <EnableHealthMonitoring>true</EnableHealthMonitoring>
@@ -178,6 +182,8 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "Priority": 1,
   "StdoutPath": "C:\\Logs\\TestService_out.log",
   "StderrPath": "C:\\Logs\\TestService_err.log",
+  "StartTimeout": 10,
+  "StopTimeout": 5,
   "EnableRotation": true,
   "RotationSize": 1048576,
   "EnableHealthMonitoring": true,
