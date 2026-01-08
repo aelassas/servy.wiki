@@ -66,9 +66,9 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
   -n, --name                    Required. Unique service name to install.
 
-  --displayName                 The human-readable name shown in the Windows
-                                Services console (services.msc). If left empty,
-                                the service name will be used instead.
+  --displayName                 The human-readable name shown in the Windows Services console
+                                (services.msc). If left empty, the service name will be used
+                                instead.
 
   -d, --description             Description of the service.
 
@@ -76,41 +76,37 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
   --startupDir                  Startup directory for the process.
 
-  --params                      Additional parameters for the process. Supports
-                                environment variable expansion, example:
-                                --param="%ProgramData%\MyApp"
+  --params                      Additional parameters for the process. Supports environment
+                                variable expansion, example: --param="%ProgramData%\MyApp"
                                 --param="%MY_VAR%\bin"
 
-  --startupType                 Service startup type. Options: Automatic,
-                                AutomaticDelayedStart, Manual, Disabled.
+  --startupType                 Service startup type. Options: Automatic, AutomaticDelayedStart,
+                                Manual, Disabled.
 
-  --priority                    Process priority level. Options: Idle,
-                                BelowNormal, Normal, AboveNormal, High,
-                                RealTime.
+  --priority                    Process priority level. Options: Idle, BelowNormal, Normal,
+                                AboveNormal, High, RealTime.
 
   --stdout                      Path to stdout log file.
 
   --stderr                      Path to stderr log file.
 
-  --enableRotation              Deprecated. Enable size-based log rotation. This
-                                option is kept only for backward compatibility.
-                                Use --enableSizeRotation instead.
+  --enableRotation              Deprecated. Enable size-based log rotation. This option is kept
+                                only for backward compatibility. Use --enableSizeRotation
+                                instead.
 
   --enableSizeRotation          Enable size-based log rotation.
 
-  --rotationSize                Log rotation size in Megabytes (MB). Must be
-                                greater than or equal to 1 MB.
+  --rotationSize                Log rotation size in Megabytes (MB). Must be greater than or
+                                equal to 1 MB.
 
-  --enableDateRotation          Enable date-based log rotation based on the date
-                                interval specified by --dateRotationType. When
-                                both size-based and date-based rotation are
-                                enabled, size rotation takes precedence.
+  --enableDateRotation          Enable date-based log rotation based on the date interval
+                                specified by --dateRotationType. When both size-based and
+                                date-based rotation are enabled, size rotation takes precedence.
 
-  --dateRotationType            Date rotation type. Options: Daily, Weekly,
-                                Monthly.
+  --dateRotationType            Date rotation type. Options: Daily, Weekly, Monthly.
 
-  --maxRotations                Maximum rotated log files to keep. Set to 0 or
-                                leave empty for unlimited.
+  --maxRotations                Maximum rotated log files to keep. Set to 0 or leave empty for
+                                unlimited.
 
   --enableHealth                Enable health monitoring.
 
@@ -118,129 +114,100 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
   --maxFailedChecks             Maximum allowed failed health checks.
 
-  --recoveryAction              Recovery action on failure. Options: None,
-                                RestartService, RestartProcess, RestartComputer.
-                                Restart service and restart computer actions are
-                                not available if the service runs under NT
-                                AUTHORITY\NetworkService, NT
-                                AUTHORITY\LocalService, or a user account
-                                without the required privileges. Only the
-                                restart process action will be available for
-                                these accounts.
+  --recoveryAction              Recovery action on failure. Options: None, RestartService,
+                                RestartProcess, RestartComputer. Restart service and restart
+                                computer actions are not available if the service runs under NT
+                                AUTHORITY\NetworkService, NT AUTHORITY\LocalService, or a user
+                                account without the required privileges. Only the restart
+                                process action will be available for these accounts.
 
   --maxRestartAttempts          Maximum restart attempts on failure.
 
-  --failureProgramPath          The failure program path. Configure a script or
-                                executable to run when the process fails to
-                                start. If health monitoring is disabled, the
-                                program will run when the process fails to
-                                start. If health monitoring is enabled, the
-                                program will only run after all configured
-                                recovery action retries have failed.
+  --failureProgramPath          The failure program path. Configure a script or executable to
+                                run when the process fails to start. If health monitoring is
+                                disabled, the program will run when the process fails to start.
+                                If health monitoring is enabled, the program will only run after
+                                all configured recovery action retries have failed.
 
-  --failureProgramStartupDir    Specifies the directory in which the failure
-                                program will start. Defaults to the failure
-                                program directory.
+  --failureProgramStartupDir    Specifies the directory in which the failure program will start.
+                                Defaults to the failure program directory.
 
   --failureProgramParams        Additional parameters for the failure program.
 
-  --env                         Environment variables for the process. Enter
-                                variables in the format varName=varValue
-                                separated by semicolons (;). Use \= to escape
-                                '=', \" to escape '"', \; to escape ';' and \\
-                                to escape '\'. Supports environment variable
-                                expansion, example: VAR1=%ProgramData%\MyApp;
-                                VAR2=%VAR1%\bin
+  --env                         Environment variables for the process. Enter variables in the
+                                format varName=varValue separated by semicolons (;). Use \= to
+                                escape '=', \" to escape '"', \; to escape ';' and \\ to escape
+                                '\'. Supports environment variable expansion, example:
+                                VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin
 
-  --deps                        Specify one or more Windows service names (not
-                                display names) that this service depends on
-                                separated with semicolons (;). Use service key
-                                names without spaces or special characters. Each
-                                dependency service must be installed and running
-                                before this service can start. If a dependency's
-                                start type is Automatic, Windows will try to
-                                start it automatically before this service. If a
-                                dependency fails to start or is disabled, this
-                                service will not start.
+  --deps                        Specify one or more Windows service names (not display names)
+                                that this service depends on separated with semicolons (;). Use
+                                service key names without spaces or special characters. Each
+                                dependency service must be installed and running before this
+                                service can start. If a dependency's start type is Automatic,
+                                Windows will try to start it automatically before this service.
+                                If a dependency fails to start or is disabled, this service will
+                                not start.
 
-  --user                        The service account username (e.g., .\username,
-                                DOMAIN\username, or DOMAIN\gMSA$). If this
-                                option is not set, the service runs under Local
-                                System. If the service runs under an account
-                                other than Local System, NT
-                                AUTHORITY\NetworkService, or NT
-                                AUTHORITY\LocalService, make sure to grant write
-                                access to %ProgramData%\Servy for the account
-                                running the service.
+  --user                        The service account username (e.g., .\username, DOMAIN\username,
+                                or DOMAIN\gMSA$). If this option is not set, the service runs
+                                under Local System. If the service runs under an account other
+                                than Local System, NT AUTHORITY\NetworkService, or NT
+                                AUTHORITY\LocalService, make sure to grant write access to
+                                %ProgramData%\Servy for the account running the service.
 
   --password                    The service account password.
 
-  --preLaunchPath               The pre-launch executable path. Configure an
-                                optional script or executable to run before the
-                                main service starts. This is useful for
-                                preparing configurations, fetching secrets, or
-                                other setup tasks. If the pre-launch script
-                                fails, the service will not start unless you
-                                enable --preLaunchIgnoreFailure.
+  --preLaunchPath               The pre-launch executable path. Configure an optional script or
+                                executable to run before the main service starts. This is useful
+                                for preparing configurations, fetching secrets, or other setup
+                                tasks. If the pre-launch script fails, the service will not
+                                start unless you enable --preLaunchIgnoreFailure.
 
-  --preLaunchStartupDir         Specifies the directory in which the pre-launch
-                                executable will start. Defaults to the service
-                                working directory.
+  --preLaunchStartupDir         Specifies the directory in which the pre-launch executable will
+                                start. Defaults to the service working directory.
 
-  --preLaunchParams             Additional parameters for the pre-launch
-                                executable.
+  --preLaunchParams             Additional parameters for the pre-launch executable.
 
-  --preLaunchEnv                Environment variables for the pre-launch
-                                executable. Enter variables in the format
-                                varName=varValue separated by semicolons (;).
-                                Use \= to escape '=', \" to escape '"', \; to
-                                escape ';' and \\ to escape '\'. Supports
-                                environment variable expansion, example:
-                                VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin
+  --preLaunchEnv                Environment variables for the pre-launch executable. Enter
+                                variables in the format varName=varValue separated by semicolons
+                                (;). Use \= to escape '=', \" to escape '"', \; to escape ';'
+                                and \\ to escape '\'. Supports environment variable expansion,
+                                example: VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin
 
-  --preLaunchStdout             Path to stdout log file of the pre-launch
-                                executable.
+  --preLaunchStdout             Path to stdout log file of the pre-launch executable.
 
-  --preLaunchStderr             Path to stderr log file of the pre-launch
-                                executable.
+  --preLaunchStderr             Path to stderr log file of the pre-launch executable.
 
   --preLaunchTimeout            Timeout for the pre-launch executable.
 
-  --preLaunchRetryAttempts      Number of retry attempts for the pre-launch
-                                executable if it fails. Must be greater or equal
-                                to 0.
+  --preLaunchRetryAttempts      Number of retry attempts for the pre-launch executable if it
+                                fails. Must be greater or equal to 0.
 
-  --preLaunchIgnoreFailure      Ignore failure and start service even if
-                                pre-launch executable fails.
+  --preLaunchIgnoreFailure      Ignore failure and start service even if pre-launch executable
+                                fails.
 
-  --postLaunchPath              The post-launch executable path. Configure an
-                                optional script or executable to run after the
-                                process starts successfully.
+  --postLaunchPath              The post-launch executable path. Configure an optional script or
+                                executable to run after the process starts successfully.
 
-  --postLaunchStartupDir        Specifies the directory in which the post-launch
-                                executable will start. Defaults to the directory
-                                of the post-launch program.
+  --postLaunchStartupDir        Specifies the directory in which the post-launch executable will
+                                start. Defaults to the directory of the post-launch program.
 
-  --postLaunchParams            Additional parameters for the post-launch
-                                executable.
+  --postLaunchParams            Additional parameters for the post-launch executable.
 
-  --debug                       Whether debug logs are enabled. When enabled,
-                                environment variables and process parameters are
-                                recorded in the Windows Event Log. Not
-                                recommended for production environments, as
-                                these logs may contain sensitive information.
+  --debug                       Whether debug logs are enabled. When enabled, environment
+                                variables and process parameters are recorded in the Windows
+                                Event Log. Not recommended for production environments, as these
+                                logs may contain sensitive information.
 
-  --startTimeout                Timeout in seconds to wait for the process to
-                                start successfully before considering the
-                                startup as failed. Must be greater than or equal
-                                to 1 second. Defaults to 10 seconds.
+  --startTimeout                Timeout in seconds to wait for the process to start successfully
+                                before considering the startup as failed. Must be greater than
+                                or equal to 1 second. Defaults to 10 seconds.
 
-  --stopTimeout                 Timeout in seconds to wait for the process to
-                                exit. Must be greater than or equal to 1 second.
-                                Defaults to 5 seconds.
+  --stopTimeout                 Timeout in seconds to wait for the process to exit. Must be
+                                greater than or equal to 1 second. Defaults to 5 seconds.
 
-  -q, --quiet                   Suppress spinner and run in non-interactive
-                                mode.
+  -q, --quiet                   Suppress spinner and run in non-interactive mode.
 
   --help                        Display this help screen.
 
