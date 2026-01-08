@@ -61,8 +61,8 @@ The main command for installing a Windows service is `install`. Here is its deta
 
 ```
 PS> servy-cli install --help
-Servy.CLI 4.4.0+ebfaaff7656ac45c18cea8e7a17a144e12e4889f
-Copyright © 2025 Akram El Assas. All rights reserved.
+Servy.CLI 4.8.0+beae662bfc162f20cedf8c43421957357857cef8
+Copyright © 2026 Akram El Assas. All rights reserved.
 
   -n, --name                    Required. Unique service name to install.
 
@@ -85,7 +85,8 @@ Copyright © 2025 Akram El Assas. All rights reserved.
                                 AutomaticDelayedStart, Manual, Disabled.
 
   --priority                    Process priority level. Options: Idle,
-                                BelowNormal, Normal, AboveNormal, High, RealTime.
+                                BelowNormal, Normal, AboveNormal, High,
+                                RealTime.
 
   --stdout                      Path to stdout log file.
 
@@ -122,19 +123,20 @@ Copyright © 2025 Akram El Assas. All rights reserved.
                                 Restart service and restart computer actions are
                                 not available if the service runs under NT
                                 AUTHORITY\NetworkService, NT
-                                AUTHORITY\LocalService, or a user account without
-                                the required privileges. Only the restart process
-                                action will be available for these accounts.
+                                AUTHORITY\LocalService, or a user account
+                                without the required privileges. Only the
+                                restart process action will be available for
+                                these accounts.
 
   --maxRestartAttempts          Maximum restart attempts on failure.
 
   --failureProgramPath          The failure program path. Configure a script or
-                                executable to run when the process fails to start.
-                                If health monitoring is disabled, the program will
-                                run when the process fails to start. If health
-                                monitoring is enabled, the program will only run
-                                after all configured recovery action retries have
-                                failed.
+                                executable to run when the process fails to
+                                start. If health monitoring is disabled, the
+                                program will run when the process fails to
+                                start. If health monitoring is enabled, the
+                                program will only run after all configured
+                                recovery action retries have failed.
 
   --failureProgramStartupDir    Specifies the directory in which the failure
                                 program will start. Defaults to the failure
@@ -143,11 +145,12 @@ Copyright © 2025 Akram El Assas. All rights reserved.
   --failureProgramParams        Additional parameters for the failure program.
 
   --env                         Environment variables for the process. Enter
-                                variables in the format varName=varValue separated
-                                by semicolons (;). Use \= to escape '=', \" to
-                                escape '"', \; to escape ';' and \\ to escape '\'.
-                                Supports environment variable expansion, example:
-                                VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin
+                                variables in the format varName=varValue
+                                separated by semicolons (;). Use \= to escape
+                                '=', \" to escape '"', \; to escape ';' and \\
+                                to escape '\'. Supports environment variable
+                                expansion, example: VAR1=%ProgramData%\MyApp;
+                                VAR2=%VAR1%\bin
 
   --deps                        Specify one or more Windows service names (not
                                 display names) that this service depends on
@@ -155,16 +158,17 @@ Copyright © 2025 Akram El Assas. All rights reserved.
                                 names without spaces or special characters. Each
                                 dependency service must be installed and running
                                 before this service can start. If a dependency's
-                                start type is Automatic, Windows will try to start
-                                it automatically before this service. If a
+                                start type is Automatic, Windows will try to
+                                start it automatically before this service. If a
                                 dependency fails to start or is disabled, this
                                 service will not start.
 
   --user                        The service account username (e.g., .\username,
-                                DOMAIN\username, or DOMAIN\gMSA$). If this option
-                                is not set, the service runs under Local System.
-                                If the service runs under an account other than
-                                Local System, NT AUTHORITY\NetworkService, or NT
+                                DOMAIN\username, or DOMAIN\gMSA$). If this
+                                option is not set, the service runs under Local
+                                System. If the service runs under an account
+                                other than Local System, NT
+                                AUTHORITY\NetworkService, or NT
                                 AUTHORITY\LocalService, make sure to grant write
                                 access to %ProgramData%\Servy for the account
                                 running the service.
@@ -173,11 +177,11 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
   --preLaunchPath               The pre-launch executable path. Configure an
                                 optional script or executable to run before the
-                                main service starts. This is useful for preparing
-                                configurations, fetching secrets, or other setup
-                                tasks. If the pre-launch script fails, the service
-                                will not start unless you enable
-                                --preLaunchIgnoreFailure.
+                                main service starts. This is useful for
+                                preparing configurations, fetching secrets, or
+                                other setup tasks. If the pre-launch script
+                                fails, the service will not start unless you
+                                enable --preLaunchIgnoreFailure.
 
   --preLaunchStartupDir         Specifies the directory in which the pre-launch
                                 executable will start. Defaults to the service
@@ -188,10 +192,10 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
   --preLaunchEnv                Environment variables for the pre-launch
                                 executable. Enter variables in the format
-                                varName=varValue separated by semicolons (;). Use
-                                \= to escape '=', \" to escape '"', \; to escape
-                                ';' and \\ to escape '\'. Supports environment
-                                variable expansion, example:
+                                varName=varValue separated by semicolons (;).
+                                Use \= to escape '=', \" to escape '"', \; to
+                                escape ';' and \\ to escape '\'. Supports
+                                environment variable expansion, example:
                                 VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin
 
   --preLaunchStdout             Path to stdout log file of the pre-launch
@@ -222,11 +226,21 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 
   --debug                       Whether debug logs are enabled. When enabled,
                                 environment variables and process parameters are
-                                recorded in the Windows Event Log. Not recommended
-                                for production environments, as these logs may
-                                contain sensitive information.
+                                recorded in the Windows Event Log. Not
+                                recommended for production environments, as
+                                these logs may contain sensitive information.
 
-  -q, --quiet                   Suppress spinner and run in non-interactive mode.
+  --startTimeout                Timeout in seconds to wait for the process to
+                                start successfully before considering the
+                                startup as failed. Must be greater than or equal
+                                to 1 second. Defaults to 10 seconds.
+
+  --stopTimeout                 Timeout in seconds to wait for the process to
+                                exit. Must be greater than or equal to 1 second.
+                                Defaults to 5 seconds.
+
+  -q, --quiet                   Suppress spinner and run in non-interactive
+                                mode.
 
   --help                        Display this help screen.
 
