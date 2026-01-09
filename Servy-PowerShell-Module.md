@@ -114,7 +114,7 @@ Cmdlet | Parameters | Description
 `Restart-ServyService` | `-Quiet` (switch, optional)<br>`-Name` (string, **required**) | Restarts a Windows service.
 `Get-ServyServiceStatus` | `-Quiet` (switch, optional)<br>`-Name` (string, **required**) | Gets the current status of a Windows service. Possible results: `Stopped`, `StartPending`, `StopPending`, `Running`, `ContinuePending`, `PausePending`, `Paused`.
 `Export-ServyServiceConfig` | `-Quiet` (switch, optional)<br>`-Name` (string, **required**)<br>`-ConfigFileType` (string, **required**: xml, json)<br>`-Path` (string, **required**) | Exports the configuration of a service to a file (XML or JSON).
-`Import-ServyServiceConfig` | `-Quiet` (switch, optional)<br>`-ConfigFileType` (string, **required**: xml, json)<br>`-Path` (string, **required**) | Imports a service configuration from a file into Servy's database.
+`Import-ServyServiceConfig` | `-Quiet` (switch, optional)<br>`-ConfigFileType` (string, **required**: xml, json)<br>`-Path` (string, **required**)<br>`-Install` (switch, optional) | Imports a service configuration from a file into Servy's database.
 `Show-ServyHelp` | `-Quiet` (switch, optional) | Displays help information for all Servy CLI commands.
 `Show-ServyVersion` | `-Quiet` (switch, optional) | Displays the current version of the Servy CLI module.
 
