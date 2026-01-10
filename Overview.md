@@ -71,6 +71,12 @@ The Manager provides a central place to view all installed services, their statu
 <!--
 <img alt="servy-manager-services" src="https://github.com/user-attachments/assets/9f4f6e07-e281-4259-90a4-ce9c7ac23293" />  
 -->
+### Performance
+
+Monitor CPU & RAM usage in real time from the Performance tab with live graphs.
+
+<img alt="servy-manager-performance-4 9" src="https://github.com/user-attachments/assets/ce101166-4c89-4028-abb9-47ff7d63d884" />
+
 ### Logs
 
 Servy writes logs to the Windows Event Log, and its built-in log viewer lets you inspect them in real time directly from the GUI.
