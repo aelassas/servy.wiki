@@ -60,7 +60,7 @@ Only replace these files if:
 - You are setting up a new Servy installation
 - You have a migration plan to re-enter or re-encrypt credentials
 
-## Exporting and recovering services
+## Exporting and Recovering Services
 
 Service configurations can be exported to XML or JSON for backup or migration purposes.
 
@@ -78,7 +78,7 @@ Because exported configuration files may contain secrets in plaintext:
 
 Once services are installed, secrets are protected at rest using DPAPI and are no longer stored in plaintext.
 
-## Windows reinstallation or machine migration
+## Windows Reinstallation or Machine Migration
 
 Because DPAPI keys are tied to a specific Windows installation, encrypted secrets cannot be recovered after a clean OS reinstall.
 
