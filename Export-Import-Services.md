@@ -249,11 +249,11 @@ If valid, the configuration is  displayed in the UI. If the service is installed
   ```
   .\servy-cli.exe import -c json -p "C:\MyRegisteredService.json"
   ```
-* Run the following command to import XML and install:
+* Run the following command to import an XML and install:
   ```
   .\servy-cli.exe import -c xml -p "C:\MyRegisteredService.xml" --install
   ```
-* Run the following command to import JSON and install:
+* Run the following command to import a JSON and install:
   ```
   .\servy-cli.exe import -c json -p "C:\MyRegisteredService.json" --install
   ```
