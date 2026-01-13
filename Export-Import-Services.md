@@ -257,4 +257,4 @@ If valid, the configuration is  displayed in the UI. If the service is installed
   ```
   .\servy-cli.exe import -c json -p "C:\MyRegisteredService.json" --install
   ```
-If valid, the configuration is saved to the database.
+If valid, the configuration is saved to the database and the service is installed if `--install` option is supplied.
