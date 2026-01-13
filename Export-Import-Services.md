@@ -1,5 +1,5 @@
-# Table of Contents
-- [Overview](#overview)
+## Table of Contents
+- [Introduction](#introduction)
 - [Export](#export)
   - [GUI](#gui)
   - [CLI](#cli)
@@ -15,7 +15,7 @@
   - [GUI](#gui-1)
   - [CLI](#cli-1)
 
-# Overview
+## Introduction
 Servy supports exporting and importing service configurations through both the GUI and the CLI.
 
 All services created via Servy, whether through the GUI or CLI, are stored in a dedicated SQLite database.
@@ -31,15 +31,15 @@ C:\ProgramData\Servy\db\Servy.db
 
 Passwords are securely encrypted using AES with a key and IV protected via Windows DPAPI. You can find more details on the [Security](./Security) page.
 
-# Export
-## GUI
+## Export
+### GUI
 * Open Servy
 * Fill your service configuration
 * Click on **Export** menu on the top left
 * Choose your export format (XML or JSON)
 * Specify the export file path and confirm
 
-## CLI
+### CLI
 * Run the following command to export in XML format:
   ```
   .\servy-cli.exe export -n MyRegisteredService -c xml -p "C:\MyRegisteredService.xml"
@@ -51,8 +51,8 @@ Passwords are securely encrypted using AES with a key and IV protected via Windo
 
 If the specified service is not found in Servy's database, the CLI will terminate with an `exitCode` of 1.
 
-# Import
-## Format
+## Import
+### Format
 You can import service configurations in XML or JSON formats.
 
 Only the **Name** and **ExecutablePath** fields are required; all others are optional.
@@ -104,7 +104,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | PostLaunchStartupDirectory | string? | No | Optional startup directory for the post-launch executable. |
 | PostLaunchParameters | string? | No | Optional parameters for the post-launch executable. |
 
-### StartupType
+#### StartupType
 
 | Value | Name      | Description |
 |-------|-----------|-------------|
@@ -113,7 +113,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | 4     | Disabled  | The service is disabled and cannot be started. |
 | 5     | AutomaticDelayedStart| The service starts automatically, but with a delay after other auto-start services. |
 
-### Priority
+#### Priority
 
 | Value | Name        | Description |
 |-------|-------------|-------------|
@@ -125,7 +125,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | 5     | RealTime    | The process has real-time priority, the highest priority. Use with caution as it can monopolize CPU resources and starve other processes. |
 
 
-### DateRotationType
+#### DateRotationType
 
 | Value | Name      | Description |
 |-------|-----------|-------------|
@@ -133,7 +133,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | 1     | Weekly    | Rotates the log file once per calendar week (UTC). |
 | 2     | Monthly | Rotates the log file once per calendar month (UTC). |
 
-### RecoveryAction
+#### RecoveryAction
 
 | Value | Name             | Description |
 |-------|------------------|-------------|
@@ -142,7 +142,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | 2     | RestartProcess   | Restart the process. |
 | 3     | RestartComputer  | Restart the computer. |
  
-## XML Sample
+### XML Sample
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -187,7 +187,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <PostLaunchParameters>-preArg1 -preArg2</PostLaunchParameters>
 </ServiceDto>
 ```
-### JSON Sample
+#### JSON Sample
 
 ```json
 {
@@ -232,7 +232,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 }
 ```
 
-## GUI
+### GUI
 * Open Servy
 * Click on **Import** menu on the top left
 * Choose your import format (XML or JSON)
@@ -240,7 +240,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 
 If valid, the configuration is  displayed in the UI. If the service is installed, the configuration is persisted in the database.
 
-## CLI
+### CLI
 * Run the following command to import in XML format:
   ```
   .\servy-cli.exe import -c xml -p "C:\MyRegisteredService.xml"
