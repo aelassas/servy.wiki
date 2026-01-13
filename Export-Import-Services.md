@@ -1,3 +1,20 @@
+- [Overview](#overview)
+- [Export](#export)
+  - [GUI](#gui)
+  - [CLI](#cli)
+- [Import](#import)
+  - [Format](#format)
+    - [Fields](#fields)
+    - [StartupType](#startuptype)
+    - [Priority](#priority)
+    - [DateRotationType](#daterotationtype)
+    - [RecoveryAction](#recoveryaction)
+  - [XML Sample](#xml-sample)
+  - [JSON Sample](#json-sample)
+  - [GUI](#gui-1)
+  - [CLI](#cli-1)
+
+# Overview
 Servy supports exporting and importing service configurations through both the GUI and the CLI.
 
 All services created via Servy, whether through the GUI or CLI, are stored in a dedicated SQLite database.
