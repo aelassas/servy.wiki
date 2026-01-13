@@ -187,7 +187,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <PostLaunchParameters>-preArg1 -preArg2</PostLaunchParameters>
 </ServiceDto>
 ```
-#### JSON Sample
+### JSON Sample
 
 ```json
 {
