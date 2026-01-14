@@ -2,8 +2,10 @@ The Servy PowerShell Module [Servy.psm1](https://github.com/aelassas/servy/blob/
 
 Once you install Servy, Servy PowerShell module is available at:
 ```
-C:\Program Files\Servy\Servy.psm1
+%ProgramFiles%\Servy\Servy.psm1
 ```
+
+The PowerShell module is compatible with PowerShell 2.0+, Windows 7+ and Windows Server 2008+. If Servy is installed, the module will automatically locate the CLI executable. For portable version of Servy, place the module `Servy.psm1` in the same folder as `servy-cli.exe` The module will automatically detect and use the local executable.
 
 You can find detailed examples of how to use it [here](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/servy-module-examples.ps1).
 
