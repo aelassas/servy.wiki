@@ -78,7 +78,8 @@ Export-ServyServiceConfig `
 Import-ServyServiceConfig `
   -Quiet `
   -ConfigFileType "xml" `
-  -Path "C:\WexflowServer.xml"
+  -Path "C:\WexflowServer.xml" `
+  -Install
 
 Import-ServyServiceConfig `
   -Quiet `
