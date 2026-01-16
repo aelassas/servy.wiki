@@ -56,7 +56,8 @@ Install-ServyService `
   -StartupDir "C:\Program Files\Wexflow Server\Wexflow.Server" `
   -Params "Wexflow.Server.dll" `
   -StartupType "Automatic" `
-  -EnableHealth
+  -EnableHealth `
+  -RecoveryAction "RestartService"
 
 # INCORRECT: Do not do this
 # Install-ServyService -Quiet $true -EnableHealth $true
