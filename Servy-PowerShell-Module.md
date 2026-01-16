@@ -10,7 +10,7 @@
 
 The Servy PowerShell Module [Servy.psm1](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy.psm1) allows you to manage Windows services easily using PowerShell. You can install, start, stop, restart, export/import configurations, check service status, show help, display the version, and uninstall services.
 
-Once you install Servy, Servy PowerShell module is available at:
+Once you install Servy, the Servy PowerShell module is available at:
 ```
 %ProgramFiles%\Servy\Servy.psm1
 ```
@@ -56,7 +56,7 @@ Install-ServyService `
   -Path "C:\Program Files\dotnet\dotnet.exe" `
   -StartupDir "C:\Program Files\Wexflow Server\Wexflow.Server" `
   -Params "Wexflow.Server.dll" `
-  -StartupType "Automatic" `
+  -StartupType "Automatic"
 ```
 
 ### Export Service Configuration
