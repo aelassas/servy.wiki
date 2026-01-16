@@ -140,8 +140,8 @@ Most Servy operations (install, uninstall, start, stop) interact directly with t
 
 1. Service Fails to Start
 If `Start-ServyService` returns a success message but the service status remains Stopped, the issue is likely within the application executable or the PreLaunch configuration.
-   * Solution: Check your Stdout and Stderr logs if you configured them during installation.
-   * Validation: Run the command defined in -Path and -Params manually in a command prompt to see if it crashes immediately.
+   * Solution: Check your `stdout` and `stderr` logs if you configured them during installation.
+   * Validation: Run the command defined in `-Path` and `-Params` manually in a command prompt to see if it crashes immediately.
 1. CLI Executable Not Found
 In portable mode, the module expects `servy-cli.exe` to be in the same folder as `Servy.psm1`.
    * Solution: Verify that the files haven't been separated. If you are using the installed version, ensure `%ProgramFiles%\Servy\` is in your System PATH or that the files exist in that directory.
