@@ -221,3 +221,14 @@ In terms of design, the recommended approach is to use Servy to run a long-lived
 
 So yes, Servy can host and manage a PowerShell-based Windows Update automation service. It is technically feasible and supported by Servy’s model, but you should treat it as an advanced scenario and design the script carefully around Windows Update’s own service model, privilege requirements, and reboot behavior.
 
+# Why does Excel COM automation fail when my application runs as a Windows service?
+
+This behavior is expected and is not a Servy issue. Microsoft Excel is a COM server that requires an interactive user session. When an application runs as a Windows service, it executes in Session 0, which has no interactive desktop. In this environment, Excel cannot initialize its COM components, even if Excel is installed and the service runs under a domain or local user with sufficient permissions.
+
+Microsoft does not support Office automation from Windows services. As a result, Excel COM automation will fail reliably when launched from a service, regardless of configuration changes such as DCOM permissions or service account settings.
+
+To resolve this issue, the recommended approach is to avoid Excel COM automation entirely when running as a service. Instead, generate Excel files using libraries that do not rely on COM, such as Open XML SDK, EPPlus, ClosedXML, or NPOI. These libraries are safe and fully supported in service environments.
+
+If Excel COM automation is strictly required, Servy should not be used to run the application as a Windows service. In this case, run your application in an interactive user session using Task Scheduler or by launching it manually. When the application is not running as a service and executes in an interactive session, Excel COM automation will work as expected.
+
+In summary, Excel COM automation and Windows services are fundamentally incompatible by design. The solution is either to switch to a non COM Excel library or to run the application outside of a service in an interactive execution context.
