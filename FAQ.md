@@ -232,3 +232,13 @@ To resolve this issue, the recommended approach is to avoid Excel COM automation
 If Excel COM automation is strictly required, Servy should not be used to run the application as a Windows service. In this case, run your application in an interactive user session using Task Scheduler or by launching it manually. When the application is not running as a service and executes in an interactive session, Excel COM automation will work as expected.
 
 In summary, Excel COM automation and Windows services are fundamentally incompatible by design. The solution is either to switch to a non COM Excel library or to run the application outside of a service in an interactive execution context.
+
+# Will Java shutdown hooks run when a Servy service running a Java app shuts down?
+
+Yes. When a Java application is run as a Windows service through Servy, Java shutdown hooks are executed when the service is stopped.
+
+When the service receives a stop request, Servy initiates a graceful shutdown of the wrapped process. It does not immediately terminate the JVM. Instead, Servy sends a CTRL+C console control event to the Java process. On Windows, the JVM translates this event into a SIGINT signal, which triggers the normal JVM shutdown sequence.
+
+Because the shutdown is graceful, all registered Java shutdown hooks are executed as expected. This is the same behavior you observe when stopping a Java application by pressing Ctrl+C in a console window. Servy then waits for the JVM to exit cleanly within the configured timeout. Only if the process does not exit in time does Servy fall back to forced termination.
+
+This behavior avoids a common problem seen in some service wrappers that stop services by killing the process directly. In those cases, the JVM exits immediately and shutdown hooks are skipped. Servy was explicitly designed to avoid that issue and to allow Java applications to clean up resources properly during service shutdown.
