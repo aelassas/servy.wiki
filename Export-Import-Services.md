@@ -159,7 +159,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <StartTimeout>10</StartTimeout>
   <StopTimeout>5</StopTimeout>
   <EnableRotation>true</EnableRotation>
-  <RotationSize>1048576</RotationSize>
+  <RotationSize>10</RotationSize>
   <EnableHealthMonitoring>true</EnableHealthMonitoring>
   <HeartbeatInterval>30</HeartbeatInterval>
   <MaxFailedChecks>3</MaxFailedChecks>
@@ -203,7 +203,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "StartTimeout": 10,
   "StopTimeout": 5,
   "EnableRotation": true,
-  "RotationSize": 1048576,
+  "RotationSize": 10,
   "EnableHealthMonitoring": true,
   "HeartbeatInterval": 30,
   "MaxFailedChecks": 3,
