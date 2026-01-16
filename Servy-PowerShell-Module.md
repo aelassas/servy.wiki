@@ -82,7 +82,7 @@ Export-ServyServiceConfig `
 ### Import Service Configuration
 
 ```powershell
-# CORRECT: Flags -Quiet and -Install are toggled by presenc
+# CORRECT: Flags -Quiet and -Install are toggled by presence
 Import-ServyServiceConfig `
   -Quiet `
   -ConfigFileType "xml" `
