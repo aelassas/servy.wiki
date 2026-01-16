@@ -42,7 +42,7 @@ Show-ServyHelp
 
 ## Usage Examples
 
-**Pro Tip:** In PowerShell, Switch parameters (like -Quiet, -Install, or -EnableHealth) are toggle flags. You should not pass values like `$true` or `$false` to them. Simply including the flag enables it, and omitting it leaves it disabled.
+**Pro Tip:** In PowerShell, Switch parameters (like `-Quiet`, `-Instal`l, or `-EnableHealth`) are toggle flags. You should not pass values like `$true` or `$false` to them. Simply including the flag enables it, and omitting it leaves it disabled.
 
 ### Install a New Service
 
