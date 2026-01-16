@@ -4,18 +4,14 @@
 *   [Installation](#installation)
 *   [Usage Examples](#usage-examples)
 *   [Cmdlets Reference](#cmdlets-reference)
+*   [Troubleshooting](#troubleshooting)
 *   [References](#references)
     
 ## Introduction
 
 The Servy PowerShell Module [Servy.psm1](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy.psm1) allows you to manage Windows services easily using PowerShell. You can install, start, stop, restart, export/import configurations, check service status, show help, display the version, and uninstall services.
 
-Once you install Servy, the Servy PowerShell module is available at:
-```
-%ProgramFiles%\Servy\Servy.psm1
-```
-
-The PowerShell module is compatible with PowerShell 2.0+, Windows 7+ and Windows Server 2008+. If Servy is installed, the module will automatically locate the CLI executable. For the portable version of Servy, place the module `Servy.psm1` in the same folder as `servy-cli.exe` The module will automatically detect and use the local executable.
+The PowerShell module is compatible with PowerShell 2.0+, Windows 7+ and Windows Server 2008+. If Servy is installed, the module is available at `%ProgramFiles%\Servy\Servy.psm1` and will automatically locate the CLI executable. For the portable version of Servy, place the module `Servy.psm1` in the same folder as `servy-cli.exe`. The module will automatically detect and use the local executable.
 
 You can find detailed examples of how to use it [here](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/servy-module-examples.ps1).
 
@@ -46,9 +42,12 @@ Show-ServyHelp
 
 ## Usage Examples
 
+**Pro Tip:** In PowerShell, Switch parameters (like -Quiet, -Install, or -EnableHealth) are toggle flags. You should not pass values like `$true` or `$false` to them. Simply including the flag enables it, and omitting it leaves it disabled.
+
 ### Install a New Service
 
 ```powershell
+# CORRECT: Switch flags are used alone
 Install-ServyService `
   -Quiet `
   -Name "WexflowServer" `
@@ -56,7 +55,12 @@ Install-ServyService `
   -Path "C:\Program Files\dotnet\dotnet.exe" `
   -StartupDir "C:\Program Files\Wexflow Server\Wexflow.Server" `
   -Params "Wexflow.Server.dll" `
-  -StartupType "Automatic"
+  -StartupType "Automatic" `
+  -EnableHealth `
+  -EnableSizeRotation
+
+# INCORRECT: Do not do this
+# Install-ServyService -Quiet $true -EnableHealth $true
 ```
 
 ### Export Service Configuration
@@ -78,6 +82,7 @@ Export-ServyServiceConfig `
 ### Import Service Configuration
 
 ```powershell
+# CORRECT: Flags -Quiet and -Install are toggled by presenc
 Import-ServyServiceConfig `
   -Quiet `
   -ConfigFileType "xml" `
@@ -121,6 +126,31 @@ Uninstall-ServyService -Quiet -Name "WexflowServer"
 | ``Import-ServyServiceConfig`` | `-ConfigFileType` (string, **required**: `xml`, `json`)<br>`-Path` (string, **required**)<br>`-Install` (switch, optional)<br>`-Quiet` (switch, optional) | **Imports a configuration from a file.**<br>Loads settings from a previously exported file into the Servy database. Use the `-Install` switch to register the service with Windows immediately after import.<br><br>**Examples:**<br>• `Import-ServyServiceConfig -ConfigFileType "json" -Path "C:\Configs\NewApp.json" -Install`<br>• `Import-ServyServiceConfig -ConfigFileType "xml" -Path "C:\Configs\NewApp.xml"` |
 | ``Show-ServyHelp`` | `-Command` (string, optional)<br>`-Quiet` (switch, optional) | **Displays the Servy CLI help manual.**<br>Provides global usage instructions or detailed parameter explanations for a specific command if requested.<br><br>**Examples:**<br>• `Show-ServyHelp`<br>• `Show-ServyHelp -Command "install"` |
 | ``Show-ServyVersion`` | `-Quiet` (switch, optional) | **Displays the version of the Servy binary.**<br>Outputs the version string of the `servy-cli.exe` file being utilized by the module.<br><br>**Example:**<br>• `Show-ServyVersion -Quiet` |
+
+## Troubleshooting
+1. Installation Fails When Passing `$true` or `$false`
+A common mistake in PowerShell is attempting to pass a boolean value to a switch parameter (e.g., -Quiet $true).
+ * The Symptom: The command fails with a "Parameter cannot be found" error or, more commonly, PowerShell interprets $true as the next positional argument. In Install-ServyService, this often results in $true being mistakenly assigned to the -Path or -Name parameters, causing the underlying CLI call to fail.
+ * The Fix: Remove the $true or $false reference. Use -Quiet to turn it on, and simply omit it to keep it off.
+
+1. "Access Denied" Errors
+Most Servy operations (install, uninstall, start, stop) interact directly with the Windows Service Control Manager.
+ * Solution: Ensure your PowerShell session is running with Administrator privileges. If you are using an IDE like VS Code, restart it as an Administrator.
+
+1. Service Fails to Start
+If Start-ServyService returns a success message but the service status remains Stopped, the issue is likely within the application executable or the PreLaunch configuration.
+ * Solution: Check your Stdout and Stderr logs if you configured them during installation.
+ * Validation: Run the command defined in -Path and -Params manually in a command prompt to see if it crashes immediately.
+1. CLI Executable Not Found
+In portable mode, the module expects servy-cli.exe to be in the same folder as Servy.psm1.
+ * Solution: Verify that the files haven't been separated. If you are using the installed version, ensure C:\Program Files\Servy\ is in your System PATH or that the files exist in that directory.
+1. Issues in Automated Environments (Ansible/CI/CD)
+Automated runners often hang if a process attempts to draw an interactive progress bar or spinner.
+ * Solution: Always use the -Quiet switch in non-interactive scripts. This forces the module to output plain text logs instead of interactive UI elements.
+1. Environment Variable Formatting
+The `-Env` and `-PreLaunchEnv` parameters require a specific string format.
+ * Requirement: Use the `Key=Value` format, separated by semicolons.
+ * Example: -Env "NODE_ENV=production;PORT=3000"
 
 
 
