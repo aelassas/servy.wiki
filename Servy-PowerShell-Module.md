@@ -130,9 +130,9 @@ Uninstall-ServyService -Quiet -Name "WexflowServer"
 ## Troubleshooting
 1. Installation Fails When Passing `$true` or `$false`
 
-    A common mistake in PowerShell is attempting to pass a boolean value to a switch parameter (e.g., `-Quiet` `$true`).
+    A common mistake in PowerShell is attempting to pass a boolean value to a switch parameter (e.g., `-Quiet $true`).
     * The Symptom: The command fails with a "Parameter cannot be found" error or, more commonly, PowerShell interprets `$true` as the next positional argument. In `Install-ServyService`, this often results in $true being mistakenly assigned to the `-Path` or `-Name` parameters, causing the underlying CLI call to fail.
-    * The Fix: Remove the $true or $false reference. Use -Quiet to turn it on, and simply omit it to keep it off.
+    * The Fix: Remove the `$true` or `$false` reference. Use `-Quiet` to turn it on, and simply omit it to keep it off.
 
 1. "Access Denied" Errors
 Most Servy operations (install, uninstall, start, stop) interact directly with the Windows Service Control Manager.
