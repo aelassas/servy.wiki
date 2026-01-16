@@ -133,13 +133,13 @@ Uninstall-ServyService -Quiet -Name "WexflowServer"
     A common mistake in PowerShell is attempting to pass a boolean value to a switch parameter (e.g., `-Quiet $true`).
     * The Symptom: The command fails with a "Parameter cannot be found" error or, more commonly, PowerShell interprets `$true` as the next positional argument. In `Install-ServyService`, this often results in $true being mistakenly assigned to the `-Path` or `-Name` parameters, causing the underlying CLI call to fail.
     * The Fix: Remove the `$true` or `$false` reference. Use `-Quiet` to turn it on, and simply omit it to keep it off.
-
 1. "Access Denied" Errors
+   
    Most Servy operations (install, uninstall, start, stop) interact directly with the Windows Service Control Manager.
    * Solution: Ensure your PowerShell session is running with Administrator privileges. If you are using an IDE like VS Code, restart it as an Administrator.
-
 1. Service Fails to Start
-If `Start-ServyService` returns a success message but the service status remains Stopped, the issue is likely within the application executable or the PreLaunch configuration.
+   
+   If `Start-ServyService` returns a success message but the service status remains Stopped, the issue is likely within the application executable or the PreLaunch configuration.
    * Solution: Check your `stdout` and `stderr` logs if you configured them during installation.
    * Validation: Run the command defined in `-Path` and `-Params` manually in a command prompt to see if it crashes immediately.
 1. CLI Executable Not Found
@@ -147,9 +147,11 @@ If `Start-ServyService` returns a success message but the service status remains
    In portable mode, the module expects `servy-cli.exe` to be in the same folder as `Servy.psm1`.
    * Solution: Verify that the files haven't been separated. If you are using the installed version, ensure `%ProgramFiles%\Servy\` is in your System PATH or that the files exist in that directory.
 1. Issues in Automated Environments (Ansible/CI/CD)
+   
    Automated runners often hang if a process attempts to draw an interactive progress bar or spinner.
    * Solution: Always use the `-Quiet` switch in non-interactive scripts. This forces the module to output plain text logs instead of interactive UI elements.
 1. Environment Variable Formatting
+   
    The `-Env` and `-PreLaunchEnv` parameters require a specific string format.
    * Requirement: Use the `Key=Value` format, separated by semicolons.
    * Example: `-Env "NODE_ENV=production;PORT=3000"`
