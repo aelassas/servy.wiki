@@ -1,12 +1,12 @@
 ## Table of Contents
 
-- [Introduction](#introduction)
-- [Requirements](#requirements)
-- [Setup Toast Notifications via Task Scheduler](#setup-toast-notifications-via-task-scheduler)
-- [Manual Notification (Optional)](#manual-notification-optional)
-- [Email Notifications](#email-notifications)
-- [Limitations](#limitations)
-- [Tips](#tips)
+1. [Introduction](#introduction)
+1. [Requirements](#requirements)
+1. [Setup Toast Notifications via Task Scheduler](#setup-toast-notifications-via-task-scheduler)
+1. [Manual Notification (Optional)](#manual-notification-optional)
+1. [Email Notifications](#email-notifications)
+1. [Limitations](#limitations)
+1. [Tips](#tips)
 
 ## Introduction
 
