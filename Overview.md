@@ -1,3 +1,25 @@
+## Table of Contents
+
+- [Introduction](#introduction)
+- [Servy](#servy)
+  - [Service details](#service-details)
+  - [Logging](#logging)
+  - [Recovery](#recovery)
+  - [Advanced](#advanced)
+  - [Log On](#log-on)
+  - [Pre-Launch](#pre-launch)
+  - [Post-Launch](#post-launch)
+- [Manager](#manager)
+  - [Services](#services)
+  - [Performance](#performance)
+  - [Logs](#logs)
+- [CLI / PowerShell](#cli--powershell)
+  - [CLI](#cli)
+  - [PowerShell](#powershell)
+- [See Also](#see-also)
+
+## Introduction
+
 Servy provides a modern and intuitive interface to run any app as a native windows service with powerful configuration and management options.
 
 The following figures illustrate the key parts of the desktop app, Manager app, and CLI/PowerShell integration.
