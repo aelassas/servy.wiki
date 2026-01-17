@@ -1,3 +1,11 @@
+## Table of Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Availability](#availability)
+- [Usage](#usage)
+- [See Also](#see-also)
+
 ## Overview
 
 <img alt="servy-gui-services" src="https://github.com/user-attachments/assets/bed472ea-35b5-4b78-9f19-3377f2a73342" />
