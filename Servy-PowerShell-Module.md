@@ -1,11 +1,11 @@
 ## Table of Contents
 
-*   [Introduction](#introduction)
-*   [Installation](#installation)
-*   [Usage Examples](#usage-examples)
-*   [Cmdlets Reference](#cmdlets-reference)
-*   [Troubleshooting](#troubleshooting)
-*   [References](#references)
+1. [Introduction](#introduction)
+1. [Installation](#installation)
+1. [Usage Examples](#usage-examples)
+1. [Cmdlets Reference](#cmdlets-reference)
+1. [Troubleshooting](#troubleshooting)
+1. [References](#references)
     
 ## Introduction
 
