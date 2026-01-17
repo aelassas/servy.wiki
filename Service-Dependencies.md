@@ -1,3 +1,12 @@
+## Table of Contents
+
+- [Introduction](#introduction)
+- [GUI](#gui)
+- [CLI Option: `--deps`](#cli-option---deps)
+- [CLI Example](#cli-example)
+
+## Introduction
+
 Servy supports optional service dependencies, allowing a service to start only after one or more other Windows services are running.  
 Enter each dependent service by its service name (not the display name) on a new line or separate them with semicolons (`;`).  
 
