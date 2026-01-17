@@ -1,10 +1,10 @@
 ## Table of Contents
 
-- [Source Code](#source-code)
-- [Build Instruction](#build-instruction)
-  - [Requirements](#requirements)
-  - [Steps](#steps)
-  - [Running the applications](#running-the-applications)
+1. [Source Code](#source-code)
+1. [Build Instruction](#build-instruction)
+   1. [Requirements](#requirements)
+   1. [Steps](#steps)
+   1. [Running the applications](#running-the-applications)
 
 ## Source Code
 
