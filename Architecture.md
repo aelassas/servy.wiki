@@ -1,13 +1,14 @@
 ## Table of Contents
-- [Overview](#overview)
-- [Technology Stack](#technology-stack)
-- [Project Structure](#project-structure)
-- [Architecture Layers](#architecture-layers)
-- [Project Details](#project-details)
-- [Integration Flow](#integration-flow)
-- [Design Patterns](#design-patterns)
-- [Unit Tests](#unit-tests)
-- [Contributing](#contributing)
+
+1. [Overview](#overview)
+1. [Technology Stack](#technology-stack)
+1. [Project Structure](#project-structure)
+1. [Architecture Layers](#architecture-layers)
+1. [Project Details](#project-details)
+1. [Integration Flow](#integration-flow)
+1. [Design Patterns](#design-patterns)
+1. [Unit Tests](#unit-tests)
+1. [Contributing](#contributing)
 
 <!--
 - [Project Details](#project-details)
