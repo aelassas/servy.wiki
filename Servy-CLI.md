@@ -1,12 +1,12 @@
 ## Table of Contents
 
-- [Introduction](#introduction)
-- [Basic Usage](#basic-usage)
-- [Command Help](#command-help)
-- [Install Command](#install-command)
-- [Additional Commands](#additional-commands)
-- [Tips](#tips)
-- [See Also](#see-also)
+1. [Introduction](#introduction)
+1. [Basic Usage](#basic-usage)
+1. [Command Help](#command-help)
+1. [Install Command](#install-command)
+1. [Additional Commands](#additional-commands)
+1. [Tips](#tips)
+1. [See Also](#see-also)
 
 ## Introduction
 
