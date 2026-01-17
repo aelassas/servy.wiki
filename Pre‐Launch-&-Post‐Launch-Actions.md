@@ -1,3 +1,17 @@
+## Table of Contents
+
+- [Introduction](#introduction)
+- [Pre-Launch](#pre-launch)
+  - [Pre-Launch Settings](#pre-launch-settings)
+  - [GUI Example](#gui-example)
+  - [CLI Example](#cli-example)
+- [Post-Launch](#post-launch)
+  - [Post-Launch Settings](#post-launch-settings)
+  - [GUI Example](#gui-example-1)
+  - [CLI Example](#cli-example-1)
+
+## Introduction
+
 Servy supports running an optional script or executable before the main service starts. This can be used for tasks like:
 
 - Preparing or generating configuration files  
