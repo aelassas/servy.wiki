@@ -1,16 +1,16 @@
 ## Table of Contents
 
-- [Introduction](#introduction)
-- [Service won't start](#service-wont-start)
-- ["Access Denied" errors](#access-denied-errors)
-- [Logs not appearing](#logs-not-appearing)
-- [Health checks failing too soon](#health-checks-failing-too-soon)
-- [Process starts but exits immediately](#process-starts-but-exits-immediately)
-- [Service installed but not visible in Windows Services](#service-installed-but-not-visible-in-windows-services)
-- [Service won't uninstall](#service-wont-uninstall)
-- [High CPU or memory usage](#high-cpu-or-memory-usage)
-- [Changes not applying after updating configuration](#changes-not-applying-after-updating-configuration)
-- [Servy `Check for updates...` not working on Windows 7](#servy-check-for-updates-not-working-on-windows-7)
+1. [Introduction](#introduction)
+1. [Service won't start](#service-wont-start)
+1. ["Access Denied" errors](#access-denied-errors)
+1. [Logs not appearing](#logs-not-appearing)
+1. [Health checks failing too soon](#health-checks-failing-too-soon)
+1. [Process starts but exits immediately](#process-starts-but-exits-immediately)
+1. [Service installed but not visible in Windows Services](#service-installed-but-not-visible-in-windows-services)
+1. [Service won't uninstall](#service-wont-uninstall)
+1. [High CPU or memory usage](#high-cpu-or-memory-usage)
+1. [Changes not applying after updating configuration](#changes-not-applying-after-updating-configuration)
+1. [Servy `Check for updates...` not working on Windows 7](#servy-check-for-updates-not-working-on-windows-7)
 
 ### Introduction
 
