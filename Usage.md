@@ -1,9 +1,9 @@
 ## Table of Contents
 
-- [Running an Executable as a Service](#running-an-executable-as-a-service)
-- [Pre-Launch/Post-Launch Script Execution](#pre-launchpost-launch-script-execution)
-- [Export/Import Services](#exportimport-services)
-- [Managing Services](#managing-services)
+1. [Running an Executable as a Service](#running-an-executable-as-a-service)
+1. [Pre-Launch/Post-Launch Script Execution](#pre-launchpost-launch-script-execution)
+1. [Export/Import Services](#exportimport-services)
+1. [Managing Services](#managing-services)
 
 ## Running an Executable as a Service
 
