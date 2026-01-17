@@ -1,10 +1,10 @@
 ## Table of Contents
 
-- [Overview](#overview)
-- [Features](#features)
-- [Availability](#availability)
-- [Usage](#usage)
-- [See Also](#see-also)
+1. [Overview](#overview)
+1. [Features](#features)
+1. [Availability](#availability)
+1. [Usage](#usage)
+1. [See Also](#see-also)
 
 ## Overview
 
