@@ -8,7 +8,7 @@
 - [Limitations](#limitations)
 - [Tips](#tips)
 
-## Introdu tion
+## Introduction
 
 Servy can notify users when a managed service fails by showing Windows toast notifications or sending an email. This allows users to be immediately aware of service failures without constantly monitoring the application.
 
