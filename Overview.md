@@ -97,7 +97,7 @@ The Manager provides a central place to view all installed services, their statu
 
 Monitor CPU & RAM usage in real time from the Performance tab with live graphs.
 
-<img alt="servy-manager-performance-4 9" src="https://github.com/user-attachments/assets/ce101166-4c89-4028-abb9-47ff7d63d884" />
+<img alt="servy-manager-performance-5 3" src="https://github.com/user-attachments/assets/82ad2034-eb74-49fd-aabd-f68e9bac7394" />
 
 ### Logs
 
