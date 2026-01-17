@@ -1,3 +1,11 @@
+## Table of Contents
+
+- [Source Code](#source-code)
+- [Build Instruction](#build-instruction)
+  - [Requirements](#requirements)
+  - [Steps](#steps)
+  - [Running the applications](#running-the-applications)
+
 ## Source Code
 
 Servy is available in two versions, each maintained in a separate branch:
