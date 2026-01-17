@@ -139,7 +139,7 @@ If someone is starting from scratch and targeting cloud native or cross-platform
 
 ## Can Servy be used as part of an installer without requiring extra dependencies?
 
-Yes. The portable `servy-cli.exe` is only 39 MB, requires no additional frameworks or libraries, and can be bundled directly with your application. During installation, it can register your application as a Windows service with all of Servy's features, including logging, recovery, pre-launch and post-launch hooks, environment variables, service dependencies, and logon configuration. This makes it a lightweight and fully featured alternative to tools like NSSM, without requiring the user to install anything extra.
+Yes. The portable `servy-cli.exe` is only 38 MB, requires no additional frameworks or libraries, and can be bundled directly with your application. During installation, it can register your application as a Windows service with all of Servy's features, including logging, recovery, pre-launch and post-launch hooks, environment variables, service dependencies, and logon configuration. This makes it a lightweight and fully featured alternative to tools like NSSM, without requiring the user to install anything extra.
 
 In addition, If you want a central place to manage and monitor all services installed by Servy, you can install the desktop app and Servy Manager. Servy Manager allows you to view and filter logs, monitor CPU and RAM usage in real time, and manage services from a single interface.
 
