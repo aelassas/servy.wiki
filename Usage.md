@@ -1,3 +1,10 @@
+## Table of Contents
+
+- [Running an Executable as a Service](#running-an-executable-as-a-service)
+- [Pre-Launch/Post-Launch Script Execution](#pre-launchpost-launch-script-execution)
+- [Export/Import Services](#exportimport-services)
+- [Managing Services](#managing-services)
+
 ## Running an Executable as a Service
 
 **Important:** If the service runs under an account other than Local System, `NT AUTHORITY\NetworkService`, or `NT AUTHORITY\LocalService`, make sure to grant write access to `%ProgramData%\Servy` for the account running the service. 
