@@ -1,11 +1,11 @@
 ## Table of Contents
 
-- [Introduction](#introduction)
-- [Logs in Servy Manager](#logs-in-servy-manager)
-  - [Event IDs](#event-ids)
-- [Logging Settings](#logging-settings)
-- [CLI Options](#cli-options)
-  - [CLI Example](#cli-example)
+1. [Introduction](#introduction)
+1. [Logs in Servy Manager](#logs-in-servy-manager)
+   1. [Event IDs](#event-ids)
+1. [Logging Settings](#logging-settings)
+1. [CLI Options](#cli-options)
+   1. [CLI Example](#cli-example)
 
 ## Introduction
 
