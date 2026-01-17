@@ -1,9 +1,9 @@
 ## Table of Contents
 
-- [Introduction](#introduction)
-- [GUI](#gui)
-- [CLI Option: `--deps`](#cli-option---deps)
-- [CLI Example](#cli-example)
+1. [Introduction](#introduction)
+1. [GUI](#gui)
+1. [CLI Option: `--deps`](#cli-option---deps)
+1. [CLI Example](#cli-example)
 
 ## Introduction
 
