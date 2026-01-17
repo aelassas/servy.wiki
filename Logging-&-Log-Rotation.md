@@ -1,3 +1,6 @@
+
+## Introduction
+
 Servy provides flexible logging to monitor your services in real time, capturing both important events in Windows Event Logs as well as standard output and error streams (`stdout`/`stderr`). Logs can be viewed in Servy Manager, filtered by level, date, or keyword, and optionally rotated to prevent disk space issues.
 
 ## Logs in Servy Manager
