@@ -1,10 +1,10 @@
 ## Table of Contents
 
-- [Introduction](#introduction)
-- [Health Monitoring Settings](#health-monitoring-settings)
-- [GUI](#gui)
-- [CLI Options](#cli-options)
-- [CLI Example](#cli-example)
+1. [Introduction](#introduction)
+1. [Health Monitoring Settings](#health-monitoring-settings)
+1. [GUI](#gui)
+1. [CLI Options](#cli-options)
+1. [CLI Example](#cli-example)
 
 ## Introduction
 
