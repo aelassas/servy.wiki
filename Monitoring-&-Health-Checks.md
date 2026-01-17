@@ -1,6 +1,16 @@
+## Table of Contents
+
+- [Introduction](#introduction)
+- [Health Monitoring Settings](#health-monitoring-settings)
+- [GUI](#gui)
+- [CLI Options](#cli-options)
+- [CLI Example](#cli-example)
+
+## Introduction
+
 Servy includes **built-in health monitoring** to ensure that your services are running correctly and recover automatically from failures.  
 
-### Health Monitoring Settings
+## Health Monitoring Settings
 
 - **Heartbeat Interval** – optional, default is 30 seconds. This is the frequency at which Servy checks if the service is responsive. Minimum is 5 seconds.  
 - **Max Failed Checks** – optional, default is 3. The number of consecutive failed checks allowed before triggering a recovery action.  
@@ -14,7 +24,7 @@ Servy includes **built-in health monitoring** to ensure that your services are r
 - **Failure Startup Directory** – optional failure program startup directory
 - **Failure Program Parameters** – optional failure program parameters
 
-### GUI
+## GUI
 
 You can set up recovery actions (restart, stop, or run a failure program) to automatically handle process crashes and failed health checks.
 
