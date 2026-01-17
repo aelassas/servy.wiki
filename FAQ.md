@@ -18,7 +18,7 @@
 - [How do I run scripts like batch or PowerShell with Servy?](#how-do-i-run-scripts-like-batch-or-powershell-with-servy)
 - [Can I set a custom working directory?](#can-i-set-a-custom-working-directory)
 - [Does Servy support automatic restarts?](#does-servy-support-automatic-restarts)
-- [Does Servy support running a script on service failure?](#does-servy-support-running-a-script-on-service-failure)
+- [Does Servy support running a script on service failure?](#does-servy-supports-running-a-script-on-service-failure)
 - [What is the pre-launch hook in Servy?](#what-is-the-pre-launch-hook-in-servy)
 - [What happens if the pre-launch hook fails?](#what-happens-if-the-pre-launch-hook-fails)
 - [Can I pass arguments and environment variables to the pre-launch process?](#can-i-pass-arguments-and-environment-variables-to-the-pre-launch-process)
