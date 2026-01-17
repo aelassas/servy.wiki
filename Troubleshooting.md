@@ -1,3 +1,19 @@
+## Table of Contents
+
+- [Introduction](#introduction)
+- [Service won't start](#service-wont-start)
+- ["Access Denied" errors](#access-denied-errors)
+- [Logs not appearing](#logs-not-appearing)
+- [Health checks failing too soon](#health-checks-failing-too-soon)
+- [Process starts but exits immediately](#process-starts-but-exits-immediately)
+- [Service installed but not visible in Windows Services](#service-installed-but-not-visible-in-windows-services)
+- [Service won't uninstall](#service-wont-uninstall)
+- [High CPU or memory usage](#high-cpu-or-memory-usage)
+- [Changes not applying after updating configuration](#changes-not-applying-after-updating-configuration)
+- [Servy `Check for updates...` not working on Windows 7](#servy-check-for-updates-not-working-on-windows-7)
+
+### Introduction
+
 This page lists the most common issues people run into when using Servy, along with clear, real-world fixes. If something isn't working the way you expect, start here, as the solution may already be covered below.
 
 ### Service won't start
