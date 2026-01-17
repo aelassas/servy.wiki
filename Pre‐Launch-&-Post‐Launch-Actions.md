@@ -1,14 +1,14 @@
 ## Table of Contents
 
-- [Introduction](#introduction)
-- [Pre-Launch](#pre-launch)
-  - [Pre-Launch Settings](#pre-launch-settings)
-  - [GUI Example](#gui-example)
-  - [CLI Example](#cli-example)
-- [Post-Launch](#post-launch)
-  - [Post-Launch Settings](#post-launch-settings)
-  - [GUI Example](#gui-example-1)
-  - [CLI Example](#cli-example-1)
+1. [Introduction](#introduction)
+1. [Pre-Launch](#pre-launch)
+   1. [Pre-Launch Settings](#pre-launch-settings)
+   1. [GUI Example](#gui-example)
+   1. [CLI Example](#cli-example)
+1. [Post-Launch](#post-launch)
+   1. [Post-Launch Settings](#post-launch-settings)
+   1. [GUI Example](#gui-example-1)
+   1. [CLI Example](#cli-example-1)
 
 ## Introduction
 
