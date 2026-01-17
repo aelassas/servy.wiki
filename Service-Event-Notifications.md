@@ -1,3 +1,15 @@
+## Table of Contents
+
+- [Introduction](#introduction)
+- [Requirements](#requirements)
+- [Setup Toast Notifications via Task Scheduler](#setup-toast-notifications-via-task-scheduler)
+- [Manual Notification (Optional)](#manual-notification-optional)
+- [Email Notifications](#email-notifications)
+- [Limitations](#limitations)
+- [Tips](#tips)
+
+## Introdu tion
+
 Servy can notify users when a managed service fails by showing Windows toast notifications or sending an email. This allows users to be immediately aware of service failures without constantly monitoring the application.
 
 ## Requirements
