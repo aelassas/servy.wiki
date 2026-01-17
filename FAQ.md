@@ -152,7 +152,7 @@ Creating and controlling Windows services requires elevated permissions.
 Yes, Servy supports Windows 7 and later, including all x64 Windows Server editions.
 
 ## Can I capture `stdout` and `stderr` logs?  
-Yes, Servy can redirect `stdout/stderr` to log files with automatic rotation based on file size.
+Yes, Servy can redirect `stdout/stderr` to log files with automatic rotation based on file size or date.
 
 ## What happens if the monitored process crashes?  
 Servy executes the configured recovery action (restart service, restart process, restart computer, run failure program, or none).
