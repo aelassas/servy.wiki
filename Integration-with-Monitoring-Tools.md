@@ -1,3 +1,12 @@
+## Table of Contents
+
+1. [Introduction](#introduction)
+1. [Supported Integrations](#supported-integrations)
+1. [CLI Example: Integrating with CI/CD Pipeline](#cli-example-integrating-with-cicd-pipeline)
+
+
+## Introduction
+
 Servy can be integrated with external monitoring and automation tools to streamline service management, alerting, and CI/CD workflows. This allows you to track service health, logs, and lifecycle events in enterprise environments.
 
 ## Supported Integrations
