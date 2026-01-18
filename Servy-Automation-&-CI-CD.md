@@ -1,15 +1,15 @@
 ## Table of Contents
 1. [Introduction](#introduction)
-1. [Installation Options](#1-installation-options)
-   1. [Manual Download & Silent Install](#11-manual-download--silent-install)
-   1. [Package Manager Installation](#12-package-manager-installation)
-1. [CLI Usage](#2-cli-usage)
-1. [Jenkins Integration](#3-jenkins-integration)
-1. [TeamCity Integration](#4-teamcity-integration)
-1. [GitHub Actions Integration](#5-github-actions-integration)
-1. [Azure DevOps Integration](#6-azure-devops-integration)
-1. [Automation Best Practices](#7-automation-best-practices)
-1. [References](#8-references)
+1. [Installation Options](#installation-options)
+   1. [Manual Download & Silent Install](#manual-download--silent-install)
+   1. [Package Manager Installation](#package-manager-installation)
+1. [CLI Usage](#cli-usage)
+1. [Jenkins Integration](#jenkins-integration)
+1. [TeamCity Integration](#teamcity-integration)
+1. [GitHub Actions Integration](#github-actions-integration)
+1. [Azure DevOps Integration](#azure-devops-integration)
+1. [Automation Best Practices](#automation-best-practices)
+1. [References](#references)
 
 ## Introduction
 
