@@ -1,22 +1,25 @@
+## Table of Contents
+1. [Introduction](#introduction)
+1. [Installation Options](#1-installation-options)
+   1. [Manual Download & Silent Install](#11-manual-download--silent-install)
+   1. [Package Manager Installation](#12-package-manager-installation)
+1. [CLI Usage](#2-cli-usage)
+1. [Jenkins Integration](#3-jenkins-integration)
+1. [TeamCity Integration](#4-teamcity-integration)
+1. [GitHub Actions Integration](#5-github-actions-integration)
+1. [Azure DevOps Integration](#6-azure-devops-integration)
+1. [Automation Best Practices](#7-automation-best-practices)
+1. [References](#8-references)
+
+## Introduction
+
 Servy can be installed and managed programmatically, making it suitable for automated environments and CI/CD pipelines. This page explains how to integrate Servy with popular automation tools.
 
 **Important:** If you face any issues with the CLI in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `--quiet` or `-q` options to suppress interactive output such as spinners or loading animations.
 
-## Table of Contents
-1. [Installation Options](#1-installation-options)
-   - [Manual Download & Silent Install](#11-manual-download--silent-install)
-   - [Package Manager Installation](#12-package-manager-installation)
-2. [CLI Usage](#2-cli-usage)
-3. [Jenkins Integration](#3-jenkins-integration)
-4. [TeamCity Integration](#4-teamcity-integration)
-5. [GitHub Actions Integration](#5-github-actions-integration)
-6. [Azure DevOps Integration](#6-azure-devops-integration)
-7. [Automation Best Practices](#7-automation-best-practices)
-8. [References](#8-references)
+## Installation Options
 
-## 1. Installation Options
-
-### 1.1 Manual Download & Silent Install
+### Manual Download & Silent Install
 **.NET 10 version (x64)**  
 ```
 https://github.com/aelassas/servy/releases/download/v1.9/servy-1.9-x64-installer.exe
@@ -32,7 +35,7 @@ https://github.com/aelassas/servy/releases/download/v1.9/servy-1.9-net48-x64-ins
 .\servy-2.2-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-
 ```
 
-### 1.2 Package Manager Installation
+### Package Manager Installation
 - **WinGet**:  
 ```
 winget install servy
@@ -58,7 +61,7 @@ C:\Program Files\Servy\Servy.psm1
 ```
 
 
-## 2. CLI Usage
+## CLI Usage
 
 Servy CLI can manage services programmatically. Typical commands:
 ```
@@ -81,7 +84,7 @@ servy-cli uninstall --name="MyApp"
 - Full CLI documentation is available [here](https://github.com/aelassas/servy/wiki/Servy-CLI). 
 - Full PowerShell module documentation is available [here](https://github.com/aelassas/servy/wiki/Servy-PowerShell-Module). 
 
-## 3. Jenkins Integration
+## Jenkins Integration
 
 1. Install Servy CLI on your Jenkins Windows agent.  
 2. Add a build step (Execute Windows batch command or PowerShell):
@@ -97,7 +100,7 @@ servy-cli start --quiet --name="MyApp"
 
 > Note: The CLI executable path is `C:\Program Files\Servy\servy-cli.exe`
 
-## 4. TeamCity Integration
+## TeamCity Integration
 
 1. Install Servy CLI on the TeamCity agent.  
 2. Add a Command Line build step:
@@ -109,7 +112,7 @@ servy-cli start --quiet --name="MyApp"
 
 > Note: The CLI executable path is `C:\Program Files\Servy\servy-cli.exe`
 
-## 5. GitHub Actions Integration
+## GitHub Actions Integration
 
 Example step for a Windows runner:
 ```yaml
@@ -156,7 +159,7 @@ jobs:
 
 > Note: The CLI executable path is `C:\Program Files\Servy\servy-cli.exe`
 
-## 6. Azure DevOps Integration
+## Azure DevOps Integration
 
 1. Add a Windows agent to your pipeline.  
 2. Add a PowerShell task:
@@ -169,7 +172,7 @@ servy-cli start --quiet --name="MyApp"
 
 > Note: The CLI executable path is `C:\Program Files\Servy\servy-cli.exe`
 
-## 7. Automation Best Practices
+## Automation Best Practices
 
 - Use consistent service names.  
 - Log output to a known location for CI/CD pipelines.  
@@ -177,7 +180,7 @@ servy-cli start --quiet --name="MyApp"
 - Validate exit codes to detect errors.  
 - Consider pre-launch scripts or environment variables if needed.  
 
-## 8. References
+## References
 
 - [Servy Releases](https://github.com/aelassas/servy/releases)  
 - [Servy CLI](https://github.com/aelassas/servy/wiki/Servy-CLI)
