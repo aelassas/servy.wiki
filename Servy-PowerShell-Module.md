@@ -59,7 +59,9 @@ Install-ServyService `
   -Params "Wexflow.Server.dll" `
   -StartupType "Automatic" `
   -EnableHealth `
-  -RecoveryAction "RestartService"
+  -RecoveryAction "RestartService" `
+  -HeartbeatInterval 30  `
+  -MaxFailedChecks 3
 
 # INCORRECT: Do not do this
 # Install-ServyService -Quiet $true -EnableHealth $true
