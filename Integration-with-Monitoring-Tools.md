@@ -52,7 +52,7 @@ Servy can be integrated with external monitoring and automation tools to streaml
   --stdout "C:\Logs\MyNodeApp_stdout.log" `
   --stderr "C:\Logs\MyNodeApp_stderr.log" `
   --enableRotation `
-  --rotationSize 10485760
+  --rotationSize 10
 ```
 
 **Tip:** Use Servy CLI in your CI/CD scripts to deploy services reliably, monitor their health, and integrate with enterprise monitoring and alerting tools.  
