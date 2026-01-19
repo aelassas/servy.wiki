@@ -242,7 +242,7 @@ servy-cli install `
   --stdout="C:\Apps\App\stdout.log" `
   --stderr="C:\Apps\App\stderr.log" `
   --enableRotation `
-  --rotationSize=10485760 `
+  --rotationSize=10 `
   --enableHealth `
   --heartbeatInterval=10 `
   --maxFailedChecks=3 `
@@ -282,7 +282,7 @@ Below is an example usage of the `install` command with a pre-launch script:
   --stdout="C:\Logs\service_stdout.log" `
   --stderr="C:\Logs\service_stderr.log" `
   --enableRotation `
-  --rotationSize="10485760"
+  --rotationSize="10"
 ```
 
 ## Additional Commands
