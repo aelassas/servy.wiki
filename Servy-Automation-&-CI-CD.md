@@ -53,12 +53,12 @@ scoop install servy
 
 Once installed, the CLI executable is available at:  
 ```
-C:\Program Files\Servy\servy-cli.exe
+%ProgramFiles%\Servy\servy-cli.exe
 ```
 
 And the PowerShell module is available at:
 ```
-C:\Program Files\Servy\Servy.psm1
+%ProgramFiles%\Servy\Servy.psm1
 ```
 
 
@@ -99,8 +99,6 @@ servy-cli start --quiet --name="MyApp"
 
 3. Use exit codes to fail the build if Servy commands fail.  
 
-> Note: The CLI executable path is `C:\Program Files\Servy\servy-cli.exe`
-
 ## TeamCity Integration
 
 1. Install Servy CLI on the TeamCity agent.  
@@ -110,8 +108,6 @@ servy-cli install --quiet --name="MyAp" --path="C:\TeamCity\Builds\MyApp.exe" --
 servy-cli start --quiet --name="MyApp"
 ```
 3. Monitor exit codes to verify success.  
-
-> Note: The CLI executable path is `C:\Program Files\Servy\servy-cli.exe`
 
 ## GitHub Actions Integration
 
@@ -158,7 +154,7 @@ jobs:
         shell: powershell
 ```
 
-> Note: The CLI executable path is `C:\Program Files\Servy\servy-cli.exe`
+
 
 ## Azure DevOps Integration
 
