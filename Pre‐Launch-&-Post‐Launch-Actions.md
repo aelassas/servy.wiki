@@ -46,7 +46,7 @@ The pre-launch script is executed **synchronously**. If it fails or times out (a
 ### CLI Example
 
 ```powershell
-.\servy-cli install `
+servy-cli install `
   -n="MyService" `
   -d="Runs app with dynamic config" `
   -p="C:\Apps\App\App.exe" `
@@ -77,7 +77,7 @@ The pre-launch script is executed **synchronously**. If it fails or times out (a
 ### CLI Example
 
 ```powershell
-.\servy-cli install `
+servy-cli install `
   -n="MyService" `
   -d="Runs app with dynamic config" `
   -p="C:\Apps\App\App.exe" `
