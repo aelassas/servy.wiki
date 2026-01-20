@@ -43,7 +43,7 @@ Services can be installed and configured easily through the Servy Desktop App or
 
 Once installed, the CLI executable is available at:  
 ```
-C:\Program Files\Servy\servy-cli.exe
+%ProgramFiles%\Servy\servy-cli.exe
 ```
 
 After installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli.exe` directly from any elevated Command Prompt or PowerShell session.
