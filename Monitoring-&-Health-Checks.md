@@ -40,7 +40,7 @@ You can set up recovery actions (restart, stop, or run a failure program) to aut
 
 ## CLI Example
 ```powershell
-.\servy-cli install `
+servy-cli install `
   --name="My NodeJS Service" `
   --description="My NodeJS Server" `
   --path="C:\Program Files\nodejs\node.exe" `
