@@ -244,18 +244,18 @@ If valid, the configuration is  displayed in the UI. If the service is installed
 ### CLI
 * Run the following command to import in XML format:
   ```
-  .\servy-cli.exe import -c xml -p "C:\MyRegisteredService.xml"
+  servy-cli import -c xml -p "C:\MyRegisteredService.xml"
   ```
 * Run the following command to import in JSON format:
   ```
-  .\servy-cli.exe import -c json -p "C:\MyRegisteredService.json"
+  servy-cli import -c json -p "C:\MyRegisteredService.json"
   ```
 * Run the following command to import an XML and install:
   ```
-  .\servy-cli.exe import -c xml -p "C:\MyRegisteredService.xml" --install
+  servy-cli import -c xml -p "C:\MyRegisteredService.xml" --install
   ```
 * Run the following command to import a JSON and install:
   ```
-  .\servy-cli.exe import -c json -p "C:\MyRegisteredService.json" --install
+  servy-cli import -c json -p "C:\MyRegisteredService.json" --install
   ```
 If valid, the configuration is saved to the database and the service is installed if `--install` option is supplied.
