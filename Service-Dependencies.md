@@ -28,7 +28,7 @@ The `--deps` command-line option lets you specify one or more Windows service de
 
 ## CLI Example
 ```powershell
-.\servy-cli install `
+servy-cli install `
   --name="My NodeJS Service" `
   --description="My NodeJS Server" `
   --path="C:\Program Files\nodejs\node.exe" `
