@@ -42,6 +42,7 @@
 1. [Can Servy run Windows Update from a PowerShell script as a service?](#can-servy-run-windows-update-from-a-powershell-script-as-a-service)
 1. [Why does Excel COM automation fail when my application runs as a Windows service?](#why-does-excel-com-automation-fail-when-my-application-runs-as-a-windows-service)
 1. [Will Java shutdown hooks run when a Servy service running a Java app shuts down?](#will-java-shutdown-hooks-run-when-a-servy-service-running-a-java-app-shuts-down)
+1. [Does Servy make requests for additional service shutdown time?](#does-servy-make-requests-for-additional-service-shutdown-time)
 
 ## Is Servy the same as Windows Task Scheduler?  
 Not exactly. While Task Scheduler can run tasks at boot, it's not as reliable or fully featured as a proper Windows service manager, which starts at boot, monitors the process, and handles restarts automatically.
