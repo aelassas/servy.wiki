@@ -287,3 +287,11 @@ When the service receives a stop request, Servy initiates a graceful shutdown of
 Because the shutdown is graceful, all registered Java shutdown hooks are executed as expected. This is the same behavior you observe when stopping a Java application by pressing `CTRL+C` in a console window. Servy then waits for the JVM to exit cleanly within the configured timeout. Only if the process does not exit in time does Servy fall back to forced termination.
 
 This behavior avoids a common problem seen in some service wrappers that stop services by killing the process directly. In those cases, the JVM exits immediately and shutdown hooks are skipped. Servy was explicitly designed to avoid that issue and to allow Java applications to clean up resources properly during service shutdown.
+
+# Does Servy make requests for additional service shutdown time?
+
+Servy's configurable clean shutdown timeout is internal to Servy and does not override or modify Windows Service Control Manager registry settings such as `WaitToKillServiceTimeout` or `ServicesPipeTimeout`. These values remain fully controlled by Windows and default to 30 seconds unless explicitly changed by a system administrator.
+
+By default, Servy waits 5 seconds for the wrapped process to exit cleanly during a service stop. This timeout is configurable. Increasing it only affects how long Servy itself waits and continues signaling the wrapped process; it does not change Windows' global shutdown behavior.
+
+Regarding additional shutdown time, Servy explicitly requests extra time from the Service Control Manager when the configured stop timeout exceeds 25 seconds, and also when the start timeout exceeds 20 seconds. This is done using the standard `RequestAdditionalTime` mechanism and applies to non-system-shutdown scenarios as well.
