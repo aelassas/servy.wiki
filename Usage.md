@@ -21,9 +21,15 @@
    - **Startup Directory** – optional (defaults to executable's directory)  
    - **Process Parameters** – optional  
    - **Process Priority** – optional  
+   - **Start Timeout** – optional  (The timeout in seconds to wait for the process to start successfully before considering the startup as failed. Default is 10 seconds. Must be a number greater than or equal to 1.)
+   - **Stop Timeout** – optional  (The timeout in seconds to wait for the process to exit. Default is 5 seconds. Must be a number greater than or equal to 1.)
    - **Stdout/Stderr File Paths** – optional logging with size rotation  
-   - **Rotation Size** - optional log rotation size in bytes. Must be greater than 1048576 (1 MB).
+   - **Enable size-based Rotation** - optional (flag)
+   - **Rotation Size** - optional log rotation size in Megabytes. Must be greater than 1 (1 MB).
+   - **Enable date-based Rotation** - optional (flag)
+   - **Date Rotation Interval** - optional (Daily, Weekly, Monthly)
    - **Max Rotations** - optional. Maximum rotated log files to retain. Set to `0` for unlimited.
+   - **Enable Debug logs** - optional (When enabled, environment variables and process parameters are recorded in the Windows Event Log. Not recommended for production environments, as these logs may contain sensitive information.)
    - **Heartbeat Interval** – optional (default: 30s)  
    - **Max Failed Checks** – optional (default: 3)  
    - **Recovery Action** – optional (Restart Service, Restart Process, Restart Computer, None)  
