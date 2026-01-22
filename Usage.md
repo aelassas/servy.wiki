@@ -11,6 +11,8 @@
 
 **Important:** If you installed Servy using Scoop and want to run a service under `NT AUTHORITY\NetworkService` or `NT AUTHORITY\LocalService`, you must grant write access to `%ProgramData%\Servy` for that account. This is necessary because Scoop only unpacks Servy and does not execute the installer, which sets the required permissions automatically for `NT AUTHORITY\NetworkService` and `NT AUTHORITY\LocalService`.
 
+**Note:** All process paths and startup/working directories support system-level environment variable expansion. Variables must be visible to the service account (e.g. `%JAVA_HOME%\bin\java.exe`).
+
 1. Open **Servy**.  
 2. Fill in the service details:  
    - **Service Name** – required  
