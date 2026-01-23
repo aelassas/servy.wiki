@@ -189,7 +189,7 @@ servy-cli install `
 servy-cli install `
   --name="MyJavaService" `
   --description="Java Spring Boot App" `
-  --path="C:\Program Files\Java\jdk-21\bin\java.exe" `
+  --path="%JAVA_HOME%\bin\java.exe" `
   --params="-jar C:\apps\springboot\app.jar" `
   --startupDir="C:\apps\springboot" `
   --startupType="Automatic"
