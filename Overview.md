@@ -30,25 +30,25 @@ The following figures illustrate the key parts of the desktop app, Manager app, 
 
 This tab lets you configure the main service properties such as name, description, executable path, startup directory, and startup type.
 
-<img alt="servy-config-main-4 9" src="https://github.com/user-attachments/assets/2a05eaf1-db13-4be4-b810-e592195ce0a0" />
+<img alt="main" src="https://github.com/user-attachments/assets/835aab1a-539d-4402-bb1f-8e10d2b9aa01" />
 
 ### Logging
 
 This tab lets you configure `stdout`/`stderr` logging, including size-based log rotation, date-based log rotation, the maximum number of rotated log files to retain, and additional options such as enabling debug logs.
 
-<img alt="servy-config-logging-4 0-2" src="https://github.com/user-attachments/assets/0aa10551-e113-4a54-9ecb-ca56a4c2d681" />
+<img alt="logging" src="https://github.com/user-attachments/assets/873df716-9e1f-4554-a07d-a7ac7f8ed14b" />
 
 ### Recovery
 
 Here you can set up recovery actions (restart, stop, or run a failure program) to automatically handle process crashes and failed health checks.
 
-<img alt="servy-config-recovery-3 2" src="https://github.com/user-attachments/assets/93203dfd-013b-41ee-b48d-9dd8acf58da0" />
+<img alt="recovery" src="https://github.com/user-attachments/assets/e8aa4df1-b92c-4c4e-93ea-11c074bde46f" />
 
 ### Advanced
 
 The advanced tab provides additional configuration options such as environment variables and service dependencies.
 
-<img alt="servy-config-advanced" src="https://github.com/user-attachments/assets/351905e2-999b-4a77-9f59-255a882d5a20" />
+<img alt="advanced" src="https://github.com/user-attachments/assets/75aaf4e2-8b6d-4d9f-a3e3-5534dd466961" />
 
 ### Log On
 
@@ -56,7 +56,7 @@ This tab allows you to configure the service account, including support for loca
 
 Servy securely encrypts stored passwords using AES. For more details, see the [Security](https://github.com/aelassas/servy/wiki/Security) page.
 
-<img alt="servy-config-logon-3 2-1" src="https://github.com/user-attachments/assets/fd13a041-b368-44c4-9ff4-1b93cbce7491" />
+<img alt="logon" src="https://github.com/user-attachments/assets/26373d9d-6f7c-4c4d-bd2d-97c833be6d6f" />
 
 You can also run the service under: 
 
@@ -64,7 +64,7 @@ You can also run the service under: 
 * `NT AUTHORITY\LocalService`
 * Passwordless accounts
 
-<img alt="servy-config-logon-3 2-2" src="https://github.com/user-attachments/assets/626cac3d-e3d6-4eb3-afde-20b67376910d" />
+<img alt="logon-networkservice" src="https://github.com/user-attachments/assets/5f907a56-724c-495e-9d52-a4d3a3d169fa" />
 
 **Important:** Make sure to grant **write access** on `%ProgramData%\Servy` to whichever account runs the service.
 
@@ -72,13 +72,13 @@ You can also run the service under: 
 
 Configure an optional pre-launch program that runs before the main service process starts. This can be used to prepare the environment, set up dependencies, or run initialization scripts.
 
-<img alt="servy-config-pre-launch" src="https://github.com/user-attachments/assets/dcd5bdfb-5a3c-4d9b-b893-947e1c3f4fe0" />
+<img alt="pre-launch" src="https://github.com/user-attachments/assets/69a89460-914c-4006-8f0e-af1472792f11" />
 
 ### Post-Launch
 
 Configure an optional post-launch program that runs after the process starts successfully.
 
-<img alt="servy-config-post-launch" src="https://github.com/user-attachments/assets/c5b83f80-d2aa-428a-bbfc-8c4a015a3525" />
+<img alt="post-launch" src="https://github.com/user-attachments/assets/8877dca7-c89f-4285-b5f4-b6ccab17e538" />
 
 ## Manager
 
