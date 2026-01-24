@@ -66,7 +66,9 @@ You can also run the service under: 
 
 <img alt="logon-networkservice" src="https://github.com/user-attachments/assets/5f907a56-724c-495e-9d52-a4d3a3d169fa" />
 
-**Important:** Make sure to grant **write access** on `%ProgramData%\Servy` to whichever account runs the service.
+**Important:** If the service runs under an account other than Local System, `NT AUTHORITY\NetworkService`, or `NT AUTHORITY\LocalService`, make sure to grant write access to `%ProgramData%\Servy` for the account running the service. 
+
+**Important:** If you installed Servy using Scoop and want to run a service under `NT AUTHORITY\NetworkService` or `NT AUTHORITY\LocalService`, you must grant write access to `%ProgramData%\Servy` for that account. This is necessary because Scoop only unpacks Servy and does not execute the installer, which sets the required permissions automatically for `NT AUTHORITY\NetworkService` and `NT AUTHORITY\LocalService`.
 
 ### Pre-Launch
 
