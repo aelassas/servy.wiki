@@ -69,6 +69,8 @@ Servy also includes Servy Manager, a desktop app that lets you manage services a
 
 On top of that, Servy provides multiple ways to interact with services: a CLI, a desktop app, and a PowerShell module for automation and scripting. These are all part of the same toolchain, aimed more at teams that want visibility, control, and tooling around managing services over time rather than just launching them.
 
+NSSM is famous for its ability to restart services if they crash. However, it sometimes struggles with "zombie" child processes (if your app starts other processes, NSSM might not kill them all when the service stops). Servy specifically lists improved lifecycle management and `Ctrl+C` propagation to descendant processes. This is a technical must-have for modern Node.js, Python, or Go applications that spawn child processes. This makes Servy safer for complex app stacks.
+
 So in short, if your needs are simple and you value minimal footprint, NSSM is still an excellent solution. If you want deeper monitoring, management features, and multiple ways to interact with your services, Servy may be a better fit depending on the project.
 
 ## How does Servy compare to WinSW?  
