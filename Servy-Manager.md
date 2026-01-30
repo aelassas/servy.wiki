@@ -9,16 +9,29 @@
 ## Overview
 
 ### Services Tab
+The Manager provides a central place to view all installed services, their status, CPU & RAM usage in real time, and quick actions (start, stop, restart, install, uninstall, remove, edit, copy PID).
+
 <img alt="servy-gui-services" src="https://github.com/user-attachments/assets/bed472ea-35b5-4b78-9f19-3377f2a73342" />
 
 ### Performance Tab
+Monitor CPU & RAM usage in real time from the Performance tab with live graphs.
+
 <img alt="servy-manager-performance-5 3" src="https://github.com/user-attachments/assets/82ad2034-eb74-49fd-aabd-f68e9bac7394" />
 
 ### Console Tab
 
+Monitor service `stdout` and `stderr` logs in real time from a single, unified console.  
+
+The Console view automatically loads recent log history, continues tailing live output, and keeps both streams ordered by timestamp for accurate troubleshooting.
+
+You can filter logs instantly, pause updates while selecting or copying text, and resume live streaming without losing context.
+
 <img alt="servy-manager-console" src="https://github.com/user-attachments/assets/8734acde-b59c-478c-b4af-797ea99d5884" />
 
 ### Logs Tab
+
+Servy writes logs to the Windows Event Log, and its built-in log viewer lets you inspect them in real time directly from the GUI.
+
 <img alt="servy-gui-logs" src="https://github.com/user-attachments/assets/53eba82a-a879-4aa6-8af8-68928fa5aa5a" />
 
 
