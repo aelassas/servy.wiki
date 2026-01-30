@@ -9,6 +9,8 @@
    1. [Log On](#log-on)
    1. [Pre-Launch](#pre-launch)
    1. [Post-Launch](#post-launch)
+   1. [Pre-Stop](#pre-stop)
+   1. [Post-Stop](#post-stop)
 1. [Manager](#manager)
    1. [Services](#services)
    1. [Performance](#performance)
@@ -82,6 +84,18 @@ Configure an optional pre-launch program that runs before the main service proce
 Configure an optional post-launch program that runs after the process starts successfully.
 
 <img alt="post-launch" src="https://github.com/user-attachments/assets/8877dca7-c89f-4285-b5f4-b6ccab17e538" />
+
+### Pre-Stop
+
+Configure an optional script or executable to run before the main service stops. This can be used for graceful shutdown tasks such as notifying external systems or draining resources. The pre-stop process runs synchronously and extends the service stop timeout while it is running. Set the timeout to 0 to run the pre-stop process in fire-and-forget mode.
+
+<img alt="servy-config-pre-stop" src="https://github.com/user-attachments/assets/8b69bf5b-1e74-4d5d-b64f-55635e3cb798" />
+
+### Post-Stop
+
+Configure an optional script or executable to run after the wrapped process and all of its child processes have exited. The post-stop process is started in fire-and-forget mode and does not block service shutdown.
+
+<img alt="servy-config-post-stop" src="https://github.com/user-attachments/assets/43eb220c-f38a-41f7-ba36-cba9661a064c" />
 
 ## Manager
 
