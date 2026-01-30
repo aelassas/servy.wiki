@@ -73,7 +73,7 @@ The main command for installing a Windows service is `install`. Here is its deta
 
 ```
 PS> servy-cli install --help
-Servy.CLI 5.6.0+73228d5ef25f082575ea0d557641114187830aa4
+Servy.CLI 5.9.0+de0156b048ff8423e632ed4f698de035de63b209
 Copyright © 2026 Akram El Assas. All rights reserved.
 
   -n, --name                    Required. Unique service name to install.
@@ -232,6 +232,41 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
   --stopTimeout                 Timeout in seconds to wait for the process to exit. Must be
                                 greater than or equal to 1 second. Defaults to 5 seconds.
+
+  --preStopPath                 The pre-stop executable path. Configure an optional script or
+                                executable to run before the main service stops. This can be
+                                used for graceful shutdown tasks such as notifying external
+                                systems or draining resources. The pre-stop process runs
+                                synchronously and extends the service stop timeout while it is
+                                running. Set the timeout to 0 to run the pre-stop process in
+                                fire-and-forget mode. Supports environment variable expansion,
+                                example: %JAVA_HOME%\bin\java.exe
+
+  --preStopStartupDir           Specifies the directory in which the pre-stop executable will
+                                start. Defaults to the directory of the pre-stop program.
+                                Supports environment variable expansion, example:
+                                %PROGRAMDATA%\MyApp
+
+  --preStopParams               Additional parameters for the pre-stop executable.
+
+  --preStopTimeout              Timeout for the pre-stop executable.  Set the timeout to 0 to
+                                run the pre-stop process in fire-and-forget mode.
+
+  --preStopLogAsError           Log pre-stop failure as error.
+
+  --postStopPath                The post-stop executable path. Configure an optional script or
+                                executable to run after the wrapped process and all of its
+                                child processes have exited. The post-stop process is started
+                                in fire-and-forget mode and does not block service shutdown.
+                                Supports environment variable expansion, example:
+                                %JAVA_HOME%\bin\java.exe
+
+  --postStopStartupDir          Specifies the directory in which the post-stop executable will
+                                start. Defaults to the directory of the post-stop program.
+                                Supports environment variable expansion, example:
+                                %PROGRAMDATA%\MyApp
+
+  --postStopParams              Additional parameters for the post-stop executable.
 
   -q, --quiet                   Suppress spinner and run in non-interactive mode.
 
