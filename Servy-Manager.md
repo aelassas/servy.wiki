@@ -45,8 +45,9 @@ All services installed by Servy are persisted in a local database. Servy Manager
 - Remove services  
 - Export configurations in XML / JSON
 - Open and edit service configuration directly  
-- Track CPU and RAM usage of services in real time
-- Service Logs with search by log level, date and keyword
+- Track CPU and RAM usage of services in real time from Performance tab
+- Monitor service `stdout` and `stderr` in real time from Console tab
+- Service Logs with search by log level, date and keyword from Logs tab
 
 In addition, Servy Manager allows you to import service configurations (XML/JSON) into Servy's database without immediately installing them. You can choose to install these imported services later.
 
