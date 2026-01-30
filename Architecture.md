@@ -265,6 +265,7 @@ Servy.Infrastructure uses [Dapper](https://github.com/DapperLib/Dapper), a light
 2. **Execute with Dapper** – `IDbConnection` is used with Dapper's extension methods such as `Query<T>()` and `Execute()`.  
 3. **Return Mapped Objects** – Results are returned as DTOs to the Business Logic Layer (`Servy.Core`).  
 ```cs
+var serviceName = "MyService";
 using (var connection = new SQLiteConnection(connectionString))
 {
     return connection.Query<ServiceDto>(
