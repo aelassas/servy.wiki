@@ -119,7 +119,6 @@ Servy writes logs to the Windows Event Log, and its built-in log viewer lets you
 <img alt="servy-manager-logs" src="https://github.com/user-attachments/assets/f925182b-fc1e-4334-b19d-b368f11713b2" />  
 
 
-
 ## CLI / PowerShell
 
 Servy also comes with a PowerShell module and CLI commands, enabling full automation and integration into CI/CD pipelines.
