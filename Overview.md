@@ -12,6 +12,7 @@
 1. [Manager](#manager)
    1. [Services](#services)
    1. [Performance](#performance)
+   1. [Console](#console)
    1. [Logs](#logs)
 1. [CLI / PowerShell](#cli--powershell)
    1. [CLI](#cli)
@@ -100,6 +101,16 @@ The Manager provides a central place to view all installed services, their statu
 Monitor CPU & RAM usage in real time from the Performance tab with live graphs.
 
 <img alt="servy-manager-performance-5 3" src="https://github.com/user-attachments/assets/82ad2034-eb74-49fd-aabd-f68e9bac7394" />
+
+### Console
+
+Monitor service `stdout` and `stderr` logs in real time from a single, unified console.  
+
+The Console view automatically loads recent log history, continues tailing live output, and keeps both streams ordered by timestamp for accurate troubleshooting.
+
+You can filter logs instantly, pause updates while selecting or copying text, and resume live streaming without losing context.
+
+<img alt="servy-manager-console" src="https://github.com/user-attachments/assets/8734acde-b59c-478c-b4af-797ea99d5884" />
 
 ### Logs
 
