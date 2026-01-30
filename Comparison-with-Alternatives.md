@@ -7,23 +7,23 @@ When it comes to running applications as Windows services, the most common tools
 Servy provides both the flexibility for advanced users and the simplicity for those who prefer graphical management, making it a complete and reliable solution for running and monitoring Windows services.  
 
 The table below shows a comparison of Servy, NSSM and WinSW.
+
 Feature | Servy | NSSM | WinSW
 -- | -- | -- | --
-GUI Management | ✅ Real-time GUI for monitoring & configuration | ⚪ Basic installer GUI only | ❌ No GUI
-CLI / Automation | ✅ Full CLI support for scripting, PowerShell & CI/CD | ✅ CLI | ✅ CLI only
-Run any executable as service | ✅ | ✅ | ✅
-Environment variables & expansion | ✅ Fully supported | ⚪ Basic | ⚪ Basic
-Service accounts | ✅ Local System, local user, domain, or gMSA | ⚪ Limited | ⚪ Limited
-Pre-launch hooks, retries, timeouts | ✅ Advanced lifecycle options | ❌ | ⚪ Basic
-Post-launch hooks | ✅ Advanced lifecycle options | ❌ | ⚪ Basic
-Stdout/stderr logging with rotation | ✅ Automatic, configurable | ⚪ Basic | ⚪ Basic
-Health checks & automatic recovery | ✅ Built-in monitoring & restart | ❌ | ⚪ Limited
-CPU/RAM monitoring| ✅ Real-time | ❌ | ❌
-Notifications & alerts | ✅ Windows notifications + email | ❌ | ❌
-Export / Import service configs | ✅ Supported | ❌ | ❌
-Supported OS | Windows 7+, Server editions | Windows 7+ | Windows 7+
-License / Cost | ✅ Free & Open Source (MIT) | ✅ Open Source | ✅  Open Source
-Actively Maintained | ✅ Yes | ❌ No (archived) | ❌ No
+GUI Management | ✅ Real-time monitoring & config | ⚪ Basic installer GUI only | ❌ No GUI
+CLI / Automation | ✅ PowerShell, CLI & CI/CD | ✅ CLI | ✅ CLI only
+Pre/Post Launch Hooks | ✅ Advanced with retries/timeouts | ❌ | ⚪ Basic
+Pre/Post Stop Hooks | ✅ Advanced pulsed cleanup | ❌ | ❌
+Performance Tracking | ✅ Real-time CPU/RAM graphs | ❌ | ❌
+Service Accounts | ✅ System, Domain, gMSA | ⚪ Limited | ⚪ Limited
+Logging & Rotation | ✅ Advanced size/date rotation | ⚪ Basic | ⚪ Basic
+Live Console Preview | ✅ Real-time stdout/stderr | ❌ | ❌
+Process Tree Safety | ✅ Recursive kill & Ctrl+C | ⚪ Basic | ⚪ Basic
+Health & Recovery | ✅ Built-in monitoring | ❌ | ⚪ Limited
+Notifications | ✅ OS alerts & Email | ❌ | ❌
+Config Portability | ✅ Export / Import (XML/JSON) | ❌ | ❌
+Actively Maintained | ✅ Yes | ❌ No (Inactive) | ❌ No (Inactive)
+
 
 
 Servy is designed for professionals who need reliable, monitored, and fully configurable Windows services, combining a GUI, CLI, logging, notifications, and advanced lifecycle management. NSSM and WinSW are suitable for lightweight service wrapping, but lack monitoring, alerts, and professional-grade management features. 
