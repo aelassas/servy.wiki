@@ -118,7 +118,7 @@ Monitor CPU & RAM usage in real time from the Performance tab with live graphs.
 
 ### Console
 
-Monitor service `stdout` and `stderr` logs in real time from a single, unified console.  
+Monitor service `stdout` and `stderr` output in real time from a single, unified console.  
 
 The Console view automatically loads recent log history, continues tailing live output, and keeps both streams ordered by timestamp for accurate troubleshooting.
 
