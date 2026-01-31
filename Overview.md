@@ -75,9 +75,11 @@ You can also run the service under: 
 
 ### Pre-Launch
 
-Configure an optional pre-launch program that runs before the main service process starts. This can be used to prepare the environment, set up dependencies, or run initialization scripts.
+Configure an optional pre-launch program that runs before the main service process starts. This can be used to prepare the environment, set up dependencies, or run initialization scripts. If it fails, the service won't start unless Ignore Failure is enabled.
 
-<img alt="pre-launch" src="https://github.com/user-attachments/assets/69a89460-914c-4006-8f0e-af1472792f11" />
+Set the timeout to 0 to run the pre-launch hook in fire-and-forget mode. When set to 0, the hook is started and the service is launched immediately without waiting for completion. Use this only for tasks that do not affect the service’s ability to start or run correctly. Stdout/Stderr redirection and retries are not available in fire-and-forget mode.
+
+<img alt="servy-config-pre-launch" src="https://github.com/user-attachments/assets/b1b2bdc6-af18-4ea5-b1e1-841dcc1cb8f4" />
 
 ### Post-Launch
 
