@@ -79,7 +79,7 @@ Configure an optional pre-launch program that runs before the main service proce
 
 Set the timeout to 0 to run the pre-launch hook in fire-and-forget mode. When set to 0, the hook is started and the service is launched immediately without waiting for completion. Use this only for tasks that do not affect the service’s ability to start or run correctly. Stdout/Stderr redirection and retries are not available in fire-and-forget mode.
 
-<img alt="servy-config-pre-launch" src="https://github.com/user-attachments/assets/b1b2bdc6-af18-4ea5-b1e1-841dcc1cb8f4" />
+<img alt="servy-config-pre-launch" src="https://github.com/user-attachments/assets/74dc7d88-60cf-453d-b070-9bf270a42e77" />
 
 ### Post-Launch
 
