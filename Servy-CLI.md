@@ -249,7 +249,7 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
   --preStopParams               Additional parameters for the pre-stop executable.
 
-  --preStopTimeout              Timeout for the pre-stop executable.  Set the timeout to 0 to
+  --preStopTimeout              Timeout for the pre-stop executable. Set the timeout to 0 to
                                 run the pre-stop process in fire-and-forget mode.
 
   --preStopLogAsError           Log pre-stop failure as error.
