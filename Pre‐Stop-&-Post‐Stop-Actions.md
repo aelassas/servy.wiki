@@ -4,12 +4,10 @@
 
 1. [Introduction](#introduction)
 2. [Pre-Stop](#pre-stop)
-
    1. [Pre-Stop Settings](#pre-stop-settings)
    2. [GUI Example](#gui-example)
    3. [CLI Example](#cli-example)
 3. [Post-Stop](#post-stop)
-
    1. [Post-Stop Settings](#post-stop-settings)
    2. [GUI Example](#gui-example-1)
    3. [CLI Example](#cli-example-1)
