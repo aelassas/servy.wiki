@@ -39,9 +39,11 @@ Additionally, Servy supports running an optional script or executable after the 
 
 The pre-launch script is executed **synchronously**. If it fails or times out (and **Ignore Failure** is disabled), the main service will not start.
 
+Set the timeout to 0 to run the pre-launch hook in fire-and-forget mode. When set to 0, the hook is started and the service is launched immediately without waiting for completion. Use this only for tasks that do not affect the service’s ability to start or run correctly. Stdout/Stderr redirection and retries are not available in fire-and-forget mode.
+
 ### GUI Example
 
-<img alt="servy-config-pre-launch" src="https://github.com/user-attachments/assets/dcd5bdfb-5a3c-4d9b-b893-947e1c3f4fe0" />
+<img alt="servy-config-pre-launch" src="https://github.com/user-attachments/assets/74dc7d88-60cf-453d-b070-9bf270a42e77" />
 
 ### CLI Example
 
