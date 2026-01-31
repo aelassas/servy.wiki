@@ -10,18 +10,19 @@ The table below shows a comparison of Servy, NSSM and WinSW.
 
 Feature | Servy | NSSM | WinSW
 -- | -- | -- | --
-GUI Management | ✅ Real-time monitoring & config | ⚪ Basic installer GUI only | ❌ No GUI
-CLI / Automation | ✅ PowerShell, CLI & CI/CD | ✅ CLI | ✅ CLI only
-Pre/Post Launch Hooks | ✅ Advanced with retries/timeouts | ❌ | ⚪ Basic
+GUI Management | ✅ Real-time monitoring and config | ⚪ Basic installer GUI only | ❌ No GUI
+CLI / Automation | ✅ PowerShell, CLI and CI/CD support | ✅ CLI | ✅ CLI only
+Pre/Post Launch Hooks | ✅ Advanced with retries and timeouts | ❌ | ⚪ Basic
 Pre/Post Stop Hooks | ✅ Advanced pulsed cleanup | ❌ | ❌
-Performance Tracking | ✅ Real-time CPU/RAM graphs | ❌ | ❌
-Service Accounts | ✅ System, Domain, gMSA | ⚪ Limited | ⚪ Limited
-Logging & Rotation | ✅ Advanced size/date rotation | ⚪ Basic | ⚪ Basic
-Live Console Preview | ✅ Real-time stdout/stderr | ❌ | ❌
-Process Tree Safety | ✅ Recursive kill & Ctrl+C | ⚪ Basic | ⚪ Basic
-Health & Recovery | ✅ Built-in monitoring | ❌ | ⚪ Limited
-Notifications | ✅ OS alerts & Email | ❌ | ❌
-Config Portability | ✅ Export / Import (XML/JSON) | ❌ | ❌
+Performance Tracking | ✅ Real-time CPU and RAM graphs | ❌ | ❌
+Service Accounts | ✅ System, Domain, and gMSA support | ⚪ Limited | ⚪ Limited
+Logging and Rotation | ✅ Advanced size and date rotation | ⚪ Basic | ⚪ Basic
+Live Console Preview | ✅ Real-time stdout and stderr stream | ❌ | ❌
+Process Tree Safety | ✅ Ctrl+C, Graceful Stop, Force Kill | ⚪ Basic | ⚪ Basic
+Zombie Prevention | ✅ Recursive tree cleanup | ❌ | ❌
+Health and Recovery | ✅ Built-in monitoring and auto-restart | ❌ | ⚪ Limited
+Notifications | ✅ Windows OS alerts and Email | ❌ | ❌
+Config Portability | ✅ Export and Import (XML/JSON) | ❌ | ❌
 Actively Maintained | ✅ Yes | ❌ No (Inactive) | ❌ No (Inactive)
 
 
