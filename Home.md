@@ -14,7 +14,9 @@ Use the sidebar to browse installation guides, configuration options, and more.
 * Health checks and automatic recovery: Keeps services running reliably with configurable restart policies.
 * Pre-launch scripts: Execute tasks like fetching secrets or preparing configs before starting the main service.
 * Run post-launch script execution automatically after the application starts successfully.
+* Run pre-stop and post-stop hooks before the application stops and after the application stops.
 * Modern, user-friendly UI: Real-time monitoring with CPU & RAM usage, logs, and status tracking for all services.
+* Real-time service stdout and stderr output preview in Servy Console.
 * Full CLI and PowerShell support: Automate service management in scripts, CI/CD pipelines, or batch deployments.
 * Set service name, description, startup type, priority, environment variables, dependencies, and parameters.
 * Run services as Local System, local or domain accounts, Active Directory accounts, or gMSAs.
