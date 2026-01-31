@@ -1,0 +1,98 @@
+
+
+## Table of Contents
+
+1. [Introduction](#introduction)
+2. [Pre-Stop](#pre-stop)
+
+   1. [Pre-Stop Settings](#pre-stop-settings)
+   2. [GUI Example](#gui-example)
+   3. [CLI Example](#cli-example)
+3. [Post-Stop](#post-stop)
+
+   1. [Post-Stop Settings](#post-stop-settings)
+   2. [GUI Example](#gui-example-1)
+   3. [CLI Example](#cli-example-1)
+
+## Introduction
+
+Servy supports running an optional script or executable before the main service stops. This can be used for tasks such as:
+
+* Gracefully shutting down external dependencies
+* Flushing logs or metrics
+* Notifying external systems before shutdown
+
+Servy also supports running an optional script or executable after the service process has stopped. This can be used for tasks such as:
+
+* Cleanup operations
+* Notifications or alerts
+* Post-shutdown automation
+
+## Pre-Stop
+
+### Pre-Stop Settings
+
+* **Pre-Stop Executable Path**: Full path to the pre-stop script or executable
+* **Pre-Stop Startup Directory**: Working directory for the pre-stop process. Optional. Defaults to the directory of the pre-stop executable
+* **Pre-Stop Parameters**: Command line arguments for the pre-stop executable
+* **Pre-Stop Timeout (seconds)**: Maximum allowed execution time. Default is 5 seconds. Set to 0 to run in fire-and-forget mode
+* **Log Pre-Stop Failure as Error**: When enabled, pre-stop failures are logged as errors
+
+The pre-stop script is executed synchronously by default. Servy waits for the script to complete before continuing the service shutdown process.
+
+If the script fails or times out and **Log Pre-Stop Failure as Error** is enabled, the failure is logged as an error and the service continues stopping.
+
+Setting the timeout to 0 runs the pre-stop hook in fire-and-forget mode. In this mode, the hook is started and the service shutdown continues immediately without waiting for completion. This should only be used for non-critical tasks.
+
+Fire-and-forget pre-stop hooks are executed as part of the stop sequence and are not tracked for orphan cleanup.
+
+### GUI Example
+
+<img alt="servy-config-pre-stop" src="https://github.com/user-attachments/assets/8b69bf5b-1e74-4d5d-b64f-55635e3cb798" />
+
+### CLI Example
+
+```powershell
+servy-cli install `
+  -n="MyService" `
+  -d="Runs app with dynamic config" `
+  -p="C:\Apps\App\App.exe" `
+  --startupDir="C:\Apps\App" `
+  --params="--mode=production" `
+  --preStopPath="C:\Scripts\PreStop.ps1" `
+  --preStopStartupDir="C:\Scripts" `
+  --preStopParams="-VaultUrl https://vault.example.com -SecretName AppSecrets" `
+  --preStopTimeout="60" `
+  --preStopLogAsError
+```
+
+## Post-Stop
+
+### Post-Stop Settings
+
+* **Post-Stop Executable Path**: Full path to the post-stop script or executable
+* **Post-Stop Startup Directory**: Working directory for the post-stop process. Optional. Defaults to the directory of the post-stop executable
+* **Post-Stop Parameters**: Command line arguments for the post-stop executable
+
+The post-stop script is executed after the service process has fully stopped.
+
+Post-stop hooks run after the service has stopped and are not tracked for orphan cleanup.
+
+### GUI Example
+
+<img alt="servy-config-post-stop" src="https://github.com/user-attachments/assets/c5b83f80-d2aa-428a-bbfc-8c4a015a3525" />
+
+### CLI Example
+
+```powershell
+servy-cli install `
+  -n="MyService" `
+  -d="Runs app with dynamic config" `
+  -p="C:\Apps\App\App.exe" `
+  --startupDir="C:\Apps\App" `
+  --params="--mode=production" `
+  --postStopPath="C:\Scripts\Notify.ps1" `
+  --postStopStartupDir="C:\Scripts" `
+  --postStopParams="-VaultUrl https://vault.example.com -SecretName AppSecrets"
+```
+
