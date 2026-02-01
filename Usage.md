@@ -2,6 +2,7 @@
 
 1. [Running an Executable as a Service](#running-an-executable-as-a-service)
 1. [Pre-Launch/Post-Launch Script Execution](#pre-launchpost-launch-script-execution)
+1. [Pre-Stop/Post-Stop Script Execution](#pre-stoppost-stop-script-execution)
 1. [Export/Import Services](#exportimport-services)
 1. [Managing Services](#managing-services)
 
