@@ -45,11 +45,11 @@ Passwords are securely encrypted using AES with a key and IV protected via Windo
 ### CLI
 * Run the following command to export in XML format:
   ```
-  servy-cli.exe export -n MyRegisteredService -c xml -p "C:\MyRegisteredService.xml"
+  servy-cli export -n MyRegisteredService -c xml -p "C:\MyRegisteredService.xml"
   ```
 * Run the following command to export in JSON format:
   ```
-  servy-cli.exe export -n MyRegisteredService -c json -p "C:\MyRegisteredService.json"
+  servy-cli export -n MyRegisteredService -c json -p "C:\MyRegisteredService.json"
   ```
 
 If the specified service is not found in Servy's database, the CLI will terminate with an `exitCode` of 1.
