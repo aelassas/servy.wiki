@@ -32,6 +32,8 @@ C:\ProgramData\Servy\db\Servy.db
 
 Passwords are securely encrypted using AES with a key and IV protected via Windows DPAPI. You can find more details on the [Security](./Security) page.
 
+**Note:** Some fields, such as Password and Parameters, may contain sensitive information or credentials. Always handle exported files securely. Do not share them publicly and store them in protected locations. Consider encrypting or restricting access to exported configuration files.
+
 ## Export
 ### GUI
 * Open Servy
@@ -43,11 +45,11 @@ Passwords are securely encrypted using AES with a key and IV protected via Windo
 ### CLI
 * Run the following command to export in XML format:
   ```
-  .\servy-cli.exe export -n MyRegisteredService -c xml -p "C:\MyRegisteredService.xml"
+  servy-cli.exe export -n MyRegisteredService -c xml -p "C:\MyRegisteredService.xml"
   ```
 * Run the following command to export in JSON format:
   ```
-  .\servy-cli.exe export -n MyRegisteredService -c json -p "C:\MyRegisteredService.json"
+  servy-cli.exe export -n MyRegisteredService -c json -p "C:\MyRegisteredService.json"
   ```
 
 If the specified service is not found in Servy's database, the CLI will terminate with an `exitCode` of 1.
