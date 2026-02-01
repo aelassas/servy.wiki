@@ -104,6 +104,14 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | PostLaunchExecutablePath | string? | No | Optional path to an executable that runs after the process starts successfully. |
 | PostLaunchStartupDirectory | string? | No | Optional startup directory for the post-launch executable. |
 | PostLaunchParameters | string? | No | Optional parameters for the post-launch executable. |
+| PreStopExecutablePath | string? | No | Optional path to an executable that runs before the service stops. |
+| PreStopStartupDirectory | string? | No | Optional startup directory for the pre-stop executable. |
+| PreStopParameters | string? | No | Optional parameters for the pre-stop executable. |
+| PreStopTimeoutSeconds | int? | No | Maximum time in seconds to wait for the pre-stop executable to complete. |
+| PreStopLogAsError | bool? | No | Whether to log pre-stop failure as error. |
+| PostStopExecutablePath | string? | No | Optional path to an executable that runs after the service stops. |
+| PostStopStartupDirectory | string? | No | Optional startup directory for the post-stop executable. |
+| PostStopParameters | string? | No | Optional parameters for the post-stop executable. |
 
 #### StartupType
 
@@ -161,6 +169,10 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <StopTimeout>5</StopTimeout>
   <EnableRotation>true</EnableRotation>
   <RotationSize>10</RotationSize>
+  <EnableDateRotation>false</EnableDateRotation>
+  <DateRotationType>0</DateRotationType>
+  <MaxRotations>0</MaxRotations>
+  <EnableDebugLogs>false</EnableDebugLogs>
   <EnableHealthMonitoring>true</EnableHealthMonitoring>
   <HeartbeatInterval>30</HeartbeatInterval>
   <MaxFailedChecks>3</MaxFailedChecks>
@@ -186,7 +198,16 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <PostLaunchExecutablePath>C:\Program Files\TestService\PostLaunch.exe</PostLaunchExecutablePath>
   <PostLaunchStartupDirectory>C:\Program Files\TestService</PostLaunchStartupDirectory>
   <PostLaunchParameters>-preArg1 -preArg2</PostLaunchParameters>
+  <PreStopExecutablePath>C:\Program Files\TestService\PreStop.exe</PreStopExecutablePath>
+  <PreStopStartupDirectory>C:\Program Files\TestService</PreStopStartupDirectory>
+  <PreStopParameters>-stopArg1 -stopArg2</PreStopParameters>
+  <PreStopTimeoutSeconds>30</PreStopTimeoutSeconds>
+  <PreStopLogAsError>true</PreStopLogAsError>
+  <PostStopExecutablePath>C:\Program Files\TestService\PostStop.exe</PostStopExecutablePath>
+  <PostStopStartupDirectory>C:\Program Files\TestService</PostStopStartupDirectory>
+  <PostStopParameters>-stopArg1 -stopArg2</PostStopParameters>
 </ServiceDto>
+
 ```
 ### JSON Sample
 
@@ -205,6 +226,10 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "StopTimeout": 5,
   "EnableRotation": true,
   "RotationSize": 10,
+  "EnableDateRotation": false,
+  "DateRotationType": 0,
+  "MaxRotations": 0,
+  "EnableDebugLogs": false,
   "EnableHealthMonitoring": true,
   "HeartbeatInterval": 30,
   "MaxFailedChecks": 3,
@@ -230,6 +255,14 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "PostLaunchExecutablePath": "C:\\Program Files\\TestService\\PostLaunch.exe",
   "PostLaunchStartupDirectory": "C:\\Program Files\\TestService",
   "PostLaunchParameters": "-preArg1 -preArg2",
+  "PreStopExecutablePath": "C:\\Program Files\\TestService\\PreStop.exe",
+  "PreStopStartupDirectory": "C:\\Program Files\\TestService",
+  "PreStopParameters": "-stopArg1 -stopArg2",
+  "PreStopTimeoutSeconds": 30,
+  "PreStopLogAsError": true,
+  "PostStopExecutablePath": "C:\\Program Files\\TestService\\PostStop.exe",
+  "PostStopStartupDirectory": "C:\\Program Files\\TestService",
+  "PostStopParameters": "-stopArg1 -stopArg2"
 }
 ```
 
