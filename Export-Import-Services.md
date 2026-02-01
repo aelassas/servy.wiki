@@ -27,7 +27,7 @@ The CLI can export only services already registered in the Servy database.
 
 The database is located at:
 ```
-C:\ProgramData\Servy\db\Servy.db
+%ProgramData%\Servy\db\Servy.db
 ```
 
 Passwords are securely encrypted using AES with a key and IV protected via Windows DPAPI. You can find more details on the [Security](./Security) page.
