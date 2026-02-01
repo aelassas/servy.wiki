@@ -69,23 +69,22 @@ The main goal of Servy is to have all of that centralized in a single place, wit
 
 ## How does Servy compare to NSSM?  
 
-NSSM has been around for a long time, and that's why many people trust it. For simple cases like running an executable as a Windows service and keeping it alive, it still works well.
+Servy gives you real time insight into what a service is doing. You can see live CPU and RAM usage, view stdout and stderr as the service runs, and browse logs directly from the manager instead of jumping between Event Viewer, files, and Task Manager.
 
-Servy is not trying to replace NSSM. They solve related but slightly different problems.
+It treats service lifecycle as a first class concept. You can run pre-launch, post-launch, pre-stop, and post-stop hooks with retries, timeouts, logging, and failure handling. This is useful for things like migrations, warm ups, graceful shutdowns, or cleanup tasks during deployments.
 
-NSSM is excellent at what it does: wrapping a process and running it as a Windows service. If all you need is a lightweight way to start and stop a process as a service, NSSM is a great choice.
+One area where Servy differs is process lifecycle handling. Traditional service wrappers like NSSM generally track and manage only the main process. When a service crashes, hangs, or is stopped, and the wrapped application has a complex process tree with multiple child processes, it is easy for orphaned or zombie processes to be left behind consuming CPU and RAM over time.
 
-Servy focuses more on the full lifecycle of a long running service. It actively watches the process while it runs, including CPU and memory usage, and provides built in restart and recovery rules. It also supports actions before start and after stop, and includes log collection and browsing with filtering.
+Servy is designed to manage the entire process tree. It propagates `Ctrl+C` to descendant processes, detects unresponsive services, and ensures that all child processes are cleaned up correctly. This helps avoid resource leaks and issues that tend to appear after long runtimes or repeated restarts.
 
-Servy also includes Servy Manager, a desktop app that lets you manage services and view live performance data. It shows real time CPU and RAM graphs for running services, which can be useful when diagnosing issues or understanding how a service behaves over time.
+It is designed for automation from the start. In addition to the UI, there is a CLI and a PowerShell module for scripting, CI/CD pipelines, exporting and importing configurations, and repeatable deployments.
 
-On top of that, Servy provides multiple ways to interact with services: a CLI, a desktop app, and a PowerShell module for automation and scripting. These are all part of the same toolchain, aimed more at teams that want visibility, control, and tooling around managing services over time rather than just launching them.
+Monitoring and recovery are built in. Servy supports health checks, automatic recovery, and optional notifications on failures instead of relying only on basic service restart behavior.
 
-NSSM is famous for its ability to restart services if they crash. However, it sometimes struggles with "zombie" child processes (if your app starts other processes, NSSM might not kill them all when the service stops). Servy specifically lists improved lifecycle management and `Ctrl+C` propagation to descendant processes. This is a technical must-have for modern Node.js, Python, or Go applications that spawn child processes. This makes Servy safer for complex app stacks.
-
-So in short, choose NSSM if you need a tiny (300KB), single-binary tool that has been "battle-tested" for 10+ years and you don't care about logs, UI, or monitoring. And choose Servy if you are running modern applications (Node.js, Python, Docker-like binaries), need to monitor performance, want to browse logs, or need to manage services across an enterprise using PowerShell and gMSAs.
+Servy is useful when you are managing more complex or long running services and want better observability, safer lifecycle handling, easier automation on modern Windows systems, or need to manage services across an enterprise using PowerShell and gMSAs.
 
 ## How does Servy compare to WinSW?  
+
 WinSW is a solid tool but lacks some flexibility. It doesn't have a graphical user interface and is primarily an XML-configured Windows service wrapper for running executables as services. While WinSW supports setting a working directory via its `<workingdirectory>` XML element, its health check and automatic recovery features are limited compared to Servy. WinSW's restart strategies rely mainly on exit codes or service failures but don't provide active health checks (like heartbeat monitoring) or advanced recovery options such as restarting the child process or the entire system after repeated failures. Servy adds more granular health monitoring, flexible recovery actions, and a modern UI for easier management, which WinSW lacks.
 
 ## How does Servy compare to SrvAny?
