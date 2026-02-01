@@ -173,6 +173,8 @@ The main WPF application provides the user interface for creating and managing W
 - Health checks and automatic service recovery
 - Environment variables
 - Service dependencies
+- Pre-launch and post-launch hooks
+- Pre-stop and post-stop hooks
 - Admin privilege management
 
 ### Servy Manager
@@ -195,6 +197,8 @@ Servy Manager is the graphical interface for managing Windows services created w
 - Import: Add service configurations to the database without installing them immediately  
 - Configuration editor: Open and edit service configurations directly from the interface  
 - Search: Quickly locate services by name or properties  
+- Performance: Monitor CPU and RAM service usage with live performance graphs
+- Console: Preview service stdout and stderr output in real-time
 - Logs: Browse service logs with advanced filtering by log level, date, and keyword  
 
 ### Servy CLI (CLI)
@@ -218,6 +222,9 @@ The Servy CLI provides a text-based interface for advanced users and automation 
 - Health monitoring and automatic service recovery triggers  
 - Environment variables
 - Service dependencies
+- Pre-launch and post-launch hooks
+- Pre-stop and post-stop hooks
+- Export/Import service configurations
 - Designed for scripting, CI/CD pipelines, and remote management  
 - Admin privilege detection and elevation support  
 
@@ -265,7 +272,6 @@ Servy.Infrastructure uses [Dapper](https://github.com/DapperLib/Dapper), a light
 2. **Execute with Dapper** – `IDbConnection` is used with Dapper's extension methods such as `Query<T>()` and `Execute()`.  
 3. **Return Mapped Objects** – Results are returned as DTOs to the Business Logic Layer (`Servy.Core`).  
 ```cs
-var serviceName = "MyService";
 using (var connection = new SQLiteConnection(connectionString))
 {
     return connection.Query<ServiceDto>(
@@ -288,6 +294,7 @@ Windows Service executable that wraps and manages target processes.
 - Apply process priority and working directory settings
 - Health checks and automatic service recovery
 - Run pre-launch and post-launch hooks
+- Run pre-stop and post-stop hooks
 - Handle service lifecycle operations
 - Prevent orphaned/zombie processes and ensuring resource cleanup
 
