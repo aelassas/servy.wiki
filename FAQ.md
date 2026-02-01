@@ -1,5 +1,6 @@
 ## Table of Contents
 
+1. [What's the use case for Servy? ](#whats-the-use-case-for-servy)
 1. [Is Servy the same as Windows Task Scheduler?](#is-servy-the-same-as-windows-task-scheduler)
 1. [How does Servy compare to NSSM?](#how-does-servy-compare-to-nssm)
 1. [How does Servy compare to WinSW?](#how-does-servy-compare-to-winsw)
