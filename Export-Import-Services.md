@@ -32,7 +32,7 @@ C:\ProgramData\Servy\db\Servy.db
 
 Passwords are securely encrypted using AES with a key and IV protected via Windows DPAPI. You can find more details on the [Security](./Security) page.
 
-**Note:** Some fields, such as Password and Parameters, may contain sensitive information or credentials. Always handle exported files securely. Do not share them publicly and store them in protected locations. Consider encrypting or restricting access to exported configuration files.
+**Note:** Some fields, such as Password and Parameters, may contain sensitive information or credentials. Always handle exported files securely. Do not share them publicly, commit them to source control, or leave them in unprotected locations. Consider encrypting these files or restricting access to ensure they remain confidential.
 
 ## Export
 ### GUI
