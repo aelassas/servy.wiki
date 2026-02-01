@@ -72,7 +72,7 @@ servy-cli install `
 * **Post-Stop Startup Directory**: Working directory for the post-stop process. Optional. Defaults to the directory of the post-stop executable
 * **Post-Stop Parameters**: Command line arguments for the post-stop executable
 
-The post-stop script is executed after the service process has fully stopped.
+The post-stop script is executed after the service process has fully stopped in fire-and-forget mode.
 
 Post-stop hooks run after the service has stopped and are not tracked for orphan cleanup.
 
