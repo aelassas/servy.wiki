@@ -64,6 +64,22 @@ Additionally, Servy supports running an optional script or executable after the 
 
 For detailed configuration and examples, see [Pre-Launch & Post-Launch Actions](https://github.com/aelassas/servy/wiki/Pre‐Launch-&-Post‐Launch-Actions).
 
+## Pre-Stop/Post-Stop Script Execution
+
+Servy supports running an optional script or executable before the main service stops. This can be used for tasks such as:
+
+* Gracefully shutting down external dependencies
+* Flushing logs or metrics
+* Notifying external systems before shutdown
+
+Servy also supports running an optional script or executable after the service process has stopped. This can be used for tasks such as:
+
+* Cleanup operations
+* Notifications or alerts
+* Post-shutdown automation
+
+For detailed configuration and examples, see [Pre‐Stop & Post‐Stop Actions](https://github.com/aelassas/servy/wiki/Pre‐Stop-&-Post‐Stop-Actions).
+
 ## Export/Import Services
 
 Servy allows you to export and import service configurations through both its GUI and CLI.
