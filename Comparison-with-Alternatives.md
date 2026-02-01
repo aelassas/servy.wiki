@@ -15,7 +15,7 @@ CLI / Automation | ✅ PowerShell, CLI and CI/CD support | ✅ CLI | ✅ CLI onl
 Pre/Post Launch Hooks | ✅ Advanced with retries and timeouts | ❌ | ⚪ Basic
 Pre/Post Stop Hooks | ✅ Advanced pulsed cleanup | ❌ | ❌
 Performance Tracking | ✅ Real-time CPU and RAM graphs | ❌ | ❌
-Service Accounts | ✅ System, Domain, and gMSA support | ⚪ Limited | ⚪ Limited
+Service Accounts | ✅ System, Domain, AD, and gMSA support | ⚪ Limited | ⚪ Limited
 Logging and Rotation | ✅ Advanced size and date rotation | ⚪ Basic | ⚪ Basic
 Live Console Preview | ✅ Real-time stdout and stderr stream | ❌ | ❌
 Process Tree Safety | ✅ Ctrl+C, Graceful Stop, Force Kill | ⚪ Basic | ⚪ Basic
