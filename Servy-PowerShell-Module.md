@@ -79,8 +79,15 @@ $installParams = @{
 
 Install-ServyService @installParams
 
-# INCORRECT: Do not do this
+# INCORRECT: Do not do this with inline switches
 # Install-ServyService -Quiet $true -EnableHealth $true
+
+# CORRECT: Use inline switches without values, or use splatting
+# Inline: Install-ServyService -Quiet -EnableHealth
+# Splatting:
+# $params = @{ Quiet = $true; EnableHealth = $true }
+# Install-ServyService @params
+
 ```
 
 ### Export Service Configuration
