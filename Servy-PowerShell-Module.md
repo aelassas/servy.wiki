@@ -62,7 +62,7 @@ Splatting also:
 ### Install a New Service
 
 ```powershell
-# CORRECT: Switch flags are included by presence
+# CORRECT: Switch flags are included by presence or set to $true in the splat hashtable
 $installParams = @{
     Quiet             = $true
     Name              = "WexflowServer"
@@ -108,7 +108,7 @@ Export-ServyServiceConfig @exportJsonParams
 ### Import Service Configuration
 
 ```powershell
-# CORRECT: Switch flags are toggled by presence
+# CORRECT: Switch flags are included by presence or set to $true in the splat hashtable
 $importXmlParams = @{
     Quiet          = $true
     ConfigFileType = "xml"
@@ -151,7 +151,6 @@ $uninstallParams = @{
 
 Uninstall-ServyService @uninstallParams
 ```
-
 
 
 
