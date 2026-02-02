@@ -69,19 +69,13 @@ The main goal of Servy is to have all of that centralized in a single place, wit
 
 ## How does Servy compare to NSSM?  
 
-Servy gives you real time insight into what a service is doing. You can see live CPU and RAM usage, view stdout and stderr as the service runs, and browse logs directly from the manager instead of jumping between Event Viewer, files, and Task Manager.
+Where Servy differs is visibility and day to day operations. With Servy you can see what a service is doing in real time, including CPU and RAM usage, live stdout and stderr output, and searchable logs, all from one place. This avoids jumping between Event Viewer, log files, and Task Manager when diagnosing issues.
 
-It treats service lifecycle as a first class concept. You can run pre-launch, post-launch, pre-stop, and post-stop hooks with retries, timeouts, logging, and failure handling. This is useful for things like migrations, warm ups, graceful shutdowns, or cleanup tasks during deployments.
+Servy also treats service lifecycle as a first class concept. It allows running pre-launch, post-launch, pre-stop, and post-stop actions with proper logging, timeouts, and failure handling. This is useful in real deployments for tasks like preparing configuration, running database migrations, warming up services, or performing cleanup during shutdowns.
 
-One area where Servy differs is process lifecycle handling. Traditional service wrappers like NSSM generally track and manage only the main process. When a service crashes, hangs, or is stopped, and the wrapped application has a complex process tree with multiple child processes, it is easy for orphaned or zombie processes to be left behind consuming CPU and RAM over time.
+Another key difference is process lifecycle handling. Traditional service wrappers like NSSM typically manage only the main process. When a service crashes, hangs, or is stopped, and the application spawns multiple child processes, it is easy for orphaned/zombie processes to remain running and slowly consume CPU or RAM. Servy is designed to manage the full process tree, propagate Ctrl+C to descendant processes, detect unresponsive services, and ensure all child processes are cleaned up correctly over time.
 
-Servy is designed to manage the entire process tree. It propagates `Ctrl+C` to descendant processes, detects unresponsive services, and ensures that all child processes are cleaned up correctly. This helps avoid resource leaks and issues that tend to appear after long runtimes or repeated restarts.
-
-It is designed for automation from the start. In addition to the UI, there is a CLI and a PowerShell module for scripting, CI/CD pipelines, exporting and importing configurations, and repeatable deployments.
-
-Monitoring and recovery are built in. Servy supports health checks, automatic recovery, and optional notifications on failures instead of relying only on basic service restart behavior.
-
-Servy is useful when you are managing more complex or long running services and want better observability, safer lifecycle handling, easier automation on modern Windows systems, or need to manage services across an enterprise using PowerShell and gMSAs.
+Servy is also built with automation in mind. Alongside the UI, it provides a CLI and a PowerShell module for scripting, CI/CD pipelines, exporting and importing service configurations, and managing services consistently across multiple machines, including support for domain accounts, AD and gMSAs.
 
 ## How does Servy compare to WinSW?  
 
