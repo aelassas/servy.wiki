@@ -15,6 +15,7 @@
    1. [Services](#services)
    1. [Performance](#performance)
    1. [Console](#console)
+   1. [Dependencies](#dependencies)
    1. [Logs](#logs)
 1. [CLI / PowerShell](#cli--powershell)
    1. [CLI](#cli)
@@ -131,6 +132,15 @@ The Console view automatically loads recent log history, continues tailing live 
 You can filter logs instantly, pause updates while selecting or copying text, and resume live streaming without losing context.
 
 <img alt="servy-manager-console" src="https://github.com/user-attachments/assets/8734acde-b59c-478c-b4af-797ea99d5884" />
+
+### Dependencies
+
+The Dependencies tab provides a visual representation of a service dependency tree retrieved from the Service Control Manager (SCM). Each dependency is displayed with its current status, where running services are shown in green and stopped services in red. The tree can be refreshed at any time using the Refresh button or by pressing **F5**.
+
+This view is especially useful for understanding startup and shutdown order, diagnosing why a service fails to start, and quickly identifying stopped or missing dependencies that may impact service availability.
+
+<img alt="servy-manager-dependencies" src="https://github.com/user-attachments/assets/3cb6617e-bcac-4757-aecc-966fb6aa69b1" />
+
 
 ### Logs
 
