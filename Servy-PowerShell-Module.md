@@ -41,27 +41,43 @@ Show-ServyHelp
 ```
 
 
-
 ## Usage Examples
 
-**Pro Tip:** In PowerShell, Switch parameters (like `-Quiet`, `-Install`, or `-EnableHealth`) are toggle flags. You should not pass values like `$true` or `$false` to them. Simply including the flag enables it, and omitting it leaves it disabled.
+**Pro Tip:** In PowerShell, switch parameters (like `-Quiet`, `-Install`, or `-EnableHealth`) are toggle flags.
+When calling a command **inline**, do not pass values like `$true` or `$false`; simply including the flag enables it, and omitting it leaves it disabled. When using **parameter splatting**, it is correct and idiomatic to set switch parameters to `$true` in the splat hashtable.
+
+### Why use parameter splatting?
+
+Parameter splatting makes PowerShell commands easier to read, maintain, and extend.
+
+Instead of long command lines with many parameters, options are grouped into a single hashtable that clearly shows intent and defaults. This is especially useful for Servy commands, which support many optional parameters and advanced scenarios such as hooks, logging, and recovery configuration.
+
+Splatting also:
+
+* Avoids line continuation backticks
+* Makes it easier to add or remove parameters
+* Keeps examples readable as the API evolves
+
 
 ### Install a New Service
 
 ```powershell
-# CORRECT: Switch flags are used alone
-Install-ServyService `
-  -Quiet `
-  -Name "WexflowServer" `
-  -Description "Wexflow Workflow Engine" `
-  -Path "C:\Program Files\dotnet\dotnet.exe" `
-  -StartupDir "C:\Program Files\Wexflow Server\Wexflow.Server" `
-  -Params "Wexflow.Server.dll" `
-  -StartupType "Automatic" `
-  -EnableHealth `
-  -RecoveryAction "RestartService" `
-  -HeartbeatInterval 30  `
-  -MaxFailedChecks 3
+# CORRECT: Switch flags are included by presence
+$installParams = @{
+    Quiet             = $true
+    Name              = "WexflowServer"
+    Description       = "Wexflow Workflow Engine"
+    Path              = "C:\Program Files\dotnet\dotnet.exe"
+    StartupDir        = "C:\Program Files\Wexflow Server\Wexflow.Server"
+    Params            = "Wexflow.Server.dll"
+    StartupType       = "Automatic"
+    EnableHealth      = $true
+    RecoveryAction    = "RestartService"
+    HeartbeatInterval = 30
+    MaxFailedChecks   = 3
+}
+
+Install-ServyService @installParams
 
 # INCORRECT: Do not do this
 # Install-ServyService -Quiet $true -EnableHealth $true
@@ -70,49 +86,72 @@ Install-ServyService `
 ### Export Service Configuration
 
 ```powershell
-Export-ServyServiceConfig `
-  -Quiet `
-  -Name "WexflowServer" `
-  -ConfigFileType "xml" `
-  -Path "C:\WexflowServer.xml"
+$exportXmlParams = @{
+    Quiet          = $true
+    Name           = "WexflowServer"
+    ConfigFileType = "xml"
+    Path           = "C:\WexflowServer.xml"
+}
 
-Export-ServyServiceConfig `
-  -Quiet `
-  -Name "WexflowServer" `
-  -ConfigFileType "json" `
-  -Path "C:\WexflowServer.json"
+Export-ServyServiceConfig @exportXmlParams
+
+$exportJsonParams = @{
+    Quiet          = $true
+    Name           = "WexflowServer"
+    ConfigFileType = "json"
+    Path           = "C:\WexflowServer.json"
+}
+
+Export-ServyServiceConfig @exportJsonParams
 ```
 
 ### Import Service Configuration
 
 ```powershell
-# CORRECT: Flags -Quiet and -Install are toggled by presence
-Import-ServyServiceConfig `
-  -Quiet `
-  -ConfigFileType "xml" `
-  -Path "C:\WexflowServer.xml" `
-  -Install
+# CORRECT: Switch flags are toggled by presence
+$importXmlParams = @{
+    Quiet          = $true
+    ConfigFileType = "xml"
+    Path           = "C:\WexflowServer.xml"
+    Install        = $true
+}
 
-Import-ServyServiceConfig `
-  -Quiet `
-  -ConfigFileType "json" `
-  -Path "C:\WexflowServer.json"
+Import-ServyServiceConfig @importXmlParams
+
+$importJsonParams = @{
+    Quiet          = $true
+    ConfigFileType = "json"
+    Path           = "C:\WexflowServer.json"
+}
+
+Import-ServyServiceConfig @importJsonParams
 ```
 
 ### Start, Stop, Restart, and Check Status
 
 ```powershell
-Start-ServyService -Quiet -Name "WexflowServer"
-Get-ServyServiceStatus -Quiet -Name "WexflowServer"
-Stop-ServyService -Quiet -Name "WexflowServer"
-Restart-ServyService -Quiet -Name "WexflowServer"
+$serviceParams = @{
+    Quiet = $true
+    Name  = "WexflowServer"
+}
+
+Start-ServyService @serviceParams
+Get-ServyServiceStatus @serviceParams
+Stop-ServyService @serviceParams
+Restart-ServyService @serviceParams
 ```
 
 ### Uninstall a Service
 
 ```powershell
-Uninstall-ServyService -Quiet -Name "WexflowServer"
+$uninstallParams = @{
+    Quiet = $true
+    Name  = "WexflowServer"
+}
+
+Uninstall-ServyService @uninstallParams
 ```
+
 
 
 
