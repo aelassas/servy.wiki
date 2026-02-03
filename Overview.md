@@ -2,7 +2,7 @@
 
 1. [Introduction](#introduction)
 1. [Servy](#servy)
-   1. [Service details](#service-details)
+   1. [Service Details](#service-details)
    1. [Logging](#logging)
    1. [Recovery](#recovery)
    1. [Advanced](#advanced)
@@ -30,7 +30,7 @@ The following figures illustrate the key parts of the desktop app, Manager app, 
 
 ## Servy
 
-### Service details
+### Service Details
 
 This tab lets you configure the main service properties such as name, description, executable path, startup directory, and startup type.
 
