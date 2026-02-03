@@ -24,7 +24,7 @@ Servy can notify users when a managed service fails by showing Windows toast not
 1. Install Servy as usual  
 1. Ensure the notification script exists:  
    ```
-   C:\Program Files\Servy\taskschd\ServyFailureNotification.ps1
+   %ProgramFiles%\Servy\taskschd\ServyFailureNotification.ps1
    ```
    This script shows toast notifications for service failures  
 1. Import the Scheduled Task:  
@@ -32,7 +32,7 @@ Servy can notify users when a managed service fails by showing Windows toast not
    - Click **Import Task…** 
    - Select: 
    ```
-   C:\Program Files\Servy\taskschd\ServyFailureNotification.xml
+   %ProgramFiles%\Servy\taskschd\ServyFailureNotification.xml
    ``` 
 
 Once configured, whenever Servy writes an Error event to the Application log, Windows will trigger the task and the user will see a toast notification.
@@ -41,7 +41,7 @@ Once configured, whenever Servy writes an Error event to the Application log, Wi
 
 You can also run the notification script manually in a PowerShell window:
 
-`C:\Program Files\Servy\taskschd\ServyFailureNotification.ps1`
+`%ProgramFiles%\Servy\taskschd\ServyFailureNotification.ps1`
 
 The script will automatically detect the **latest Servy error event** and show a toast with the **service name** and **error message**.
 
@@ -57,7 +57,7 @@ To setup email notifications in case of service failures, proceed as follows:
 1. Install Servy as usual  
 1. Ensure the email notification script exists and configure your SMTP settings:  
    ```
-   C:\Program Files\Servy\taskschd\ServyFailureEmail.ps1
+   %ProgramFiles%\Servy\taskschd\ServyFailureEmail.ps1
    ```
    This script sends an email in case of service failures.
    To configure your SMTP settings, open this script file, set your SMTP settings:
@@ -76,7 +76,7 @@ To setup email notifications in case of service failures, proceed as follows:
    - Click **Import Task…** 
    - Select: 
    ```
-   C:\Program Files\Servy\taskschd\ServyFailureEmail.xml
+   %ProgramFiles%\Servy\taskschd\ServyFailureEmail.xml
    ```
    In General Tab:
     * Select Run whether user is logged on or not
