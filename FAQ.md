@@ -69,7 +69,7 @@ The main goal of Servy is to have all of that centralized in a single place, wit
 
 ## How does Servy compare to NSSM?  
 
-Servy is not trying to replace NSSM. Both tools let you run any app as a native Windows service, but they solve related but slightly different problems.
+Servy and NSSM let you run any app as a native Windows service, but they solve related but slightly different problems.
 
 Where Servy differs is visibility and day to day operations. With Servy you can see what a service is doing in real time, including CPU and RAM usage, live stdout and stderr output, dependency tree, and searchable logs, all from one place. This avoids jumping between Event Viewer, log files, and Task Manager when diagnosing issues.
 
