@@ -4,6 +4,7 @@
 1. [GUI](#gui)
 1. [CLI Option: `--deps`](#cli-option---deps)
 1. [CLI Example](#cli-example)
+1. [Dependency Tree Visualization](#dependency-tree-visualization)
 
 ## Introduction
 
@@ -37,6 +38,14 @@ servy-cli install `
   --startupType="Automatic" `
   --deps="MongoDB; MySQL80" `
 ```
+
+## Dependency Tree Visualization
+
+The Dependencies tab in Servy Manager provides a visual representation of a service dependency tree retrieved from the Service Control Manager (SCM). Each dependency is displayed with its current status, where running services are shown in green and stopped services in red. The tree can be refreshed at any time using the Refresh button or by pressing **F5**.
+
+This view is especially useful for understanding startup and shutdown order, diagnosing why a service fails to start, and quickly identifying stopped or missing dependencies that may impact service availability.
+
+<img alt="servy-manager-dependencies" src="https://github.com/user-attachments/assets/9d69b45c-4059-4dd1-86f8-a9a5f9a35427" />
 
 
 **Tip:** You can combine service dependencies with pre-launch scripts and health checks to ensure that your service starts reliably in complex environments.
