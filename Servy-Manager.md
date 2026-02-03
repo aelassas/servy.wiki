@@ -34,7 +34,7 @@ The Dependencies tab provides a visual representation of a service dependency tr
 
 This view is especially useful for understanding startup and shutdown order, diagnosing why a service fails to start, and quickly identifying stopped or missing dependencies that may impact service availability.
 
-<img alt="servy-manager-dependencies" src="https://github.com/user-attachments/assets/8a797626-1740-43e9-88c8-e496b691c421" />
+<img alt="servy-manager-dependencies" src="https://github.com/user-attachments/assets/9d69b45c-4059-4dd1-86f8-a9a5f9a35427" />
 
 ### Logs Tab
 
@@ -55,6 +55,7 @@ All services installed by Servy are persisted in a local database. Servy Manager
 - Open and edit service configuration directly  
 - Track CPU and RAM usage of services in real time from Performance tab
 - Monitor service `stdout` and `stderr` in real time from Console tab
+- Preview service dependency tree with statuses
 - Service Logs with search by log level, date and keyword from Logs tab
 
 In addition, Servy Manager allows you to import service configurations (XML/JSON) into Servy's database without immediately installing them. You can choose to install these imported services later.
