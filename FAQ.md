@@ -69,7 +69,9 @@ The main goal of Servy is to have all of that centralized in a single place, wit
 
 ## How does Servy compare to NSSM?  
 
-Where Servy differs is visibility and day to day operations. With Servy you can see what a service is doing in real time, including CPU and RAM usage, live stdout and stderr output, and searchable logs, all from one place. This avoids jumping between Event Viewer, log files, and Task Manager when diagnosing issues.
+Servy is not trying to replace NSSM. They solve related but slightly different problems.
+
+Where Servy differs is visibility and day to day operations. With Servy you can see what a service is doing in real time, including CPU and RAM usage, live stdout and stderr output, dependency tree, and searchable logs, all from one place. This avoids jumping between Event Viewer, log files, and Task Manager when diagnosing issues.
 
 Servy also treats service lifecycle as a first class concept. It allows running pre-launch, post-launch, pre-stop, and post-stop actions with proper logging, timeouts, and failure handling. This is useful in real deployments for tasks like preparing configuration, running database migrations, warming up services, or performing cleanup during shutdowns.
 
