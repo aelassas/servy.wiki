@@ -5,6 +5,7 @@
 1. [Servy Manager](./Servy-Manager)
 1. [Servy CLI](./Servy-CLI)
 1. [PowerShell Module](./Servy-PowerShell-Module)
+1. [Shutdown & Teardown](./Shutdown-&-Teardown)
 1. [Examples & Recipes](./Examples-&-Recipes)
 1. [Export/Import Services](./Export-Import-Services)
 1. [Pre‐Launch & Post‐Launch Actions](./Pre‐Launch-&-Post‐Launch-Actions)
