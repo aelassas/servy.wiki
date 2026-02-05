@@ -313,7 +313,7 @@ Yes. Servy works perfectly on offline servers.
 
 Installation does not require internet access and there are no external dependencies to download. Just grab the installer, install, and you’re good to go.
 
-The .NET Framework 4.8 build requires .NET Framework 4.8, which is already installed by default on Windows 10+ and Windows Server 2016+.
+The .NET Framework 4.8 build (servy-x.x-net48-x64-installer.exe) requires .NET Framework 4.8, which is already installed by default on Windows 10+ and Windows Server 2016+.
 
 The recommended option is the .NET 10.0+ build (servy-x.x-x64-installer.exe), which is fully self-contained and does not require any runtime or dependencies at all.
 
