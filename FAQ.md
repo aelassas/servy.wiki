@@ -44,7 +44,7 @@
 1. [Why does Excel COM automation fail when my application runs as a Windows service?](#why-does-excel-com-automation-fail-when-my-application-runs-as-a-windows-service)
 1. [Will Java shutdown hooks run when a Servy service running a Java app shuts down?](#will-java-shutdown-hooks-run-when-a-servy-service-running-a-java-app-shuts-down)
 1. [Does Servy make requests for additional service shutdown time?](#does-servy-make-requests-for-additional-service-shutdown-time)
-1. [Does Servy work on offline servers?](#does-servy-work-on-offline servers)
+1. [Does Servy work on offline servers?](#does-servy-work-on-offline-servers)
 
 ## What's the use case for Servy? 
 
