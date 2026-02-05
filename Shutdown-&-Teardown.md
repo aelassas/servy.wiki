@@ -10,7 +10,7 @@ Servy v6.2 introduces high-reliability teardown during OS shutdown/reboot, mimic
 
 ### Mandatory Reinstallation
 
-**IMPORTANT:** You **must** reinstall your service using the Servy v6.2 executable. Older installations do not have the `SERVICE_ACCEPT_PRESHUTDOWN` flag registered in the Windows SCM database.
+**IMPORTANT:** You **must** reinstall your service using the Servy v6.2+ executable. Older installations do not have the `SERVICE_ACCEPT_PRESHUTDOWN` flag registered in the Windows SCM database.
 
 ### Extending the Shutdown Window
 
