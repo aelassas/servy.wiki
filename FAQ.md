@@ -315,6 +315,6 @@ Installation does not require internet access and there are no external dependen
 
 The .NET Framework 4.8 build requires .NET Framework 4.8, which is already installed by default on Windows 10+ and Windows Server 2016+.
 
-The recommended option is the .NET 10.0 build (servy-x.x-x64-installer.exe), which is fully self-contained and does not require any runtime or dependencies at all.
+The recommended option is the .NET 10.0+ build (servy-x.x-x64-installer.exe), which is fully self-contained and does not require any runtime or dependencies at all.
 
 Once installed, Servy runs fully locally and does not rely on any online services.
