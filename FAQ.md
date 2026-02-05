@@ -44,6 +44,7 @@
 1. [Why does Excel COM automation fail when my application runs as a Windows service?](#why-does-excel-com-automation-fail-when-my-application-runs-as-a-windows-service)
 1. [Will Java shutdown hooks run when a Servy service running a Java app shuts down?](#will-java-shutdown-hooks-run-when-a-servy-service-running-a-java-app-shuts-down)
 1. [Does Servy make requests for additional service shutdown time?](#does-servy-make-requests-for-additional-service-shutdown-time)
+1. [Does Servy work on offline servers?](does-servy-work-on-offline servers)
 
 ## What's the use case for Servy? 
 
@@ -305,3 +306,15 @@ Servy's configurable clean shutdown timeout is internal to Servy and does not ov
 By default, Servy waits 5 seconds for the wrapped process to exit cleanly during a service stop. This timeout is configurable. Increasing it only affects how long Servy itself waits and continues signaling the wrapped process; it does not change Windows' global shutdown behavior.
 
 Regarding additional shutdown time, Servy explicitly requests extra time from the Service Control Manager when the configured stop timeout exceeds 25 seconds, and also when the start timeout exceeds 20 seconds. This is done using the standard `RequestAdditionalTime` mechanism and applies to non-system-shutdown scenarios as well.
+
+## Does Servy work on offline servers?
+
+Yes. Servy works perfectly on offline servers.
+
+Installation does not require internet access and there are no external dependencies to download. Just grab the installer, install, and you’re good to go.
+
+The .NET Framework 4.8 build requires .NET Framework 4.8, which is already installed by default on Windows 10+ and Windows Server 2016+.
+
+The recommended option is the .NET 10.0 build (servy-x.x-x64-installer.exe), which is fully self-contained and does not require any runtime or dependencies at all.
+
+Once installed, Servy runs fully locally and does not rely on any online services.
