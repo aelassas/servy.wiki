@@ -61,29 +61,46 @@ The watchdog implements a **Tiered Recovery Architecture** designed to maximize 
 
 ### 1. Transient Detection (Memory-Based)
 
-The service monitors the child process using a periodic heartbeat timer.
+The service monitors the child process using a periodic heartbeat timer to filter out "noise" and transient glitches.
+
+* **Memory Counter:** If a single check fails (process is missing or unresponsive), a memory-based counter (`_failedChecks`) increments.
+* **Transient Auto-Reset:** If the process is healthy, this memory counter is **immediately reset to 0**. This ensures that occasional, non-consecutive missed heartbeats do not accumulate to trigger an accidental recovery.
+* **Escalation Threshold:** Recovery is only triggered after reaching `MaxFailedChecks` consecutively.
+
+## Health Monitoring & Recovery Architecture
+
+Servy implements a **Tiered Recovery Architecture** designed to maximize uptime while protecting the host system from "Infinite Boot Loops." The logic is divided into three primary layers: **Transient Detection**, **Recovery Orchestration**, and **Stability Verification**.
+
+### 1. Transient Detection (Memory-Based)
+
+The service monitors the child process using a periodic heartbeat timer to filter out "noise" and transient glitches.
 
 * **Failed Checks:** If the process is missing or has crashed, a memory-based counter (`_failedChecks`) increments.
-* **Threshold:** Recovery is only triggered after reaching `MaxFailedChecks`. This prevents unnecessary restarts due to momentary OS hiccups or slow process responses.
-* **Auto-Reset:** If the process returns to a healthy state before reaching the threshold, the memory counter is immediately reset to `0`.
+* **Transient Reset:** If the process returns to a healthy state **before** reaching the threshold, the memory counter is immediately reset to `0`. This ensures occasional missed heartbeats do not accumulate over long periods.
+* **Threshold:** Recovery is only triggered after reaching `MaxFailedChecks` consecutively. This prevents unnecessary restarts due to momentary OS hiccups or slow process responses.
 
 ### 2. Recovery Orchestration (The Gatekeeper)
 
-When the failure threshold is reached, the system enters a **Recovery State**.
+When the failure threshold is reached, the system enters a managed **Recovery State**.
 
 * **The Gatekeeper Pattern:** A thread-safe flag (`_isRecovering`) blocks any further health checks until the recovery action (Restart Process, Service, or Computer) has completely finished.
 * **Quota Management:** Before executing recovery, the service checks a persistent file-based counter. If `MaxRestartAttempts` is reached, the service executes the `FailureProgram` and shuts down to allow for manual intervention.
 
 ### 3. Stability Verification (Persistence-Based)
 
-This is the most critical layer. It manages the persistent "Restart Attempts" counter stored on disk, ensuring it is only cleared when the service is truly stable.
+This is the most critical layer. It manages the `restartAttempts` file on disk. Unlike the transient counter, this is **not** reset immediately upon a successful heartbeat.
+
+* **Stability Reset:** The persistent counter is only reset to `0` once the service has been running successfully for longer than the **Adaptive Stability Window**. 
+* **Logic:** If the file's "Last Write Time" is older than the calculated threshold, Servy considers the service "Stable" and clears the punishment history.
+
+
 
 #### A. Reboot Detection (Session Persistence)
 
 The watchdog compares the timestamp of the last restart attempt against the **System Boot Time** (via `TickCount64`).
 
-* **Logic:** If the file was modified *before* the current OS session, the counter is maintained.
-* **Purpose:** This ensures that if the service triggered a **Restart Computer** action, it "remembers" that attempt when the machine boots back up.
+* **Logic:** If the file was modified *before* the current OS session, the stability reset logic is **ignored** and the counter is maintained.
+* **Purpose:** This ensures that if the service triggered a **Restart Computer** action, it "remembers" that attempt when the machine boots back up. This prevents a reboot from being used to bypass recovery quotas.
 
 #### B. The Adaptive Stability Window
 
