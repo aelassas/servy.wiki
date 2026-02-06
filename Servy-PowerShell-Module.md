@@ -136,9 +136,9 @@ Import-ServyServiceConfig @importJsonParams
 
 ### Start, Stop, Restart, and Check Status
 
-Servy installs a **standard Windows service** that is fully registered with the Service Control Manager (SCM). Once installed, the service can be managed using **any normal Windows service control mechanism** such as `Start-Service`, `sc.exe`, Services.msc, or third-party tools.
+Servy installs a **standard Windows service** that is fully registered with the Service Control Manager (SCM). Once installed, the service can be managed using **any normal Windows service control mechanism** such as `Start-Service`, `sc.exe`, services.msc, or third-party tools.
 
-The Servy PowerShell cmdlets shown below are provided as **convenience wrappers** for scripting consistency and optional Servy-specific logging. They are **not required** to start or stop the service.
+The Servy PowerShell cmdlets shown below are provided as **convenience wrappers** for scripting consistency. They are **not required** to start or stop the service.
 
 ```powershell
 $serviceParams = @{
