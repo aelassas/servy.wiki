@@ -169,7 +169,9 @@ sc.exe start WexflowServer
 sc.exe stop  WexflowServer
 ```
 
-> **Note:** On PowerShell, use `sc.exe start ServiceName` from an elevated PowerShell session.
+Here’s a polished version of that note that fits cleanly into the docs and explains the *why* without getting noisy:
+
+> **Note:** When using PowerShell, invoke `sc.exe` explicitly (for example, `sc.exe start ServiceName`) from an **elevated PowerShell session**. PowerShell defines `sc` as an alias, so omitting the `.exe` may result in unexpected behavior. This is standard PowerShell behavior and not related to Servy.
 
 Once installed, the service behaves like any other native Windows service and does not depend on Servy-specific commands to run.
 
