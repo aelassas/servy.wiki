@@ -121,7 +121,7 @@ The combination of a "Cap" and a "Floor" ensures the system is pragmatic but saf
 
 The following table demonstrates how the watchdog adapts to different heartbeat configurations:
 
-| Heartbeat Interval | MaxFailedChecks | Detection Window $D$ | Raw Buffer `$D + \max(D, 30s)$` | Final Reset Threshold | Strategy Applied |
+| Heartbeat Interval | Max Failed Checks | Detection Window $D$ | Raw Buffer `$D + \max(D, 30s)$` | Final Reset Threshold | Strategy Applied |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **5 Seconds** | 3 | 15 Seconds | 45 Seconds | **45 Seconds** | **Buffered:** $D$ + 30s (minimum safety margin). |
 | **10 Seconds** | 3 | 30 Seconds | 60 Seconds | **60 Seconds** | **Proportional:** Standard $2 \times D$ window. |
