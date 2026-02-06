@@ -165,11 +165,11 @@ Stop-Service  -Name WexflowServer
 Or from an **elevated** Command Prompt:
 
 ```cmd
-sc start WexflowServer
-sc stop  WexflowServer
+sc.exe start WexflowServer
+sc.exe stop  WexflowServer
 ```
 
-> **Note:** `sc.exe` requires an elevated console. If `Start-Service` works but `sc start` does not, this is due to UAC/elevation and not related to how the service was installed or managed by Servy.
+> **Note:** On PowerShell, use `sc.exe start ServiceName` from an elevated PowerShell session.
 
 Once installed, the service behaves like any other native Windows service and does not depend on Servy-specific commands to run.
 
