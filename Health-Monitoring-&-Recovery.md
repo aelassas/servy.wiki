@@ -121,7 +121,7 @@ The combination of a "Cap" and a "Floor" ensures the system is pragmatic but saf
 
 The following table demonstrates how the watchdog adapts to different heartbeat configurations:
 
-| Heartbeat Interval | Detection Window ($D$) | Raw Buffer ($D + \max(D, 30s)$) | Final Reset Threshold | Strategy Applied |
+| Heartbeat Interval | Detection Window $D$ | Raw Buffer $D + \max(D, 30s)$ | Final Reset Threshold | Strategy Applied |
 | :--- | :--- | :--- | :--- | :--- |
 | **5 Seconds** | 15 Seconds | 45 Seconds | **45 Seconds** | **Proportional:** $D$ + 30s buffer. |
 | **10 Seconds** | 30 Seconds | 60 Seconds | **60 Seconds** | **Proportional:** Standard $2 \times$ window to catch rapid flapping. |
