@@ -11,7 +11,7 @@
 1. [Pre‐Launch & Post‐Launch Actions](./Pre‐Launch-&-Post‐Launch-Actions)
 1. [Pre‐Stop & Post‐Stop Actions](./Pre‐Stop-&-Post‐Stop-Actions)
 1. [Service Dependencies](./Service-Dependencies)
-1. [Monitoring & Health Checks](./Monitoring-&-Health-Checks)
+1. [Health Monitoring & Recovery](./Health-Monitoring-&-Recovery)
 1. [Logging & Log Rotation](./Logging-&-Log-Rotation)
 1. [Automation & CI/CD](Servy-Automation-&-CI-CD)
 1. [Integration with Monitoring Tools](./Integration-with-Monitoring-Tools)
