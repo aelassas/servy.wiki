@@ -5,6 +5,7 @@
 1. [GUI](#gui)
 1. [CLI Options](#cli-options)
 1. [CLI Example](#cli-example)
+1. [How Health Monitoring Works](#how-health-monitoring-works)
 
 ## Introduction
 
@@ -54,4 +55,72 @@ servy-cli install `
   --maxRestartAttempts="5" `
 ```
 
-**Tip:** Combining health monitoring with service dependencies and pre-launch scripts ensures your services start reliably and automatically recover from failures.
+## How Health Monitoring Works
+
+The watchdog implements a **Tiered Recovery Architecture** designed to maximize uptime while preventing "Infinite Boot Loops." The logic is divided into three primary layers: **Transient Detection**, **Recovery Orchestration**, and **Stability Verification**.
+
+### 1. Transient Detection (Memory-Based)
+
+The service monitors the child process using a periodic heartbeat timer.
+
+* **Failed Checks:** If the process is missing or has crashed, a memory-based counter (`_failedChecks`) increments.
+* **Threshold:** Recovery is only triggered after reaching `MaxFailedChecks`. This prevents unnecessary restarts due to momentary OS hiccups or slow process responses.
+* **Auto-Reset:** If the process returns to a healthy state before reaching the threshold, the memory counter is immediately reset to `0`.
+
+### 2. Recovery Orchestration (The Gatekeeper)
+
+When the failure threshold is reached, the system enters a **Recovery State**.
+
+* **The Gatekeeper Pattern:** A thread-safe flag (`_isRecovering`) blocks any further health checks until the recovery action (Restart Process, Service, or Computer) has completely finished.
+* **Quota Management:** Before executing recovery, the service checks a persistent file-based counter. If `MaxRestartAttempts` is reached, the service executes the `FailureProgram` and shuts down to allow for manual intervention.
+
+### 3. Stability Verification (Persistence-Based)
+
+This is the most critical layer. It manages the persistent "Restart Attempts" counter stored on disk, ensuring it is only cleared when the service is truly stable.
+
+#### A. Reboot Detection (Session Persistence)
+
+The watchdog compares the timestamp of the last restart attempt against the **System Boot Time** (via `TickCount64`).
+
+* **Logic:** If the file was modified *before* the current OS session, the counter is maintained.
+* **Purpose:** This ensures that if the service triggered a **Restart Computer** action, it "remembers" that attempt when the machine boots back up.
+
+#### B. The Adaptive Stability Window
+
+To prevent "Flapping" (where a process crashes shortly after starting), the persistent counter is only reset to `0` after the service survives a calculated **Probationary Period**.
+
+**The Formula:**
+
+The watchdog calculates the required stable uptime before the persistent restart counter is reset to zero. This formula balances high-frequency "flapping" protection with long-term operational sanity.
+
+$$Threshold = \max(\min(D + \text{buffer}, 3600), D) + \text{PreLaunchTimeout}$$
+
+Where:
+* **$D$ (Detection Window):** `HeartbeatInterval` × `MaxFailedChecks`. The minimum time required to detect a failure.
+* **Buffer:** $\max(D, 30s)$. An additional safety margin to ensure the service is stable.
+* **$3600$:** A 1-hour cap to ensure administrators don't wait indefinitely for a reset on slow-pulse services.
+* **$\min(\dots, 3600)$:** Applies the 1-hour "Human Sanity" cap.
+* **$\max(\dots, D)$:** Acts as a **Safety Floor**, ensuring the reset threshold is never shorter than the time it takes to perform a single detection cycle.
+
+The combination of a "Cap" and a "Floor" ensures the system is pragmatic but safe. Without the **1-hour cap**, a service checking in once a day would take 48 hours to reset, which frustrates manual troubleshooting. Without the **Detection Window floor**, a very slow service could "reset" its failure counter before it even performs its first real health check.
+
+* **Fast Services:** Must stay healthy for at least **twice** their detection window.
+* **Human-Scale Cap:** The stability window is capped at **1 hour** to remain pragmatic for operators.
+* **Safety Floor:** The window is never shorter than the detection window (), ensuring at least one full health cycle passes.
+* **Warm-up Awareness:** If `PreLaunch` is enabled, the threshold is extended by the `PreLaunchTimeout` to account for slow initialization.
+
+##### Logic Examples & Threshold Scenarios
+
+The following table demonstrates how the watchdog adapts to different heartbeat configurations:
+
+| Heartbeat Interval | Detection Window () | Raw Buffer () | Final Reset Threshold | Strategy Applied |
+| --- | --- | --- | --- | --- |
+| **10 Seconds** | 30 Seconds | 60 Seconds | **60 Seconds** | **Proportional:** Standard  window to catch rapid flapping. |
+| **1 Minute** | 3 Minutes | 6 Minutes | **6 Minutes** | **Proportional:** Ensures the process survives multiple heartbeats. |
+| **15 Minutes** | 45 Minutes | 90 Minutes | **60 Minutes** | **Capped:** The 1-hour limit prevents excessive wait times for humans. |
+| **1 Hour** | 3 Hours | 6 Hours | **3 Hours** | **Floored:** The cap is ignored because we must survive at least one detection cycle. |
+| **1 Day** | 3 Days | 6 Days | **3 Days** | **Floored:** Safety floor overrides the cap to ensure the service is actually functional. |
+
+##### Pre-Launch Considerations
+
+If `PreLaunchEnabled` is active, the stability timer does not effectively start until the process has completed its initialization. For example, if a service has a **30-minute detection window** but takes **10 minutes to load its database** (`PreLaunchTimeout`), the final reset threshold will be **40 minutes** (30m stability + 10m warm-up). This prevents the "warm-up" period from consuming the "stability" period.
