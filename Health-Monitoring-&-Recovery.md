@@ -114,7 +114,7 @@ The combination of a "Cap" and a "Floor" ensures the system is pragmatic but saf
 
 * **Fast Services:** Must stay healthy for at least **twice** their detection window.
 * **Human-Scale Cap:** The stability window is capped at **1 hour** to remain pragmatic for operators.
-* **Safety Floor:** The window is never shorter than the detection window (), ensuring at least one full health cycle passes.
+* **Safety Floor:** The window is never shorter than the detection window ($D$), ensuring at least one full health cycle passes.
 * **Warm-up Awareness:** If `PreLaunch` is enabled, the threshold is extended by the `PreLaunchTimeout` to account for slow initialization.
 
 **Logic Examples & Threshold Scenarios**
@@ -123,6 +123,7 @@ The following table demonstrates how the watchdog adapts to different heartbeat 
 
 | Heartbeat Interval | Detection Window ($D$) | Raw Buffer ($D \times 2$) | Final Reset Threshold | Strategy Applied |
 | :--- | :--- | :--- | :--- | :--- |
+| **5 Seconds** | 15 Seconds | 45 Seconds | **45 Seconds** | **Proportional:** $D$ + 30s buffer. |
 | **10 Seconds** | 30 Seconds | 60 Seconds | **60 Seconds** | **Proportional:** Standard $2 \times$ window to catch rapid flapping. |
 | **1 Minute** | 3 Minutes | 6 Minutes | **6 Minutes** | **Proportional:** Ensures the process survives multiple heartbeats. |
 | **15 Minutes** | 45 Minutes | 90 Minutes | **60 Minutes** | **Capped:** The 1-hour limit prevents excessive wait times for humans. |
