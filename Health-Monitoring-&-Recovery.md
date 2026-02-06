@@ -64,8 +64,11 @@ Servy implements a **Tiered Recovery Architecture** designed to maximize uptime 
 The service monitors the child process using a periodic heartbeat timer to filter out "noise" and transient glitches.
 
 * **Failed Checks:** If the process is missing or has crashed, a memory-based counter (`_failedChecks`) increments.
-* **Transient Reset:** If the process returns to a healthy state **before** reaching the threshold, the memory counter is immediately reset to `0`. This ensures occasional missed heartbeats do not accumulate over long periods.
+* **Transient Reset:** If the process returns to a healthy state and the current failure count is greater than 0, the memory counter is immediately reset to `0`. This ensures that occasional missed heartbeats do not accumulate over long periods; recovery is only triggered by **consecutive** failures.
+* **Persistence Sync:** Simultaneously, when the process is healthy, the `maxRestarts` file is reset to `0` if it is found to be "stale" (i.e., it has not been modified for a duration exceeding the **Adaptive Stability Window**).
 * **Threshold:** Recovery is only triggered after reaching `MaxFailedChecks` consecutively. This prevents unnecessary restarts due to momentary OS hiccups or slow process responses.
+* **Purpose:** This dual-reset strategy ensures the watchdog is sensitive to immediate crashes but forgiving of intermittent, non-critical hiccups.
+
 
 ### 2. Recovery Orchestration (The Gatekeeper)
 
