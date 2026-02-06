@@ -97,7 +97,7 @@ This is the most critical layer. It manages the `restartAttempts` file on disk. 
 
 #### A. Reboot Detection (Session Persistence)
 
-The watchdog compares the timestamp of the last restart attempt against the **System Boot Time** (via `TickCount64`).
+The watchdog compares the timestamp of the last restart attempt against the **System Boot Time**.
 
 * **Logic:** If the file was modified *before* the current OS session, the stability reset logic is **ignored** and the counter is maintained.
 * **Purpose:** This ensures that if the service triggered a **Restart Computer** action, it "remembers" that attempt when the machine boots back up. This prevents a reboot from being used to bypass recovery quotas.
