@@ -136,6 +136,10 @@ Import-ServyServiceConfig @importJsonParams
 
 ### Start, Stop, Restart, and Check Status
 
+Servy installs a **standard Windows service** that is fully registered with the Service Control Manager (SCM). Once installed, the service can be managed using **any normal Windows service control mechanism** such as `Start-Service`, `sc.exe`, Services.msc, or third-party tools.
+
+The Servy PowerShell cmdlets shown below are provided as **convenience wrappers** for scripting consistency and optional Servy-specific logging. They are **not required** to start or stop the service.
+
 ```powershell
 $serviceParams = @{
     Quiet = $true
@@ -147,6 +151,28 @@ Get-ServyServiceStatus @serviceParams
 Stop-ServyService @serviceParams
 Restart-ServyService @serviceParams
 ```
+
+#### Using standard Windows service commands
+
+The same service can be controlled using built-in PowerShell and Windows tools:
+
+```powershell
+Start-Service -Name WexflowServer
+Get-Service   -Name WexflowServer
+Stop-Service  -Name WexflowServer
+```
+
+Or from an **elevated** Command Prompt:
+
+```cmd
+sc start WexflowServer
+sc stop  WexflowServer
+```
+
+> **Note:** `sc.exe` requires an elevated console. If `Start-Service` works but `sc start` does not, this is due to UAC/elevation and not related to how the service was installed or managed by Servy.
+
+Once installed, the service behaves like any other native Windows service and does not depend on Servy-specific commands to run.
+
 
 ### Uninstall a Service
 
