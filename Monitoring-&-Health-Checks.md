@@ -57,18 +57,6 @@ servy-cli install `
 
 ## How Health Monitoring Works
 
-The watchdog implements a **Tiered Recovery Architecture** designed to maximize uptime while preventing "Infinite Boot Loops." The logic is divided into three primary layers: **Transient Detection**, **Recovery Orchestration**, and **Stability Verification**.
-
-### 1. Transient Detection (Memory-Based)
-
-The service monitors the child process using a periodic heartbeat timer to filter out "noise" and transient glitches.
-
-* **Memory Counter:** If a single check fails (process is missing or unresponsive), a memory-based counter (`_failedChecks`) increments.
-* **Transient Auto-Reset:** If the process is healthy, this memory counter is **immediately reset to 0**. This ensures that occasional, non-consecutive missed heartbeats do not accumulate to trigger an accidental recovery.
-* **Escalation Threshold:** Recovery is only triggered after reaching `MaxFailedChecks` consecutively.
-
-## Health Monitoring & Recovery Architecture
-
 Servy implements a **Tiered Recovery Architecture** designed to maximize uptime while protecting the host system from "Infinite Boot Loops." The logic is divided into three primary layers: **Transient Detection**, **Recovery Orchestration**, and **Stability Verification**.
 
 ### 1. Transient Detection (Memory-Based)
