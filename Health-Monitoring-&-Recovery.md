@@ -121,14 +121,14 @@ The combination of a "Cap" and a "Floor" ensures the system is pragmatic but saf
 
 The following table demonstrates how the watchdog adapts to different heartbeat configurations:
 
-| Heartbeat Interval | Detection Window $D$ | Raw Buffer $D + \max(D, 30s)$ | Final Reset Threshold | Strategy Applied |
-| :--- | :--- | :--- | :--- | :--- |
-| **5 Seconds** | 15 Seconds | 45 Seconds | **45 Seconds** | **Proportional:** $D$ + 30s buffer. |
-| **10 Seconds** | 30 Seconds | 60 Seconds | **60 Seconds** | **Proportional:** Standard $2 \times$ window to catch rapid flapping. |
-| **1 Minute** | 3 Minutes | 6 Minutes | **6 Minutes** | **Proportional:** Ensures the process survives multiple heartbeats. |
-| **15 Minutes** | 45 Minutes | 90 Minutes | **60 Minutes** | **Capped:** The 1-hour limit prevents excessive wait times for humans. |
-| **1 Hour** | 3 Hours | 6 Hours | **3 Hours** | **Floored:** The cap is ignored because we must survive at least one detection cycle. |
-| **1 Day** | 3 Days | 6 Days | **3 Days** | **Floored:** Safety floor overrides the cap to ensure functionality. |
+| Heartbeat Interval | MaxFailedChecks | Detection Window $D$ | Raw Buffer `$D + \max(D, 30s)$` | Final Reset Threshold | Strategy Applied |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **5 Seconds** | 3 | 15 Seconds | 45 Seconds | **45 Seconds** | **Buffered:** $D$ + 30s (minimum safety margin). |
+| **10 Seconds** | 3 | 30 Seconds | 60 Seconds | **60 Seconds** | **Proportional:** Standard $2 \times D$ window. |
+| **1 Minute** | 3 | 3 Minutes | 6 Minutes | **6 Minutes** | **Proportional:** Ensures survival through multiple beats. |
+| **15 Minutes** | 3 | 45 Minutes | 90 Minutes | **60 Minutes** | **Capped:** 1-hour limit for human sanity. |
+| **1 Hour** | 3 | 3 Hours | 6 Hours | **3 Hours** | **Floored:** Safety floor overrides the cap. |
+| **1 Day** | 3 | 3 Days | 6 Days | **3 Days** | **Floored:** Ensures functionality for slow-pulse services. |
 
 **Pre-Launch Considerations**
 
