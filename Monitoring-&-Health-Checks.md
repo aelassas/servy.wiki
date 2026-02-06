@@ -114,7 +114,7 @@ The combination of a "Cap" and a "Floor" ensures the system is pragmatic but saf
 * **Safety Floor:** The window is never shorter than the detection window (), ensuring at least one full health cycle passes.
 * **Warm-up Awareness:** If `PreLaunch` is enabled, the threshold is extended by the `PreLaunchTimeout` to account for slow initialization.
 
-##### Logic Examples & Threshold Scenarios
+**Logic Examples & Threshold Scenarios**
 
 The following table demonstrates how the watchdog adapts to different heartbeat configurations:
 
@@ -126,6 +126,6 @@ The following table demonstrates how the watchdog adapts to different heartbeat 
 | **1 Hour** | 3 Hours | 6 Hours | **3 Hours** | **Floored:** The cap is ignored because we must survive at least one detection cycle. |
 | **1 Day** | 3 Days | 6 Days | **3 Days** | **Floored:** Safety floor overrides the cap to ensure functionality. |
 
-##### Pre-Launch Considerations
+**Pre-Launch Considerations**
 
 If `PreLaunchEnabled` is active, the stability timer does not effectively start until the process has completed its initialization. For example, if a service has a **30-minute detection window** but takes **10 minutes to load its database** (`PreLaunchTimeout`), the final reset threshold will be **40 minutes** (30m stability + 10m warm-up). This prevents the "warm-up" period from consuming the "stability" period.
