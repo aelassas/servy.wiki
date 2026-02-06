@@ -113,13 +113,13 @@ The combination of a "Cap" and a "Floor" ensures the system is pragmatic but saf
 
 The following table demonstrates how the watchdog adapts to different heartbeat configurations:
 
-| Heartbeat Interval | Detection Window () | Raw Buffer () | Final Reset Threshold | Strategy Applied |
-| --- | --- | --- | --- | --- |
-| **10 Seconds** | 30 Seconds | 60 Seconds | **60 Seconds** | **Proportional:** Standard  window to catch rapid flapping. |
+| Heartbeat Interval | Detection Window ($D$) | Raw Buffer ($D \times 2$) | Final Reset Threshold | Strategy Applied |
+| :--- | :--- | :--- | :--- | :--- |
+| **10 Seconds** | 30 Seconds | 60 Seconds | **60 Seconds** | **Proportional:** Standard $2 \times$ window to catch rapid flapping. |
 | **1 Minute** | 3 Minutes | 6 Minutes | **6 Minutes** | **Proportional:** Ensures the process survives multiple heartbeats. |
 | **15 Minutes** | 45 Minutes | 90 Minutes | **60 Minutes** | **Capped:** The 1-hour limit prevents excessive wait times for humans. |
 | **1 Hour** | 3 Hours | 6 Hours | **3 Hours** | **Floored:** The cap is ignored because we must survive at least one detection cycle. |
-| **1 Day** | 3 Days | 6 Days | **3 Days** | **Floored:** Safety floor overrides the cap to ensure the service is actually functional. |
+| **1 Day** | 3 Days | 6 Days | **3 Days** | **Floored:** Safety floor overrides the cap to ensure functionality. |
 
 ##### Pre-Launch Considerations
 
