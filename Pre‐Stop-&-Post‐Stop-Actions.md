@@ -3,14 +3,16 @@
 ## Table of Contents
 
 1. [Introduction](#introduction)
-2. [Pre-Stop](#pre-stop)
+1. [Pre-Stop](#pre-stop)
    1. [Pre-Stop Settings](#pre-stop-settings)
-   2. [GUI Example](#gui-example)
-   3. [CLI Example](#cli-example)
-3. [Post-Stop](#post-stop)
+   1. [GUI Example](#gui-example)
+   1. [CLI Example](#cli-example)
+   1. [PowerShell Example](#powershell-example)
+1. [Post-Stop](#post-stop)
    1. [Post-Stop Settings](#post-stop-settings)
-   2. [GUI Example](#gui-example-1)
-   3. [CLI Example](#cli-example-1)
+   1. [GUI Example](#gui-example-1)
+   1. [CLI Example](#cli-example-1)
+   1. [PowerShell Example](#powershell-example-1)
 
 ## Introduction
 
@@ -64,6 +66,29 @@ servy-cli install `
   --preStopLogAsError
 ```
 
+## PowerShell Example
+
+```powershell
+Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
+
+$installParams = @{
+    Quiet                  = $true
+    Name                   = "MyService"
+    Description            = "Runs app with dynamic config"
+    Path                   = "C:\Apps\App\App.exe"
+    StartupDir             = "C:\Apps\App"
+    Params                 = "--mode=production"
+
+    PreStopPath            = "C:\Scripts\PreStop.ps1"
+    PreStopStartupDir      = "C:\Scripts"
+    PreStopParams          = "-VaultUrl https://vault.example.com -SecretName AppSecrets"
+    PreStopTimeout         = 60
+    PreStopLogAsError      = $true
+}
+
+Install-ServyService @installParams
+```
+
 ## Post-Stop
 
 ### Post-Stop Settings
@@ -94,3 +119,23 @@ servy-cli install `
   --postStopParams="-VaultUrl https://vault.example.com -SecretName AppSecrets"
 ```
 
+## PowerShell Example
+
+```powershell
+Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
+
+$installParams = @{
+    Quiet                   = $true
+    Name                    = "MyService"
+    Description             = "Runs app with dynamic config"
+    Path                    = "C:\Apps\App\App.exe"
+    StartupDir              = "C:\Apps\App"
+    Params                  = "--mode=production"
+
+    PostStopPath            = "C:\Scripts\Notify.ps1"
+    PostStopStartupDir      = "C:\Scripts"
+    PostStopParams          = "-VaultUrl https://vault.example.com -SecretName AppSecrets"
+}
+
+Install-ServyService @installParams
+```
