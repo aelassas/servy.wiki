@@ -4,7 +4,7 @@
 1. [Installation Options](#installation-options)
    1. [Quick Install](#quick-install)
    1. [Manual Installation](#manual-installation)
-   1. [Silent Install/Uninstall](#silent-install-uninstall)
+   1. [Silent Install/Uninstall](#silent-install--uninstall)
 1. [Security & Antivirus Setup](#security--antivirus-setup)
 
 ## Introduction
@@ -61,14 +61,14 @@ scoop update innounp
 scoop install servy
 ```
 
-### Manual Download and Install
+### Manual Installation
 1. [Download the latest release](https://github.com/aelassas/servy/releases/latest).
 2. Run the installer (you will be prompted for admin rights).
 3. Launch Servy from the Start Menu or desktop shortcut.
 
-### Silent Install & Uninstall
+### Silent Install/Uninstall
 
-#### Silent Install (PowerShell)
+#### Silent Install
 
 You can install Servy silently (without any UI) from an administrator command prompt using the following commands:
 
@@ -99,7 +99,7 @@ If you face any issues, enable logging by adding the following option:
 /LOG="servy-install.log"
 ```
 
-#### Silent Uninstall (PowerShell)
+#### Silent Uninstall
 
 You can uninstall Servy silently (without any UI) from an administrator command prompt using the following command (PowerShell):
 ```powershell
