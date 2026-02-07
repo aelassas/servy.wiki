@@ -1,18 +1,16 @@
 ## Table of Contents
 
 1. [Introduction](#introduction)
-2. [Health Monitoring Settings](#health-monitoring-settings)
-3. [GUI](#gui)
-4. [CLI Options](#cli-options)
-5. [CLI Example](#cli-example)
-6. [How Health Monitoring Works](#how-health-monitoring-works)
+1. [Health Monitoring Settings](#health-monitoring-settings)
+1. [GUI](#gui)
+1. [CLI Options](#cli-options)
+1. [CLI Example](#cli-example)
+1. [How Health Monitoring Works](#how-health-monitoring-works)
    1. [Transient Detection (Memory-Based)](#1-transient-detection-memory-based)
-   2. [Recovery Orchestration (The Gatekeeper)](#2-recovery-orchestration-the-gatekeeper)
-   3. [Stability Verification (Persistence-Based)](#3-stability-verification-persistence-based)
-      1. [Reboot Detection (Session Persistence)](#a-reboot-detection-session-persistence)
-      2. [The Adaptive Stability Window](#b-the-adaptive-stability-window)
-   4. [Reboot Detection Example](#4-reboot-detection-example)
-   5. [Service Restart Detection Example](#5-service-restart-detection-example)
+   1. [Recovery Orchestration (The Gatekeeper)](#2-recovery-orchestration-the-gatekeeper)
+   1. [Stability Verification (Persistence-Based)](#3-stability-verification-persistence-based)
+   1. [Reboot Detection Example](#4-reboot-detection-example)
+   1. [Service Restart Detection Example](#5-service-restart-detection-example)
 
 ## Introduction
 
