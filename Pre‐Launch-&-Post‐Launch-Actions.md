@@ -5,10 +5,12 @@
    1. [Pre-Launch Settings](#pre-launch-settings)
    1. [GUI Example](#gui-example)
    1. [CLI Example](#cli-example)
+   1. [PowerShell Example](#powershell-example)
 1. [Post-Launch](#post-launch)
    1. [Post-Launch Settings](#post-launch-settings)
    1. [GUI Example](#gui-example-1)
    1. [CLI Example](#cli-example-1)
+   1. [PowerShell Example](#powershell-example-1)
 
 ## Introduction
 
@@ -67,6 +69,33 @@ servy-cli install `
   --preLaunchIgnoreFailure `
 ```
 
+## PowerShell Example
+
+```powershell
+Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
+
+$installParams = @{
+    Quiet                   = $true
+    Name                    = "MyService"
+    Description             = "Runs app with dynamic config"
+    Path                    = "C:\Apps\App\App.exe"
+    StartupDir              = "C:\Apps\App"
+    Params                  = "--mode=production"
+
+    PreLaunchPath            = "C:\Scripts\GenerateConfig.ps1"
+    PreLaunchStartupDir      = "C:\Scripts"
+    PreLaunchParams          = "-VaultUrl https://vault.example.com -SecretName AppSecrets"
+    PreLaunchEnv             = "ENV=production;API_KEY=abcdef123"
+    PreLaunchStdout          = "C:\Logs\prelaunch_stdout.log"
+    PreLaunchStderr          = "C:\Logs\prelaunch_stderr.log"
+    PreLaunchTimeout         = 60
+    PreLaunchRetryAttempts   = 2
+    PreLaunchIgnoreFailure   = $true
+}
+
+Install-ServyService @installParams
+```
+
 ## Post-Launch
 ### Post-Launch Settings
 
@@ -94,4 +123,25 @@ servy-cli install `
   --postLaunchPath="C:\Scripts\Notify.ps1" `
   --postLaunchStartupDir="C:\Scripts" `
   --postLaunchParams="-VaultUrl https://vault.example.com -SecretName AppSecrets" `
+```
+
+## PowerShell Example
+
+```powershell
+Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
+
+$installParams = @{
+    Quiet                  = $true
+    Name                   = "MyService"
+    Description            = "Runs app with dynamic config"
+    Path                   = "C:\Apps\App\App.exe"
+    StartupDir             = "C:\Apps\App"
+    Params                 = "--mode=production"
+
+    PostLaunchPath         = "C:\Scripts\Notify.ps1"
+    PostLaunchStartupDir   = "C:\Scripts"
+    PostLaunchParams       = "-VaultUrl https://vault.example.com -SecretName AppSecrets"
+}
+
+Install-ServyService @installParams
 ```
