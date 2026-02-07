@@ -1,96 +1,122 @@
+# Usage Guide
+
+This page provides a comprehensive guide on how to configure, install, and manage services using Servy. Whether you are using the **Servy (GUI)**, **CLI**, or **PowerShell**, the underlying principles remain the same.
+
 ## Table of Contents
 
-1. [Running an Executable as a Service](#running-an-executable-as-a-service)
-1. [Pre-Launch/Post-Launch Script Execution](#pre-launchpost-launch-script-execution)
-1. [Pre-Stop/Post-Stop Script Execution](#pre-stoppost-stop-script-execution)
-1. [Export/Import Services](#exportimport-services)
+1. [Introduction](#introduction)
+1. [Quick Start](#quick-start)
+1. [Service Configuration](#service-configuration)
+1. [Logon & Security](#logon--security)
+1. [Logging & Log Rotation](#logging--log-rotation)
+1. [Health Monitoring & Recovery](#health-monitoring--recovery)
+1. [Advanced Configuration](#advanced-configuration)
+1. [Launch & Stop Hooks](#launch--stop-hooks)
 1. [Managing Services](#managing-services)
 
-## Running an Executable as a Service
 
-**Important:** If the service runs under an account other than Local System, `NT AUTHORITY\NetworkService`, or `NT AUTHORITY\LocalService`, make sure to grant write access to `%ProgramData%\Servy` for the account running the service. 
+## Introduction
 
-**Important:** If you installed Servy using Scoop and want to run a service under `NT AUTHORITY\NetworkService` or `NT AUTHORITY\LocalService`, you must grant write access to `%ProgramData%\Servy` for that account. This is necessary because Scoop only unpacks Servy and does not execute the installer, which sets the required permissions automatically for `NT AUTHORITY\NetworkService` and `NT AUTHORITY\LocalService`.
+Servy is a service wrapper that transforms any executable, script, or runtime (Node.js, Python, Java, etc.) into a managed Windows Service. It provides enterprise-grade features like automatic recovery, log rotation, and lifecycle hooks that native Windows services lack.
 
-**Note:** All process paths and startup/working directories support system-level environment variable expansion. Variables must be visible to the service account (e.g. `%JAVA_HOME%\bin\java.exe`).
+## Quick Start
 
-1. Open **Servy**.  
-2. Fill in the service details:  
-   - **Service Name** – required  
-   - **Service Display Name** – optional (The human-readable name shown in the Windows Services console (services.msc). If left empty, the service name will be used instead.)
-   - **Description** – optional  
-   - **Startup Type** – optional  
-   - **Process Path** – required (path to executable)  
-   - **Startup Directory** – optional (defaults to executable's directory)  
-   - **Process Parameters** – optional  
-   - **Process Priority** – optional  
-   - **Start Timeout** – optional  (The timeout in seconds to wait for the process to start successfully before considering the startup as failed. Default is 10 seconds. Must be a number greater than or equal to 1.)
-   - **Stop Timeout** – optional  (The timeout in seconds to wait for the process to exit. Default is 5 seconds. Must be a number greater than or equal to 1.)
-   - **Stdout/Stderr File Paths** – optional logging with size rotation  
-   - **Enable size-based Rotation** - optional (flag)
-   - **Rotation Size** - optional log rotation size in Megabytes. Must be greater than 1 (1 MB).
-   - **Enable date-based Rotation** - optional (flag)
-   - **Date Rotation Interval** - optional (Daily, Weekly, Monthly)
-   - **Max Rotations** - optional. Maximum rotated log files to retain. Set to `0` for unlimited.
-   - **Enable Debug logs** - optional (When enabled, environment variables and process parameters are recorded in the Windows Event Log. Not recommended for production environments, as these logs may contain sensitive information.)
-   - **Heartbeat Interval** – optional (default: 30s)  
-   - **Max Failed Checks** – optional (default: 3)  
-   - **Recovery Action** – optional (Restart Service, Restart Process, Restart Computer, None)  
-   - **Max Restart Attempts** – optional (default: 3)
-   - **Failure Program Path** – optional failure program to run when process fails to start
-   - **Failure Startup Directory** – optional failure program startup directory
-   - **Failure Program Parameters** – optional failure program parameters
-   - **Environment Variables** – optional (environment variables for the process. Enter variables in the format `varName=varValue`, one per line or separated by semicolons `;`. Use `\=` to escape `=`, `\"` to escape `"`, `\;` to escape `;` and `\\` to escape `\`. Supports environment variable expansion, example: `VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin`)  
-   - **Service Dependencies** - optional (one or more Windows service names (not display names) that this service depends on. Enter each service name on a new line or separate them with semicolons `;`)  
-   - **User Account** - optional (the account under which the service will run, e.g. `.\username`, `DOMAIN\username`, or `DOMAIN\gMSA$`)  
-   - **Password** - optional (password for the specified account)  
-3. Click **Install** to register the service.  
-4. Start/Stop/Restart the service from Servy, `services.msc`, or any service manager.
+1. **Launch** `Servy.exe`.
+2. **Name your service**: Enter a unique ID in the `Service Name` field.
+3. **Select your executable**: Provide the full path to your binary in `Process Path`.
+4. **Install**: Click the **Install** button.
+5. **Start**: Click **Start** to bring your service online.
 
 
-## Pre-Launch/Post-Launch Script Execution
+## Service Configuration
 
-Servy supports running an optional script or executable before the main service starts. This can be used for tasks like:
+[!IMPORTANT]
+**Permissions:** If the service runs under an account other than `LocalSystem`, `NetworkService`, or `LocalService`, you **must** grant **Write** access to `%ProgramData%\Servy` for that account.
 
-- Preparing or generating configuration files  
-- Fetching secrets or credentials dynamically  
-- Running any setup or initialization required before the main process  
+**Scoop Users:** If you installed via Scoop, permissions are not set automatically. You must manually grant `NetworkService` or `LocalService` access to the `%ProgramData%\Servy` folder.
 
-Additionally, Servy supports running an optional script or executable after the process starts successfully. This can be used for tasks such as:
+### Primary Settings
+* **Service Name**: The unique internal ID for Windows.
+* **Display Name**: The human-readable name shown in `services.msc`.
+* **Description**: A brief summary of the service's purpose.
+* **Startup Type**: Choose between `Automatic`, `Automatic (Delayed)`, `Manual`, or `Disabled`.
+* **Process Path**: Full path to the executable (e.g., `C:\Program Files\nodejs\node.exe`). Supports environment variable expansion.
+* **Startup Directory**: The working directory for the process. Defaults to the executable's folder.
+* **Parameters**: Command-line arguments passed to the executable.
+* **Timeouts**:
+    * **Start Timeout**: Seconds to wait for a successful start (Default: `10s`).
+    * **Stop Timeout**: Seconds to wait for the process to exit gracefully before killing it (Default: `5s`).
 
-- Initializing dependent services or processes
-- Running database migrations or setup scripts
-- Sending notifications or logging startup events
-- Performing environment-specific configuration
 
-For detailed configuration and examples, see [Pre-Launch & Post-Launch Actions](https://github.com/aelassas/servy/wiki/Pre‐Launch-&-Post‐Launch-Actions).
+## Logon & Security
 
-## Pre-Stop/Post-Stop Script Execution
+Servy allows you to configure the service identity, supporting:
+* **Local Accounts**: `.\username`
+* **Domain Accounts**: `DOMAIN\username`
+* **Managed Service Accounts**: `DOMAIN\gMSA$`
 
-Servy supports running an optional script or executable before the main service stops. This can be used for tasks such as:
+**Security Note:** Stored passwords are encrypted using **AES-256**. For technical details on how Servy handles credentials, see the [Security](./Security) page.
 
-* Gracefully shutting down external dependencies
-* Flushing logs or metrics
-* Notifying external systems before shutdown
 
-Servy also supports running an optional script or executable after the service process has stopped. This can be used for tasks such as:
+## Logging & Log Rotation
 
-* Cleanup operations
-* Notifications or alerts
-* Post-shutdown automation
+Servy captures `stdout` (standard output) and `stderr` (error output) and writes them to files.
 
-For detailed configuration and examples, see [Pre‐Stop & Post‐Stop Actions](https://github.com/aelassas/servy/wiki/Pre‐Stop-&-Post‐Stop-Actions).
+* **Size-based Rotation**: Automatically rolls logs when they reach a specific size (e.g., 10MB).
+* **Date-based Rotation**: Rolls logs on a `Daily`, `Weekly`, or `Monthly` interval.
+* **Retention**: Set **Max Rotations** to limit the number of old log files kept on disk.
 
-## Export/Import Services
+For advanced logging configurations, see [Logging & Log Rotation](./Logging-&-Log-Rotation).
 
-Servy allows you to export and import service configurations through both its GUI and CLI.
 
-For detailed instructions, see the full documentation: [Export/Import Services](./Export-Import-Services)
+## Health Monitoring & Recovery
+
+Servy can monitor your application's health and automatically take action if it fails.
+
+* **Heartbeat**: Servy checks if the process is still alive at defined intervals.
+* **Recovery Actions**: Choose to **Restart Process**, **Restart Service**, or **Restart Computer** upon failure.
+* **Failure Program**: Specify an external script or app to run specifically when a failure is detected.
+
+For detailed setup, see [Health Monitoring & Recovery](./Health-Monitoring-&-Recovery).
+
+
+## Advanced Configuration
+
+### Environment Variables
+Define process-specific variables without polluting the system-wide environment.
+* **Format**: `KEY=VALUE` (one per line or separated by `;`).
+* **Expansion**: Supports referencing other variables, e.g., `PATH=%PATH%;C:\CustomBin`.
+* **Escaping**: Use `\;` for literal semicolons.
+
+See [Environment Variables](./Environment-Variables) for the full resolution order.
+
+### Service Dependencies
+Ensure your service only starts after other required services (like `MSSQLSERVER` or `Docker`) are ready. Use the internal **Service Name**, not the Display Name.
+
+See [Service Dependencies](./Service-Dependencies).
+
+
+## Launch & Stop Hooks
+
+Servy provides four distinct hook points to manage your service lifecycle:
+
+| Hook | Typical Use Case |
+| :--- | :--- |
+| **Pre-Launch** | Fetching secrets, generating config files. |
+| **Post-Launch** | Sending "Started" notifications, initializing DB migrations. |
+| **Pre-Stop** | Graceful drain of connections, flushing buffers. |
+| **Post-Stop** | Temporary file cleanup, post-mortem logging. |
+
+* Detailed Startup Guide: [Pre-Launch & Post-Launch Actions](./Pre‐Launch-&-Post‐Launch-Actions)
+* Detailed Shutdown Guide: [Pre-Stop & Post-Stop Actions](./Pre‐Stop-&-Post‐Stop-Actions)
+
 
 ## Managing Services
 
-- **Start/Stop/Restart** the service from the UI or Windows Services tool.  
-- **Install/Update/Uninstall** the service from the UI.  
-- Real-time monitoring of service status and logs.
+* **Servy Manager**: Use the GUI for real-time status monitoring, log viewing, and configuration updates. See [Servy Manager](./Servy-Manager).
+* **Servy CLI**: Ideal for automation and remote management. See [Servy CLI](./Servy-CLI).
+* **PowerShell**: Use our native module for CI/CD integration. See [Servy PowerShell Module](./Servy-PowerShell-Module).
+* **Portability**: Use the **Export/Import** feature to move service configurations between servers. See [Export/Import Services](./Export-Import-Services).
 
-For detailed instructions, see the full documentation: [Servy Manager](./Servy-Manager)
+
+**Next Step:** Ready to deploy? Check out the [Examples & Recipes](./Examples-&-Recipes) for pre-configured setups for Node.js, Python, and Java applications.
