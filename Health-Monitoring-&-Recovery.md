@@ -147,61 +147,54 @@ If `PreLaunchEnabled` is active, the stability timer does not effectively start 
 
 Consider a service configured with:
 
-- **Heartbeat Interval:** 10 seconds  
-- **Max Failed Checks:** 3  
-- **Max Restart Attempts:** 3  
-- **Recovery Action:** `RestartComputer`
+- Heartbeat Interval: 10 seconds  
+- Max Failed Checks: 3  
+- Max Restart Attempts: 3  
+- Recovery Action: RestartComputer  
+- Failure Program: C:\Apps\FailureHandler.exe  
 
-#### Scenario Timeline
+#### Timeline
 
-1. **12:00** The service starts normally.  
-2. **12:05** The process crashes repeatedly and exceeds `MaxFailedChecks`.  
-   - Servy performs a recovery action.  
-   - `restartAttempts` is incremented to **1** and written to disk.  
-3. **12:06** The service crashes again.  
-   - `restartAttempts` becomes **2**.  
-4. **12:07** A third failure occurs.  
-   - `restartAttempts` becomes **3**.  
-   - Servy triggers `RestartComputer`.  
-   - The `restartAttempts` file is last written at **12:07**.
+**Session 1: First crash sequence**
 
-#### System Reboots
+1. **12:00** Service starts normally. restartAttempts = 0  
+2. **12:05** Service crashes repeatedly and exceeds MaxFailedChecks  
+   - Servy triggers RestartComputer  
+   - restartAttempts is incremented to 1 and written to disk  
+3. **12:06** System reboots  
 
-5. **12:10** Windows finishes rebooting.  
-   - Servy starts automatically with the system.  
-   - The watchdog loads the existing `restartAttempts` file.  
-   - The file Last Write Time (12:07) is earlier than the current OS boot time (12:10).
+**Session 2: Second crash sequence**
 
-#### Reboot Detection Logic
+4. **12:10** Windows finishes reboot. Servy starts automatically  
+   - Loads restartAttempts = 1  
+   - File Last Write Time is before current OS boot time, reboot detection prevents reset  
+5. **12:15** Service crashes again  
+   - Servy triggers RestartComputer  
+   - restartAttempts increments to 2  
+6. **12:16** System reboots again  
 
-At this point:
+**Session 3: Third crash sequence**
 
-- Servy detects a new OS session.  
-- The persistent restart counter is not reset.  
-- The stability reset logic is skipped.
+7. **12:20** Windows finishes reboot. Servy starts automatically  
+   - Loads restartAttempts = 2  
+8. **12:25** Service crashes  
+   - Servy triggers RestartComputer  
+   - restartAttempts increments to 3  
+9. **12:26** System reboots again  
 
-Even if the service now appears healthy, Servy treats it as:
+**Session 4: Fourth crash sequence**
 
-> A service that already consumed its recovery quota before reboot.
+10. **12:30** Windows finishes reboot. Servy starts automatically  
+    - Loads restartAttempts = 3 (already reached MaxRestartAttempts)  
+11. **12:35** Service crashes again  
+    - Servy sees that restartAttempts is greater than MaxRestartAttempts  
+    - Recovery action is not executed  
+    - Configured failure program is executed (C:\Apps\FailureHandler.exe)  
+    - Servy stops the service to prevent infinite reboot loops  
 
-#### Outcome
+#### Key Points
 
-6. **12:12** The service crashes again.  
-   - Servy increments `restartAttempts` to **4**.  
-   - This exceeds `MaxRestartAttempts`.  
-   - The configured failure program is executed.  
-   - Servy shuts down to prevent an infinite reboot loop.
-
-#### Why This Matters
-
-Without reboot detection:
-
-- A misbehaving service could:
-  - Crash, reboot the machine, and start fresh.  
-  - Repeat indefinitely.
-
-With reboot detection:
-
-- Recovery attempts persist across OS restarts.  
-- Reboots cannot be used to bypass safety limits.  
-- Operators are protected from runaway reboot storms.
+- restartAttempts persists across reboots. Each reboot increments it only once per recovery action  
+- MaxRestartAttempts limit prevents endless reboot loops  
+- After reaching the limit, Servy runs the failure program if configured and stops the service  
+- Operators can manually intervene after the fourth crash
