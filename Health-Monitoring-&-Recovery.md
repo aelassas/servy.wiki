@@ -147,11 +147,11 @@ If `PreLaunchEnabled` is active, the stability timer does not effectively start 
 
 Consider a service configured with:
 
-- Heartbeat Interval: 10 seconds  
-- Max Failed Checks: 3  
-- Max Restart Attempts: 3  
-- Recovery Action: RestartComputer  
-- Failure Program: C:\Apps\FailureHandler.exe  
+- **Heartbeat Interval**: 10 seconds  
+- **Max Failed Checks**: 3  
+- **Max Restart Attempts**: 3  
+- **Recovery Action**: RestartComputer  
+- **Failure Program**: `C:\Apps\FailureHandler.exe` 
 
 #### Timeline
 
