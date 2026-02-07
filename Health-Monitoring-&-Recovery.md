@@ -5,6 +5,7 @@
 1. [GUI](#gui)
 1. [CLI Options](#cli-options)
 1. [CLI Example](#cli-example)
+1. [PowerShell Options](#powershell-options)
 1. [PowerShell Example](#powershell-example)
 1. [How Health Monitoring Works](#how-health-monitoring-works)
    1. [Transient Detection (Memory-Based)](#transient-detection-memory-based)
