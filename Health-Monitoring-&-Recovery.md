@@ -84,7 +84,7 @@ servy-cli install `
 
 The following parameters are the PowerShell equivalents of the CLI health monitoring options when using `Install-ServyService` with splatting.
 
-- `-EnableHealth`: Enables health monitoring for the service.
+- `-EnableHealth`: Enables health monitoring for the service (Switch).
 - `-HeartbeatInterval`: Heartbeat interval in seconds.
 - `-MaxFailedChecks`: Maximum number of consecutive failed health checks allowed before triggering recovery.
 - `-RecoveryAction`: Recovery action on failure. Valid values: `None`, `RestartService`, `RestartProcess`, `RestartComputer`.
