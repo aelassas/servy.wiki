@@ -3,6 +3,7 @@
 ## Table of Contents
 
 1. [Introduction](#introduction)
+1. [Shutdown Hook Lifecycle](#shutdown-hook-lifecycle)
 1. [Pre-Stop](#pre-stop)
    1. [Pre-Stop Settings](#pre-stop-settings)
    1. [GUI Example](#gui-example)
@@ -39,6 +40,17 @@ For example:
 ```
 
 Directly specifying `--preStopPath="C:\Scripts\PreStop.ps1"` **will not work** unless `EnableShellExecute` is set to true, which is not recommended.
+
+### Shutdown Hook Lifecycle
+
+| Hook Type | Mode | Trigger | Failure Impact | Orphan Cleanup |
+| :--- | :--- | :--- | :--- | :--- |
+| **Pre-Stop** | **Synchronous** | Timeout > 0 | Logged, service stops | No |
+| **Pre-Stop** | **Fire-and-Forget** | Timeout = 0 | Logged, service stops | No |
+| **Post-Stop** | **Fire-and-Forget** | Default | Logged | No |
+
+*For startup-related hooks, see [Pre-Launch & Post-Launch Actions](./Pre-Launch-&-Post-Launch-Actions).*
+
 
 ## Pre-Stop
 
