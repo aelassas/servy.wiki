@@ -157,44 +157,44 @@ Consider a service configured with:
 
 **Session 1: First crash sequence**
 
-1. **12:00** Service starts normally. restartAttempts = 0  
+1. **12:00** Service starts normally. `restartAttempts = 0`  
 2. **12:05** Service crashes repeatedly and exceeds MaxFailedChecks  
    - Servy triggers RestartComputer  
-   - restartAttempts is incremented to 1 and written to disk  
+   - `restartAttempts` is incremented to 1 and written to disk  
 3. **12:06** System reboots  
 
 **Session 2: Second crash sequence**
 
 4. **12:10** Windows finishes reboot. Servy starts automatically  
-   - Loads restartAttempts = 1  
+   - Loads `restartAttempts = 1` 
    - File Last Write Time is before current OS boot time, reboot detection prevents reset  
 5. **12:15** Service crashes again  
    - Servy triggers RestartComputer  
-   - restartAttempts increments to 2  
+   - `restartAttempts` increments to 2  
 6. **12:16** System reboots again  
 
 **Session 3: Third crash sequence**
 
 7. **12:20** Windows finishes reboot. Servy starts automatically  
-   - Loads restartAttempts = 2  
+   - Loads `restartAttempts = 2`  
 8. **12:25** Service crashes  
    - Servy triggers RestartComputer  
-   - restartAttempts increments to 3  
+   - `restartAttempts` increments to 3  
 9. **12:26** System reboots again  
 
 **Session 4: Fourth crash sequence**
 
 10. **12:30** Windows finishes reboot. Servy starts automatically  
-    - Loads restartAttempts = 3 (already reached MaxRestartAttempts)  
+    - Loads `restartAttempts = 3`(already reached `MaxRestartAttempts`)  
 11. **12:35** Service crashes again  
-    - Servy sees that restartAttempts is greater than MaxRestartAttempts  
+    - Servy sees that `restartAttempts` is greater than `MaxRestartAttempts`  
     - Recovery action is not executed  
     - Configured failure program is executed (C:\Apps\FailureHandler.exe)  
     - Servy stops the service to prevent infinite reboot loops  
 
 #### Key Points
 
-- restartAttempts persists across reboots. Each reboot increments it only once per recovery action  
-- MaxRestartAttempts limit prevents endless reboot loops  
+- `restartAttempts` persists across reboots. Each reboot increments it only once per recovery action  
+- `MaxRestartAttempts` limit prevents endless reboot loops  
 - After reaching the limit, Servy runs the failure program if configured and stops the service  
 - Operators can manually intervene after the fourth crash
