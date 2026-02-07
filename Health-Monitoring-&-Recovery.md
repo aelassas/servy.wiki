@@ -9,6 +9,7 @@
    1. [Transient Detection (Memory-Based)](#1-transient-detection-memory-based)
    1. [Recovery Orchestration (The Gatekeeper)](#2-recovery-orchestration-the-gatekeeper)
    1. [Stability Verification (Persistence-Based)](#3-stability-verification-persistence-based)
+   1. [Health Monitoring Logic Flow](#4-health-monitoring-logic-flow)
    1. [Reboot Detection Example](#4-reboot-detection-example)
    1. [Service Restart Detection Example](#5-service-restart-detection-example)
 
@@ -78,7 +79,7 @@ The service monitors the child process using a periodic heartbeat timer to filte
 
 * **Failed Checks:** If the process is missing or has crashed, a memory-based counter (`_failedChecks`) increments.
 * **Transient Reset:** If the process returns to a healthy state and the current failure count is greater than 0, the memory counter is immediately reset to `0`. This ensures that occasional missed heartbeats do not accumulate over long periods; recovery is only triggered by **consecutive** failures.
-* **Persistence Sync:** Simultaneously, when the process is healthy, the `restartAttempts` file is reset to `0` if it is found to be "stale" (i.e., it has not been modified for a duration exceeding the **Adaptive Stability Window**). A stale file means it has already exceeded the Adaptive Stability Window, not merely that a single healthy heartbeat occurred.
+* **Persistence Sync:** When the process is healthy, the `restartAttempts` file is reset to `0` only if it is determined to be **"Expired."** A counter is considered expired if its last modification (the last recorded failure) occurred longer ago than the calculated **Adaptive Stability Window**. This ensures that the failure history is only cleared after a proven period of consistent uptime, rather than being wiped by a single "lucky" heartbeat from a "flapping" service.
 * **Threshold:** Recovery is only triggered after reaching `MaxFailedChecks` consecutively. This prevents unnecessary restarts due to momentary OS hiccups or slow process responses.
 * **Purpose:** This dual-reset strategy ensures the watchdog is sensitive to immediate crashes but forgiving of intermittent, non-critical hiccups.
 
@@ -147,8 +148,33 @@ The following table demonstrates how the watchdog adapts to different heartbeat 
 
 If `PreLaunchEnabled` is active, the stability timer does not effectively start until the process has completed its initialization. For example, if a service has a **30-minute detection window** but takes **10 minutes to load its database** (`PreLaunchTimeout`), the final reset threshold will be **40 minutes** (30m stability + 10m warm-up). This prevents the "warm-up" period from consuming the "stability" period.
 
+### 4. Health Monitoring Logic Flow
 
-### 4. Reboot Detection Example
+For every heartbeat cycle, Servy follows this decision-making process:
+
+1. **The Heartbeat Check**
+   * Servy checks the liveness of the child process (process existence and responsiveness).
+
+2. **IF HEALTHY:**
+   * **Transient Reset:** The memory-based `_failedChecks` counter is immediately reset to `0`.
+   * **Stability Check:** Servy compares the current time against the `restartAttempts` file's "Last Write Time."
+   * **Persistence Reset:** If the duration exceeds the **Adaptive Stability Window**, the file-based `restartAttempts` is reset to `0`.
+
+3. **IF UNHEALTHY:**
+   * **Transient Increment:** The memory-based `_failedChecks` counter increments.
+   * **Threshold Check:** If `_failedChecks < MaxFailedChecks`, the cycle ends (waiting for the next heartbeat).
+   * **Gatekeeper Check:** If the threshold is met, Servy checks if a recovery is already in progress (`_isRecovering`). If true, the cycle ends to prevent overlapping recovery actions.
+
+4. **RECOVERY ORCHESTRATION:**
+   * **Quota Check:** Servy reads the persistent `restartAttempts` from disk.
+   * **Failure State:** If `restartAttempts >= MaxRestartAttempts`, the recovery limit is reached. Servy executes the `FailureProgram` (if configured) and **stops the service** to allow for manual intervention.
+   * **Action State:** If the limit is not reached:
+     * Increment the persistent `restartAttempts` and update the file's Last Write Time.
+     * Set `_isRecovering = true`.
+     * Execute the configured `RecoveryAction` (Restart Process, Service, or Computer).
+   * **Reboot Persistence:** If the action was `RestartComputer`, the persistent timestamp remains on disk. Upon system reboot, the "Stability Check" (Step 2) will see the recent timestamp and preserve the failure count, preventing a reboot loop.
+
+### 5. Reboot Detection Example
 
 Consider a service configured with:
 
