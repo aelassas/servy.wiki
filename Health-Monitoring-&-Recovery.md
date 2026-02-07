@@ -29,7 +29,7 @@ If health-monitoring is disabled, the failure program will run when the process 
 
 ## GUI
 
-You can set up recovery actions (restart, stop, or run a failure program) to automatically handle process crashes and failed health checks.
+You can set up recovery actions (restart service, restart process, restart computer, or run a failure program) to automatically handle process crashes and failed health checks.
 
 <img alt="servy-config-recovery-3 2" src="https://github.com/user-attachments/assets/93203dfd-013b-41ee-b48d-9dd8acf58da0" />
 
@@ -59,7 +59,7 @@ servy-cli install `
 
 ## How Health Monitoring Works
 
-Servy implements a **Tiered Recovery Architecture** designed to maximize uptime while protecting the host system from "Infinite Restart Loops." The logic is divided into three primary layers: **Transient Detection**, **Recovery Orchestration**, and **Stability Verification**.
+Servy implements a **Tiered Recovery Architecture** designed to maximize uptime while protecting the host system from "Infinite Reboot Loops." The logic is divided into three primary layers: **Transient Detection**, **Recovery Orchestration**, and **Stability Verification**.
 
 ### 1. Transient Detection (Memory-Based)
 
@@ -67,7 +67,7 @@ The service monitors the child process using a periodic heartbeat timer to filte
 
 * **Failed Checks:** If the process is missing or has crashed, a memory-based counter (`_failedChecks`) increments.
 * **Transient Reset:** If the process returns to a healthy state and the current failure count is greater than 0, the memory counter is immediately reset to `0`. This ensures that occasional missed heartbeats do not accumulate over long periods; recovery is only triggered by **consecutive** failures.
-* **Persistence Sync:** Simultaneously, when the process is healthy, the `maxRestarts` file is reset to `0` if it is found to be "stale" (i.e., it has not been modified for a duration exceeding the **Adaptive Stability Window**). A stale file means it has already exceeded the Adaptive Stability Window, not merely that a single healthy heartbeat occurred.
+* **Persistence Sync:** Simultaneously, when the process is healthy, the `restartAttempts` file is reset to `0` if it is found to be "stale" (i.e., it has not been modified for a duration exceeding the **Adaptive Stability Window**). A stale file means it has already exceeded the Adaptive Stability Window, not merely that a single healthy heartbeat occurred.
 * **Threshold:** Recovery is only triggered after reaching `MaxFailedChecks` consecutively. This prevents unnecessary restarts due to momentary OS hiccups or slow process responses.
 * **Purpose:** This dual-reset strategy ensures the watchdog is sensitive to immediate crashes but forgiving of intermittent, non-critical hiccups.
 
@@ -139,7 +139,7 @@ If `PreLaunchEnabled` is active, the stability timer does not effectively start 
 
 Here’s a clear, concrete example you can drop straight into the doc. It walks the reader through exactly why this exists and what happens step-by-step.
 
-### 3. Reboot Detection Example
+### 4. Reboot Detection Example
 
 Consider a service configured with:
 
