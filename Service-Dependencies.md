@@ -4,6 +4,8 @@
 1. [GUI](#gui)
 1. [CLI Option: `--deps`](#cli-option---deps)
 1. [CLI Example](#cli-example)
+1. [PowerShell Option: `--deps`](#cli-option---deps)
+1. [PowerShell Example](#cli-example)
 1. [Dependency Tree Visualization](#dependency-tree-visualization)
 
 ## Introduction
@@ -38,6 +40,34 @@ servy-cli install `
   --startupType="Automatic" `
   --deps="MongoDB; MySQL80" `
 ```
+
+## PowerShell Option: `-Deps`
+
+The `-Deps` parameter lets you specify one or more Windows service dependencies when installing a service via PowerShell.  
+- **Type:** `string` (semicolon-separated list, optional)  
+- Servy will wait for all specified services to be running before starting the main service.  
+- Multiple dependencies can be separated with **semicolons**.  
+- Useful for services that rely on databases, message brokers, or other background services.
+
+## PowerShell Example
+
+```powershell
+Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
+
+$installParams = @{
+    Quiet        = $true
+    Name         = "My NodeJS Service"
+    Description  = "My NodeJS Server"
+    Path         = "C:\Program Files\nodejs\node.exe"
+    StartupDir   = "C:\Apps\App"
+    Params       = "C:\Apps\App\index.js"
+    StartupType  = "Automatic"
+
+    Deps         = "MongoDB; MySQL80"
+}
+
+Install-ServyService @installParams
+
 
 ## Dependency Tree Visualization
 
