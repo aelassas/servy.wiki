@@ -42,17 +42,25 @@ This tab lets you configure `stdout`/`stderr` logging, including size-based log 
 
 <img alt="logging" src="https://github.com/user-attachments/assets/873df716-9e1f-4554-a07d-a7ac7f8ed14b" />
 
+For detailed information about logging, check out [Logging & Log Rotation](https://github.com/aelassas/servy/wiki/Logging-&-Log-Rotation) documentation.
+
 ### Recovery
 
 Here you can set up recovery actions (restart, stop, or run a failure program) to automatically handle process crashes and failed health checks.
 
 <img alt="recovery" src="https://github.com/user-attachments/assets/e8aa4df1-b92c-4c4e-93ea-11c074bde46f" />
 
+For detailed information about health monitoring and recovery, check out [Health Monitoring & Recovery](https://github.com/aelassas/servy/wiki/Health-Monitoring-&-Recovery) documentation.
+
 ### Advanced
 
 The advanced tab provides additional configuration options such as environment variables and service dependencies.
 
 <img alt="advanced" src="https://github.com/user-attachments/assets/75aaf4e2-8b6d-4d9f-a3e3-5534dd466961" />
+
+For detailed information about environment variables, check out [Environment Variables](https://github.com/aelassas/servy/wiki/Environment-Variables) documentation.
+
+For detailed information about service dependencies, check out [Service Dependencies](https://github.com/aelassas/servy/wiki/Service-Dependencies) documentation.
 
 ### Log On
 
@@ -84,6 +92,8 @@ Orphaned fire-and-forget pre-launch hooks are cleaned up when the service stops.
 
 <img alt="servy-config-pre-launch" src="https://github.com/user-attachments/assets/74dc7d88-60cf-453d-b070-9bf270a42e77" />
 
+For detailed information about pre-launch hook, check out [Pre‐Launch & Post‐Launch Actions](https://github.com/aelassas/servy/wiki/Pre%E2%80%90Launch-&-Post%E2%80%90Launch-Actions) documentation.
+
 ### Post-Launch
 
 Configure an optional post-launch program that runs after the process starts successfully.
@@ -92,17 +102,23 @@ Configure an optional post-launch program that runs after the process starts suc
 
 Orphaned post-launch hooks are cleaned up when the service stops.
 
+For detailed information about post-launch hook, check out [Pre‐Launch & Post‐Launch Actions](https://github.com/aelassas/servy/wiki/Pre%E2%80%90Launch-&-Post%E2%80%90Launch-Actions) documentation.
+
 ### Pre-Stop
 
 Configure an optional script or executable to run before the main service stops. This can be used for graceful shutdown tasks such as notifying external systems or draining resources. The pre-stop process runs synchronously and extends the service stop timeout while it is running. Set the timeout to 0 to run the pre-stop process in fire-and-forget mode.
 
 <img alt="servy-config-pre-stop" src="https://github.com/user-attachments/assets/8b69bf5b-1e74-4d5d-b64f-55635e3cb798" />
 
+For detailed information about pre-stop hook, check out [Pre‐Stop & Post‐Stop Actions](https://github.com/aelassas/servy/wiki/Pre%E2%80%90Stop-&-Post%E2%80%90Stop-Actions) documentation.
+
 ### Post-Stop
 
 Configure an optional script or executable to run after the wrapped process and all of its child processes have exited. The post-stop process is started in fire-and-forget mode and does not block service shutdown.
 
 <img alt="servy-config-post-stop" src="https://github.com/user-attachments/assets/43eb220c-f38a-41f7-ba36-cba9661a064c" />
+
+For detailed information about post-stop hook, check out [Pre‐Stop & Post‐Stop Actions](https://github.com/aelassas/servy/wiki/Pre%E2%80%90Stop-&-Post%E2%80%90Stop-Actions) documentation.
 
 ## Manager
 
@@ -167,3 +183,5 @@ Servy also comes with a PowerShell module and CLI commands, enabling full automa
 * [Servy Manager](./Servy-Manager)
 * [Servy CLI](./Servy-CLI)
 * [Servy PowerShell Module](./Servy-PowerShell-Module)
+* [Export/Import Services](./Export-Import-Services)
+* [Service Event Notifications](./Service-Event-Notifications)
