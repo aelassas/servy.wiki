@@ -67,7 +67,7 @@ $installParams = @{
 }
 
 Install-ServyService @installParams
-
+```
 
 ## Dependency Tree Visualization
 
