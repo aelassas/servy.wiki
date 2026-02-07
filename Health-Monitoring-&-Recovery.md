@@ -278,7 +278,7 @@ Consider a service configured with:
 **Session 4: Fourth crash sequence**
 
 8. **12:20** Service crashes again  
-   - Servy sees that `restartAttempts` is greater than `MaxRestartAttempts`  
+   - Servy sees that `restartAttempts` has reached the `MaxRestartAttempts` limit  
    - Recovery action is **not** executed  
    - Configured failure program is executed (`C:\Apps\FailureHandler.exe`)  
    - Servy stops the service to prevent endless restart loops  
