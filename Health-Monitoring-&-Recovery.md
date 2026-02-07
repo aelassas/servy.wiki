@@ -63,7 +63,7 @@ servy-cli install `
   --heartbeatInterval="10" `
   --maxFailedChecks="3" `
   --recoveryAction="RestartService" `
-  --maxRestartAttempts="5" `
+  --maxRestartAttempts="3" `
   --failureProgramPath="C:\Apps\FailureHandler.exe" `
   --failureStartupDir="C:\Apps" `
   --failureProgramParams="-log C:\Logs\failure.log"
