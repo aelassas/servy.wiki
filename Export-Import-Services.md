@@ -4,6 +4,7 @@
 1. [Export](#export)
    1. [GUI](#gui)
    1. [CLI](#cli)
+   1. [PowerShell](#powershell)
 1. [Import](#import)
    1. [Format](#format)
       1. [Fields](#fields)
@@ -15,6 +16,7 @@
    1. [JSON Sample](#json-sample)
    1. [GUI](#gui-1)
    1. [CLI](#cli-1)
+   1. [PowerShell](#powershell-1)
 
 ## Introduction
 Servy supports exporting and importing service configurations through both the GUI and the CLI.
@@ -53,6 +55,28 @@ Passwords are securely encrypted using AES with a key and IV protected via Windo
   ```
 
 If the specified service is not found in Servy's database, the CLI will terminate with an `exitCode` of 1.
+
+### PowerShell
+* Run the following script to export in XML format:
+  ```powershell
+  $exportParamsXml = @{
+      Name        = "MyRegisteredService"
+      Format      = "Xml"
+      Path        = "C:\MyRegisteredService.xml"
+  }
+
+  Export-ServyService @exportParamsXml
+  ```
+* Run the following script to export in JSON format:
+  ```powershell
+  $exportParamsJson = @{
+      Name        = "MyRegisteredService"
+      Format      = "Json"
+      Path        = "C:\MyRegisteredService.json"
+  }
+
+  Export-ServyService @exportParamsJson
+  ```
 
 ## Import
 ### Format
@@ -294,3 +318,27 @@ If valid, the configuration is  displayed in the UI. If the service is installed
   servy-cli import -c json -p "C:\MyRegisteredService.json" --install
   ```
 If valid, the configuration is saved to the database and the service is installed if `--install` option is supplied.
+
+### PowerShell
+* Import service configuration from XML:
+  ```powershell
+  Import-ServyService -Format Xml -Path "C:\MyRegisteredService.xml"
+  ````
+
+* Import service configuration from JSON:
+  ```powershell
+  Import-ServyService -Format Json -Path "C:\MyRegisteredService.json"
+  ```
+
+* Import service configuration from XML and install the service:
+  ```powershell
+  Import-ServyService -Format Xml -Path "C:\MyRegisteredService.xml" -Install
+  ```
+
+* Import service configuration from JSON and install the service:
+  ```powershell
+  Import-ServyService -Format Json -Path "C:\MyRegisteredService.json" -Install
+  ```
+
+If the configuration is valid, it is saved to the Servy database and the service is installed if the `-Install` switch is provided.
+
