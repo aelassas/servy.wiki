@@ -86,7 +86,7 @@ For detailed setup, see [Health Monitoring & Recovery](./Health-Monitoring-&-Rec
 Define process-specific variables without polluting the system-wide environment.
 * **Format**: `KEY=VALUE` (one per line or separated by `;`).
 * **Expansion**: Supports referencing other variables, e.g., `PATH=%PATH%;C:\CustomBin`.
-* **Escaping**: Use `\;` for literal semicolons.
+* **Escaping**: Use `\;` for literal semicolons and `\=`  for literal equals.
 
 See [Environment Variables](./Environment-Variables) for the full resolution order.
 
