@@ -137,8 +137,6 @@ The following table demonstrates how the watchdog adapts to different heartbeat 
 If `PreLaunchEnabled` is active, the stability timer does not effectively start until the process has completed its initialization. For example, if a service has a **30-minute detection window** but takes **10 minutes to load its database** (`PreLaunchTimeout`), the final reset threshold will be **40 minutes** (30m stability + 10m warm-up). This prevents the "warm-up" period from consuming the "stability" period.
 
 
-Here’s a clear, concrete example you can drop straight into the doc. It walks the reader through exactly why this exists and what happens step-by-step.
-
 ### 4. Reboot Detection Example
 
 Consider a service configured with:
@@ -186,7 +184,7 @@ Even if the service now appears healthy, Servy treats it as:
    - Servy increments `restartAttempts` to **4**.  
    - This exceeds `MaxRestartAttempts`.  
    - The configured failure program is executed.  
-   - Servy shuts down to prevent an infinite reboot loop.
+   - Servy shuts down to prevent an Infinite Reboot Loops.
 
 #### Why This Matters
 
