@@ -4,8 +4,8 @@
 1. [GUI](#gui)
 1. [CLI Option: `--deps`](#cli-option---deps)
 1. [CLI Example](#cli-example)
-1. [PowerShell Option: `--deps`](#cli-option---deps)
-1. [PowerShell Example](#cli-example)
+1. [PowerShell Option: `--deps`](#powershell-option---deps)
+1. [PowerShell Example](#powershell-example)
 1. [Dependency Tree Visualization](#dependency-tree-visualization)
 
 ## Introduction
