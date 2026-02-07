@@ -6,12 +6,12 @@
 1. [CLI Options](#cli-options)
 1. [CLI Example](#cli-example)
 1. [How Health Monitoring Works](#how-health-monitoring-works)
-   1. [Transient Detection (Memory-Based)](#1-transient-detection-memory-based)
-   1. [Recovery Orchestration (The Gatekeeper)](#2-recovery-orchestration-the-gatekeeper)
-   1. [Stability Verification (Persistence-Based)](#3-stability-verification-persistence-based)
-   1. [Health Monitoring Logic Flow](#4-health-monitoring-logic-flow)
-   1. [Reboot Detection Example](#5-reboot-detection-example)
-   1. [Service Restart Detection Example](#6-service-restart-detection-example)
+   1. [Transient Detection (Memory-Based)](#transient-detection-memory-based)
+   1. [Recovery Orchestration (The Gatekeeper)](#recovery-orchestration-the-gatekeeper)
+   1. [Stability Verification (Persistence-Based)](#stability-verification-persistence-based)
+   1. [Health Monitoring Logic Flow](#health-monitoring-logic-flow)
+   1. [Reboot Detection Example](#reboot-detection-example)
+   1. [Service Restart Detection Example](#service-restart-detection-example)
 
 ## Introduction
 
@@ -73,7 +73,7 @@ servy-cli install `
 
 Servy implements a **Tiered Recovery Architecture** designed to maximize uptime while protecting the host system from an infinite reboot loop. The logic is divided into three primary layers: **Transient Detection**, **Recovery Orchestration**, and **Stability Verification**.
 
-### 1. Transient Detection (Memory-Based)
+### Transient Detection (Memory-Based)
 
 The service monitors the child process using a periodic heartbeat timer to filter out **noise** and transient glitches.
 
@@ -84,14 +84,14 @@ The service monitors the child process using a periodic heartbeat timer to filte
 * **Purpose:** This dual-reset strategy ensures the watchdog is sensitive to immediate crashes but forgiving of intermittent, non-critical hiccups.
 
 
-### 2. Recovery Orchestration (The Gatekeeper)
+### Recovery Orchestration (The Gatekeeper)
 
 When the failure threshold is reached, the system enters a managed **Recovery State**.
 
 * **The Gatekeeper Pattern:** A thread-safe flag (`_isRecovering`) blocks any further health checks until the recovery action (Restart Process, Service, or Computer) has completely finished.
 * **Quota Management:** Before executing recovery, the service checks a persistent file-based counter. If `MaxRestartAttempts` is reached, the service executes the `FailureProgram` and stops the service to allow for manual intervention.
 
-### 3. Stability Verification (Persistence-Based)
+### Stability Verification (Persistence-Based)
 
 This is the most critical layer. It manages the `restartAttempts` file on disk. Unlike the transient counter, this is **not** reset immediately upon a successful heartbeat.
 
@@ -99,14 +99,14 @@ This is the most critical layer. It manages the `restartAttempts` file on disk. 
 * **Logic:** If the file's "Last Write Time" is older than the calculated threshold, Servy considers the service "Stable" and clears the failure history.
 
 
-#### A. Reboot Detection (Session Persistence)
+#### Reboot Detection (Session Persistence)
 
 The watchdog compares the timestamp of the last restart attempt against the **System Boot Time**.
 
 * **Logic:** If the file was modified *before* the current OS session, the stability reset logic is **ignored** and the counter is maintained.
 * **Purpose:** This ensures that if the service triggered a **Restart Computer** action, it "remembers" that attempt when the machine boots back up. This prevents a reboot from being used to bypass recovery quotas.
 
-#### B. The Adaptive Stability Window
+#### The Adaptive Stability Window
 
 To prevent "Flapping" (where a process crashes shortly after starting), the persistent counter is only reset to `0` after the service survives a calculated **Probationary Period**.
 
@@ -148,7 +148,7 @@ The following table demonstrates how the watchdog adapts to different heartbeat 
 
 If `PreLaunchEnabled` is active, the stability timer does not effectively start until the process has completed its initialization. For example, if a service has a **30-minute detection window** but takes **10 minutes to load its database** (`PreLaunchTimeout`), the final reset threshold will be **40 minutes** (30m stability + 10m warm-up). This prevents the "warm-up" period from consuming the "stability" period.
 
-### 4. Health Monitoring Logic Flow
+### Health Monitoring Logic Flow
 
 For every heartbeat cycle, Servy follows this decision-making process:
 
@@ -174,7 +174,7 @@ For every heartbeat cycle, Servy follows this decision-making process:
      * Execute the configured `RecoveryAction` (Restart Process, Service, or Computer).
    * **Reboot Persistence:** If the action was `RestartComputer`, the persistent timestamp remains on disk. Upon system reboot, the "Stability Check" (Step 2) will see the recent timestamp and preserve the failure count, preventing a reboot loop.
 
-### 5. Reboot Detection Example
+### Reboot Detection Example
 
 Consider a service configured with:
 
@@ -230,7 +230,7 @@ Consider a service configured with:
 - After reaching the limit, Servy runs the failure program if configured and stops the service  
 - Operators can manually intervene after the fourth crash
 
-### 6. Service Restart Detection Example
+### Service Restart Detection Example
 
 Consider a service configured with:
 
