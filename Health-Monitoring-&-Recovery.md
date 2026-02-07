@@ -88,7 +88,7 @@ The service monitors the child process using a periodic heartbeat timer to filte
 When the failure threshold is reached, the system enters a managed **Recovery State**.
 
 * **The Gatekeeper Pattern:** A thread-safe flag (`_isRecovering`) blocks any further health checks until the recovery action (Restart Process, Service, or Computer) has completely finished.
-* **Quota Management:** Before executing recovery, the service checks a persistent file-based counter. If `MaxRestartAttempts` is reached, the service executes the `FailureProgram` and shuts down to allow for manual intervention.
+* **Quota Management:** Before executing recovery, the service checks a persistent file-based counter. If `MaxRestartAttempts` is reached, the service executes the `FailureProgram` and stops the service to allow for manual intervention.
 
 ### 3. Stability Verification (Persistence-Based)
 
