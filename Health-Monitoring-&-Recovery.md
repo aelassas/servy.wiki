@@ -15,7 +15,16 @@
 
 ## Introduction
 
-Servy includes **built-in health monitoring** to ensure that your services are running correctly and recover automatically from failures.  
+Servy includes **built-in health monitoring** to ensure that your services are running correctly and recover automatically from failures.
+
+If you are just getting started, here are the core behaviors of the Servy health monitor:
+
+* **Heartbeats are Liveness Checks:** Servy checks if your process is running and responding every **30 seconds** (default).
+* **Consecutive Failures Only:** Recovery is only triggered if the service fails $N$ times **in a row**. A single successful heartbeat resets the "Transient" failure counter to zero.
+* **The "Flapping" Protection:** Servy doesn't forget failures immediately. The persistent restart counter only resets to zero after the service has been "Stable" (running without issue) for a specific **Probationary Period**.
+* **Reboot Persistence:** If Servy restarts the computer to fix a service, it **remembers** how many times it has tried to fix it across reboots. This prevents your machine from entering an infinite reboot loop.
+* **Safety Stop:** Once the `MaxRestartAttempts` limit is reached, Servy stops trying, runs your optional `FailureProgram`, and leaves the service **Stopped** for manual inspection.
+
 
 ## Health Monitoring Settings
 
