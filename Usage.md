@@ -1,5 +1,3 @@
-# Usage Guide
-
 This page provides a comprehensive guide on how to configure, install, and manage services using Servy. Whether you are using the **Servy (GUI)**, **CLI**, or **PowerShell**, the underlying principles remain the same.
 
 ## Table of Contents
