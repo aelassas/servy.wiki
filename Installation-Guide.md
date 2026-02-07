@@ -4,7 +4,7 @@
 1. [Installation Options](#installation-options)
    1. [Quick Install](#quick-install)
    1. [Manual Installation](#manual-installation)
-   1. [Silent Install/Uninstall](#silent-install--uninstall)
+   1. [Silent Install/Uninstall](#silent-installuninstall)
 1. [Security & Antivirus Setup](#security--antivirus-setup)
 
 ## Introduction
