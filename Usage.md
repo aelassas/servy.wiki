@@ -1,4 +1,4 @@
-This page provides a comprehensive guide on how to configure, install, and manage services using Servy. Whether you are using the **Servy (GUI)**, **CLI**, or **PowerShell**, the underlying principles remain the same.
+This page provides a comprehensive guide on how to configure, install, and manage services using Servy. Whether you are using the Servy (GUI), CLI, or PowerShell, the underlying principles remain the same.
 
 ## Table of Contents
 
@@ -114,7 +114,7 @@ Servy provides four distinct hook points to manage your service lifecycle:
 
 * **Servy Manager**: Use the GUI for real-time status monitoring, log viewing, and configuration updates. See [Servy Manager](./Servy-Manager).
 * **Servy CLI**: Ideal for automation and remote management. See [Servy CLI](./Servy-CLI).
-* **PowerShell**: Use our native module for CI/CD integration. See [Servy PowerShell Module](./Servy-PowerShell-Module).
+* **PowerShell**: Use the native module for CI/CD integration. See [Servy PowerShell Module](./Servy-PowerShell-Module).
 * **Portability**: Use the **Export/Import** feature to move service configurations between servers. See [Export/Import Services](./Export-Import-Services).
 
 
