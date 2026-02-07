@@ -1,7 +1,7 @@
 ## Table of Contents
 
 1. [Introduction](#introduction)
-1. [Startup Hook Lifecycle Summary](#startup-hook-lifecycle-summary)
+1. [Startup Hook Lifecycle](#startup-hook-lifecycle)
 1. [Pre-Launch](#pre-launch)
    1. [Pre-Launch Settings](#pre-launch-settings)
    1. [GUI Example](#gui-example)
@@ -38,7 +38,7 @@ For example:
 --preLaunchParams="-File C:\Scripts\GenerateConfig.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets"
 ```
 
-### Startup Hook Lifecycle Summary
+### Startup Hook Lifecycle
 
 | Hook Type | Mode | Trigger | Failure Impact | Orphan Cleanup |
 | :--- | :--- | :--- | :--- | :--- |
