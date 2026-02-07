@@ -89,7 +89,7 @@ The service monitors the child process using a periodic heartbeat timer to filte
 * **Failed Checks:** If the process is missing or has crashed, a memory-based counter (`_failedChecks`) increments.
 * **Transient Reset:** If the process returns to a healthy state and the current failure count is greater than 0, the memory counter is immediately reset to `0`. This ensures that occasional missed heartbeats do not accumulate over long periods; recovery is only triggered by **consecutive** failures.
 * **Persistence Sync:** When the process is healthy, the `restartAttempts` file is reset to `0` only if it is determined to be **"Expired."** A counter is considered expired if its last modification (the last recorded failure) occurred longer ago than the calculated **Adaptive Stability Window**. This ensures that the failure history is only cleared after a proven period of consistent uptime, rather than being wiped by a single "lucky" heartbeat from a "flapping" service.
-* **Threshold:** Recovery is only triggered after reaching `MaxFailedChecks` consecutively. This prevents unnecessary restarts due to momentary OS hiccups or slow process responses.
+* **Threshold:** Recovery is only triggered after the number of consecutive failures reaches `MaxFailedChecks`. This prevents unnecessary restarts due to momentary OS hiccups or slow process responses.
 * **Purpose:** This dual-reset strategy ensures the watchdog is sensitive to immediate crashes but forgiving of intermittent, non-critical hiccups.
 
 
@@ -201,6 +201,7 @@ Consider a service configured with:
 2. **12:05** Service crashes repeatedly and exceeds `MaxFailedChecks` 
    - Servy triggers RestartComputer  
    - `restartAttempts` is incremented to 1 and written to disk  
+   - `restartAttempts` increments before attempting the recovery action
 3. **12:06** System reboots  
 
 **Session 2: Second crash sequence**
@@ -227,7 +228,7 @@ Consider a service configured with:
 10. **12:30** Windows finishes reboot. Servy starts automatically  
     - Loads `restartAttempts = 3`(already reached `MaxRestartAttempts`)  
 11. **12:35** Service crashes again  
-    - Servy sees that `restartAttempts` is greater than `MaxRestartAttempts`  
+    - Servy sees that `restartAttempts` has reached the `MaxRestartAttempts` limit  
     - Recovery action is not executed  
     - Configured failure program is executed (`C:\Apps\FailureHandler.exe`)  
     - Servy stops the service to prevent infinite reboot loops  
@@ -257,6 +258,7 @@ Consider a service configured with:
 2. **12:05** Service crashes repeatedly and exceeds `MaxFailedChecks`  
    - Servy triggers RestartService  
    - `restartAttempts` is incremented to 1 and written to disk  
+   - `restartAttempts` increments before attempting the recovery action
 3. **12:06** Service successfully restarts  
 
 **Session 2: Second crash sequence**
