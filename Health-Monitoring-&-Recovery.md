@@ -59,7 +59,7 @@ servy-cli install `
 
 ## How Health Monitoring Works
 
-Servy implements a **Tiered Recovery Architecture** designed to maximize uptime while protecting the host system from "Infinite Boot Loops." The logic is divided into three primary layers: **Transient Detection**, **Recovery Orchestration**, and **Stability Verification**.
+Servy implements a **Tiered Recovery Architecture** designed to maximize uptime while protecting the host system from "Infinite Restart Loops." The logic is divided into three primary layers: **Transient Detection**, **Recovery Orchestration**, and **Stability Verification**.
 
 ### 1. Transient Detection (Memory-Based)
 
@@ -84,8 +84,7 @@ When the failure threshold is reached, the system enters a managed **Recovery St
 This is the most critical layer. It manages the `restartAttempts` file on disk. Unlike the transient counter, this is **not** reset immediately upon a successful heartbeat.
 
 * **Stability Reset:** The persistent counter is only reset to `0` once the service has been running successfully for longer than the **Adaptive Stability Window**. 
-* **Logic:** If the file's "Last Write Time" is older than the calculated threshold, Servy considers the service "Stable" and clears the punishment history.
-
+* **Logic:** If the file's "Last Write Time" is older than the calculated threshold, Servy considers the service "Stable" and clears the failure history.
 
 
 #### A. Reboot Detection (Session Persistence)
@@ -136,3 +135,69 @@ The following table demonstrates how the watchdog adapts to different heartbeat 
 **Pre-Launch Considerations**
 
 If `PreLaunchEnabled` is active, the stability timer does not effectively start until the process has completed its initialization. For example, if a service has a **30-minute detection window** but takes **10 minutes to load its database** (`PreLaunchTimeout`), the final reset threshold will be **40 minutes** (30m stability + 10m warm-up). This prevents the "warm-up" period from consuming the "stability" period.
+
+
+Here’s a clear, concrete example you can drop straight into the doc. It walks the reader through exactly why this exists and what happens step-by-step.
+
+### 3. Reboot Detection Example
+
+Consider a service configured with:
+
+- **Heartbeat Interval:** 10 seconds  
+- **Max Failed Checks:** 3  
+- **Max Restart Attempts:** 3  
+- **Recovery Action:** `RestartComputer`
+
+#### Scenario Timeline
+
+1. **12:00** The service starts normally.  
+2. **12:05** The process crashes repeatedly and exceeds `MaxFailedChecks`.  
+   - Servy performs a recovery action.  
+   - `restartAttempts` is incremented to **1** and written to disk.  
+3. **12:06** The service crashes again.  
+   - `restartAttempts` becomes **2**.  
+4. **12:07** A third failure occurs.  
+   - `restartAttempts` becomes **3**.  
+   - Servy triggers `RestartComputer`.  
+   - The `restartAttempts` file is last written at **12:07**.
+
+#### System Reboots
+
+5. **12:10** Windows finishes rebooting.  
+   - Servy starts automatically with the system.  
+   - The watchdog loads the existing `restartAttempts` file.  
+   - The file Last Write Time (12:07) is earlier than the current OS boot time (12:10).
+
+#### Reboot Detection Logic
+
+At this point:
+
+- Servy detects a new OS session.  
+- The persistent restart counter is not reset.  
+- The stability reset logic is skipped.
+
+Even if the service now appears healthy, Servy treats it as:
+
+> A service that already consumed its recovery quota before reboot.
+
+#### Outcome
+
+6. **12:12** The service crashes again.  
+   - Servy increments `restartAttempts` to **4**.  
+   - This exceeds `MaxRestartAttempts`.  
+   - The configured failure program is executed.  
+   - Servy shuts down to prevent an infinite reboot loop.
+
+#### Why This Matters
+
+Without reboot detection:
+
+- A misbehaving service could:
+  - Crash, reboot the machine, and start fresh.  
+  - Repeat indefinitely.
+
+With reboot detection:
+
+- Recovery attempts persist across OS restarts.  
+- Reboots cannot be used to bypass safety limits.  
+- Operators are protected from runaway reboot storms.
