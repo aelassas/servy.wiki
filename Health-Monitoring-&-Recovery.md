@@ -59,7 +59,7 @@ servy-cli install `
 
 ## How Health Monitoring Works
 
-Servy implements a **Tiered Recovery Architecture** designed to maximize uptime while protecting the host system from "Infinite Reboot Loops." The logic is divided into three primary layers: **Transient Detection**, **Recovery Orchestration**, and **Stability Verification**.
+Servy implements a **Tiered Recovery Architecture** designed to maximize uptime while protecting the host system from an infinite reboot loops. The logic is divided into three primary layers: **Transient Detection**, **Recovery Orchestration**, and **Stability Verification**.
 
 ### 1. Transient Detection (Memory-Based)
 
@@ -108,7 +108,7 @@ Where:
 * **$D$ (Detection Window):** `HeartbeatInterval` × `MaxFailedChecks`. The minimum time required to detect a failure.
 * **Buffer:** $\max(D, 30s)$. An additional safety margin to ensure the service is stable.
 * **$3600$:** A 1-hour cap to ensure administrators don't wait indefinitely for a reset on slow-pulse services.
-* **$\min(\dots, 3600)$:** Applies the 1-hour "Human Sanity" cap.
+* **$\min(\dots, 3600)$:** Applies the 1-hour "Operator Sanity" cap.
 * **$\max(\dots, D)$:** Acts as a **Safety Floor**, ensuring the reset threshold is never shorter than the time it takes to perform a single detection cycle.
 
 The combination of a "Cap" and a "Floor" ensures the system is pragmatic but safe. Without the **1-hour cap**, a service checking in once a day would take 48 hours to reset, which frustrates manual troubleshooting. Without the **Detection Window floor**, a very slow service could "reset" its failure counter before it even performs its first real health check.
@@ -128,7 +128,7 @@ The following table demonstrates how the watchdog adapts to different heartbeat 
 | **5 Seconds** | 1 | 5 Seconds | 35 Seconds | **35 Seconds** | **Buffered:** $D$ + 30s (minimum safety margin). |
 | **10 Seconds** | 3 | 30 Seconds | 60 Seconds | **60 Seconds** | **Proportional:** Standard $2 \times D$ window. |
 | **1 Minute** | 3 | 3 Minutes | 6 Minutes | **6 Minutes** | **Proportional:** Ensures survival through multiple beats. |
-| **15 Minutes** | 3 | 45 Minutes | 90 Minutes | **60 Minutes** | **Capped:** 1-hour limit for human sanity. |
+| **15 Minutes** | 3 | 45 Minutes | 90 Minutes | **60 Minutes** | **Capped:** 1-hour limit for operator sanity. |
 | **1 Hour** | 3 | 3 Hours | 6 Hours | **3 Hours** | **Floored:** Safety floor overrides the cap. |
 | **1 Day** | 3 | 3 Days | 6 Days | **3 Days** | **Floored:** Ensures functionality for slow-pulse services. |
 
@@ -184,7 +184,7 @@ Even if the service now appears healthy, Servy treats it as:
    - Servy increments `restartAttempts` to **4**.  
    - This exceeds `MaxRestartAttempts`.  
    - The configured failure program is executed.  
-   - Servy shuts down to prevent an Infinite Reboot Loops.
+   - Servy shuts down to prevent an infinite reboot loop.
 
 #### Why This Matters
 
