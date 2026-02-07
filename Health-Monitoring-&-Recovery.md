@@ -29,17 +29,17 @@ If you are just getting started, here are the core behaviors of the Servy health
 
 ## Health Monitoring Settings
 
-- **Heartbeat Interval** – optional, default is 30 seconds. This is the frequency at which Servy checks if the service is responsive. Minimum is 5 seconds. A heartbeat is an internal liveness check (process existence and state), not an application-level health probe.
-- **Max Failed Checks** – optional, default is 3. The number of consecutive failed checks allowed before triggering a recovery action.  
-- **Recovery Action** – optional. Defines what happens when health checks fail. Options:  
-  - `RestartService` – restart the service  
-  - `RestartProcess` – restart the process without full service restart  
-  - `RestartComputer` – restart the host machine  
-  - `None` – take no action  
-- **Max Restart Attempts** – optional, default is 3. The maximum number of recovery attempts before giving up.
-- **Failure Program Path** – optional failure program to run when the process fails to start
-- **Failure Startup Directory** – optional failure program startup directory
-- **Failure Program Parameters** – optional failure program parameters
+- **Heartbeat Interval**: optional, default is 30 seconds. This is the frequency at which Servy checks if the service is responsive. Minimum is 5 seconds. A heartbeat is an internal liveness check (process existence and state), not an application-level health probe.
+- **Max Failed Checks**: optional, default is 3. The number of consecutive failed checks allowed before triggering a recovery action.  
+- **Recovery Action**: optional. Defines what happens when health checks fail. Options:  
+  - `RestartService`: restart the service  
+  - `RestartProcess`: restart the process without full service restart  
+  - `RestartComputer`: restart the host machine  
+  - `None`: take no action  
+- **Max Restart Attempts**: optional, default is 3. The maximum number of recovery attempts before giving up.
+- **Failure Program Path**: optional failure program to run when the process fails to start
+- **Failure Startup Directory**: optional failure program startup directory
+- **Failure Program Parameters**: optional failure program parameters
 
 If health-monitoring is disabled, the failure program will run when the process fails to start. If health-monitoring is enabled, the failure program will only run after all recovery action retries have failed.
 
@@ -51,14 +51,14 @@ You can set up recovery actions (restart service, restart process, restart compu
 
 ## CLI Options
 
-- `--enableHealth` – Enable health monitoring.  
-- `--heartbeatInterval` – Heartbeat interval in seconds.  
-- `--maxFailedChecks` – Maximum allowed failed health checks.  
-- `--recoveryAction` – Recovery action on failure. Options: `None`, `RestartService`, `RestartProcess`, `RestartComputer`.  
-- `--maxRestartAttempts` – Maximum restart attempts on failure.  
-- `--failureProgramPath` – Path to an optional program to execute if all recovery attempts fail.  
-- `--failureStartupDir` – Optional working directory for the failure program.  
-- `--failureProgramParams` – Optional parameters to pass to the failure program.
+- `--enableHealth`: Enable health monitoring.  
+- `--heartbeatInterval`: Heartbeat interval in seconds.  
+- `--maxFailedChecks`: Maximum allowed failed health checks.  
+- `--recoveryAction`: Recovery action on failure. Options: `None`, `RestartService`, `RestartProcess`, `RestartComputer`.  
+- `--maxRestartAttempts`: Maximum restart attempts on failure.  
+- `--failureProgramPath`: Path to an optional program to execute if all recovery attempts fail.  
+- `--failureStartupDir`: Optional working directory for the failure program.  
+- `--failureProgramParams`: Optional parameters to pass to the failure program.
 
 ## CLI Example
 ```powershell
@@ -78,6 +78,19 @@ servy-cli install `
   --failureStartupDir="C:\Apps" `
   --failureProgramParams="-log C:\Logs\failure.log"
 ```
+
+## PowerShell Options
+
+The following parameters are the PowerShell equivalents of the CLI health monitoring options when using `Install-ServyService` with splatting.
+
+- `-EnableHealth`: Enables health monitoring for the service.
+- `-HeartbeatInterval`: Heartbeat interval in seconds.
+- `-MaxFailedChecks`: Maximum number of consecutive failed health checks allowed before triggering recovery.
+- `-RecoveryAction`: Recovery action on failure. Valid values: `None`, `RestartService`, `RestartProcess`, `RestartComputer`.
+- `-MaxRestartAttempts`: Maximum number of recovery attempts before the service is stopped.
+- `-FailureProgramPath`: Path to an optional program to execute after all recovery attempts have failed.
+- `-FailureStartupDir`: Optional working directory for the failure program.
+- `-FailureProgramParams`: Optional parameters passed to the failure program.
 
 ## PowerShell Example
 ```powershell
