@@ -78,6 +78,8 @@ If the specified service is not found in Servy's database, the CLI will terminat
   Export-ServyService @exportParamsJson
   ```
 
+If the specified service is not found in Servy's database, the PowerShell cmdlet will **throw an error**. You can handle this using `try/catch` to check for failure, similar to how the CLI exits with `exitCode 1`.
+
 ## Import
 ### Format
 You can import service configurations in XML or JSON formats.
