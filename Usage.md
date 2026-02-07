@@ -28,7 +28,8 @@ Servy is a service wrapper that transforms any executable, script, or runtime (N
 
 ## Service Configuration
 
-[!IMPORTANT]
+**IMPORTANT**
+
 **Permissions:** If the service runs under an account other than `LocalSystem`, `NetworkService`, or `LocalService`, you **must** grant **Write** access to `%ProgramData%\Servy` for that account.
 
 **Scoop Users:** If you installed via Scoop, permissions are not set automatically. You must manually grant `NetworkService` or `LocalService` access to the `%ProgramData%\Servy` folder.
