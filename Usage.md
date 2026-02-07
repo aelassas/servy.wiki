@@ -5,10 +5,10 @@ This page provides a comprehensive guide on how to configure, install, and manag
 1. [Introduction](#introduction)
 1. [Quick Start](#quick-start)
 1. [Service Configuration](#service-configuration)
-1. [Logon & Security](#logon--security)
 1. [Logging & Log Rotation](#logging--log-rotation)
 1. [Health Monitoring & Recovery](#health-monitoring--recovery)
 1. [Advanced Configuration](#advanced-configuration)
+1. [Logon & Security](#logon--security)
 1. [Launch & Stop Hooks](#launch--stop-hooks)
 1. [Managing Services](#managing-services)
 
@@ -48,16 +48,6 @@ Servy is a service wrapper that transforms any executable, script, or runtime (N
     * **Stop Timeout**: Seconds to wait for the process to exit gracefully before killing it (Default: `5s`).
 
 
-## Logon & Security
-
-Servy allows you to configure the service identity, supporting:
-* **Local Accounts**: `.\username`
-* **Domain Accounts**: `DOMAIN\username`
-* **Managed Service Accounts**: `DOMAIN\gMSA$`
-
-**Security Note:** Stored passwords are encrypted using **AES-256**. For technical details on how Servy handles credentials, see the [Security](./Security) page.
-
-
 ## Logging & Log Rotation
 
 Servy captures `stdout` (standard output) and `stderr` (error output) and writes them to files.
@@ -95,6 +85,14 @@ Ensure your service only starts after other required services (like `MSSQLSERVER
 
 See [Service Dependencies](./Service-Dependencies).
 
+## Logon & Security
+
+Servy allows you to configure the service identity, supporting:
+* **Local Accounts**: `.\username`
+* **Domain Accounts**: `DOMAIN\username`
+* **Managed Service Accounts**: `DOMAIN\gMSA$`
+
+**Security Note:** Stored passwords are encrypted using **AES-256**. For technical details on how Servy handles credentials, see the [Security](./Security) page.
 
 ## Launch & Stop Hooks
 
