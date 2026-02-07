@@ -21,7 +21,7 @@ Servy includes **built-in health monitoring** to ensure that your services are r
   - `RestartComputer` – restart the host machine  
   - `None` – take no action  
 - **Max Restart Attempts** – optional, default is 3. The maximum number of recovery attempts before giving up.
-- **Failure Program Path** – optional failure program to run when process fails to start
+- **Failure Program Path** – optional failure program to run when the process fails to start
 - **Failure Startup Directory** – optional failure program startup directory
 - **Failure Program Parameters** – optional failure program parameters
 
@@ -40,6 +40,9 @@ You can set up recovery actions (restart service, restart process, restart compu
 - `--maxFailedChecks` – Maximum allowed failed health checks.  
 - `--recoveryAction` – Recovery action on failure. Options: `None`, `RestartService`, `RestartProcess`, `RestartComputer`.  
 - `--maxRestartAttempts` – Maximum restart attempts on failure.  
+- `--failureProgramPath` – Path to an optional program to execute if all recovery attempts fail.  
+- `--failureStartupDir` – Optional working directory for the failure program.  
+- `--failureProgramParams` – Optional parameters to pass to the failure program.
 
 ## CLI Example
 ```powershell
@@ -55,15 +58,18 @@ servy-cli install `
   --maxFailedChecks="3" `
   --recoveryAction="RestartService" `
   --maxRestartAttempts="5" `
+  --failureProgramPath="C:\Apps\FailureHandler.exe" `
+  --failureStartupDir="C:\Apps" `
+  --failureProgramParams="-log C:\Logs\failure.log"
 ```
 
 ## How Health Monitoring Works
 
-Servy implements a **Tiered Recovery Architecture** designed to maximize uptime while protecting the host system from an infinite reboot loops. The logic is divided into three primary layers: **Transient Detection**, **Recovery Orchestration**, and **Stability Verification**.
+Servy implements a **Tiered Recovery Architecture** designed to maximize uptime while protecting the host system from an infinite reboot loop. The logic is divided into three primary layers: **Transient Detection**, **Recovery Orchestration**, and **Stability Verification**.
 
 ### 1. Transient Detection (Memory-Based)
 
-The service monitors the child process using a periodic heartbeat timer to filter out "noise" and transient glitches.
+The service monitors the child process using a periodic heartbeat timer to filter out **noise** and transient glitches.
 
 * **Failed Checks:** If the process is missing or has crashed, a memory-based counter (`_failedChecks`) increments.
 * **Transient Reset:** If the process returns to a healthy state and the current failure count is greater than 0, the memory counter is immediately reset to `0`. This ensures that occasional missed heartbeats do not accumulate over long periods; recovery is only triggered by **consecutive** failures.
