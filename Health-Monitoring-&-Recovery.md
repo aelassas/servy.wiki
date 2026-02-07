@@ -158,7 +158,7 @@ Consider a service configured with:
 **Session 1: First crash sequence**
 
 1. **12:00** Service starts normally. `restartAttempts = 0`  
-2. **12:05** Service crashes repeatedly and exceeds MaxFailedChecks  
+2. **12:05** Service crashes repeatedly and exceeds `MaxFailedChecks` 
    - Servy triggers RestartComputer  
    - `restartAttempts` is incremented to 1 and written to disk  
 3. **12:06** System reboots  
@@ -189,7 +189,7 @@ Consider a service configured with:
 11. **12:35** Service crashes again  
     - Servy sees that `restartAttempts` is greater than `MaxRestartAttempts`  
     - Recovery action is not executed  
-    - Configured failure program is executed (C:\Apps\FailureHandler.exe)  
+    - Configured failure program is executed (`C:\Apps\FailureHandler.exe`)  
     - Servy stops the service to prevent infinite reboot loops  
 
 #### Key Points
