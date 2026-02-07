@@ -28,6 +28,18 @@ Servy also supports running an optional script or executable after the service p
 * Notifications or alerts
 * Post-shutdown automation
 
+**Note:**
+If the pre-stop (or post-stop) script is a PowerShell script (`.ps1`) or any non-executable file, it **must** be invoked through an executable such as `powershell.exe` or `pwsh.exe`. This is because Servy runs hooks with `EnableShellExecute = false` by default, which prevents directly launching scripts that are not native executables.
+
+For example:
+
+```powershell
+--preStopPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
+--preStopParams="-File C:\Scripts\PreStop.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets"
+```
+
+Directly specifying `--preStopPath="C:\Scripts\PreStop.ps1"` **will not work** unless `EnableShellExecute` is set to true, which is not recommended.
+
 ## Pre-Stop
 
 ### Pre-Stop Settings
@@ -59,9 +71,9 @@ servy-cli install `
   -p="C:\Apps\App\App.exe" `
   --startupDir="C:\Apps\App" `
   --params="--mode=production" `
-  --preStopPath="C:\Scripts\PreStop.ps1" `
+  --preStopPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
   --preStopStartupDir="C:\Scripts" `
-  --preStopParams="-VaultUrl https://vault.example.com -SecretName AppSecrets" `
+  --preStopParams="-File C:\Scripts\PreStop.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets" `
   --preStopTimeout="60" `
   --preStopLogAsError
 ```
@@ -79,9 +91,9 @@ $installParams = @{
     StartupDir             = "C:\Apps\App"
     Params                 = "--mode=production"
 
-    PreStopPath            = "C:\Scripts\PreStop.ps1"
+    PreStopPath            = "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
     PreStopStartupDir      = "C:\Scripts"
-    PreStopParams          = "-VaultUrl https://vault.example.com -SecretName AppSecrets"
+    PreStopParams          = "-File C:\Scripts\PreStop.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets"
     PreStopTimeout         = 60
     PreStopLogAsError      = $true
 }
@@ -114,9 +126,9 @@ servy-cli install `
   -p="C:\Apps\App\App.exe" `
   --startupDir="C:\Apps\App" `
   --params="--mode=production" `
-  --postStopPath="C:\Scripts\Notify.ps1" `
+  --postStopPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
   --postStopStartupDir="C:\Scripts" `
-  --postStopParams="-VaultUrl https://vault.example.com -SecretName AppSecrets"
+  --postStopParams="-File C:\Scripts\Notify.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets"
 ```
 
 ## PowerShell Example
@@ -132,9 +144,9 @@ $installParams = @{
     StartupDir              = "C:\Apps\App"
     Params                  = "--mode=production"
 
-    PostStopPath            = "C:\Scripts\Notify.ps1"
+    PostStopPath            = "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
     PostStopStartupDir      = "C:\Scripts"
-    PostStopParams          = "-VaultUrl https://vault.example.com -SecretName AppSecrets"
+    PostStopParams          = "-File C:\Scripts\Notify.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets"
 }
 
 Install-ServyService @installParams
