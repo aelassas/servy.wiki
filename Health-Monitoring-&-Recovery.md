@@ -128,7 +128,7 @@ $$Threshold = \max(\min(D + \text{buffer}, 3600), D) + \text{PreLaunchTimeout}$$
 Where:
 * **$D$ (Detection Window):** `HeartbeatInterval` × `MaxFailedChecks`. The minimum time required to detect a failure.
 * **Buffer:** $\max(D, 30s)$. An additional safety margin to ensure the service is stable.
-* **$3600$:** A 1-hour cap to ensure administrators don't wait indefinitely for a reset on slow-pulse services.
+* **$3600$:** A 1-hour cap (3600 seconds) to ensure administrators don't wait indefinitely for a reset on slow-pulse services.
 * **$\min(\dots, 3600)$:** Applies the 1-hour "Operator Sanity" cap.
 * **$\max(\dots, D)$:** Acts as a **Safety Floor**, ensuring the reset threshold is never shorter than the time it takes to perform a single detection cycle.
 
