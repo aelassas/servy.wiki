@@ -1,6 +1,7 @@
 ## Table of Contents
 
 1. [Introduction](#introduction)
+1. [Startup Hook Lifecycle Summary](#startup-hook-lifecycle-summary)
 1. [Pre-Launch](#pre-launch)
    1. [Pre-Launch Settings](#pre-launch-settings)
    1. [GUI Example](#gui-example)
@@ -36,6 +37,16 @@ For example:
 --preLaunchPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
 --preLaunchParams="-File C:\Scripts\GenerateConfig.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets"
 ```
+
+### Startup Hook Lifecycle Summary
+
+| Hook Type | Mode | Trigger | Failure Impact | Orphan Cleanup |
+| :--- | :--- | :--- | :--- | :--- |
+| **Pre-Launch** | **Synchronous** | Timeout > 0 | **Service won't start** | Yes |
+| **Pre-Launch** | **Fire-and-Forget** | Timeout = 0 | Logged, service starts | Yes |
+| **Post-Launch** | **Fire-and-Forget** | Default | Logged, service stays up | Yes |
+
+*For shutdown-related hooks, see [Pre-Stop & Post-Stop Actions](./Pre‐Stop-&-Post‐Stop-Actions).*
 
 ## Pre-Launch
 ### Pre-Launch Settings
