@@ -145,13 +145,13 @@ The following table demonstrates how the watchdog adapts to different heartbeat 
 
 | Heartbeat Interval | Max Failed Checks | Detection Window $D$ | Raw Buffer $D + \max(D, 30s)$ | Final Reset Threshold | Strategy Applied |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **5 Seconds** | 3 | 15 Seconds | 45 Seconds | **45 Seconds** | **Buffered:** $D$ + 30s (minimum safety margin). |
-| **5 Seconds** | 1 | 5 Seconds | 35 Seconds | **35 Seconds** | **Buffered:** $D$ + 30s (minimum safety margin). |
-| **10 Seconds** | 3 | 30 Seconds | 60 Seconds | **60 Seconds** | **Proportional:** Standard $2 \times D$ window. |
-| **1 Minute** | 3 | 3 Minutes | 6 Minutes | **6 Minutes** | **Proportional:** Ensures survival through multiple beats. |
-| **15 Minutes** | 3 | 45 Minutes | 90 Minutes | **60 Minutes** | **Capped:** 1-hour limit for operator sanity. |
-| **1 Hour** | 3 | 3 Hours | 6 Hours | **3 Hours** | **Floored:** Safety floor overrides the cap. |
-| **1 Day** | 3 | 3 Days | 6 Days | **3 Days** | **Floored:** Ensures functionality for slow-pulse services. |
+| **5 Seconds** | 3 | **15 Seconds** | 45 Seconds | **45 Seconds** | **Buffered:** $D$ + 30s (minimum safety margin). |
+| **5 Seconds** | 1 | **5 Seconds** | 35 Seconds | **35 Seconds** | **Buffered:** $D$ + 30s (minimum safety margin). |
+| **10 Seconds** | 3 | **30 Seconds** | 60 Seconds | **60 Seconds** | **Proportional:** Standard $2 \times D$ window. |
+| **1 Minute** | 3 | **3 Minutes** | 6 Minutes | **6 Minutes** | **Proportional:** Ensures survival through multiple beats. |
+| **15 Minutes** | 3 | **45 Minutes** | 90 Minutes | **60 Minutes** | **Capped:** 1-hour limit for operator sanity. |
+| **1 Hour** | 3 | **3 Hours** | 6 Hours | **3 Hours** | **Floored:** Safety floor overrides the cap. |
+| **1 Day** | 3 | **3 Days** | 6 Days | **3 Days** | **Floored:** Ensures functionality for slow-pulse services. |
 
 **Pre-Launch Considerations**
 
