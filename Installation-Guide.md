@@ -1,20 +1,18 @@
 ## Table of Contents
 1. [Introduction](#introduction)
-1. [Requirements](#requirements)
-   1. [.NET 10.0+ Version](#net-100-version)
-   1. [.NET Framework 4.8 Version](#net-framework-48-version)
+1. [System Requirements](#system-requirements)
 1. [Installation Options](#installation-options)
    1. [Quick Install](#quick-install)
-   1. [Manual Download and Install](#manual-download-and-install)
-     1. [Silent Install](#silent-install)
-     1. [Silent Uninstall](#silent-uninstall)
-1. [Antivirus and Microsoft Defender Exclusion](#antivirus-and-microsoft-defender-exclusion)
+   1. [Manual Installation](#manual-installation)
+   1. [Silent Install/Uninstall](#silent-install-uninstall)
+1. [Security & Antivirus Setup](#security--antivirus-setup)
 
 ## Introduction
 
-Servy is available in two versions to support different Windows environments, ensuring maximum compatibility:
-* .NET 10.0+ version (modern systems): `servy-x.x-x64-installer.exe`
-* .NET Framework 4.8 version (older systems): `servy-x.x-net48-x64-installer.exe`
+Servy is provided in two distinct builds to ensure compatibility across modern and legacy Windows environments.
+
+* **Modern Build (.NET 10.0+):** Best for Windows 10, 11, and modern Windows Server.
+* **Legacy Build (.NET Framework 4.8):** Best for Windows 7, 8, and older Server editions.
 
 <!--
 > Servy may be flagged as a Potentially Unwanted Application (PUA) by Microsoft Defender because it manages Windows services. The installer performs only standard installation tasks and does not contain malware, adware, or unwanted software. It passes VirusTotal scans and is published in the Windows Package Manager (WinGet), Chocolatey and Scoop. This is a known false positive. You can safely allow the installation if downloaded from GitHub, WinGet, Chocolatey, or Scoop.
@@ -22,23 +20,19 @@ Servy is available in two versions to support different Windows environments, en
 
 ## Requirements
 
-### .NET 10.0+ Version
-- Recommended for modern systems and includes the latest features and performance enhancements.
-- Published as a self-contained executable and does not require installing the .NET 10.0+ Desktop Runtime separately.
-- Supported OS: Windows 10, 11, or Windows Server (x64).
+> [!CAUTION]
+> **Administrator privileges are required** to install Servy and to manage Windows services.
 
-This build may run on Windows 7 SP1 and Windows Server 2008, but it is not designed or supported for these systems and may stop working without notice. Do not use this build on Windows 7 SP1 or Windows Server 2008. For these operating systems, use the .NET Framework 4.8 build instead, as it is officially supported on Windows 7 SP1 and Windows Server 2008 R2.
+### Version Comparison
 
-<!--
-- If you choose to install or run the framework-dependent version, you must install the [.NET 10.0 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
--->
+| Feature | .NET 10.0+ Version (Modern) | .NET Framework 4.8 Version (Legacy) |
+| :--- | :--- | :--- |
+| **Filename** | `servy-x.x-x64-installer.exe` | `servy-x.x-net48-x64-installer.exe` |
+| **OS Support** | Windows 10, 11, Server 2016+ | Windows 7 SP1, 8.x, 10, 11, Server 2008 R2+ |
+| **Dependencies** | None (Self-contained) | [.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48) |
+| **Performance** | Optimized (Modern Runtime) | Standard (Legacy Runtime) |
 
-### .NET Framework 4.8 Version
-- For older systems that require .NET Framework support.
-- Supported OS: Windows 7, 8, 10, 11, or Windows Server (x64).
-- Requires installation of the [.NET Framework 4.8 Runtime](https://dotnet.microsoft.com/en-us/download/dotnet-framework/thank-you/net48-web-installer).
-
-**Administrator privileges are required** to install and manage Windows services.
+**Note on Legacy OS:** While the .NET 10.0 build may run on Windows 7, it is **unsupported**. For Windows 7 SP1 or Windows Server 2008 R2, you must use the **.NET Framework 4.8** build to ensure stability.
 
 ## Installation Options
 
@@ -72,7 +66,9 @@ scoop install servy
 2. Run the installer (you will be prompted for admin rights).
 3. Launch Servy from the Start Menu or desktop shortcut.
 
-#### Silent Install
+### Silent Install & Uninstall
+
+#### Silent Install (PowerShell)
 
 You can install Servy silently (without any UI) from an administrator command prompt using the following commands:
 
@@ -103,6 +99,14 @@ If you face any issues, enable logging by adding the following option:
 /LOG="servy-install.log"
 ```
 
+#### Silent Uninstall (PowerShell)
+
+You can uninstall Servy silently (without any UI) from an administrator command prompt using the following command (PowerShell):
+```powershell
+# For .NET 10.0+ and .NET Framework 4.8
+& "C:\Program Files\Servy\unins000.exe" /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
+```
+
 **Switches explained:**
 
 | Switch | Description |
@@ -114,17 +118,9 @@ If you face any issues, enable logging by adding the following option:
 | `/CLOSEAPPLICATIONS` | Asks running apps to close if they block files. |
 | `/NOCANCEL` | Prevents the user from canceling the installation. |
 
-#### Silent Uninstall
+## Security & Antivirus Setup
 
-You can uninstall Servy silently (without any UI) from an administrator command prompt using the following command (PowerShell):
-```powershell
-# For .NET 10.0+ and .NET Framework 4.8
-& "C:\Program Files\Servy\unins000.exe" /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
-```
-
-## Antivirus and Microsoft Defender Exclusion
-
-Servy has been reviewed by Microsoft Security Intelligence and is confirmed safe. It performs only standard installation tasks and does not contain malware, adware, or unwanted software. Servy passes VirusTotal scans and is published in the Windows Package Manager (WinGet), Chocolatey, and Scoop. You can safely install it from GitHub, WinGet, Chocolatey, or Scoop.
+Servy is digitally signed and has been reviewed by Microsoft Security Intelligence, confirming that it is safe. It performs only standard installation tasks and does not contain malware, adware, or unwanted software. Servy passes VirusTotal scans and is published in the Windows Package Manager (WinGet), Chocolatey, and Scoop. You can safely install Servy from GitHub, WinGet, Chocolatey, or Scoop.
 
 To ensure smooth operation of the Servy Windows services, it is recommended to add the following folders to your Microsoft Defender or third-party antivirus exclusion list:
 ```
