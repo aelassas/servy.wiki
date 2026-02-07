@@ -49,7 +49,7 @@ Directly specifying `--preStopPath="C:\Scripts\PreStop.ps1"` **will not work** u
 | **Pre-Stop** | **Fire-and-Forget** | Timeout = 0 | Logged, service stops | No |
 | **Post-Stop** | **Fire-and-Forget** | Default | Logged | No |
 
-*For startup-related hooks, see [Pre-Launch & Post-Launch Actions](./Pre-Launch-&-Post-Launch-Actions).*
+*For startup-related hooks, see [Pre-Launch & Post-Launch Actions](./Pre‐Launch-&-Post‐Launch-Actions).*
 
 
 ## Pre-Stop
