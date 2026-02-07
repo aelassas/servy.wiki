@@ -51,6 +51,7 @@ Directly specifying `--preStopPath="C:\Scripts\PreStop.ps1"` **will not work** u
 
 *For startup-related hooks, see [Pre-Launch & Post-Launch Actions](./Pre‐Launch-&-Post‐Launch-Actions).*
 
+*Servy tracks processes launched during startup to ensure that if the main service crashes, all setup scripts are also terminated. For Stop hooks, cleanup is disabled because these processes are intended to finish their work as the service environment itself is being torn down.*
 
 ## Pre-Stop
 
