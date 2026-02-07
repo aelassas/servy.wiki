@@ -18,7 +18,7 @@ Servy is provided in two distinct builds to ensure compatibility across modern a
 > Servy may be flagged as a Potentially Unwanted Application (PUA) by Microsoft Defender because it manages Windows services. The installer performs only standard installation tasks and does not contain malware, adware, or unwanted software. It passes VirusTotal scans and is published in the Windows Package Manager (WinGet), Chocolatey and Scoop. This is a known false positive. You can safely allow the installation if downloaded from GitHub, WinGet, Chocolatey, or Scoop.
 -->
 
-## Requirements
+## System Requirements
 
 > [!CAUTION]
 > **Administrator privileges are required** to install Servy and to manage Windows services.
