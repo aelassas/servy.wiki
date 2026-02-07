@@ -13,7 +13,7 @@ Servy includes **built-in health monitoring** to ensure that your services are r
 
 ## Health Monitoring Settings
 
-- **Heartbeat Interval** – optional, default is 30 seconds. This is the frequency at which Servy checks if the service is responsive. Minimum is 5 seconds.  
+- **Heartbeat Interval** – optional, default is 30 seconds. This is the frequency at which Servy checks if the service is responsive. Minimum is 5 seconds. A heartbeat is an internal liveness check (process existence and state), not an application-level health probe.
 - **Max Failed Checks** – optional, default is 3. The number of consecutive failed checks allowed before triggering a recovery action.  
 - **Recovery Action** – optional. Defines what happens when health checks fail. Options:  
   - `RestartService` – restart the service  
@@ -24,6 +24,8 @@ Servy includes **built-in health monitoring** to ensure that your services are r
 - **Failure Program Path** – optional failure program to run when process fails to start
 - **Failure Startup Directory** – optional failure program startup directory
 - **Failure Program Parameters** – optional failure program parameters
+
+If health-monitoring is disabled, the failure program will run when the process fails to start. If health-monitoring is enabled, the failure program will only run after all recovery action retries have failed.
 
 ## GUI
 
@@ -65,7 +67,7 @@ The service monitors the child process using a periodic heartbeat timer to filte
 
 * **Failed Checks:** If the process is missing or has crashed, a memory-based counter (`_failedChecks`) increments.
 * **Transient Reset:** If the process returns to a healthy state and the current failure count is greater than 0, the memory counter is immediately reset to `0`. This ensures that occasional missed heartbeats do not accumulate over long periods; recovery is only triggered by **consecutive** failures.
-* **Persistence Sync:** Simultaneously, when the process is healthy, the `maxRestarts` file is reset to `0` if it is found to be "stale" (i.e., it has not been modified for a duration exceeding the **Adaptive Stability Window**).
+* **Persistence Sync:** Simultaneously, when the process is healthy, the `maxRestarts` file is reset to `0` if it is found to be "stale" (i.e., it has not been modified for a duration exceeding the **Adaptive Stability Window**). A stale file means it has already exceeded the Adaptive Stability Window, not merely that a single healthy heartbeat occurred.
 * **Threshold:** Recovery is only triggered after reaching `MaxFailedChecks` consecutively. This prevents unnecessary restarts due to momentary OS hiccups or slow process responses.
 * **Purpose:** This dual-reset strategy ensures the watchdog is sensitive to immediate crashes but forgiving of intermittent, non-critical hiccups.
 
@@ -115,7 +117,7 @@ The combination of a "Cap" and a "Floor" ensures the system is pragmatic but saf
 * **Fast Services:** Must stay healthy for at least **twice** their detection window.
 * **Human-Scale Cap:** The stability window is capped at **1 hour** to remain pragmatic for operators.
 * **Safety Floor:** The window is never shorter than the detection window ($D$), ensuring at least one full health cycle passes.
-* **Warm-up Awareness:** If `PreLaunch` is enabled, the threshold is extended by the `PreLaunchTimeout` to account for slow initialization.
+* **Warm-up Awareness:** If Pre-Launch is enabled, the threshold is extended by the `PreLaunchTimeout` to account for slow initialization.
 
 **Logic Examples & Threshold Scenarios**
 
