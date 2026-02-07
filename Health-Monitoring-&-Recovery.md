@@ -10,8 +10,8 @@
    1. [Recovery Orchestration (The Gatekeeper)](#2-recovery-orchestration-the-gatekeeper)
    1. [Stability Verification (Persistence-Based)](#3-stability-verification-persistence-based)
    1. [Health Monitoring Logic Flow](#4-health-monitoring-logic-flow)
-   1. [Reboot Detection Example](#4-reboot-detection-example)
-   1. [Service Restart Detection Example](#5-service-restart-detection-example)
+   1. [Reboot Detection Example](#5-reboot-detection-example)
+   1. [Service Restart Detection Example](#6-service-restart-detection-example)
 
 ## Introduction
 
@@ -230,7 +230,7 @@ Consider a service configured with:
 - After reaching the limit, Servy runs the failure program if configured and stops the service  
 - Operators can manually intervene after the fourth crash
 
-### 5. Service Restart Detection Example
+### 6. Service Restart Detection Example
 
 Consider a service configured with:
 
