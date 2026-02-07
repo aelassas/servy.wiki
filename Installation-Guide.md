@@ -1,3 +1,5 @@
+This guide covers the requirements and various methods for installing Servy on Windows systems.
+
 ## Table of Contents
 1. [Introduction](#introduction)
 1. [System Requirements](#system-requirements)
