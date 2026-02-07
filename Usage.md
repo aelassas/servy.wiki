@@ -19,7 +19,7 @@ Servy is a service wrapper that transforms any executable, script, or runtime (N
 
 ## Quick Start
 
-1. **Launch** `Servy.exe` (Servy Manager).
+1. **Launch** `Servy.exe` (Servy GUI).
 2. **Name your service**: Enter a unique ID in the **Service Name** field.
 3. **Select your executable**: Provide the full path to your binary in **Process Path**.
 4. **Configure optional settings**: Set **Process Parameters**, **Startup Directory**, or **Description** as needed.
