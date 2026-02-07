@@ -5,6 +5,7 @@
 1. [GUI](#gui)
 1. [CLI Options](#cli-options)
 1. [CLI Example](#cli-example)
+1. [PowerShell Example](#powershell-example)
 1. [How Health Monitoring Works](#how-health-monitoring-works)
    1. [Transient Detection (Memory-Based)](#transient-detection-memory-based)
    1. [Recovery Orchestration (The Gatekeeper)](#recovery-orchestration-the-gatekeeper)
@@ -62,7 +63,7 @@ You can set up recovery actions (restart service, restart process, restart compu
 ## CLI Example
 ```powershell
 servy-cli install `
-  --name="My NodeJS Service" `
+  --name="MyNodeJSService" `
   --description="My NodeJS Server" `
   --path="C:\Program Files\nodejs\node.exe" `
   --startupDir="C:\Apps\App" `
@@ -76,6 +77,33 @@ servy-cli install `
   --failureProgramPath="C:\Apps\FailureHandler.exe" `
   --failureStartupDir="C:\Apps" `
   --failureProgramParams="-log C:\Logs\failure.log"
+```
+
+## PowerShell Example
+```powershell
+Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
+
+$installParams = @{
+    Quiet                 = $true
+    Name                  = "MyNodeJSService"
+    Description           = "My NodeJS Server"
+    Path                  = "C:\Program Files\nodejs\node.exe"
+    StartupDir            = "C:\Apps\App"
+    Params                = "C:\Apps\App\index.js"
+    StartupType           = "Automatic"
+
+    EnableHealth          = $true
+    HeartbeatInterval     = 10
+    MaxFailedChecks       = 3
+    RecoveryAction        = "RestartService"
+    MaxRestartAttempts    = 3
+
+    FailureProgramPath    = "C:\Apps\FailureHandler.exe"
+    FailureStartupDir     = "C:\Apps"
+    FailureProgramParams  = "-log C:\Logs\failure.log"
+}
+
+Install-ServyService @installParams
 ```
 
 ## How Health Monitoring Works
