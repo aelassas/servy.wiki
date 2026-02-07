@@ -1,11 +1,18 @@
 ## Table of Contents
 
 1. [Introduction](#introduction)
-1. [Health Monitoring Settings](#health-monitoring-settings)
-1. [GUI](#gui)
-1. [CLI Options](#cli-options)
-1. [CLI Example](#cli-example)
-1. [How Health Monitoring Works](#how-health-monitoring-works)
+2. [Health Monitoring Settings](#health-monitoring-settings)
+3. [GUI](#gui)
+4. [CLI Options](#cli-options)
+5. [CLI Example](#cli-example)
+6. [How Health Monitoring Works](#how-health-monitoring-works)
+   1. [Transient Detection (Memory-Based)](#1-transient-detection-memory-based)
+   2. [Recovery Orchestration (The Gatekeeper)](#2-recovery-orchestration-the-gatekeeper)
+   3. [Stability Verification (Persistence-Based)](#3-stability-verification-persistence-based)
+      1. [Reboot Detection (Session Persistence)](#a-reboot-detection-session-persistence)
+      2. [The Adaptive Stability Window](#b-the-adaptive-stability-window)
+   4. [Reboot Detection Example](#4-reboot-detection-example)
+   5. [Service Restart Detection Example](#5-service-restart-detection-example)
 
 ## Introduction
 
@@ -196,5 +203,54 @@ Consider a service configured with:
 
 - `restartAttempts` persists across reboots. Each reboot increments it only once per recovery action  
 - `MaxRestartAttempts` limit prevents endless reboot loops  
+- After reaching the limit, Servy runs the failure program if configured and stops the service  
+- Operators can manually intervene after the fourth crash
+
+### 5. Service Restart Detection Example
+
+Consider a service configured with:
+
+- **Heartbeat Interval**: 10 seconds  
+- **Max Failed Checks**: 3  
+- **Max Restart Attempts**: 3  
+- **Recovery Action**: RestartService  
+- **Failure Program**: `C:\Apps\FailureHandler.exe` 
+
+#### Timeline
+
+**Session 1: First crash sequence**
+
+1. **12:00** Service starts normally. `restartAttempts = 0`  
+2. **12:05** Service crashes repeatedly and exceeds `MaxFailedChecks`  
+   - Servy triggers RestartService  
+   - `restartAttempts` is incremented to 1 and written to disk  
+3. **12:06** Service successfully restarts  
+
+**Session 2: Second crash sequence**
+
+4. **12:10** Service crashes again  
+   - Servy triggers RestartService  
+   - `restartAttempts` increments to 2  
+5. **12:11** Service successfully restarts  
+
+**Session 3: Third crash sequence**
+
+6. **12:15** Service crashes again  
+   - Servy triggers RestartService  
+   - `restartAttempts` increments to 3  
+7. **12:16** Service successfully restarts  
+
+**Session 4: Fourth crash sequence**
+
+8. **12:20** Service crashes again  
+   - Servy sees that `restartAttempts` is greater than `MaxRestartAttempts`  
+   - Recovery action is **not** executed  
+   - Configured failure program is executed (`C:\Apps\FailureHandler.exe`)  
+   - Servy stops the service to prevent endless restart loops  
+
+#### Key Points
+
+- `restartAttempts` persists across service restarts. Each restart increments it only once per recovery action  
+- `MaxRestartAttempts` limit prevents endless restart loops  
 - After reaching the limit, Servy runs the failure program if configured and stops the service  
 - Operators can manually intervene after the fourth crash
