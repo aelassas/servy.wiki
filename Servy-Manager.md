@@ -103,7 +103,7 @@ Servy Manager is distributed in multiple editions to cover modern and older syst
 
 ## See Also
 
-* [Servy Overview](./Home)  
+* [Overview](./Overview)  
 * [Usage](./Usage)
 * [Servy Desktop App](./Servy-Desktop-App)
 * [Servy CLI](./Servy-CLI)
