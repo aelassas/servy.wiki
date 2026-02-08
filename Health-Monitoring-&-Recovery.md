@@ -146,12 +146,12 @@ The failure program is executed only after the persistent restart counter reache
 
 ### Stability Verification (Persistence-Based)
 
-This is the most critical layer. It manages the `restartAttempts` file on disk. Unlike the transient counter, this is **not** reset immediately upon a successful heartbeat.
+This is the most critical layer. It manages the `restartAttempts` file on disk for each service. Unlike the transient counter, this is **not** reset immediately upon a successful heartbeat.
 
 * **Stability Reset:** The persistent counter is only reset to `0` once the service has been running successfully for longer than the **Adaptive Stability Window**. 
 * **Logic:** If the file's "Last Write Time" is older than the calculated threshold, Servy considers the service **stable** and clears the failure history.
 
-**Pro Tip:** To manually reset the failure counter after performing maintenance, you can delete the `restartAttempts` file located in the service's data directory (`%ProgramData%\Servy\recovery\ServiceName.dat`). This bypasses the Stability Window and allows for a clean start.
+**Pro Tip:** To manually reset the failure counter after performing maintenance, you can delete the `restartAttempts` file located in the service's data directory (`%ProgramData%\Servy\recovery\ServiceName_restartAttempts.dat`). This bypasses the Stability Window and allows for a clean start.
 
 #### Reboot Detection (Session Persistence)
 
