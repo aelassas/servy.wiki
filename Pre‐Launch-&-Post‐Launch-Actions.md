@@ -48,7 +48,7 @@ Additionally, Servy supports running an optional script or executable after the 
 
 *For shutdown-related hooks, see [Pre-Stop & Post-Stop Actions](./Pre‐Stop-&-Post‐Stop-Actions).*
 
-*Servy tracks processes launched during startup to ensure that if the main service crashes, all setup scripts are also terminated. For Stop hooks, cleanup is disabled because these processes are intended to finish their work as the service environment itself is being torn down.*
+*Servy tracks processes launched during startup to ensure that if the main service crashes, all setup scripts are also terminated.*
 
 ## Pre-Launch
 ### Pre-Launch Settings
