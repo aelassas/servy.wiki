@@ -199,6 +199,7 @@ Servy Manager is the graphical interface for managing Windows services created w
 - Search: Quickly locate services by name or properties  
 - Performance: Monitor CPU and RAM service usage with live performance graphs
 - Console: Preview service stdout and stderr output in real-time
+- Dependencies: Preview Service Dependencies
 - Logs: Browse service logs with advanced filtering by log level, date, and keyword  
 
 ### Servy CLI (CLI)
