@@ -105,7 +105,7 @@ Servy Manager is distributed in multiple editions to cover modern and older syst
 
 * [Servy Overview](./Home)  
 * [Usage](./Usage)
-* [Servy Manager](./Servy-Manager)
+* [Servy Desktop App](./Servy-Desktop-App)
 * [Servy CLI](./Servy-CLI)
 * [Servy PowerShell Module](./Servy-PowerShell-Module)
 
