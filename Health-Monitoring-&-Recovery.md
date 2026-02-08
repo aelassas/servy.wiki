@@ -38,9 +38,9 @@ If you are just getting started, here are the core behaviors of the Servy health
   - `RestartComputer`: restart the host machine  
   - `None`: take no action  
 - **Max Restart Attempts**: optional, default is 3. Minimum is 1 retry. The maximum number of recovery attempts before giving up.
-- **Failure Program Path**: optional failure program to run when the process fails to start or all recovery attempts have failed
-- **Failure Startup Directory**: optional failure program startup directory
-- **Failure Program Parameters**: optional failure program parameters
+- **Failure Program Path**: optional failure program to run when the process fails to start or all recovery attempts have failed.
+- **Failure Startup Directory**: optional failure program startup directory.
+- **Failure Program Parameters**: optional failure program parameters.
 
 If health-monitoring is disabled, the failure program will run when the process fails to start. If health-monitoring is enabled, the failure program will only run after all recovery action retries have failed.
 
