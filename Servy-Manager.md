@@ -99,7 +99,7 @@ Servy Manager is distributed in multiple editions to cover modern and older syst
    - Export a configuration to XML/JSON  
    - Import a configuration into the database 
    - Copy PID
-4. To install a new service, import its configuration and then install it via the UI, or use Servy Configurator for interactive setup
+4. To install a new service, import its configuration and then install it via the UI, or use Servy Desktop App for interactive setup
 
 
 ## See Also
