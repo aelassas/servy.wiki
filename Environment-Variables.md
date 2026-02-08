@@ -111,8 +111,7 @@ Install-ServyService @installParams
 * **Case Insensitivity:** Environment variable names are case-insensitive. Defining `node_env` will correctly override an existing `NODE_ENV`.
 * **Expansion Order:** You can reference both existing system variables (like `%ProgramData%`) and other custom variables defined in the same list.
 * **Safe Escaping:** If your variable value must contain a literal `%`, ensure it is not wrapped in another `%` or it may be treated as a failed expansion.
-* **Verification:** To troubleshoot, set your service path to `cmd.exe` with parameters `/c set > C:\temp\env_check.txt` to see exactly what the process "sees" at startup.
-* **Troubleshooting One-Liner:** If you aren't sure if your variables are applying correctly, run this to dump the environment to a file:
+* **Verification:** To troubleshoot, if you aren't sure if your variables are applying correctly, run this to dump the environment to a file:
   ```powershell
   servy-cli install --name "EnvTest" --path "cmd.exe" --params "/c set > %TEMP%\servy_env.txt" --env="TEST_VAR=Success"
   ```
