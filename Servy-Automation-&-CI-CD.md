@@ -75,6 +75,9 @@ servy-cli install --name="MyApp" --path="C:\MyApp\MyApp.exe" --startupType="Auto
 # Start a service
 servy-cli start --name="MyApp"
 
+# Get a service status
+servy-cli status --name="MyApp"
+
 # Stop a service
 servy-cli stop --name="MyApp"
 
