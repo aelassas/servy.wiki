@@ -52,6 +52,11 @@ Passwords are securely encrypted using AES with a key and IV protected via Windo
 If the specified service is not found in Servy's database, the CLI will terminate with an `exitCode` of 1.
 
 ### PowerShell
+* Import Servy PowerShell module:
+  ```powershell
+  Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
+  ```
+
 * Run the following script to export in XML format:
   ```powershell
   $exportParamsXml = @{
@@ -317,6 +322,10 @@ If valid, the configuration is  displayed in the UI. If the service is installed
 If valid, the configuration is saved to the database and the service is installed if `--install` option is supplied.
 
 ### PowerShell
+* Import Servy PowerShell module:
+  ```powershell
+  Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
+  ```
 * Import service configuration from XML:
   ```powershell
   Import-ServyService -Format Xml -Path "C:\MyRegisteredService.xml"
