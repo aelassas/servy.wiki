@@ -13,26 +13,28 @@
 
 ## Introduction
 
-Servy can be installed and managed programmatically, making it suitable for automated environments and CI/CD pipelines. This page explains how to integrate Servy with popular automation tools.
+Servy is designed for programmatic management, making it ideal for automated environments and CI/CD pipelines.
 
-**Important:** If you face any issues with the CLI in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `--quiet` or `-q` options to suppress interactive output such as spinners or loading animations.
+> [!Important]
+> When running in non-interactive environments (CI/CD, Ansible, WinRM), always use the `--quiet` or `-q` flag. This suppresses interactive UI elements like progress spinners that can clutter logs or cause buffer issues in certain runners.
+
 
 ## Installation Options
 
 ### Manual Download & Silent Install
 **.NET 10 version (x64)**  
 ```
-https://github.com/aelassas/servy/releases/download/v6.1/servy-6.1-x64-installer.exe
+https://github.com/aelassas/servy/releases/download/v6.3/servy-6.3-x64-installer.exe
 ```
 **.NET 4.8 version (x64)**  
 ```
-https://github.com/aelassas/servy/releases/download/v6.1/servy-6.1-net48-x64-installer.exe
+https://github.com/aelassas/servy/releases/download/v6.3/servy-6.3-net48-x64-installer.exe
 ```
 
 **Silent installation commands:**  
 ```
-.\servy-6.1-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-
-.\servy-6.1-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-
+.\servy-6.3-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-
+.\servy-6.3-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-
 ```
 
 ### Package Manager Installation
@@ -105,7 +107,7 @@ servy-cli start --quiet --name="MyApp"
 1. Install Servy CLI on the TeamCity agent.  
 2. Add a Command Line build step:
 ```
-servy-cli install --quiet --name="MyAp" --path="C:\TeamCity\Builds\MyApp.exe" --startupType="Automatic"  
+servy-cli install --quiet --name="MyApp" --path="C:\TeamCity\Builds\MyApp.exe" --startupType="Automatic"  
 servy-cli start --quiet --name="MyApp"
 ```
 3. Monitor exit codes to verify success.  
@@ -172,11 +174,11 @@ servy-cli start --quiet --name="MyApp"
 
 ## Automation Best Practices
 
-- Use consistent service names.  
-- Log output to a known location for CI/CD pipelines.  
-- Use silent install options `/VERYSILENT /NORESTART /SUPPRESSMSGBOXES` in automated environments.  
-- Validate exit codes to detect errors.  
-- Consider pre-launch scripts or environment variables if needed.  
+* **Idempotency:** Always use the `install` command in your scripts. It safely handles both fresh installs and updates to existing services.
+* **Health Checks:** Use `servy-cli status --name="MyApp"` in your pipelines to verify the service reached the "Running" state after a deployment.
+* **Exit Codes:** Servy CLI returns standard exit codes (`0` for success, non-zero for failure). Ensure your CI/CD platform is configured to fail the build on non-zero returns.
+* **Shutdown Handling:** For CI/CD environments that use ephemeral runners or auto-scaling groups, ensure your services are installed with **Servy v6.2+** to take advantage of `SERVICE_CONTROL_PRESHUTDOWN` for graceful teardowns.
+* **Quote Parameters:** When passing paths or environment variables containing spaces or symbols, use single quotes (`'`) to prevent the local shell from expanding variables prematurely.
 
 ## References
 
