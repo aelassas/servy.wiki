@@ -1,24 +1,24 @@
 ### OS Shutdown Handling (v6.2+)
 
-Servy v6.2 introduces high-reliability teardown during OS shutdown/reboot, mimicking the behavior of robust wrappers like NSSM.
+Servy v6.2+ introduces high reliability service teardown during operating system shutdown and reboot, matching the behavior expected from robust Windows service wrappers such as NSSM.
 
 ### Key Features
 
-* **Pre-Shutdown Registration:** Intercepts `SERVICE_CONTROL_PRESHUTDOWN` to start cleanup before the standard shutdown phase begins.
-* **SCM Heartbeats:** Periodically reports progress (Wait Hints and Checkpoints) to the Windows Service Control Manager (SCM) to prevent "forced termination."
-* **Synchronized Teardown:** Built-in protection against race conditions if `Stop` and `Shutdown` signals arrive simultaneously.
+* **Pre-Shutdown Registration:** Registers for `SERVICE_CONTROL_PRESHUTDOWN`, allowing Servy to begin cleanup before the standard service stop phase.
+* **SCM Progress Reporting:** Periodically reports progress using wait hints and checkpoints to the Windows Service Control Manager (SCM), preventing premature termination.
+* **Synchronized Teardown:** Protects against race conditions when `STOP` and `PRESHUTDOWN` control codes are received concurrently.
 
 ### Mandatory Reinstallation
 
-**IMPORTANT:** You **must** reinstall your service using the Servy v6.2+ executable. Older installations do not have the `SERVICE_ACCEPT_PRESHUTDOWN` flag registered in the Windows SCM database.
+> **IMPORTANT:** You must reinstall the service using a Servy v6.2 or later executable. Services installed with earlier versions are not registered with the `SERVICE_ACCEPT_PRESHUTDOWN` flag in the SCM database and will not receive pre-shutdown notifications.
 
 ### Extending the Shutdown Window
 
-By default, Windows provides a **grace period** for services to stop during shutdown. If your service and all associated hooks complete within **30 seconds**, no action is needed.
+By default, Windows provides a limited grace period for services to stop during system shutdown. If your service and all configured shutdown hooks complete within approximately **20 to 30 seconds**, additional configuration is likely unnecessary.
 
-If your service requires more time, you must **manually increase the global OS limits**. Note that the Service Control Manager (SCM) reads these values only at boot, so a **reboot is required** after applying these changes.
+However, if your service requires more time (for example, to drain long running connections or flush large buffers), you must increase the global operating system timeouts. The Service Control Manager reads these values only during system startup, so a full reboot is required after applying changes.
 
-The following PowerShell script can be used to extend the shutdown timeout. Run it **as Administrator**, set your desired timeout in milliseconds, and then reboot the system.
+The following PowerShell script extends the shutdown timeouts. Run it as **Administrator**, set the desired timeout in milliseconds, and then reboot the system.
 
 ```powershell
 # Registry path
@@ -35,15 +35,16 @@ if (Get-ItemProperty -Path $registryPath -Name "PreshutdownTimeout" -ErrorAction
 }
 
 # 2. Set WaitToKillServiceTimeout (REG_SZ, milliseconds)
+# Note: This is stored as a string (REG_SZ) in the Windows Registry
 Set-ItemProperty -Path $registryPath -Name "WaitToKillServiceTimeout" -Value "$timeoutValue"
 
 Write-Host "Shutdown timeouts updated to $timeoutValue ms."
 Write-Host "A system reboot is required for these changes to take effect."
+
 ```
 
-**Notes:**
+### Notes
 
-* `PreshutdownTimeout` specifies the maximum time the OS waits for services registered for **pre-shutdown**.
-* `WaitToKillServiceTimeout` controls how long the OS waits for **all services** to stop before forcing termination.
-* Adjust `$timeoutValue` according to the maximum time your service needs to stop cleanly.
-
+* **PreshutdownTimeout:** Defines how long Windows waits for services that specifically handle pre-shutdown notifications before moving to the next shutdown phase.
+* **WaitToKillServiceTimeout:** Defines the global time Windows waits for all services to stop before forcing termination of the remaining processes.
+* **Configuration Tip:** Set `$timeoutValue` to the maximum time required for your longest running service and its associated shutdown hooks to complete cleanly.
