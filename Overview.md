@@ -46,7 +46,7 @@ For detailed information about logging, check out [Logging & Log Rotation](https
 
 ### Recovery
 
-Here you can set up recovery actions (restart, stop, or run a failure program) to automatically handle process crashes and failed health checks.
+Here you can set up recovery actions (restart service, restart process, restart computer, or run a failure program) to automatically handle process crashes and failed health checks.
 
 <img alt="recovery" src="https://github.com/user-attachments/assets/e8aa4df1-b92c-4c4e-93ea-11c074bde46f" />
 
