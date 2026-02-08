@@ -150,11 +150,9 @@ If someone is starting from scratch and targeting cloud native or cross-platform
 
 ## Can Servy be used as part of an installer without requiring extra dependencies?
 
-Yes. The portable `servy-cli.exe` is only 38 MB, requires no additional frameworks or libraries, and can be bundled directly with your application. During installation, it can register your application as a Windows service with all of Servy's features, including logging, recovery, pre-launch and post-launch hooks, environment variables, service dependencies, and logon configuration. This makes it a lightweight and fully featured alternative to tools like NSSM, without requiring the user to install anything extra.
+Yes. The portable `servy-cli.exe` is only 38 MB, requires no additional frameworks or libraries, and can be bundled directly with your application. During installation, it can register your application as a Windows service with all of Servy's features, including logging, recovery, pre-launch and post-launch hooks, environment variables, service dependencies, and logon configuration.
 
 In addition, If you want a central place to manage and monitor all services installed by Servy, you can install the desktop app and Servy Manager. Servy Manager allows you to view and filter logs, monitor CPU and RAM usage in real time, and manage services from a single interface.
-
-Finally, Servy is digitally signed with a trusted code signing certificate, making it fully trusted by Windows and security software. SBOMs (Software Bill of Materials) are published on GitHub, so Servy is transparent and auditable. All sensitive data is protected using AES encryption and DPAPI with LocalMachine scope, meaning the data is securely stored on the machine. This gives Servy an advantage over tools like NSSM and other unsigned service wrappers, as it reduces warnings, increases trust, and ensures sensitive information is handled safely.
 
 ## Why do I need admin privileges?  
 Creating and controlling Windows services requires elevated permissions.
@@ -238,7 +236,7 @@ If a service is already installed, you can update its configuration, such as des
 
 
 ## How does Servy stop the app?
-If the child process is a console app, Servy sends a `Ctrl+C` signal to stop it gracefully. It waits by default 5 seconds (configurable) for the process to exit; if it doesn't, Servy forces a kill of the entire process tree. If the child process is not a console app, `Ctrl+C` is not sent. Servy attempts a graceful shutdown by closing the app, waits by default 5 seconds, and then forces a kill of the entire process tree if it hasn't exited.
+If the child process is a console app, Servy sends a `Ctrl+C` signal to stop it gracefully. It waits by default 5 seconds (configurable) for the process to exit; if it doesn't, Servy forces a kill.  If the child process is not a console app, `Ctrl+C` is not sent. Servy attempts a graceful shutdown by closing the app, waits by default 5 seconds, and then forces a kill if it hasn't exited. Then Servy repeats the same procedure for each child process of the wrapped process and its descendants recursively.
 
 ## Can Servy run OneDrive as a Service using Azure Login?
 
