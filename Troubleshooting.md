@@ -64,8 +64,6 @@ Possible causes & fixes:
 * Your application doesn't flush output
   Some apps buffer logs until the process ends.
   Fix: Enable unbuffered output or add explicit flush calls.
-* Path points to a non-existing directory
-  Servy won't create nested directories automatically.
 * Your app logs to its own file instead of stdout/stderr
   Check your internal logging settings.
 
