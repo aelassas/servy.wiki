@@ -1,6 +1,6 @@
 ### OS Shutdown Handling (v6.2+)
 
-Servy v6.2+ introduces high reliability service teardown during operating system shutdown and reboot, matching the behavior expected from robust Windows service wrappers such as NSSM.
+Servy v6.2+ introduces high reliability service teardown during operating system shutdown and reboot, matching the behavior expected from robust Windows service wrappers.
 
 ### Key Features
 
