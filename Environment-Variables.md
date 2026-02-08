@@ -43,6 +43,13 @@ The final environment seen by your process will be:
 * `MY_LOGS`: `C:\ServyApp\logs`
 * `APP_TEMP`: `C:\Windows\Temp`
 
+> [!NOTE]
+> **Variable Ordering and Circular References:**
+> To ensure reliable expansion when custom variables reference one another, define the "parent" variable (e.g., `MY_ROOT`) before the "child" variable (e.g., `MY_LOGS`) in your configuration list.
+> Avoid circular references (for example, setting `A=%B%` and `B=%A%`), as these cannot be resolved and may result in the literal placeholder string remaining in your environment.
+
+
+
 
 ## GUI
 
