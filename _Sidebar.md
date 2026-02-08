@@ -2,6 +2,7 @@
 1. [Overview](./Overview)
 1. [Installation Guide](./Installation-Guide)
 1. [Usage](./Usage)
+1. [Servy Desktop App](./Servy-Desktop-App)
 1. [Servy Manager](./Servy-Manager)
 1. [Servy CLI](./Servy-CLI)
 1. [PowerShell Module](./Servy-PowerShell-Module)
