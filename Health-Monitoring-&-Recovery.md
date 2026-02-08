@@ -122,7 +122,7 @@ Install-ServyService @installParams
 
 ## How Health Monitoring Works
 
-Servy implements a **Tiered Recovery Architecture** designed to maximize uptime while protecting the host system from an infinite reboot loop. The logic is divided into three primary layers: **Transient Detection**, **Recovery Orchestration**, and **Stability Verification**.
+Servy implements a **Tiered Recovery Architecture** designed to maximize uptime while protecting the host system from an infinite reboot loop. The logic is divided into three primary layers: **Transient Detection (Memory-Based)**, **Recovery Orchestration (The Gatekeeper)**, and **Stability Verification (Persistence-Based)**.
 
 ### Transient Detection (Memory-Based)
 
