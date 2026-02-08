@@ -29,17 +29,17 @@ Servy also supports running an optional script or executable after the service p
 * Notifications or alerts
 * Post-shutdown automation
 
-**Note:**
-If the pre-stop (or post-stop) script is a PowerShell script (`.ps1`) or any non-executable file, it **must** be invoked through an executable such as `powershell.exe` or `pwsh.exe`. This is because Servy runs hooks with `EnableShellExecute = false` by default, which prevents directly launching scripts that are not native executables.
-
-For example:
-
-```powershell
---preStopPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
---preStopParams="-File C:\Scripts\PreStop.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets"
-```
-
-Directly specifying `--preStopPath="C:\Scripts\PreStop.ps1"` **will not work** unless `EnableShellExecute` is set to true, which is not recommended.
+> [!Note]
+> If the pre-stop (or post-stop) script is a PowerShell script (`.ps1`) or any non-executable file, it **must** be invoked through an executable such as `powershell.exe` or `pwsh.exe`. This is because Servy runs hooks with `EnableShellExecute = false` by default, which prevents directly launching scripts that are not native executables.
+> 
+> For example:
+> 
+> ```powershell
+> --preStopPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
+> --preStopParams="-File C:\Scripts\PreStop.ps1 -VaultUrl https://vault.example.com"
+> ```
+> 
+> Directly specifying `--preStopPath="C:\Scripts\PreStop.ps1"` **will not work** unless `EnableShellExecute` is set to true, which is not recommended.
 
 ### Shutdown Hook Lifecycle
 
