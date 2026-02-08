@@ -83,10 +83,9 @@ You can also run the service under:
 <img alt="logon-networkservice" src="https://github.com/user-attachments/assets/5f907a56-724c-495e-9d52-a4d3a3d169fa" />
 
 > [!IMPORTANT]
-> If the service runs under an account other than Local System, `NT AUTHORITY\NetworkService`, or `NT AUTHORITY\LocalService`, make sure > to grant write access to `%ProgramData%\Servy` for the account running the service. 
+> **Permissions:** If the service runs under an account other than `LocalSystem`, `NetworkService`, or `LocalService`, you **must** grant **Write** access to `%ProgramData%\Servy` for that account.
 > 
-> If you installed Servy using Scoop and want to run a service under `NT AUTHORITY\NetworkService` or `NT AUTHORITY\LocalService`, you must grant write access to `%ProgramData%\Servy` for that account. This is necessary because Scoop only unpacks Servy and does not execute the installer, which sets the required permissions automatically for `NT AUTHORITY\NetworkService` and `NT AUTHORITY\LocalService`.
-
+> **Scoop Users:** If you installed via Scoop, permissions are not set automatically. You must manually grant `NetworkService` or `LocalService` access to the `%ProgramData%\Servy` folder.
 
 ### Pre-Launch
 
@@ -125,46 +124,6 @@ Configure an optional script or executable to run after the wrapped process and 
 <img alt="servy-config-post-stop" src="https://github.com/user-attachments/assets/43eb220c-f38a-41f7-ba36-cba9661a064c" />
 
 For detailed information about the post-stop hook, check out the [Pre‐Stop & Post‐Stop Actions](https://github.com/aelassas/servy/wiki/Pre%E2%80%90Stop-&-Post%E2%80%90Stop-Actions) documentation.
-
-## Manager
-
-Servy Manager is a utility for Servy that provides a centralized interface to manage all services installed or imported into Servy.
-
-### Services
-
-The Manager provides a central place to view all installed services, their status, CPU and RAM usage in real time, and quick actions (start, stop, restart, install, uninstall, remove, edit, copy PID).
-
-<img alt="servy-gui-services" src="https://github.com/user-attachments/assets/bed472ea-35b5-4b78-9f19-3377f2a73342" />
-
-### Performance
-
-Monitor CPU and RAM usage in real time from the Performance tab with live graphs. This feature allows you to visualize resource consumption and identify performance bottlenecks at a glance.
-
-<img alt="servy-manager-performance-5 3" src="https://github.com/user-attachments/assets/82ad2034-eb74-49fd-aabd-f68e9bac7394" />
-
-### Console
-
-Monitor service `stdout` and `stderr` output in real time from a single, unified console. 
-
-The Console view automatically loads recent log history, continues tailing live output, and keeps both streams ordered by timestamp for accurate troubleshooting.
-
-You can filter logs instantly, pause updates while selecting or copying text, and resume live streaming without losing context.
-
-<img alt="servy-manager-console" src="https://github.com/user-attachments/assets/8734acde-b59c-478c-b4af-797ea99d5884" />
-
-### Dependencies
-
-The Dependencies tab provides a visual representation of a service dependency tree retrieved from the Service Control Manager (SCM). Each dependency is displayed with its current status, where running services are shown in green and stopped services in red. The tree can be refreshed at any time using the Refresh button or by pressing **F5**.
-
-This view is especially useful for understanding startup and shutdown order, diagnosing why a service fails to start, and quickly identifying stopped or missing dependencies that may impact service availability.
-
-<img alt="servy-manager-dependencies" src="https://github.com/user-attachments/assets/9d69b45c-4059-4dd1-86f8-a9a5f9a35427" />
-
-### Logs
-
-Servy writes logs to the Windows Event Log, and its built-in log viewer lets you inspect them in real time directly from the GUI. This is essential for auditing service lifecycle events and internal Servy operations.
-
-<img alt="servy-manager-logs" src="https://github.com/user-attachments/assets/f925182b-fc1e-4334-b19d-b368f11713b2" /> 
 
 ## Features
 
