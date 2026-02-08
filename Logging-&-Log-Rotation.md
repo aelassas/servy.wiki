@@ -2,10 +2,12 @@
 
 1. [Introduction](#introduction)
 1. [Logs in Servy Manager](#logs-in-servy-manager)
-   1. [Event IDs](#event-ids)
+1. [Event IDs](#event-ids)
 1. [Logging Settings](#logging-settings)
 1. [CLI Options](#cli-options)
-   1. [CLI Example](#cli-example)
+1. [CLI Example](#cli-example)
+1. [PowerShell Options](#powershell-options)
+1. [PowerShell Example](#powershell-example)
 
 ## Introduction
 
@@ -20,7 +22,7 @@ Servy provides flexible logging to monitor your services in real time, capturing
 - **Message Format**: Each log entry from a service starts with `[ServiceName]` followed by the actual message.  
   - Example: `[MyService] Health monitoring started.`
 
-### Event IDs
+## Event IDs
 
 Servy assigns specific **Event IDs** to distinguish between types of service logs. These IDs are recorded in **Windows Event Viewer** and are useful for filtering, searching, and automation.  
 
@@ -44,15 +46,15 @@ The Logging tab lets you configure `stdout`/`stderr` logging, including size-bas
 
 ## CLI Options
 
-- `--stdout` – Path to stdout log file.  
-- `--stderr` – Path to stderr log file.  
-- `--enableSizeRotation` – Enable size-based log rotation.  
-- `--rotationSize` – Log rotation size in Megabytes (MB).  
-- `--enableDateRotation` – Enable date-based log rotation.  
-- `--dateRotationType` – Date rotation type (Daily, Weekly, Monthly).
+- `--stdout`: Path to stdout log file.  
+- `--stderr`: Path to stderr log file.  
+- `--enableSizeRotation`: Enable size-based log rotation.  
+- `--rotationSize`: Log rotation size in Megabytes (MB).  
+- `--enableDateRotation`: Enable date-based log rotation.  
+- `--dateRotationType`: Date rotation type (Daily, Weekly, Monthly).
 - `--maxRotations` - Maximum rotated log files to retain. Set to `0` for unlimited.
 
-### CLI Example
+## CLI Example
 ```powershell
 servy-cli install `
   --name="My NodeJS Service" `
@@ -68,5 +70,41 @@ servy-cli install `
   --rotationSize="10"
   --maxRotations="5"
 ```
+
+## PowerShell Options
+
+- `-Stdout` (string, optional): Path to the standard output log file.
+- `-Stderr` (string, optional): Path to the standard error log file.
+- `-EnableSizeRotation` (switch, optional): Enables size-based log rotation.
+- `-RotationSize` (int, optional): Maximum log file size in megabytes (MB) before rotation occurs.
+- `-EnableDateRotation` (switch, optional): Enables date-based log rotation.
+- `-DateRotationType` (string, optional): Date rotation type. Supported values are `Daily`, `Weekly`, and `Monthly`.
+- `-MaxRotations` (int, optional): Maximum number of rotated log files to retain. Set to `0` for unlimited retention.
+
+## PowerShell Example
+
+```powershell
+Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
+
+$installParams = @{
+    Quiet              = $true
+    Name               = "My NodeJS Service"
+    Description        = "My NodeJS Server"
+    Path               = "C:\Program Files\nodejs\node.exe"
+    StartupDir         = "C:\Apps\App"
+    Params             = "C:\Apps\App\index.js"
+    StartupType        = "Automatic"
+    Priority           = "Normal"
+
+    Stdout             = "C:\Apps\App\stdout.log"
+    Stderr             = "C:\Apps\App\stderr.log"
+    EnableSizeRotation = $true
+    RotationSize       = 10
+    MaxRotations       = 5
+}
+
+Install-ServyService @installParams
+```
+
 
 **Tip:** Combine log rotation with health monitoring and pre-launch scripts to maintain robust service management and avoid disk space issues.
