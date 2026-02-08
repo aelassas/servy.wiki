@@ -29,7 +29,7 @@ Servy assigns specific **Event IDs** to distinguish between types of service log
 | Level    | Event ID | Description |
 |----------|----------|-------------|
 | Info     | 1000     | Informational events such as service start, successful health checks, or routine messages. Example: `[MyService] Health monitoring started.` |
-| Warning  | 2000     | Warnings indicating potential issues that do not stop the service. Example: `[MyService] Performing recovery action (1/3).` |
+| Warning  | 2000     | Warnings indicating potential issues that do not stop the service. Example: `[MyService] Performing recovery action 'RestartService' (1/3).` |
 | Error    | 3000     | Critical errors that indicate failed operations, unhandled exceptions, or service crashes. Example: `[MyService] Recovery disabled and child process failed. Stopping service.` |
 
 **Note:** Event IDs are **per type of event**, not unique per log entry.  
