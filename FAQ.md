@@ -195,6 +195,8 @@ Yes, you can configure both arguments and environment variables for the pre-laun
 ## Is the pre-launch hook synchronous or asynchronous?  
 The pre-launch hook runs synchronously. Servy waits for it to finish before starting the main process with a timeout.
 
+If the pre-launch timeout is set to `0`, the pre-launch hooks starts in fire-and-forget mode (asynchronously), the service starts and does not wait for the pre-launch hook to complete.
+
 ## What is the post-launch hook in Servy?  
 The post-launch hook is an optional script or executable that runs after the main service process has started successfully and survived the startup health check.
 
