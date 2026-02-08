@@ -120,7 +120,7 @@ Install-ServyService @installParams
 * **Safe Escaping:** If your variable value must contain a literal `%`, ensure it is not wrapped in another `%` or it may be treated as a failed expansion.
 * **Verification:** To troubleshoot, if you aren't sure if your variables are applying correctly, run this to dump the environment to a file (PowerShell Admin):
   ```powershell
-  servy-cli install --name="EnvTest" --path="C:\Windows\System32\cmd.exe" --params="/c set > %TEMP%\servy_env.txt && pause" --env="TEST_VAR=Success"
+  servy-cli install --name="EnvTest" --path="C:\Windows\System32\cmd.exe" --params="/c set > %TEMP%\servy_env.txt && pause" --env="MY_ROOT=C:\ServyApp; MY_LOGS=%MY_ROOT%\logs"
   servy-cli restart --name="EnvTest"
-  Get-Content C:\Windows\Temp\servy_env.txt | Select-String "TEST_VAR"
+  Get-Content C:\Windows\Temp\servy_env.txt | Select-String "MY_LOGS"
   ```
