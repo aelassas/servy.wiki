@@ -17,7 +17,7 @@ Pre/Post Stop Hooks | ✅ Advanced pulsed cleanup | ❌ | ❌
 Performance Tracking | ✅ Real-time CPU and RAM graphs | ❌ | ❌
 Service Accounts | ✅ System, Domain, AD, and gMSA support | ⚪ Limited | ⚪ Limited
 Logging and Rotation | ✅ Advanced size and date rotation | ⚪ Basic | ⚪ Basic
-Live Console Preview | ✅ Real-time stdout and stderr stream | ❌ | ❌
+Live Console Preview | ✅ Real-time stdout and stderr streaming | ❌ | ❌
 Process Tree Safety | ✅ Ctrl+C, Graceful Stop, Force Kill | ⚪ Basic | ⚪ Basic
 Zombie Prevention | ✅ Recursive tree cleanup | ❌ | ❌
 Health and Recovery | ✅ Built-in monitoring and auto-restart | ❌ | ⚪ Limited
