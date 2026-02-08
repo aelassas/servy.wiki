@@ -46,7 +46,7 @@ The final environment seen by your process will be:
 
 ## GUI
 
-The advanced tab in Servy Manager allows setting environment variables for the service process:
+The advanced tab in Servy allows setting environment variables for the service process:
 
 <img alt="servy-config-advanced-env" src="https://github.com/user-attachments/assets/351905e2-999b-4a77-9f59-255a882d5a20" />
 
