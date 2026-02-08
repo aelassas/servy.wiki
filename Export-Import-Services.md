@@ -91,9 +91,9 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| Name | string | Yes | The unique name of the service. |
+| Name | string | **Yes** | The unique name of the service. |
 | Description | string? | No | Optional description of the service. |
-| ExecutablePath | string | Yes | Path to the executable of the service. |
+| ExecutablePath | string | **Yes** | Path to the executable of the service. |
 | StartupDirectory | string? | No | Optional startup directory for the service executable. |
 | Parameters | string? | No | Optional parameters to pass to the service executable. |
 | StartupType | int? | No | Startup type of the service (integer value from [StartupType](#startuptype) table). |
