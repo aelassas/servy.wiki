@@ -91,13 +91,14 @@ Servy Manager is distributed in multiple editions to cover modern and older syst
 
 ## Usage
 
-1. Launch Servy Manager  
+1. Launch Servy Manager (Servy.Manager.exe)
 2. Browse the list of services already installed or imported  
 3. Use the context menu to:  
    - Start/stop/restart a service  
    - Open/edit a configuration  
    - Export a configuration to XML/JSON  
-   - Import a configuration into the database  
+   - Import a configuration into the database 
+   - Copy PID
 4. To install a new service, import its configuration and then install it via the UI, or use Servy Configurator for interactive setup
 
 
