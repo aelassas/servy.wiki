@@ -30,13 +30,13 @@ Additionally, Servy supports running an optional script or executable after the 
 
 > [!Note]
 > If the pre-launch (or post-launch) script is a PowerShell script (`.ps1`) or any non-executable file, it **must** be invoked through an executable such as `powershell.exe` or `pwsh.exe`. This is because Servy runs hooks with `EnableShellExecute = false` by default, which prevents directly launching scripts that are not native executables.
-
-For example:
-
-```powershell
---preLaunchPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
---preLaunchParams="-File C:\Scripts\GenerateConfig.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets"
-```
+> 
+> For example:
+> 
+> ```powershell
+> --preLaunchPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
+> --preLaunchParams="-File C:\Scripts\GenerateConfig.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets"
+> ```
 
 ### Startup Hook Lifecycle
 
