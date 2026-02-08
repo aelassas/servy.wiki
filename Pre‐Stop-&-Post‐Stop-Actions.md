@@ -39,7 +39,7 @@ Servy also supports running an optional script or executable after the service p
 > --preStopParams="-File C:\Scripts\PreStop.ps1 -VaultUrl https://vault.example.com"
 > ```
 > 
-> Directly specifying `--preStopPath="C:\Scripts\PreStop.ps1"` **will not work** unless `EnableShellExecute` is set to true, which is not recommended.
+> Directly specifying `--preStopPath="C:\Scripts\PreStop.ps1"` **will not work**.
 
 ### Shutdown Hook Lifecycle
 
