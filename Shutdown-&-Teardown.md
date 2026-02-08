@@ -2,6 +2,16 @@
 
 Servy v6.2+ introduces high reliability service teardown during operating system shutdown and reboot, matching the behavior expected from robust Windows service wrappers.
 
+### The Shutdown Sequence
+
+When a system shutdown or reboot is detected, Servy executes a specialized teardown workflow designed to ensure data integrity and a graceful exit. The sequence is as follows:
+
+1. **Pre-Shutdown Event:** Servy immediately captures the `SERVICE_CONTROL_PRESHUTDOWN` signal from the Windows Service Control Manager (SCM).
+2. **Pre-Stop Hook:** If a Pre-Stop hook is configured, it is executed. By default, this runs synchronously to allow for cleanup. However, if the **Pre-Stop Timeout** is set to **0**, the hook runs in **fire-and-forget** mode and Servy proceeds immediately to the next step.
+3. **Process Termination:** Servy stops the managed child process. It first attempts a graceful close (sending `WM_CLOSE` or `CTRL_C_EVENT`) before resorting to a forced termination if the process does not exit within the configured timeout.
+4. **Post-Stop Hook:** If a Post-Stop hook is configured, it is executed in **fire-and-forget** mode. This hook runs after the child process has exited but does not block the service from finishing its own shutdown.
+5. **Logging & Finalization:** Servy logs the successful completion of the pre-shutdown sequence to the Windows Event Log and officially transitions to the `STOPPED` state.
+
 ### Key Features
 
 * **Pre-Shutdown Registration:** Registers for `SERVICE_CONTROL_PRESHUTDOWN`. This allows Servy to begin cleanup immediately when an OS shutdown or reboot is initiated, occurring before the standard service stop command is issued.
@@ -11,7 +21,8 @@ Servy v6.2+ introduces high reliability service teardown during operating system
 ### Mandatory Reinstallation
 
 > [!IMPORTANT]
-> You must reinstall the service using a Servy v6.2 or later. Services installed with earlier versions are not registered with the `SERVICE_ACCEPT_PRESHUTDOWN` flag in the SCM database and will not receive pre-shutdown notifications.
+> **Compatibility:** You must reinstall your service using Servy v6.2+. Services installed with earlier versions lack the `SERVICE_ACCEPT_PRESHUTDOWN` flag in the SCM database and will ignore these high-priority notifications.
+
 
 ### Extending the Shutdown Window
 
