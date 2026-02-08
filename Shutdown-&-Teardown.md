@@ -10,7 +10,8 @@ Servy v6.2+ introduces high reliability service teardown during operating system
 
 ### Mandatory Reinstallation
 
-> **IMPORTANT:** You must reinstall the service using a Servy v6.2 or later executable. Services installed with earlier versions are not registered with the `SERVICE_ACCEPT_PRESHUTDOWN` flag in the SCM database and will not receive pre-shutdown notifications.
+> [!IMPORTANT]
+> You must reinstall the service using a Servy v6.2 or later. Services installed with earlier versions are not registered with the `SERVICE_ACCEPT_PRESHUTDOWN` flag in the SCM database and will not receive pre-shutdown notifications.
 
 ### Extending the Shutdown Window
 
