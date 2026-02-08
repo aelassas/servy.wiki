@@ -30,7 +30,7 @@ Servy also supports running an optional script or executable after the service p
 * Post-shutdown automation
 
 > [!Note]
-> If the pre-stop (or post-stop) script is a PowerShell script (`.ps1`) or any non-executable file, it **must** be invoked through an executable such as `powershell.exe` or `pwsh.exe`. This is because Servy runs hooks with `EnableShellExecute = false` by default, which prevents directly launching scripts that are not native executables.
+> If the pre-stop (or post-stop) script is a PowerShell script (`.ps1`) or any non-executable file, it **must** be invoked through an executable such as `powershell.exe` or `pwsh.exe`.
 > 
 > For example:
 > 
