@@ -42,6 +42,7 @@ The Logging tab lets you configure `stdout`/`stderr` logging, including size-bas
 
 - **Stdout/Stderr File Paths** – optional. Specify paths for standard output and error logs.  
 - **Rotation Size** – optional. Maximum log file size in Megabytes (MB). Must be greater than 1 MB. When the limit is reached, logs are rotated automatically.
+- **Date Rotation Interval** - optional. Daily, Weekly or Monthly.
 - **Max Rotations** - optional. Maximum rotated log files to retain. Set to `0` for unlimited.
 
 ## CLI Options
