@@ -14,13 +14,13 @@
    1. [PowerShell](#powershell-1)
 
 ## Introduction
-Servy supports exporting and importing service configurations through both the GUI and the CLI.
+Servy supports exporting and importing service configurations through the GUI, the CLI and the PowerShell module.
 
-All services created via Servy, whether through the GUI or CLI, are stored in a dedicated SQLite database.
+All services created via Servy, whether through the GUI, CLI or PowerShell, are stored in a dedicated SQLite database.
 
 The GUI can export both registered and non-registered services.
 
-The CLI can export only services already registered in the Servy database.
+The CLI and PowerShell module can export only services already registered in the Servy database.
 
 The database is located at:
 ```
@@ -29,7 +29,8 @@ The database is located at:
 
 Passwords are securely encrypted using AES with a key and IV protected via Windows DPAPI. You can find more details on the [Security](./Security) page.
 
-**Note:** Some fields, such as Password and Parameters, may contain sensitive information or credentials. Always handle exported files securely. Do not share them publicly, commit them to source control, or leave them in unprotected locations. Consider encrypting these files or restricting access to ensure they remain confidential.
+> [!Note]
+> Some fields, such as Password and Parameters, may contain sensitive information or credentials. Always handle exported files securely. Do not share them publicly, commit them to source control, or leave them in unprotected locations. Consider encrypting these files or restricting access to ensure they remain confidential.
 
 ## Export
 ### GUI
