@@ -197,7 +197,7 @@ Servy Desktop App is distributed in multiple editions to cover modern and older 
 6. **Manage:** Use Servy Manager to monitor the performance of your new service and browse logs.
 
 ## See Also
-* [Servy Overview](./Home) 
+* [Overview](./Overview) 
 * [Usage](./Usage)
 * [Servy Manager](./Servy-Manager)
 * [Servy CLI](./Servy-CLI)
