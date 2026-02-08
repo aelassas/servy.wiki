@@ -109,7 +109,7 @@ You can uninstall Servy silently (without any UI) from an administrator command 
 & "C:\Program Files\Servy\unins000.exe" /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
 ```
 
-**Switches explained:**
+#### Switches explained
 
 | Switch | Description |
 |--------|-------------|
