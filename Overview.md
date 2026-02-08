@@ -64,7 +64,7 @@ For detailed information about service dependencies, check out [Service Dependen
 
 ### Log On
 
-This tab allows you to configure the service account, including support for local accounts, domain accounts, and gMSA accounts.
+This tab lets you configure the service account, with support for local accounts, domain and Active Directory accounts, as well as Group Managed Service Accounts (gMSA).
 
 Servy securely encrypts stored passwords using AES. For more details, see the [Security](https://github.com/aelassas/servy/wiki/Security) page.
 
