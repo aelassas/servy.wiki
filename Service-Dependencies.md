@@ -26,7 +26,7 @@ The advanced tab provides additional configuration options such as service depen
 The `--deps` command-line option lets you specify one or more Windows service dependencies when installing a service via the CLI.  
 - **Syntax:** `--deps="Service1; Service2; Service3"`  
 - Servy will wait for all specified services to be running before starting the main service.  
-- Multiple dependencies can be separated with **semicolons** or listed on **separate lines** in the desktop app.  
+- Multiple dependencies can be separated with **semicolons**.  
 - This is especially useful for applications that rely on databases, message brokers, or other background services.
 
 ## CLI Example
