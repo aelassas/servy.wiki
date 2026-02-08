@@ -30,7 +30,7 @@ You can filter logs instantly, pause updates while selecting or copying text, an
 
 ### Dependencies
 
-The Dependencies tab provides a visual representation of a service dependency tree retrieved from the Service Control Manager (SCM). Each dependency is displayed with its current status, where running services are shown in green and stopped services in red. The tree can be refreshed at any time using the Refresh button or by pressing **F5**.
+The Dependencies tab provides a visual representation of a service dependency tree retrieved from the Service Control Manager (SCM). Each dependency is displayed with its current status, where running services are shown in green, stopped services in red, and cycles in orange. The tree can be refreshed at any time using the Refresh button or by pressing **F5**.
 
 This view is especially useful for understanding startup and shutdown order, diagnosing why a service fails to start, and quickly identifying stopped or missing dependencies that may impact service availability.
 
