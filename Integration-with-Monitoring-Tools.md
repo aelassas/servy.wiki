@@ -39,20 +39,20 @@ Servy can be integrated with external monitoring and automation tools to streaml
 ## CLI Example: Integrating with CI/CD Pipeline
 ```powershell
 .\servy-cli install `
-  --name "MyNodeApp" `
-  --description "Node.js API Service" `
-  --path "C:\Program Files\nodejs\node.exe" `
-  --startupDir "C:\Apps\MyNodeApp" `
-  --params "C:\Apps\MyNodeApp\server.js" `
-  --startupType Automatic `
+  --name="MyNodeApp" `
+  --description="Node.js API Service" `
+  --path="C:\Program Files\nodejs\node.exe" `
+  --startupDir="C:\Apps\MyNodeApp" `
+  --params="C:\Apps\MyNodeApp\server.js" `
+  --startupType="Automatic" `
   --enableHealth `
-  --heartbeatInterval 10 `
-  --maxFailedChecks 3 `
-  --recoveryAction RestartService `
-  --stdout "C:\Logs\MyNodeApp_stdout.log" `
-  --stderr "C:\Logs\MyNodeApp_stderr.log" `
+  --heartbeatInterval="10" `
+  --maxFailedChecks="3" `
+  --recoveryAction="RestartService" `
+  --stdout="C:\Logs\MyNodeApp_stdout.log" `
+  --stderr="C:\Logs\MyNodeApp_stderr.log" `
   --enableRotation `
-  --rotationSize 10
+  --rotationSize="10"
 ```
 
 **Tip:** Use Servy CLI in your CI/CD scripts to deploy services reliably, monitor their health, and integrate with enterprise monitoring and alerting tools.  
