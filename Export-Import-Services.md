@@ -43,11 +43,11 @@ Passwords are securely encrypted using AES with a key and IV protected via Windo
 ### CLI
 * Run the following command to export in XML format:
   ```
-  servy-cli export -n MyRegisteredService -c xml -p "C:\MyRegisteredService.xml"
+  servy-cli export --name="MyRegisteredService" --config="xml" --path="C:\MyRegisteredService.xml"
   ```
 * Run the following command to export in JSON format:
   ```
-  servy-cli export -n MyRegisteredService -c json -p "C:\MyRegisteredService.json"
+  servy-cli export --name="MyRegisteredService" --config="json" --path="C:\MyRegisteredService.json"
   ```
 
 If the specified service is not found in Servy's database, the CLI will terminate with an `exitCode` of 1.
@@ -306,19 +306,19 @@ If valid, the configuration is  displayed in the UI. If the service is installed
 ### CLI
 * Run the following command to import in XML format:
   ```
-  servy-cli import -c xml -p "C:\MyRegisteredService.xml"
+  servy-cli import -config="xml" -path="C:\MyRegisteredService.xml"
   ```
 * Run the following command to import in JSON format:
   ```
-  servy-cli import -c json -p "C:\MyRegisteredService.json"
+  servy-cli import -config="json" -path="C:\MyRegisteredService.json"
   ```
 * Run the following command to import an XML and install:
   ```
-  servy-cli import -c xml -p "C:\MyRegisteredService.xml" --install
+  servy-cli import -config="xml" -path="C:\MyRegisteredService.xml" --install
   ```
 * Run the following command to import a JSON and install:
   ```
-  servy-cli import -c json -p "C:\MyRegisteredService.json" --install
+  servy-cli import -config="json" -path="C:\MyRegisteredService.json" --install
   ```
 If valid, the configuration is saved to the database and the service is installed if `--install` option is supplied.
 
