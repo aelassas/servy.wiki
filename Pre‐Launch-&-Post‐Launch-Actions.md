@@ -37,6 +37,8 @@ Additionally, Servy supports running an optional script or executable after the 
 > --preLaunchPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
 > --preLaunchParams="-File C:\Scripts\GenerateConfig.ps1 -VaultUrl https://vault.example.com"
 > ```
+>
+> Directly specifying `--preLaunchPath="C:\Scripts\GenerateConfig.ps1"` **will not work**.
 
 ### Startup Hook Lifecycle
 
