@@ -116,7 +116,7 @@ Servy follows  Clean Architecture principles, separating responsibilities into d
 └───────────────────────────────────┘
 ```
 
-The diagram above represents Servy's layered architecture following Clean Architecture principles. At the center is the Core layer (`Servy.Core`), which contains the domain entities (`Service`), abstractions/interfaces (`IServiceRepository`, `IServiceManager`), XML/JSON serialization, and password encryption. External services and APIs arereferenced here, following the dependency inversion principle. This layer is independent of external dependencies, ensuring business logic remains decoupled and testable.
+The diagram above represents Servy's layered architecture following Clean Architecture principles. At the center is the Core layer (`Servy.Core`), which contains the domain entities (`Service`), abstractions/interfaces (`IServiceRepository`, `IServiceManager`), XML/JSON serialization, and password encryption. External services and APIs are referenced here, following the dependency inversion principle. This layer is independent of external dependencies, ensuring business logic remains decoupled and testable.
 
 ```mermaid
 flowchart TB
@@ -153,7 +153,7 @@ This separation allows for flexible testing, easier maintenance, and adaptabilit
 
 ## Project Details
 
-### Servy (Main Application)
+### Servy (Desktop App)
 
 The main WPF application provides the user interface for creating and managing Windows services. The application is built using the MVVM (Model-View-ViewModel) design pattern to ensure clean separation of concerns and maintainable code architecture.
 
@@ -245,7 +245,7 @@ Shared library containing common functionality used across all projects.
 - `ServiceControllerWrapper` - Defines an abstraction for controlling and monitoring the status of a Windows service.
 - `WindowsServiceApi` - Provides an abstraction for invoking native Windows Service API functions.
 - `Win32ErrorProvider` - Provides access to the last Win32 error code.
-- `RotatingStreamWriter` - Writes text to a file with automatic log rotation based on file size.
+- `RotatingStreamWriter` - Writes text to a file with automatic log rotation based on file size or date.
 
 ### Servy.Infrastructure (Infrastructure layer)
 
