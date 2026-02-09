@@ -63,12 +63,12 @@ To setup email notifications in case of service failures, proceed as follows:
    To configure your SMTP settings, open this script file, set your SMTP settings:
    ```powershell
     # Configure your SMTP settings
-    $SmtpServer = "smtp.example.com"
-    $SmtpPort   = 587
-    $SmtpUser   = "username@example.com"
-    $SmtpPass   = "password"
-    $From       = "ServyNotifications@example.com"
-    $To         = "admin@example.com"
+    $smtpServer = "smtp.example.com"
+    $smtpPort   = 587
+    $smtpUser   = "username@example.com"
+    $smtpPass   = "password"
+    $from       = "servy.notifications@example.com"
+    $to         = "admin@example.com"
    ```
    Make sure your SMTP settings are working, save and close the script file.
 1. Import the Scheduled Task:  
