@@ -19,7 +19,8 @@ You can find detailed examples of how to use it [here](https://github.com/aelass
 
 > [!Important] 
 > If you face any issues with the PowerShell module in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `-Quiet` option to suppress interactive output such as spinners or loading animations.
-
+>
+> Starting with Servy 6.4+, the CLI automatically detects when no console is attached. You no longer need to pass `-Quiet` manually. The CLI safely suppress spinners and console animations in non-interactive sessions (like SYSTEM tasks).
 
 ## Installation
 
