@@ -30,22 +30,39 @@ Combined with reproducible builds, signed binaries, and trusted distribution cha
 
 ## Security Model & Limitations
 
-Servy stores service definitions, runtime state, and operational metadata in a shared configuration directory located at `%ProgramData%\Servy`. Any Windows account configured to run a Servy-managed service must have **Read and Write** permissions for this directory.
+Servy stores service definitions, runtime state, and operational metadata in a shared configuration directory located at `%ProgramData%\Servy`. This directory contains Servy’s SQLite database, configuration files, and supporting binaries required for service operation.
 
-This design allows Servy to remain lightweight and fully compatible with standard Windows service behavior without introducing the complexity of per-service configuration stores or additional privilege separation layers.
+Access to `%ProgramData%\Servy` is expected to be controlled using standard Windows filesystem permissions (ACLs). Only trusted service identities (for example, `SYSTEM`, Administrators, or designated service accounts) should be granted **Read and Write** access. Regular user accounts should not have write permissions.
 
-Because the configuration directory is shared, Servy does not implement logical isolation between services running under different Windows accounts on the same machine. All services that use the same `%ProgramData%\Servy` directory operate within a **single trust boundary**. In practice this means:
+This design aligns with standard Windows service architecture, where isolation and privilege boundaries are enforced by the operating system through service identities and ACLs, rather than by duplicating configuration stores or introducing additional sandboxing layers. Keeping a shared configuration directory allows Servy to remain lightweight, predictable, and fully compatible with native Windows service management.
 
-* **Shared Influence:** Any account with write access to `%ProgramData%\Servy` can potentially modify configuration data or influence the execution behavior of other Servy-managed services on the system.
-* **Mutual Trust:** All Windows accounts assigned to run Servy services should be considered mutually trusted. A compromise of one account may allow indirect influence over other services managed by Servy.
-* **Target Use Cases:** Servy is designed for single-tenant or trusted environments, such as dedicated application servers, developer workstations, and internal infrastructure.
-* **Workload Restrictions:** Servy is not intended for multi-tenant, adversarial, or untrusted workloads where strict isolation between services is required.
+Because the configuration directory is shared, Servy does not implement logical isolation between services that have write access to `%ProgramData%\Servy`. All services operating with such access are considered to be within a **single trust boundary**. In practical terms, this means:
 
-If your security requirements require strong isolation guarantees between services running under different identities, consider the following approaches:
+* **Shared Influence:** Any account with write access to `%ProgramData%\Servy` can modify shared configuration or state and may influence the behavior of other Servy-managed services.
+* **Trust Assumption:** All service identities granted write access to the Servy configuration directory must be mutually trusted. A compromise of one such identity may allow indirect influence over other services.
+* **Intended Environments:** Servy is designed for single-tenant or trusted environments, such as dedicated application servers, internal infrastructure, CI/CD agents, and developer workstations.
+* **Non-Goals:** Servy is not intended to provide tenant isolation, adversarial security boundaries, or per-service sandboxing.
+
+If your security requirements demand strong isolation guarantees between services running under different identities, consider using one of the following approaches instead of relying on Servy-level separation:
 
 1. **Machine Isolation:** Run unrelated workloads on separate physical or virtual machines.
-2. **Containerization:** Use Windows Containers or Docker to enforce process and filesystem isolation.
-3. **Hypervisor Boundaries:** Deploy services on separate operating system instances to achieve hardware-enforced security boundaries.
+2. **Containerization:** Use Windows Containers or Docker to enforce filesystem and process isolation.
+3. **Hypervisor Boundaries:** Deploy services on separate operating system instances to achieve hardware-enforced isolation.
+
+### Recommended Permissions
+
+For typical Servy deployments, configure the `%ProgramData%\Servy` directory with the following Windows ACLs:
+
+| Identity                     | Permissions       | Notes |
+|-------------------------------|-----------------|-------|
+| SYSTEM                        | Full Control     | Required for service operation |
+| Administrators                | Full Control     | For management and troubleshooting |
+| Servy service account(s)      | Modify          | Allows service to read/write configs, DB, and supporting binaries |
+| Regular users / other accounts | Read or None     | Prevents accidental or malicious modifications |
+
+> [!IMPORTANT] 
+> Do **not** grant write access to untrusted user accounts. All service accounts with write permissions are assumed mutually trusted and part of a single Servy trust boundary.
+
 
 ## File Locations
 
