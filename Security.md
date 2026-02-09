@@ -58,7 +58,7 @@ For typical Servy deployments, configure the `%ProgramData%\Servy` directory wit
 | SYSTEM                        | Full Control     | Required for service operation |
 | Administrators                | Full Control     | For management and troubleshooting |
 | Servy service account(s)      | Modify          | Allows service to read/write configs, DB, and supporting binaries |
-| Regular users / other accounts | Read or None     | **None** is preferred to prevent accidental or malicious modifications |
+| Regular users / other accounts | Read or None     | **None** is preferred to prevent users from viewing sensitive operational metadata |
 
 > [!IMPORTANT] 
 > Do **not** grant write access to untrusted user accounts. All service accounts with write permissions are assumed mutually trusted and part of a single Servy trust boundary.
