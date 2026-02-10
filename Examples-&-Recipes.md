@@ -215,6 +215,7 @@ Or open **Servy Manager** to:
 * Start / stop the service
 * View logs
 * Adjust restart and failure policies
+* View CPU / RAM live performance graphs
 
 ## Common Problems & Fixes
 
