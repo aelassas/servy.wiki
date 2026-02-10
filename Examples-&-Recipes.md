@@ -1,4 +1,4 @@
-This documentation provides a comprehensive guide for configuring various applications as native Windows services using the Servy CLI.
+This documentation shows how to run almost any application as a native Windows service using the Servy CLI, with practical examples across languages, runtimes, and infrastructure tools.
 
 ## Table of Contents
 
@@ -54,6 +54,7 @@ This documentation provides a comprehensive guide for configuring various applic
 1. [R](#run-an-r-script-as-a-service)
 
 ### Other Languages
+1. [Haskell](#run-a-haskell-app-as-a-service)
 1. [Lua](#run-a-lua-script-as-a-service)
 1. [Perl](#run-a-perl-script-as-a-service)
 1. [OCaml](#run-an-ocaml-script-or-app-as-a-service)
@@ -61,7 +62,7 @@ This documentation provides a comprehensive guide for configuring various applic
 
 ## Introduction
 
-Servy can turn any app into a native Windows service. On this page you'll find examples for the most popular languages and frameworks, ready to run as background services.
+Servy can turn any app into a native Windows service. This page provides examples for the most popular languages and frameworks, ready to run as background services.
 
 Services can be installed and configured easily through the Servy Desktop App or the PowerShell module, but this page focuses on real-world examples using the Servy CLI for automation, scripting, and CI/CD pipelines.
 
@@ -107,15 +108,18 @@ If `node server.js` works in your terminal, this service will work.
 
 ## How Servy Runs Your App
 
-Servy does not modify your application.
+Servy runs your application as a **native Windows service** by registering it with the Windows Service Control Manager (SCM).
 
-It simply:
-1. Registers a native Windows service
-1. Starts your executable with the provided arguments
-1. Monitors the process lifecycle
-1. Restarts it based on configured policies
+Your application does **not** need to implement Windows Service APIs or be service-aware. Servy launches your executable or command when the service starts, monitors it if recovery is enabled, runs pre-launch and post-launch hooks, and stops it when the service is stopped, including pre-stop and post-stop hooks.
 
-If your app runs correctly from a terminal using the same command, it will run correctly as a service.
+Key characteristics:
+
+- Your application runs in **Session 0**, like all Windows services.
+- Standard input/output is **not interactive**.
+- Environment variables, working directory, and arguments are explicitly defined at install time.
+- The service lifecycle (start, stop, restart) is fully managed by the SCM.
+
+If your application cannot run unattended, requires a desktop session, or expects user interaction, it is not suitable to run as a Windows service.
 
 
 ## Note on `--params` Usage
@@ -184,6 +188,8 @@ After installation:
 
 ```powershell
 sc query MyService
+sc start MyService
+sc stop MyService
 ```
 
 Or open **Servy Manager** to:
@@ -316,7 +322,7 @@ servy-cli install `
   --name="MyDockerComposeService" `
   --description="Docker Compose stack service" `
   --path="C:\Program Files\Docker\Docker\resources\bin\docker-compose.exe" `
-  --params="-f C:\apps\mycompose\docker-compose.yml up" `
+  --params="-f C:\apps\mycompose\docker-compose.yml up --detach" `
   --startupDir="C:\apps\mycompose" `
   --startupType="Automatic"
 ```
@@ -324,6 +330,7 @@ servy-cli install `
 **Notes:**
 
 * This runs the entire `docker-compose.yml` stack as a background service.
+* Without `--detach`, the service will remain tied to the foreground process, and stopping the service will immediately stop all containers.
 
 ### Run an Nginx Web Server as a Service
 
@@ -349,6 +356,9 @@ servy-cli install `
   --startupDir="C:\redis" `
   --startupType="Automatic"
 ```
+
+> [!Note]
+> Redis for Windows is not officially supported by Redis Labs. For production use, consider running Redis in Docker or WSL.
 
 ### Run a PocketBase Instance as a Service
 
@@ -499,9 +509,9 @@ For Erlang, the `-s` parameters start the desired module and function. Adjust ac
 ```powershell
 servy-cli install `
   --name="MyPowerShellScript" `
-  --description="Batch automation job" `
+  --description="PowerShell automation job" `
   --path="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
-  --params='-File \"C:\scripts\script\my script.ps1\"' `
+  --params='-File "C:\scripts\script\my script.ps1"' `
   --startupDir="C:\scripts\script" `
   --startupType="Automatic" 
 ```
@@ -602,7 +612,7 @@ Running AutoHotkey (AHK) as a service allows scripts to execute before user logi
 ```powershell
 servy-cli install `
   --name="MyAutoHotkeyService" `
-  --description="Batch automation job" `
+  --description="AutoHotkey background script" `
   --path="C:\Program Files\AutoHotkey\v2\AutoHotkey.exe" `
   --params="C:\scripts\service.ahk" `
   --startupDir="C:\scripts" `
@@ -663,15 +673,7 @@ servy-cli install `
 ```
 
 
-### Run a Haskell App as a Service
-```powershell
-servy-cli install `
-  --name="MyHaskellService" `
-  --description="Haskell background worker" `
-  --path="C:\apps\haskell\myapp.exe" `
-  --startupDir="C:\apps\haskell" `
-  --startupType="Automatic"
-```
+
 
 
 ### Run an R Script as a Service
@@ -687,9 +689,17 @@ servy-cli install `
 
 
 
-### Other Languages
+## Other Languages
 
-
+### Run a Haskell App as a Service
+```powershell
+servy-cli install `
+  --name="MyHaskellService" `
+  --description="Haskell background worker" `
+  --path="C:\apps\haskell\myapp.exe" `
+  --startupDir="C:\apps\haskell" `
+  --startupType="Automatic"
+```
 
 ### Run a Dart Server or Script as a Service
 
@@ -764,7 +774,7 @@ If it cannot, Servy will not hide the problem. It will surface it clearly throug
 
 * **Environment Variables:** If your application relies on specific environment variables (like `JAVA_HOME`), ensure they are set as System variables, as services run under the SYSTEM account by default.
 * **Logging:** Use the Servy Manager to configure log rotation and capture `stdout`/`stderr` for debugging background services.
-* **Permissions:** Ensure the service account has NTFS read/write permissions for the application's startup directory and `%ProgramData\Servy%`.
+* **Permissions:** Ensure the service account has NTFS read/write permissions for the application's startup directory and `%ProgramData%\Servy`.
 
 ## See Also
 * [Installation Guide](./Installation-Guide)
