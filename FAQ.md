@@ -1,10 +1,8 @@
+Welcome to the Servy Frequently Asked Questions guide. Servy is a purpose-built Windows service manager designed to run non-service applications, including those written in Node.js, Python, Go, or .NET, as reliable and first-class Windows services.
 
-Welcome to the Servy Frequently Asked Questions guide. Servy is a purpose-built Windows service manager designed to run non-service applications, such as those written in Node.js, Python, Go, or .NET, as reliable and first-class Windows services.
+Many background applications begin life as simple console processes. In production environments, however, they often require structured lifecycle management such as automatic restarts, graceful shutdowns, and continuous monitoring of resource usage. Servy bridges the gap between portable application code and the Windows Service Control Manager (SCM) by providing a centralized way to manage logs, environment variables, process health, and recovery behavior without requiring changes to the application itself.
 
-While many background applications start as simple console processes, running them in production environments often requires advanced lifecycle management. This includes automatic restarts, graceful shutdowns, and real-time monitoring of resource usage. Servy bridges the gap between portable code and the Windows Service Control Manager (SCM). It provides a centralized interface to manage logs, environment variables, and process health without requiring you to rewrite your application code.
-
-Whether you are an IT administrator looking to modernize legacy tool management or a developer needing robust automation for CI/CD pipelines, this FAQ covers everything from basic setup to advanced process-tree handling and lifecycle hooks.
-
+This FAQ is intended for IT administrators modernizing legacy workloads as well as developers building automated systems and CI/CD pipelines. It covers topics ranging from initial setup and configuration to advanced lifecycle hooks and process tree management.
 
 ## Table of Contents
 
@@ -34,7 +32,7 @@ Whether you are an IT administrator looking to modernize legacy tool management 
 6. [How do I update a service configuration?](#how-do-i-update-a-service-configuration)
 7. [Can I use Servy in automated deployments (CI/CD)?](#can-i-use-servy-in-automated-deployments-cicd)
 
-### [Lifecycle & Lifecycle Hooks](#lifecycle--lifecycle-hooks-1)
+### [Service Lifecycle & Hooks](#service-lifecycle--hooks-1)
 
 1. [Does Servy support automatic restarts?](#does-servy-support-automatic-restarts)
 2. [What happens if the monitored process crashes?](#what-happens-if-the-monitored-process-crashes)
@@ -82,13 +80,13 @@ Whether you are an IT administrator looking to modernize legacy tool management 
 
 ### What's the use case for Servy?
 
-The main use case is running non service apps as proper Windows services in a reliable and observable way.
+The main use case is running non-service apps as proper Windows services in a reliable and observable way.
 
-This is useful when you have background apps like web servers, workers, schedulers, or long running tools written in Node.js, Python, Go, or .NET. For example, an internal REST API, a background job processor, a file watcher that syncs data, a message queue consumer, a local build agent, a monitoring or metrics collector, or an automation tool that needs to run continuously in the background.
+This is useful when you have background apps like web servers, workers, schedulers, or long-running tools written in Node.js, Python, Go, or .NET. For example, an internal REST API, a background job processor, a file watcher that syncs data, a message queue consumer, a local build agent, a monitoring or metrics collector, or an automation tool that needs to run continuously in the background.
 
 These types of applications usually need to start automatically on boot, restart if they crash or hang, run under specific local or domain accounts, expose logs for troubleshooting, and shut down cleanly during reboots or deployments without leaving orphaned processes behind.
 
-Servy is aimed at developers, IT admins, and power users who want more control and visibility than basic service wrappers provide, especially around logging, lifecycle hooks, health checks, and monitoring.
+Servy is intended for developers, IT administrators, and power users who want more control and visibility than basic service wrappers provide, especially around logging, lifecycle hooks, health checks, and monitoring.
 
 ### Should I run an app as a service or a tray app?
 
@@ -117,7 +115,7 @@ Servy is not about promoting Windows over other platforms. It is about solving a
 
 ### Is Servy the same as Windows Task Scheduler?
 
-Not exactly. While Task Scheduler can run tasks at boot, it's not as reliable or fully featured as a proper Windows service manager, which starts at boot, monitors the process, and handles restarts automatically.
+Not exactly. While Task Scheduler can run tasks at boot, it's not as reliable or fully featured as a proper Windows service manager, which starts at boot, continuously supervises the process, and applies restart and recovery behavior.
 
 Where Servy differs is in intent and ergonomics rather than raw capability. Task Scheduler can be made to behave like a service, but doing so usually requires careful trigger configuration, credential management, recovery logic via additional tasks, and external monitoring. That works, but it’s not its primary design goal.
 
@@ -127,7 +125,7 @@ Servy is purpose-built to manage a single long-running process as a Windows serv
 
 Servy and NSSM let you run any app as a native Windows service, but they solve related but slightly different problems.
 
-Where Servy differs is visibility and day to day operations. With Servy you can see what a service is doing in real time, including CPU and RAM usage, live stdout and stderr output, dependency tree, and searchable logs, all from one place. This avoids jumping between Event Viewer, log files, and Task Manager when diagnosing issues.
+Where Servy differs is visibility and day-to-day operations. With Servy you can see what a service is doing in real time, including CPU and RAM usage, live stdout and stderr output, dependency tree, and searchable logs, all from one place. This avoids jumping between Event Viewer, log files, and Task Manager when diagnosing issues.
 
 Servy also treats service lifecycle as a first class concept. It allows running pre-launch, post-launch, pre-stop, and post-stop actions with proper logging, timeouts, and failure handling.
 
@@ -164,7 +162,8 @@ Run them via their interpreters (`cmd.exe` or `powershell.exe`) by specifying th
 
 ### Does Servy support both console apps and GUI apps?
 
-Yes. While services usually run background tasks, Servy can also host GUI apps as services if needed, though GUI interaction will be limited in service contexts (Session 0).
+Yes. While services usually run background tasks, Servy can also host GUI apps as services if needed, though GUI interaction will be limited in service contexts (Session 0). This is generally discouraged by Microsoft and should only be used for legacy or transitional scenarios.
+
 
 ### Can I set a custom working directory?
 
@@ -182,8 +181,9 @@ If a service is already installed, you can update its configuration through Serv
 
 Absolutely. Servy provides a CLI and a PowerShell module, making it easy to script service installation and configuration as part of automated workflows.
 
+This makes it suitable for tools like Azure DevOps agents, self-hosted runners, or internal build workers.
 
-## Lifecycle & Lifecycle Hooks
+## Service Lifecycle & Hooks
 
 ### Does Servy support automatic restarts?
 
@@ -238,7 +238,7 @@ Yes, the post-launch process runs independently of the main service process.
 
 ### Can I capture stdout and stderr logs?
 
-Yes, Servy can redirect `stdout/stderr` to log files with automatic rotation based on file size or date.
+Yes, Servy can redirect `stdout/stderr` to log files with automatic rotation based on file size or date. Logs are stored as files and are separate from the Windows Event Log. They can be viewed through the Servy Manager with live tailing.
 
 ### Is there a way to view service logs in real time?
 
@@ -261,7 +261,7 @@ If the child process is a console app, Servy sends a `Ctrl+C` signal to stop it 
 
 ### Will Java shutdown hooks run when a Servy service running a Java app shuts down?
 
-Yes. When the service receives a stop request, Servy sends a `CTRL+C` console control event to the Java process. The JVM translates this into a SIGINT signal, which triggers the normal JVM shutdown sequence and executes all registered hooks.
+Yes. When the service receives a stop request, Servy sends a `Ctrl+C` console control event to the Java process. The JVM interprets this as an interrupt signal, triggers the normal shutdown sequence and executes all registered hooks.
 
 ### Does Servy make requests for additional service shutdown time?
 
@@ -288,7 +288,7 @@ Yes. The portable `servy-cli.exe` is only 38 MB and requires no additional frame
 
 ### What happens if I uninstall Servy?
 
-Services installed with Servy remain registered in Windows until you explicitly uninstall them. You can remove them safely through Servy Manager or the CLI.
+Services installed with Servy remain registered in Windows until you explicitly uninstall them. You can remove them safely through Servy Manager or the CLI. The service continues to function because it is a standard SCM-registered service, not dependent on the Servy UI.
 
 
 ## Advanced & Specific Scenarios
@@ -308,4 +308,3 @@ Yes, in a service-safe way. The recommended approach is to use a **pre-launch ho
 ### Can Servy run Windows Update from a PowerShell script as a service?
 
 Yes, it is technically feasible, but you must ensure the script has the required administrative privileges (running under LocalSystem) and handles reboots and idempotency cleanly.
-
