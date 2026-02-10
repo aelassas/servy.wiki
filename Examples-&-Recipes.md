@@ -50,10 +50,13 @@ After installation, the Servy directory is automatically added to the system **P
 
 > [!Important]
 > If you face any issues with the CLI in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `--quiet` or `-q` options to suppress interactive output such as spinners or loading animations.
+>
+> Starting with Servy 6.4+, the CLI automatically detects when no console is attached. You no longer need to pass `--quiet` manually. The CLI safely suppress spinners and console animations in non-interactive sessions (like SYSTEM tasks).
 
 ## Note on `--params` Usage
 
-**Note:** If the value of `--params` in `install` command includes arguments that start with `--`, use an equals sign (=) to prevent parsing issues. Example: `--params="--mode=production --port=7008"` Without the equals sign, the CLI might interpret `--mode` or `--port` as its own options instead of part of the service parameters.
+> [!Note]
+> If the value of `--params` in `install` command includes arguments that start with `--`, use an equals sign (=) to prevent parsing issues. Example: `--params="--mode=production --port=7008"` Without the equals sign, the CLI might interpret `--mode` or `--port` as its own options instead of part of the service parameters.
 
 
 
