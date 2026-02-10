@@ -155,7 +155,11 @@ If your application cannot run unattended, requires a desktop session, or expect
 > --params "--port 8080 --env prod"
 > ```
 >
-> Always use `=` when passing flags that start with `--`.
+> Always use `=` when passing flags that start with `--` like this
+>
+> ```powershell
+--params="--port=8080 --env=prod"
+> ```
 
 ## Service Account & Permissions
 
