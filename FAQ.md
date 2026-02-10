@@ -2,7 +2,7 @@ Welcome to the Servy Frequently Asked Questions guide. Servy is a purpose-built 
 
 Many background applications begin life as simple console processes. In production environments, however, they often require structured lifecycle management such as automatic restarts, graceful shutdowns, and continuous monitoring of resource usage. Servy bridges the gap between portable application code and the Windows Service Control Manager (SCM) by providing a centralized way to manage logs, environment variables, process health, and recovery behavior without requiring changes to the application itself.
 
-This FAQ is intended for IT administrators modernizing legacy workloads as well as developers building automated systems and CI/CD pipelines. It covers topics ranging from initial setup and configuration to advanced lifecycle hooks and process tree management.
+This FAQ is intended for IT administrators modernizing legacy workloads as well as power users building automated systems and CI/CD pipelines. It covers topics ranging from initial setup and configuration to advanced lifecycle hooks and process tree management.
 
 ## Table of Contents
 
