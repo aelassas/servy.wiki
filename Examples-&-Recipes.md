@@ -3,7 +3,12 @@ This documentation provides a comprehensive guide for configuring various applic
 ## Table of Contents
 
 1. [Introduction](#introduction)
+1. [Quick Start (Any App)](#quick-start-any-app)
+1. [How Servy Runs Your App](#how-servy-runs-your-app)
 1. [Note on `--params` Usage](#note-on---params-usage)
+1. [Service Account & Permissions](#service-account--permissions)
+1. [Verifying the Service](#verifying-the-service)
+1. [Common Problems & Fixes](#common-problems--fixes)
 1. [Run a Node.js / Next.js / Express App as a Service](#run-a-nodejs--nextjs--express-app-as-a-service)
 1. [Run a Deno App as a Service](#run-a-deno-app-as-a-service)
 1. [Run a Bun App as a Service](#run-a-bun-app-as-a-service)
@@ -57,14 +62,146 @@ After installation, the Servy directory is automatically added to the system **P
 > [!Important]
 > If you face any issues with the CLI in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `--quiet` or `-q` options to suppress interactive output such as spinners or loading animations.
 >
-> Starting with Servy 6.4+, the CLI automatically detects when no console is attached. You no longer need to pass `--quiet` manually. The CLI safely suppress spinners and console animations in non-interactive sessions (like SYSTEM tasks).
+> Starting with Servy 6.4+, the CLI automatically detects when no console is attached. You no longer need to pass `--quiet` manually. The CLI suppresses spinners and console animations in non-interactive sessions (like SYSTEM tasks).
+
+## Quick Start (Any App)
+
+The basic pattern for running any application as a Windows service is:
+
+```powershell
+servy-cli install `
+  --name="MyService" `
+  --path="C:\path\to\app.exe" `
+  --params="optional arguments" `
+  --startupDir="C:\path\to" `
+  --startupType="Automatic"
+```
+
+If your app runs correctly from a terminal, it will run correctly as a service using this pattern.
+
+### Example: Run a simple HTTP server
+
+```powershell
+servy-cli install `
+  --name="HelloServer" `
+  --path="C:\Program Files\nodejs\node.exe" `
+  --params="server.js" `
+  --startupDir="C:\apps\hello" `
+  --startupType="Automatic"
+```
+
+If `node server.js` works in your terminal, this service will work.
+
+## How Servy Runs Your App
+
+Servy does not modify your application.
+
+It simply:
+1. Registers a native Windows service
+1. Starts your executable with the provided arguments
+1. Monitors the process lifecycle
+1. Restarts it based on configured policies
+
+If your app runs correctly from a terminal using the same command, it will run correctly as a service.
+
 
 ## Note on `--params` Usage
 
 > [!Note]
 > If the value of `--params` in `install` command includes arguments that start with `--`, use an equals sign (=) to prevent parsing issues. Example: `--params="--mode=production --port=7008"` Without the equals sign, the CLI might interpret `--mode` or `--port` as its own options instead of part of the service parameters.
+>
+> Common `--params` examples (PowerShell):
+> ```powershell
+> # Flags starting with --
+> --params="--port=8080 --env=prod"
+> 
+> # Paths with spaces
+> --params='"C:\Program Files\My App\app.config"'
+> 
+> # PowerShell scripts
+> --params='-ExecutionPolicy Bypass -File "C:\scripts\job.ps1"'
+> 
+> # Batch files
+> --params='/c "C:\scripts\backup job.bat"'
+>```
 
+> [!Warning]
+> The following **will not work** and will cause parsing errors:
+>
+> ```powershell
+> --params "--port 8080 --env prod"
+> ```
+>
+> Always use `=` when passing flags that start with `--`.
 
+## Service Account & Permissions
+
+By default, services are installed to run under the **LocalSystem** account.
+
+Keep in mind:
+- Network access may differ from your user account
+- Mapped drives are not available
+- Environment variables must be system-wide
+
+If your application needs access to network shares, databases, or restricted folders, configure a **dedicated service account** instead of running under the default LocalSystem account.
+
+Use the `--user` and `--password` options when installing the service, and ensure the account has **Read/Write** permissions for:
+
+- `%ProgramData%\Servy%`
+- The application's startup directory
+- Any additional files, folders, or network resources the app depends on
+
+### Example: Install using a dedicated service account
+
+```powershell
+servy-cli install `
+  --name="MySecureService" `
+  --path="C:\apps\secure\app.exe" `
+  --startupDir="C:\apps\secure" `
+  --user="DOMAIN\svc-myapp" `
+  --password="********" `
+  --startupType="Automatic"
+```
+
+For more details about service accounts, trust boundaries, and security considerations, see the [Security Model](./Security) documentation.
+
+## Verifying the Service
+
+After installation:
+
+```powershell
+sc query MyService
+```
+
+Or open **Servy Manager** to:
+
+* Start / stop the service
+* View logs
+* Adjust restart and failure policies
+
+## Common Problems & Fixes
+
+### Service starts then stops immediately
+- The executable exits immediately
+- Missing arguments in `--params`
+- Incorrect working directory
+
+**Fix:** Run the same command manually from a terminal.
+
+### Works in terminal but not as a service
+- App relies on user-specific environment variables
+- Uses mapped network drives
+- Insufficient NTFS permissions
+
+**Fix:**  
+Use a dedicated service account and system-wide environment variables.
+
+### No logs are produced
+- App logs to relative paths
+- Startup directory is incorrect
+
+**Fix:**  
+Set `--startupDir` explicitly and verify log paths.
 
 ## Run a Node.js / Next.js / Express App as a Service
 ```powershell
@@ -156,6 +293,8 @@ servy-cli install `
 * Adjust `-p` and `myimage:latest` as needed.
 
 ## Run a Docker Compose Stack as a Service
+
+This is useful when you want your entire container stack to start automatically at boot without relying on Docker Desktop auto-start behavior.
 
 ```powershell
 servy-cli install `
@@ -578,6 +717,10 @@ servy-cli install `
 For Erlang, the `-s` parameters start the desired module and function. Adjust according to your OTP app.
 
 ## Tips & Notes
+
+If your application can be started from the command line, Servy can run it as a Windows service.
+
+If it cannot, Servy will not hide the problem. It will surface it clearly through logs and exit codes.
 
 * **Environment Variables:** If your application relies on specific environment variables (like `JAVA_HOME`), ensure they are set as System variables, as services run under the SYSTEM account by default.
 * **Logging:** Use the Servy Manager to configure log rotation and capture `stdout`/`stderr` for debugging background services.
