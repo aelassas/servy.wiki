@@ -1,3 +1,5 @@
+This documentation provides a comprehensive guide for configuring various applications as native Windows services using the Servy CLI.
+
 ## Table of Contents
 
 1. [Introduction](#introduction)
