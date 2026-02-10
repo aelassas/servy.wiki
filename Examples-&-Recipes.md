@@ -204,7 +204,6 @@ servy-cli install `
   --params="serve --http=0.0.0.0:8090" `
   --startupDir="C:\apps\pocketbase" `
   --startupType="Automatic"
-
 ```
 
 ## Run a Java JAR as a Service
@@ -264,7 +263,6 @@ servy-cli install `
   --params="artisan queue:work --tries=3" `
   --startupDir="C:\inetpub\wwwroot\myapp" `
   --startupType="Automatic"
-
 ```
 
 ## Run a Ruby App as a Service
@@ -290,7 +288,18 @@ servy-cli install `
   --path="C:\nginx\nginx.exe" `
   --startupDir="C:\nginx" `
   --startupType="Automatic"
+```
 
+## Run a Redis Server as a Service
+
+```powershell
+servy-cli install `
+  --name="Redis" `
+  --description="Redis In-Memory Data Store" `
+  --path="C:\redis\redis-server.exe" `
+  --params="redis.windows.conf" `
+  --startupDir="C:\redis" `
+  --startupType="Automatic"
 ```
 
 ## Run a Haskell App as a Service
