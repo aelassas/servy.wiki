@@ -9,42 +9,55 @@ This documentation provides a comprehensive guide for configuring various applic
 1. [Service Account & Permissions](#service-account--permissions)
 1. [Verifying the Service](#verifying-the-service)
 1. [Common Problems & Fixes](#common-problems--fixes)
-1. [Run a Node.js / Next.js / Express App as a Service](#run-a-nodejs--nextjs--express-app-as-a-service)
-1. [Run a Deno App as a Service](#run-a-deno-app-as-a-service)
-1. [Run a Bun App as a Service](#run-a-bun-app-as-a-service)
-1. [Run a Docker Container as a Service](#run-a-docker-container-as-a-service)
-1. [Run a Docker Compose Stack as a Service](#run-a-docker-compose-stack-as-a-service)
-1. [Run a Python Script as a Service](#run-a-python-script-as-a-service)
-1. [Run a Go App as a Service](#run-a-go-app-as-a-service)
-1. [Run a PocketBase Instance as a Service](#run-a-pocketbase-instance-as-a-service)
-1. [Run a Java JAR as a Service](#run-a-java-jar-as-a-service)
-1. [Run a Rust App as a Service](#run-a-rust-app-as-a-service)
-1. [Run a C/C++ Compiled App as a Service](#run-a-cc-compiled-app-as-a-service)
-1. [Run a PHP App as a Service](#run-a-php-app-as-a-service)
-1. [Run a Laravel Queue Worker as a Service](#run-a-laravel-queue-worker-as-a-service)
-1. [Run a Ruby App as a Service](#run-a-ruby-app-as-a-service)
-1. [Run an Nginx Web Server as a Service](#run-an-nginx-web-server-as-a-service)
-1. [Run a Redis Server as a Service](#run-a-redis-server-as-a-service)
-1. [Run a Haskell App as a Service](#run-a-haskell-app-as-a-service)
-1. [Run a .NET App as a Service](#run-a-net-app-as-a-service)
-1. [Run a PowerShell Script as a Service](#run-a-powershell-script-as-a-service)
-1. [Run a Batch File as a Service](#run-a-batch-file-as-a-service)
-1. [Run an AutoHotkey Script as a Service](#run-an-autohotkey-script-as-a-service)
-1. [Run a VBScript as a Service](#run-a-vbscript-as-a-service)
-1. [Run a WSL Bash Script as a Service](#run-a-wsl-bash-script-as-a-service)
-1. [Run a Julia Script as a Service](#run-a-julia-script-as-a-service)
-1. [Run a Dart Server or Script as a Service](#run-a-dart-server-or-script-as-a-service)
-1. [Run an R Script as a Service](#run-an-r-script-as-a-service)
-1. [Run a Lua Script as a Service](#run-a-lua-script-as-a-service)
-1. [Run a Perl Script as a Service](#run-a-perl-script-as-a-service)
-1. [Run an OCaml Script or App as a Service](#run-an-ocaml-script-or-app-as-a-service)
-1. [Run a Zig App as a Service](#run-a-zig-app-as-a-service)
-1. [Run a Pascal/Delphi App as a Service](#run-a-pascaldelphi-app-as-a-service)
-1. [Run a Fortran App as a Service](#run-a-fortran-app-as-a-service)
-1. [Run an Elixir Script as a Service](#run-an-elixir-script-as-a-service)
-1. [Run an Erlang Script as a Service](#run-an-erlang-script-as-a-service)
 1. [Tips & Notes](#tips--notes)
 1. [See Also](#see-also)
+
+### JavaScript & TypeScript Runtimes
+* [Node.js / Next.js / Express](#run-a-nodejs--nextjs--express-app-as-a-service)
+* [Deno](#run-a-deno-app-as-a-service)
+* [Bun](#run-a-bun-app-as-a-service)
+
+### Containers & Infrastructure
+* [Docker](#run-a-docker-container-as-a-service)
+* [Docker Compose](#run-a-docker-compose-stack-as-a-service)
+* [Nginx](#run-an-nginx-web-server-as-a-service)
+* [Redis](#run-a-redis-server-as-a-service)
+* [PocketBase](#run-a-pocketbase-instance-as-a-service)
+
+### Compiled Languages
+* [Go](#run-a-go-app-as-a-service)
+* [Rust](#run-a-rust-app-as-a-service)
+* [C / C++](#run-a-cc-compiled-app-as-a-service)
+* [Zig](#run-a-zig-app-as-a-service)
+* [Pascal / Delphi](#run-a-pascaldelphi-app-as-a-service)
+* [Fortran](#run-a-fortran-app-as-a-service)
+
+### Managed Runtimes
+* [.NET](#run-a-net-app-as-a-service)
+* [Java](#run-a-java-jar-as-a-service)
+* [Elixir](#run-an-elixir-script-as-a-service)
+* [Erlang](#run-an-erlang-script-as-a-service)
+
+### Scripting & Automation
+* [PowerShell](#run-a-powershell-script-as-a-service)
+* [Batch](#run-a-batch-file-as-a-service)
+* [Python](#run-a-python-script-as-a-service)
+* [PHP](#run-a-php-app-as-a-service)
+* [Laravel Queue Worker](#run-a-laravel-queue-worker-as-a-service)
+* [Ruby](#run-a-ruby-app-as-a-service)
+* [VBScript](#run-a-vbscript-as-a-service)
+* [AutoHotkey](#run-an-autohotkey-script-as-a-service)
+* [WSL Bash](#run-a-wsl-bash-script-as-a-service)
+
+### Data Science & Analytics
+* [Julia](#run-a-julia-script-as-a-service)
+* [R](#run-an-r-script-as-a-service)
+
+### Other Languages
+* [Lua](#run-a-lua-script-as-a-service)
+* [Perl](#run-a-perl-script-as-a-service)
+* [OCaml](#run-an-ocaml-script-or-app-as-a-service)
+
 
 ## Introduction
 
@@ -193,17 +206,17 @@ Or open **Servy Manager** to:
 - Uses mapped network drives
 - Insufficient NTFS permissions
 
-**Fix:**  
-Use a dedicated service account and system-wide environment variables.
+**Fix:** Use a dedicated service account and system-wide environment variables.
 
 ### No logs are produced
 - App logs to relative paths
 - Startup directory is incorrect
 
-**Fix:**  
-Set `--startupDir` explicitly and verify log paths.
+**Fix:** Set `--startupDir` explicitly and verify log paths.
 
-## Run a Node.js / Next.js / Express App as a Service
+## JavaScript & TypeScript Runtimes
+
+### Run a Node.js / Next.js / Express App as a Service
 ```powershell
 servy-cli install `
   --name="MyNodeApp" `
@@ -241,7 +254,7 @@ npm start -> next start
 ```
 which is the correct way to run Next.js in production.
 
-## Run a Deno App as a Service
+### Run a Deno App as a Service
 
 ```powershell
 servy-cli install `
@@ -258,7 +271,7 @@ servy-cli install `
 * The `--allow-net` flag is just an example; add other permissions (`--allow-read`, `--allow-write`, etc.) as needed.
 * Works for both scripts and Deno HTTP servers.
 
-## Run a Bun App as a Service
+### Run a Bun App as a Service
 
 ```powershell
 servy-cli install `
@@ -275,7 +288,9 @@ servy-cli install `
 * Bun automatically detects whether the file is a script or server.
 * You can pass arguments like `--port 3000` in `--params` if needed.
 
-## Run a Docker Container as a Service
+## Containers & Infrastructure
+
+### Run a Docker Container as a Service
 
 ```powershell
 servy-cli install `
@@ -292,7 +307,7 @@ servy-cli install `
 * `--rm` ensures the container is cleaned up when it stops.
 * Adjust `-p` and `myimage:latest` as needed.
 
-## Run a Docker Compose Stack as a Service
+### Run a Docker Compose Stack as a Service
 
 This is useful when you want your entire container stack to start automatically at boot without relying on Docker Desktop auto-start behavior.
 
@@ -310,30 +325,32 @@ servy-cli install `
 
 * This runs the entire `docker-compose.yml` stack as a background service.
 
-## Run a Python Script as a Service
-```powershell
-servy-cli install `
-  --name="MyPythonJob" `
-  --description="Python background job" `
-  --path="C:\Python311\python.exe" `
-  --params="C:\apps\scripts\job.py" `
-  --startupDir="C:\apps\scripts" `
-  --startupType="Automatic"
-```
+### Run an Nginx Web Server as a Service
 
-## Run a Go App as a Service
+Running the Windows port of Nginx as a service ensures the web server persists across reboots.
 
 ```powershell
 servy-cli install `
-  --name="MyGoService" `
-  --description="Go background service" `
-  --path="C:\apps\my-go-app\my-go-app.exe" `
-  --params="--port=8080 --mode=worker" `
-  --startupDir="C:\apps\my-go-app" `
+  --name="Nginx" `
+  --description="Nginx Web Server" `
+  --path="C:\nginx\nginx.exe" `
+  --startupDir="C:\nginx" `
   --startupType="Automatic"
 ```
 
-## Run a PocketBase Instance as a Service
+### Run a Redis Server as a Service
+
+```powershell
+servy-cli install `
+  --name="Redis" `
+  --description="Redis In-Memory Data Store" `
+  --path="C:\redis\redis-server.exe" `
+  --params="redis.windows.conf" `
+  --startupDir="C:\redis" `
+  --startupType="Automatic"
+```
+
+### Run a PocketBase Instance as a Service
 
 PocketBase is a single-file backend that is highly effective when run as a service.
 
@@ -347,18 +364,21 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-## Run a Java JAR as a Service
+## Compiled Languages
+
+### Run a Go App as a Service
+
 ```powershell
 servy-cli install `
-  --name="MyJavaService" `
-  --description="Java Spring Boot App" `
-  --path="%JAVA_HOME%\bin\java.exe" `
-  --params="-jar C:\apps\springboot\app.jar" `
-  --startupDir="C:\apps\springboot" `
+  --name="MyGoService" `
+  --description="Go background service" `
+  --path="C:\apps\my-go-app\my-go-app.exe" `
+  --params="--port=8080 --mode=worker" `
+  --startupDir="C:\apps\my-go-app" `
   --startupType="Automatic"
 ```
 
-## Run a Rust App as a Service
+### Run a Rust App as a Service
 
 ```powershell
 servy-cli install `
@@ -369,7 +389,7 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-## Run a C/C++ Compiled App as a Service
+### Run a C/C++ Compiled App as a Service
 
 ```powershell
 servy-cli install `
@@ -380,80 +400,39 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-## Run a PHP App as a Service
-
+### Run a Zig App as a Service
 ```powershell
 servy-cli install `
-  --name="MyPHPWorker" `
-  --description="PHP queue worker" `
-  --path="C:\php\php.exe" `
-  --params="C:\apps\worker\queue-worker.php" `
-  --startupDir="C:\apps\worker" `
+  --name="MyZigService" `
+  --description="Zig background worker" `
+  --path="C:\apps\zig\myapp.exe" `
+  --startupDir="C:\apps\zig" `
   --startupType="Automatic"
 ```
 
-## Run a Laravel Queue Worker as a Service
-
-Ideal for handling background jobs in PHP/Laravel applications.
-
+### Run a Pascal/Delphi App as a Service
 ```powershell
 servy-cli install `
-  --name="LaravelWorker" `
-  --description="Laravel Queue Worker" `
-  --path="C:\php\php.exe" `
-  --params="artisan queue:work --tries=3" `
-  --startupDir="C:\inetpub\wwwroot\myapp" `
+  --name="MyPascalService" `
+  --description="Delphi background app" `
+  --path="C:\apps\pascal\worker.exe" `
+  --startupDir="C:\apps\pascal" `
   --startupType="Automatic"
 ```
 
-## Run a Ruby App as a Service
-
+### Run a Fortran App as a Service
 ```powershell
 servy-cli install `
-  --name="MyRubyApp" `
-  --description="Ruby background app" `
-  --path="C:\Ruby32\bin\ruby.exe" `
-  --params="C:\apps\rubyapp\app.rb" `
-  --startupDir="C:\apps\rubyapp" `
+  --name="MyFortranService" `
+  --description="Fortran computational service" `
+  --path="C:\apps\fortran\worker.exe" `
+  --startupDir="C:\apps\fortran" `
   --startupType="Automatic"
 ```
 
-## Run an Nginx Web Server as a Service
+## Managed Runtimes
 
-Running the Windows port of Nginx as a service ensures the web server persists across reboots.
-
-```powershell
-servy-cli install `
-  --name="Nginx" `
-  --description="Nginx Web Server" `
-  --path="C:\nginx\nginx.exe" `
-  --startupDir="C:\nginx" `
-  --startupType="Automatic"
-```
-
-## Run a Redis Server as a Service
-
-```powershell
-servy-cli install `
-  --name="Redis" `
-  --description="Redis In-Memory Data Store" `
-  --path="C:\redis\redis-server.exe" `
-  --params="redis.windows.conf" `
-  --startupDir="C:\redis" `
-  --startupType="Automatic"
-```
-
-## Run a Haskell App as a Service
-```powershell
-servy-cli install `
-  --name="MyHaskellService" `
-  --description="Haskell background worker" `
-  --path="C:\apps\haskell\myapp.exe" `
-  --startupDir="C:\apps\haskell" `
-  --startupType="Automatic"
-```
-
-## Run a .NET App as a Service
+### Run a .NET App as a Service
 
 ```powershell
 servy-cli install `
@@ -476,7 +455,46 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-## Run a PowerShell script as a Service
+### Run a Java JAR as a Service
+```powershell
+servy-cli install `
+  --name="MyJavaService" `
+  --description="Java Spring Boot App" `
+  --path="%JAVA_HOME%\bin\java.exe" `
+  --params="-jar C:\apps\springboot\app.jar" `
+  --startupDir="C:\apps\springboot" `
+  --startupType="Automatic"
+```
+
+### Run an Elixir Script as a Service
+
+```powershell
+servy-cli install `
+  --name="MyElixirService" `
+  --description="Elixir background worker" `
+  --path="C:\Program Files\Elixir\bin\elixir.bat" `
+  --params="C:\apps\elixir\worker.exs" `
+  --startupDir="C:\apps\elixir" `
+  --startupType="Automatic"
+```
+For Elixir, you can point `--params` to any `.exs` script or mix task.
+
+### Run an Erlang Script as a Service
+
+```powershell
+servy-cli install `
+  --name="MyErlangService" `
+  --description="Erlang background worker" `
+  --path="C:\Program Files\erl-25.3\bin\erl.exe" `
+  --params="-noshell -s my_app start -s init stop" `
+  --startupDir="C:\apps\erlang" `
+  --startupType="Automatic"
+```
+For Erlang, the `-s` parameters start the desired module and function. Adjust according to your OTP app.
+
+### Scripting & Automation
+
+### Run a PowerShell script as a Service
 
 ```powershell
 servy-cli install `
@@ -488,7 +506,7 @@ servy-cli install `
   --startupType="Automatic" 
 ```
 
-## Run a Batch File as a Service
+### Run a Batch File as a Service
 
 ```powershell
 servy-cli install `
@@ -500,7 +518,81 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-## Run an AutoHotkey script as a Service
+
+### Run a Python Script as a Service
+```powershell
+servy-cli install `
+  --name="MyPythonJob" `
+  --description="Python background job" `
+  --path="C:\Python311\python.exe" `
+  --params="C:\apps\scripts\job.py" `
+  --startupDir="C:\apps\scripts" `
+  --startupType="Automatic"
+```
+
+### Run a PHP App as a Service
+
+```powershell
+servy-cli install `
+  --name="MyPHPWorker" `
+  --description="PHP queue worker" `
+  --path="C:\php\php.exe" `
+  --params="C:\apps\worker\queue-worker.php" `
+  --startupDir="C:\apps\worker" `
+  --startupType="Automatic"
+```
+
+### Run a Laravel Queue Worker as a Service
+
+Ideal for handling background jobs in PHP/Laravel applications.
+
+```powershell
+servy-cli install `
+  --name="LaravelWorker" `
+  --description="Laravel Queue Worker" `
+  --path="C:\php\php.exe" `
+  --params="artisan queue:work --tries=3" `
+  --startupDir="C:\inetpub\wwwroot\myapp" `
+  --startupType="Automatic"
+```
+
+### Run a Ruby App as a Service
+
+```powershell
+servy-cli install `
+  --name="MyRubyApp" `
+  --description="Ruby background app" `
+  --path="C:\Ruby32\bin\ruby.exe" `
+  --params="C:\apps\rubyapp\app.rb" `
+  --startupDir="C:\apps\rubyapp" `
+  --startupType="Automatic"
+```
+
+### Run a VBScript as a Service
+
+```powershell
+servy-cli install `
+  --name="MyVBScript" `
+  --description="VBScript automation job" `
+  --path="C:\Windows\System32\cscript.exe" `
+  --params="C:\scripts\tasks\job.vbs" `
+  --startupDir="C:\scripts\tasks" `
+  --startupType="Automatic"
+```
+
+If you prefer wscript.exe (windowed, but still works as a service):
+
+```powershell
+servy-cli install `
+  --name="MyVBScript" `
+  --description="VBScript automation job" `
+  --path="C:\Windows\System32\wscript.exe" `
+  --params="C:\scripts\tasks\job.vbs" `
+  --startupDir="C:\scripts\tasks" `
+  --startupType="Automatic"
+```
+
+### Run an AutoHotkey script as a Service
 
 Running AutoHotkey (AHK) as a service allows scripts to execute before user login.
 
@@ -527,31 +619,8 @@ The main limitation is that Windows services cannot normally interact with the d
 
 A service is useful when you want something to run early and silently with no user involved. But if your AutoHotkey script needs to press keys, respond to hotkeys, show windows or control applications on the screen, then running it as a service will not work well. In that case, starting it after login is the right option.
 -->
-## Run a VBScript as a Service
 
-```powershell
-servy-cli install `
-  --name="MyVBScript" `
-  --description="VBScript automation job" `
-  --path="C:\Windows\System32\cscript.exe" `
-  --params="C:\scripts\tasks\job.vbs" `
-  --startupDir="C:\scripts\tasks" `
-  --startupType="Automatic"
-```
-
-If you prefer wscript.exe (windowed, but still works as a service):
-
-```powershell
-servy-cli install `
-  --name="MyVBScript" `
-  --description="VBScript automation job" `
-  --path="C:\Windows\System32\wscript.exe" `
-  --params="C:\scripts\tasks\job.vbs" `
-  --startupDir="C:\scripts\tasks" `
-  --startupType="Automatic"
-```
-
-## Run a WSL Bash Script as a Service
+### Run a WSL Bash Script as a Service
 
 ```powershell
 servy-cli install `
@@ -575,7 +644,11 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-## Run a Julia Script as a Service
+
+## Data Science & Analytics
+
+
+### Run a Julia Script as a Service
 
 *(Used for ML jobs, analytics, long-running computation workers)*
 
@@ -589,7 +662,36 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-## Run a Dart Server or Script as a Service
+
+### Run a Haskell App as a Service
+```powershell
+servy-cli install `
+  --name="MyHaskellService" `
+  --description="Haskell background worker" `
+  --path="C:\apps\haskell\myapp.exe" `
+  --startupDir="C:\apps\haskell" `
+  --startupType="Automatic"
+```
+
+
+### Run an R Script as a Service
+```powershell
+servy-cli install `
+  --name="MyRService" `
+  --description="R background job" `
+  --path="C:\Program Files\R\R-4.4.1\bin\Rscript.exe" `
+  --params="C:\apps\r\job.R" `
+  --startupDir="C:\apps\r" `
+  --startupType="Automatic"
+```
+
+
+
+### Other Languages
+
+
+
+### Run a Dart Server or Script as a Service
 
 *(Shelf web services, background workers, API servers, etc.)*
 
@@ -603,18 +705,9 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-## Run an R Script as a Service
-```powershell
-servy-cli install `
-  --name="MyRService" `
-  --description="R background job" `
-  --path="C:\Program Files\R\R-4.4.1\bin\Rscript.exe" `
-  --params="C:\apps\r\job.R" `
-  --startupDir="C:\apps\r" `
-  --startupType="Automatic"
-```
 
-## Run a Lua Script as a Service
+
+### Run a Lua Script as a Service
 ```powershell
 servy-cli install `
   --name="MyLuaService" `
@@ -625,7 +718,7 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-## Run a Perl Script as a Service
+### Run a Perl Script as a Service
 
 ```powershell
 servy-cli install `
@@ -637,7 +730,7 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-## Run an OCaml Script or App as a Service
+### Run an OCaml Script or App as a Service
 ```powershell
 servy-cli install `
   --name="MyOCamlService" `
@@ -660,61 +753,8 @@ servy-cli install `
 
 This way, you can run either scripts or compiled OCaml apps as Windows services using Servy.
 
-## Run a Zig App as a Service
-```powershell
-servy-cli install `
-  --name="MyZigService" `
-  --description="Zig background worker" `
-  --path="C:\apps\zig\myapp.exe" `
-  --startupDir="C:\apps\zig" `
-  --startupType="Automatic"
-```
 
-## Run a Pascal/Delphi App as a Service
-```powershell
-servy-cli install `
-  --name="MyPascalService" `
-  --description="Delphi background app" `
-  --path="C:\apps\pascal\worker.exe" `
-  --startupDir="C:\apps\pascal" `
-  --startupType="Automatic"
-```
 
-## Run a Fortran App as a Service
-```powershell
-servy-cli install `
-  --name="MyFortranService" `
-  --description="Fortran computational service" `
-  --path="C:\apps\fortran\worker.exe" `
-  --startupDir="C:\apps\fortran" `
-  --startupType="Automatic"
-```
-
-## Run an Elixir Script as a Service
-
-```powershell
-servy-cli install `
-  --name="MyElixirService" `
-  --description="Elixir background worker" `
-  --path="C:\Program Files\Elixir\bin\elixir.bat" `
-  --params="C:\apps\elixir\worker.exs" `
-  --startupDir="C:\apps\elixir" `
-  --startupType="Automatic"
-```
-For Elixir, you can point `--params` to any `.exs` script or mix task.
-
-## Run an Erlang Script as a Service
-
-```powershell
-servy-cli install `
-  --name="MyErlangService" `
-  --description="Erlang background worker" `
-  --path="C:\Program Files\erl-25.3\bin\erl.exe" `
-  --params="-noshell -s my_app start -s init stop" `
-  --startupDir="C:\apps\erlang" `
-  --startupType="Automatic"
-```
-For Erlang, the `-s` parameters start the desired module and function. Adjust according to your OTP app.
 
 ## Tips & Notes
 
