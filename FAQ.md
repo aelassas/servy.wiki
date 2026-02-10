@@ -51,7 +51,7 @@ This FAQ is intended for IT administrators modernizing legacy workloads as well 
 14. [If the timeout is 0, does the Pre-Stop hook still run?](#if-the-timeout-is-0-does-the-pre-stop-hook-still-run)
 15. [What is the danger of a 0-second timeout on a Pre-Stop hook?](#what-is-the-danger-of-a-0-second-timeout-on-a-pre-stop-hook)
 16. [When exactly does the Pre-Shutdown signal occur?](#when-exactly-does-the-pre-shutdown-signal-occur)
-17. [What happens if the OS shutdown or reboots?](#what-happens-if-the-os-shutdown-or-reboots)
+17. [What happens if the OS shuts down or reboots?](#what-happens-if-the-os-shuts-down-or-reboots)
 
 ### [Logging & Monitoring](#logging--monitoring-1)
 
@@ -260,7 +260,7 @@ The main risk is race conditions. If your Pre-Stop hook is meant to "drain" traf
 
 It occurs when the Windows Service Control Manager (SCM) detects that the OS is shutting down or rebooting. It is sent before the standard "Stop" command. Windows waits for services that have registered for Pre-Shutdown to finish before it even begins the standard service shutdown phase. When a system shutdown or reboot is detected, Servy executes a specialized teardown workflow designed to ensure data integrity and a graceful exit.
 
-### What happens if the OS shutdown or reboots?
+### What happens if the OS shuts down or reboots?
 
 When a system-level shutdown or reboot is initiated, Servy intercepts the Windows Pre-Shutdown signal, triggering a specialized teardown workflow that prioritizes data integrity. Servy silences the health monitor to prevent redundant recovery attempts and utilizes "Wait Hints" to grant the child process an extended window to flush buffers and commit transactions. This high-priority sequence ensures that even during a reboot, the service orchestrates a graceful departure rather than a forced termination.
 
