@@ -522,8 +522,8 @@ servy-cli install `
 servy-cli install `
   --name="MyElixirService" `
   --description="Elixir background worker" `
-  --path="C:\Program Files\Elixir\bin\elixir.bat" `
-  --params="C:\apps\elixir\worker.exs" `
+  --path="C:\Windows\System32\cmd.exe" `
+  --params='/c "C:\Program Files\Elixir\bin\elixir.bat C:\apps\elixir\worker.exs"' `
   --startupDir="C:\apps\elixir" `
   --startupType="Automatic"
 ```
