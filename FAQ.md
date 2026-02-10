@@ -8,7 +8,7 @@ Whether you are an IT administrator looking to modernize legacy tool management 
 
 ## Table of Contents
 
-### [General Overview](#general-overview)
+### [General Overview](#general-overview-1)
 
 1. [What's the use case for Servy?](#whats-the-use-case-for-servy)
 2. [Should I run an app as a service or a tray app?](#should-i-run-an-app-as-a-service-or-a-tray-app)
