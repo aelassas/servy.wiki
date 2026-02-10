@@ -11,6 +11,7 @@ This page provides a comprehensive guide on how to configure, install, and manag
 1. [Logon & Security](#logon--security)
 1. [Launch & Stop Hooks](#launch--stop-hooks)
 1. [Managing Services](#managing-services)
+1. [See Also](#see-also)
 
 
 ## Introduction
@@ -35,13 +36,14 @@ Servy is a service wrapper that transforms any executable, script, or runtime (N
 > **Scoop Users:** If you installed via Scoop, permissions are not set automatically. You must manually grant `NetworkService` or `LocalService` access to the `%ProgramData%\Servy` folder.
 
 ### Primary Settings
-* **Service Name**: The unique internal ID for Windows.
+* **Service Name (required)**: The unique internal ID for Windows.
 * **Display Name**: The human-readable name shown in `services.msc`.
 * **Description**: A brief summary of the service's purpose.
-* **Startup Type**: Choose between `Automatic`, `Automatic (Delayed)`, `Manual`, or `Disabled`.
-* **Process Path**: Full path to the executable (e.g., `C:\Program Files\nodejs\node.exe`). Supports environment variable expansion.
+* **Process Path (required)**: Full path to the executable (e.g., `C:\Program Files\nodejs\node.exe`). Supports environment variable expansion.
 * **Startup Directory**: The working directory for the process. Defaults to the executable's folder.
 * **Parameters**: Command-line arguments passed to the executable.
+* **Startup Type**: Choose between `Automatic (Default)`, `Automatic (Delayed)`, `Manual`, or `Disabled`.
+* **Process Priority**: Choose between `Idle`, `Below Normal`, `Normal (Default)`, `Above Normal`, `High` or `Real Time (Use with caution)`.
 * **Timeouts**:
     * **Start Timeout**: Seconds to wait for a successful start (Default: `10s`).
     * **Stop Timeout**: Seconds to wait for the process to exit gracefully before killing it (Default: `5s`).
@@ -72,7 +74,7 @@ For detailed setup, see [Health Monitoring & Recovery](./Health-Monitoring-&-Rec
 ## Advanced Configuration
 
 ### Environment Variables
-Define process-specific variables without polluting the system-wide environment.
+Define process-specific environment variables without polluting the system-wide environment.
 * **Format**: `KEY=VALUE` (one per line or separated by `;`).
 * **Expansion**: Supports referencing other variables, e.g., `PATH=%PATH%;C:\CustomBin`.
 * **Escaping**: Use `\;` for literal semicolons and `\=`  for literal equals.
@@ -115,5 +117,11 @@ Servy provides four distinct hook points to manage your service lifecycle:
 * **PowerShell**: Use the native module for CI/CD integration. See [Servy PowerShell Module](./Servy-PowerShell-Module).
 * **Portability**: Use the **Export/Import** feature to move service configurations between servers. See [Export/Import Services](./Export-Import-Services).
 
-
 **Next Step:** Ready to deploy? Check out the [Examples & Recipes](./Examples-&-Recipes) for pre-configured setups for Node.js, Python, and Java applications.
+
+## See Also
+* [Shutdown & Teardown](./Shutdown-&-Teardown)
+* [Service Event Notifications](./Service-Event-Notifications)
+* [Comparison with Alternatives](./Comparison-with-Alternatives)
+* [Troubleshooting](./Troubleshooting)
+* [FAQ](./FAQ)
