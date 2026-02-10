@@ -170,7 +170,7 @@ If your application needs access to network shares, databases, or restricted fol
 
 Use the `--user` and `--password` options when installing the service, and ensure the account has **Read/Write** permissions for:
 
-- `%ProgramData%\Servy%`
+- `%ProgramData%\Servy`
 - The application's startup directory
 - Any additional files, folders, or network resources the app depends on
 
