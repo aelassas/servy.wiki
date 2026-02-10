@@ -15,7 +15,7 @@ Whether you are an IT administrator looking to modernize legacy tool management 
 3. [Things that should be a service should just already be a service?](#things-that-should-be-a-service-should-just-already-be-a-service)
 4. [Why choose a Windows service instead of building outside the Windows ecosystem?](#why-choose-a-windows-service-instead-of-building-outside-the-windows-ecosystem)
 
-### [Comparisons](#comparisons)
+### [Comparisons](#comparisons-1)
 
 1. [Is Servy the same as Windows Task Scheduler?](#is-servy-the-same-as-windows-task-scheduler)
 2. [How does Servy compare to NSSM?](#how-does-servy-compare-to-nssm)
@@ -24,7 +24,7 @@ Whether you are an IT administrator looking to modernize legacy tool management 
 5. [How does Servy compare to Tanuki's wrapper and is it compatible with Waratek RASP?](#how-does-servy-compare-to-tanukis-wrapper-and-is-it-compatible-with-waratek-rasp)
 6. [Why not Microsoft.Extensions.Hosting.WindowsServices?](#why-not-microsoftextensionshostingwindowsservices)
 
-### [Technical Configuration](#technical-configuration)
+### [Technical Configuration](#technical-configuration-1)
 
 1. [What types of applications can Servy run as a service?](#what-types-of-applications-can-servy-run-as-a-service)
 2. [How do I run scripts like batch or PowerShell with Servy?](#how-do-i-run-scripts-like-batch-or-powershell-with-servy)
@@ -34,7 +34,7 @@ Whether you are an IT administrator looking to modernize legacy tool management 
 6. [How do I update a service configuration?](#how-do-i-update-a-service-configuration)
 7. [Can I use Servy in automated deployments (CI/CD)?](#can-i-use-servy-in-automated-deployments-cicd)
 
-### [Lifecycle & Lifecycle Hooks](#lifecycle--lifecycle-hooks)
+### [Lifecycle & Lifecycle Hooks](#lifecycle--lifecycle-hooks-1)
 
 1. [Does Servy support automatic restarts?](#does-servy-support-automatic-restarts)
 2. [What happens if the monitored process crashes?](#what-happens-if-the-monitored-process-crashes)
@@ -49,20 +49,20 @@ Whether you are an IT administrator looking to modernize legacy tool management 
 11. [Can I pass arguments to the post-launch process?](#can-i-pass-arguments-to-the-post-launch-process)
 12. [Can I use post-launch for long-running scripts?](#can-i-use-post-launch-for-long-running-scripts)
 
-### [Logging & Monitoring](#logging--monitoring)
+### [Logging & Monitoring](#logging--monitoring-1)
 
 1. [Can I capture stdout and stderr logs?](#can-i-capture-stdout-and-stderr-logs)
 2. [Is there a way to view service logs in real time?](#is-there-a-way-to-view-service-logs-in-real-time)
 3. [Can Servy send notifications or emails on service failures or restarts?](#can-servy-send-notifications-or-emails-on-service-failures-or-restarts)
 
-### [Shutdown & Process Handling](#shutdown--process-handling)
+### [Shutdown & Process Handling](#shutdown--process-handling-1)
 
 1. [How does Servy handle child processes?](#how-does-servy-handle-child-processes)
 2. [How does Servy stop the app?](#how-does-servy-stop-the-app)
 3. [Will Java shutdown hooks run when a Servy service running a Java app shuts down?](#will-java-shutdown-hooks-run-when-a-servy-service-running-a-java-app-shuts-down)
 4. [Does Servy make requests for additional service shutdown time?](#does-servy-make-requests-for-additional-service-shutdown-time)
 
-### [Environment & Compatibility](#environment--compatibility)
+### [Environment & Compatibility](#environment--compatibility-1)
 
 1. [Why do I need admin privileges?](#why-do-i-need-admin-privileges)
 2. [Is Servy compatible with older Windows versions?](#is-servy-compatible-with-older-windows-versions)
@@ -70,7 +70,7 @@ Whether you are an IT administrator looking to modernize legacy tool management 
 4. [Can Servy be used as part of an installer without requiring extra dependencies?](#can-servy-be-used-as-part-of-an-installer-without-requiring-extra-dependencies)
 5. [What happens if I uninstall Servy?](#what-happens-if-i-uninstall-servy)
 
-### [Advanced & Specific Scenarios](#advanced--specific-scenarios)
+### [Advanced & Specific Scenarios](#advanced--specific-scenarios-1)
 
 1. [Why does Excel COM automation fail when my application runs as a Windows service?](#why-does-excel-com-automation-fail-when-my-application-runs-as-a-windows-service)
 2. [Can Servy run OneDrive as a Service using Azure Login?](#can-servy-run-onedrive-as-a-service-using-azure-login)
