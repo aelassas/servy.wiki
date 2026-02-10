@@ -15,7 +15,7 @@ This page provides a comprehensive guide on how to configure, install, and manag
 
 ## Introduction
 
-Servy is a service wrapper that transforms any executable, script, or runtime (Node.js, Python, Java, etc.) into a managed Windows Service. It provides enterprise-grade features like automatic recovery, log rotation, and lifecycle hooks that native Windows services lack.
+Servy is a service wrapper that transforms any executable, script, or runtime (Node.js, Python, Java, etc.) into a managed Windows Service. It provides enterprise-grade features like automatic recovery, log rotation, CPU and RAM monitoring, and lifecycle hooks that native Windows services lack.
 
 ## Quick Start
 
