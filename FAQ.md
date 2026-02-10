@@ -50,8 +50,6 @@ This FAQ is intended for IT administrators modernizing legacy workloads as well 
 13. [What is the difference between a Pre-Stop and a Post-Stop hook?](#what-is-the-difference-between-a-pre-stop-and-a-post-stop-hook)
 14. [If the timeout is 0, does the Pre-Stop hook still run?](#if-the-timeout-is-0-does-the-pre-stop-hook-still-run)
 15. [What is the danger of a 0-second timeout on a Pre-Stop hook?](#what-is-the-danger-of-a-0-second-timeout-on-a-pre-stop-hook)
-16. [When exactly does the Pre-Shutdown signal occur?](#when-exactly-does-the-pre-shutdown-signal-occur)
-17. [What happens if the OS shuts down or reboots?](#what-happens-if-the-os-shuts-down-or-reboots)
 
 ### [Logging & Monitoring](#logging--monitoring-1)
 
@@ -65,6 +63,9 @@ This FAQ is intended for IT administrators modernizing legacy workloads as well 
 2. [How does Servy stop the app?](#how-does-servy-stop-the-app)
 3. [Will Java shutdown hooks run when a Servy service running a Java app shuts down?](#will-java-shutdown-hooks-run-when-a-servy-service-running-a-java-app-shuts-down)
 4. [Does Servy make requests for additional service shutdown time?](#does-servy-make-requests-for-additional-service-shutdown-time)
+5. [When exactly does the Pre-Shutdown signal occur?](#when-exactly-does-the-pre-shutdown-signal-occur)
+6. [What happens if the OS shuts down or reboots?](#what-happens-if-the-os-shuts-down-or-reboots)
+
 
 ### [Environment & Compatibility](#environment--compatibility-1)
 
@@ -256,14 +257,6 @@ Yes, the hook is triggered, but the orchestrator does not block or wait for it t
 ### What is the danger of a 0-second timeout on a Pre-Stop hook?
 The main risk is race conditions. If your Pre-Stop hook is meant to "drain" traffic or save a state, and the main process exits 10 milliseconds later, the hook will likely be terminated mid-execution. Use a 0 timeout only for non-critical side effects (like sending a "Goodbye" message to a Slack channel).
 
-### When exactly does the Pre-Shutdown signal occur?
-
-It occurs when the Windows Service Control Manager (SCM) detects that the OS is shutting down or rebooting. It is sent before the standard "Stop" command. Windows waits for services that have registered for Pre-Shutdown to finish before it even begins the standard service shutdown phase. When a system shutdown or reboot is detected, Servy executes a specialized teardown workflow designed to ensure data integrity and a graceful exit.
-
-### What happens if the OS shuts down or reboots?
-
-When a system-level shutdown or reboot is initiated, Servy intercepts the Windows Pre-Shutdown signal, triggering a specialized teardown workflow that prioritizes data integrity. Servy silences the health monitor to prevent redundant recovery attempts and utilizes "Wait Hints" to grant the child process an extended window to flush buffers and commit transactions. This high-priority sequence ensures that even during a reboot, the service orchestrates a graceful departure rather than a forced termination.
-
 ## Logging & Monitoring
 
 ### Can I capture stdout and stderr logs?
@@ -297,6 +290,13 @@ Yes. When the service receives a stop request, Servy sends a `Ctrl+C` console co
 
 Yes. Servy explicitly requests extra time from the SCM when the configured stop timeout exceeds 25 seconds (or start timeout exceeds 20 seconds) using the standard `RequestAdditionalTime` mechanism.
 
+### When exactly does the Pre-Shutdown signal occur?
+
+It occurs when the Windows Service Control Manager (SCM) detects that the OS is shutting down or rebooting. It is sent before the standard "Stop" command. Windows waits for services that have registered for Pre-Shutdown to finish before it even begins the standard service shutdown phase. When a system shutdown or reboot is detected, Servy executes a specialized teardown workflow designed to ensure data integrity and a graceful exit.
+
+### What happens if the OS shuts down or reboots?
+
+When a system-level shutdown or reboot is initiated, Servy intercepts the Windows Pre-Shutdown signal, triggering a specialized teardown workflow that prioritizes data integrity. Servy silences the health monitor to prevent redundant recovery attempts and utilizes "Wait Hints" to grant the child process an extended window to flush buffers and commit transactions. This high-priority sequence ensures that even during a reboot, the service orchestrates a graceful departure rather than a forced termination.
 
 ## Environment & Compatibility
 
