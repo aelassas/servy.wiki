@@ -12,25 +12,25 @@ This documentation shows how to run almost any application as a native Windows s
 1. [Tips & Notes](#tips--notes)
 1. [See Also](#see-also)
 
-### JavaScript & TypeScript Runtimes
+### [JavaScript & TypeScript Runtimes](#javascript--typescript-runtimes-1)
 1. [Node.js / Next.js / Express](#run-a-nodejs--nextjs--express-app-as-a-service)
 1. [Deno](#run-a-deno-app-as-a-service)
 1. [Bun](#run-a-bun-app-as-a-service)
 
-### Containers & Infrastructure
+### [Containers & Infrastructure](#containers--infrastructure-1)
 1. [Docker](#run-a-docker-container-as-a-service)
 1. [Docker Compose](#run-a-docker-compose-stack-as-a-service)
 1. [Nginx](#run-an-nginx-web-server-as-a-service)
 1. [Redis](#run-a-redis-server-as-a-service)
 1. [PocketBase](#run-a-pocketbase-instance-as-a-service)
 
-### AI and Modern Tools
+### [AI and Modern Tools](#ai-and-modern-tools-1)
 
 1. [Ollama AI Instance](#run-an-ollama-ai-instance-as-a-service)
 1. [Ghost CMS](#run-a-ghost-cms-instance-as-a-service)
 
 
-### Compiled Languages
+### [Compiled Languages](#compiled-languages-1)
 1. [Go](#run-a-go-app-as-a-service)
 1. [Rust](#run-a-rust-app-as-a-service)
 1. [C / C++](#run-a-cc-compiled-app-as-a-service)
@@ -38,13 +38,13 @@ This documentation shows how to run almost any application as a native Windows s
 1. [Pascal / Delphi](#run-a-pascaldelphi-app-as-a-service)
 1. [Fortran](#run-a-fortran-app-as-a-service)
 
-### Managed Runtimes
+### [Managed Runtimes](#managed-runtimes-1)
 1. [.NET](#run-a-net-app-as-a-service)
 1. [Java](#run-a-java-jar-as-a-service)
 1. [Elixir](#run-an-elixir-script-as-a-service)
 1. [Erlang](#run-an-erlang-script-as-a-service)
 
-### Scripting & Automation
+### [Scripting & Automation](#scripting--automation-1)
 1. [PowerShell](#run-a-powershell-script-as-a-service)
 1. [Batch](#run-a-batch-file-as-a-service)
 1. [Python](#run-a-python-script-as-a-service)
@@ -55,11 +55,11 @@ This documentation shows how to run almost any application as a native Windows s
 1. [AutoHotkey](#run-an-autohotkey-script-as-a-service)
 1. [WSL Bash](#run-a-wsl-bash-script-as-a-service)
 
-### Data Science & Analytics
+### [Data Science & Analytics](#data-science--analytics-1)
 1. [Julia](#run-a-julia-script-as-a-service)
 1. [R](#run-an-r-script-as-a-service)
 
-### Other Languages
+### [Other Languages](#other-languages-1)
 1. [Haskell](#run-a-haskell-app-as-a-service)
 1. [Lua](#run-a-lua-script-as-a-service)
 1. [Perl](#run-a-perl-script-as-a-service)
@@ -542,7 +542,7 @@ servy-cli install `
 ```
 For Erlang, the `-s` parameters start the desired module and function. Adjust according to your OTP app.
 
-### Scripting & Automation
+## Scripting & Automation
 
 ### Run a PowerShell script as a Service
 
