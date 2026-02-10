@@ -198,6 +198,14 @@ sc.exe start MyService
 sc.exe stop MyService
 ```
 
+Or using Servy CLI:
+
+```powershell
+servy-cli status --name="MyService"
+servy-cli start --name="MyService"
+servy-cli stop --name="MyService"
+```
+
 Or open **Servy Manager** to:
 
 * Start / stop the service
