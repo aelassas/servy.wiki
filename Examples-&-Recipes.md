@@ -193,9 +193,9 @@ For more details about service accounts, trust boundaries, and security consider
 After installation:
 
 ```powershell
-sc query MyService
-sc start MyService
-sc stop MyService
+sc.exe query MyService
+sc.exe start MyService
+sc.exe stop MyService
 ```
 
 Or open **Servy Manager** to:
