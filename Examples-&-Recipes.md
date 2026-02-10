@@ -13,50 +13,50 @@ This documentation provides a comprehensive guide for configuring various applic
 1. [See Also](#see-also)
 
 ### JavaScript & TypeScript Runtimes
-* [Node.js / Next.js / Express](#run-a-nodejs--nextjs--express-app-as-a-service)
-* [Deno](#run-a-deno-app-as-a-service)
-* [Bun](#run-a-bun-app-as-a-service)
+1. [Node.js / Next.js / Express](#run-a-nodejs--nextjs--express-app-as-a-service)
+1. [Deno](#run-a-deno-app-as-a-service)
+1. [Bun](#run-a-bun-app-as-a-service)
 
 ### Containers & Infrastructure
-* [Docker](#run-a-docker-container-as-a-service)
-* [Docker Compose](#run-a-docker-compose-stack-as-a-service)
-* [Nginx](#run-an-nginx-web-server-as-a-service)
-* [Redis](#run-a-redis-server-as-a-service)
-* [PocketBase](#run-a-pocketbase-instance-as-a-service)
+1. [Docker](#run-a-docker-container-as-a-service)
+1. [Docker Compose](#run-a-docker-compose-stack-as-a-service)
+1. [Nginx](#run-an-nginx-web-server-as-a-service)
+1. [Redis](#run-a-redis-server-as-a-service)
+1. [PocketBase](#run-a-pocketbase-instance-as-a-service)
 
 ### Compiled Languages
-* [Go](#run-a-go-app-as-a-service)
-* [Rust](#run-a-rust-app-as-a-service)
-* [C / C++](#run-a-cc-compiled-app-as-a-service)
-* [Zig](#run-a-zig-app-as-a-service)
-* [Pascal / Delphi](#run-a-pascaldelphi-app-as-a-service)
-* [Fortran](#run-a-fortran-app-as-a-service)
+1. [Go](#run-a-go-app-as-a-service)
+1. [Rust](#run-a-rust-app-as-a-service)
+1. [C / C++](#run-a-cc-compiled-app-as-a-service)
+1. [Zig](#run-a-zig-app-as-a-service)
+1. [Pascal / Delphi](#run-a-pascaldelphi-app-as-a-service)
+1. [Fortran](#run-a-fortran-app-as-a-service)
 
 ### Managed Runtimes
-* [.NET](#run-a-net-app-as-a-service)
-* [Java](#run-a-java-jar-as-a-service)
-* [Elixir](#run-an-elixir-script-as-a-service)
-* [Erlang](#run-an-erlang-script-as-a-service)
+1. [.NET](#run-a-net-app-as-a-service)
+1. [Java](#run-a-java-jar-as-a-service)
+1. [Elixir](#run-an-elixir-script-as-a-service)
+1. [Erlang](#run-an-erlang-script-as-a-service)
 
 ### Scripting & Automation
-* [PowerShell](#run-a-powershell-script-as-a-service)
-* [Batch](#run-a-batch-file-as-a-service)
-* [Python](#run-a-python-script-as-a-service)
-* [PHP](#run-a-php-app-as-a-service)
-* [Laravel Queue Worker](#run-a-laravel-queue-worker-as-a-service)
-* [Ruby](#run-a-ruby-app-as-a-service)
-* [VBScript](#run-a-vbscript-as-a-service)
-* [AutoHotkey](#run-an-autohotkey-script-as-a-service)
-* [WSL Bash](#run-a-wsl-bash-script-as-a-service)
+1. [PowerShell](#run-a-powershell-script-as-a-service)
+1. [Batch](#run-a-batch-file-as-a-service)
+1. [Python](#run-a-python-script-as-a-service)
+1. [PHP](#run-a-php-app-as-a-service)
+1. [Laravel Queue Worker](#run-a-laravel-queue-worker-as-a-service)
+1. [Ruby](#run-a-ruby-app-as-a-service)
+1. [VBScript](#run-a-vbscript-as-a-service)
+1. [AutoHotkey](#run-an-autohotkey-script-as-a-service)
+1. [WSL Bash](#run-a-wsl-bash-script-as-a-service)
 
 ### Data Science & Analytics
-* [Julia](#run-a-julia-script-as-a-service)
-* [R](#run-an-r-script-as-a-service)
+1. [Julia](#run-a-julia-script-as-a-service)
+1. [R](#run-an-r-script-as-a-service)
 
 ### Other Languages
-* [Lua](#run-a-lua-script-as-a-service)
-* [Perl](#run-a-perl-script-as-a-service)
-* [OCaml](#run-an-ocaml-script-or-app-as-a-service)
+1. [Lua](#run-a-lua-script-as-a-service)
+1. [Perl](#run-a-perl-script-as-a-service)
+1. [OCaml](#run-an-ocaml-script-or-app-as-a-service)
 
 
 ## Introduction
