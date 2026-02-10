@@ -59,12 +59,12 @@ This FAQ is intended for IT administrators modernizing legacy workloads as well 
 
 ### [Shutdown & Process Handling](#shutdown--process-handling-1)
 
-1. [How does Servy handle child processes?](#how-does-servy-handle-child-processes)
-2. [How does Servy stop the app?](#how-does-servy-stop-the-app)
-3. [Will Java shutdown hooks run when a Servy service running a Java app shuts down?](#will-java-shutdown-hooks-run-when-a-servy-service-running-a-java-app-shuts-down)
-4. [Does Servy make requests for additional service shutdown time?](#does-servy-make-requests-for-additional-service-shutdown-time)
-5. [When exactly does the Pre-Shutdown signal occur?](#when-exactly-does-the-pre-shutdown-signal-occur)
-6. [What happens if the OS shuts down or reboots?](#what-happens-if-the-os-shuts-down-or-reboots)
+1. [How does Servy stop the app?](#how-does-servy-stop-the-app)
+1. [How does Servy prevent zombie processes?](#how-does-servy-prevent-zombie-processes)
+1. [Will Java shutdown hooks run when a Servy service running a Java app shuts down?](#will-java-shutdown-hooks-run-when-a-servy-service-running-a-java-app-shuts-down)
+1. [Does Servy make requests for additional service shutdown time?](#does-servy-make-requests-for-additional-service-shutdown-time)
+1. [When exactly does the Pre-Shutdown signal occur?](#when-exactly-does-the-pre-shutdown-signal-occur)
+1. [What happens if the OS shuts down or reboots?](#what-happens-if-the-os-shuts-down-or-reboots)
 
 
 ### [Environment & Compatibility](#environment--compatibility-1)
@@ -274,13 +274,17 @@ Yes, Servy can generate notifications and send emails when an error occurs, help
 
 ## Shutdown & Process Handling
 
-### How does Servy handle child processes?
-
-On .NET 10+, Servy can terminate the entire process tree. On .NET Framework 4.8, it uses WMI to recursively kill all child processes.
-
 ### How does Servy stop the app?
 
 If the child process is a console app, Servy sends a `Ctrl+C` signal to stop it gracefully. It waits by default 5 seconds (configurable) for the process to exit; if it doesn't, Servy forces a kill. This procedure is repeated for each child process and its descendants recursively.
+
+### How does Servy prevent zombie processes?
+
+Servy tracks the full process tree it creates and manages it explicitly. When a service is stopped or restarted, Servy first attempts a graceful shutdown of the main process. If the process does not exit within the configured timeout, it is forcefully terminated.
+
+This shutdown procedure is applied recursively to all child processes and their descendants, ensuring no orphaned processes are left behind. Any pre-launch or post-launch processes are also terminated with their entire process trees when the service stops.
+
+As a result, Servy prevents zombie or runaway processes that continue consuming CPU or RAM after the service has been stopped.
 
 ### Will Java shutdown hooks run when a Servy service running a Java app shuts down?
 
