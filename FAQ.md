@@ -309,5 +309,3 @@ Yes, in a service-safe way. The recommended approach is to use a **pre-launch ho
 
 Yes, it is technically feasible, but you must ensure the script has the required administrative privileges (running under LocalSystem) and handles reboots and idempotency cleanly.
 
-
-Would you like me to generate a specific PowerShell script example for any of these scenarios?
