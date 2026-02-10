@@ -20,7 +20,8 @@ This FAQ is intended for IT administrators modernizing legacy workloads as well 
 3. [How does Servy compare to WinSW?](#how-does-servy-compare-to-winsw)
 4. [How does Servy compare to SrvAny?](#how-does-servy-compare-to-srvany)
 5. [How does Servy compare to Tanuki's wrapper and is it compatible with Waratek RASP?](#how-does-servy-compare-to-tanukis-wrapper-and-is-it-compatible-with-waratek-rasp)
-6. [Why not Microsoft.Extensions.Hosting.WindowsServices?](#why-not-microsoftextensionshostingwindowsservices)
+6. [Can Servy replace PM2 for Node.js on Windows?](#can-servy-replace-pm2-for-nodejs-on-windows)
+7. [Why not Microsoft.Extensions.Hosting.WindowsServices?](#why-not-microsoftextensionshostingwindowsservices)
 
 ### [Technical Configuration](#technical-configuration-1)
 
@@ -142,6 +143,14 @@ For very simple scenarios, SrvAny can be sufficient when the goal is simply to s
 Tanuki’s wrapper is tightly focused on the JVM and Java process lifecycle, often injecting native libraries. Servy is language-agnostic and treats the application as an external executable, staying outside the JVM boundary.
 
 Because Servy does not instrument or modify the JVM, it avoids many compatibility issues with tools like Waratek RASP. As long as the JVM is launched with the correct options, Servy manages the service lifecycle without interfering with internal Java operations.
+
+### Can Servy replace PM2 for Node.js on Windows?
+
+Yes. Servy can replace PM2 on Windows by running `node.exe` directly as a native Windows service. Instead of keeping PM2 alive, your Node.js backend is managed by the Windows Service Control Manager (SCM), which is generally more reliable on Windows.
+
+Where Servy helps most is stability and lifecycle management: native startup and shutdown, predictable restarts, logging, recovery, hooks, environment variables, service dependencies, and resource monitoring. This avoids many of the reliability issues PM2 users encounter on Windows.
+
+If your goal is to keep a Node.js backend running reliably on a Windows server, replacing PM2 with Servy is a straightforward solution.
 
 ### Why not Microsoft.Extensions.Hosting.WindowsServices?
 
