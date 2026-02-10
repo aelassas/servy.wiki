@@ -105,7 +105,7 @@ If your app runs correctly from a terminal, it will run correctly as a service u
 servy-cli install `
   --name="HelloServer" `
   --path="C:\Program Files\nodejs\node.exe" `
-  --params="server.js" `
+  --params="C:\apps\hello\server.js" `
   --startupDir="C:\apps\hello" `
   --startupType="Automatic"
 ```
