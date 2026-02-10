@@ -280,7 +280,7 @@ If the child process is a console app, Servy sends a `Ctrl+C` signal to stop it 
 
 ### How does Servy prevent zombie processes?
 
-Servy tracks the full process tree it creates and manages it explicitly. When a service is stopped or restarted, Servy first attempts a graceful shutdown of the main process. If the process does not exit within the configured timeout, it is forcefully terminated.
+Servy tracks the full process tree it creates and manages it explicitly. When a service is stopped or restarted, Servy first attempts a graceful shutdown of the main process by propagating a `Ctrl+C` signal to the main process and all of its descendants, allowing applications to exit cleanly. If the process does not exit within the configured timeout, it is forcefully terminated.
 
 This shutdown procedure is applied recursively to all child processes and their descendants, ensuring no orphaned processes are left behind. Any pre-launch or post-launch processes are also terminated with their entire process trees when the service stops.
 
