@@ -9,11 +9,15 @@
 1. [Run a Docker Compose Stack as a Service](#run-a-docker-compose-stack-as-a-service)
 1. [Run a Python Script as a Service](#run-a-python-script-as-a-service)
 1. [Run a Go App as a Service](#run-a-go-app-as-a-service)
+1. [Run a PocketBase Instance as a Service](#run-a-pocketbase-instance-as-a-service)
 1. [Run a Java JAR as a Service](#run-a-java-jar-as-a-service)
 1. [Run a Rust App as a Service](#run-a-rust-app-as-a-service)
 1. [Run a C/C++ Compiled App as a Service](#run-a-cc-compiled-app-as-a-service)
 1. [Run a PHP App as a Service](#run-a-php-app-as-a-service)
+1. [Run a Laravel Queue Worker as a Service](#run-a-laravel-queue-worker-as-a-service)
 1. [Run a Ruby App as a Service](#run-a-ruby-app-as-a-service)
+1. [Run an Nginx Web Server as a Service](#run-an-nginx-web-server-as-a-service)
+1. [Run a Redis Server as a Service](#run-a-redis-server-as-a-service)
 1. [Run a Haskell App as a Service](#run-a-haskell-app-as-a-service)
 1. [Run a .NET App as a Service](#run-a-net-app-as-a-service)
 1. [Run a PowerShell Script as a Service](#run-a-powershell-script-as-a-service)
@@ -188,6 +192,21 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
+## Run a PocketBase Instance as a Service
+
+PocketBase is a single-file backend that is highly effective when run as a service.
+
+```powershell
+servy-cli install `
+  --name="PocketBase" `
+  --description="PocketBase backend" `
+  --path="C:\apps\pocketbase\pocketbase.exe" `
+  --params="serve --http=0.0.0.0:8090" `
+  --startupDir="C:\apps\pocketbase" `
+  --startupType="Automatic"
+
+```
+
 ## Run a Java JAR as a Service
 ```powershell
 servy-cli install `
@@ -233,6 +252,21 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
+## Run a Laravel Queue Worker as a Service
+
+Ideal for handling background jobs in PHP/Laravel applications.
+
+```powershell
+servy-cli install `
+  --name="LaravelWorker" `
+  --description="Laravel Queue Worker" `
+  --path="C:\php\php.exe" `
+  --params="artisan queue:work --tries=3" `
+  --startupDir="C:\inetpub\wwwroot\myapp" `
+  --startupType="Automatic"
+
+```
+
 ## Run a Ruby App as a Service
 
 ```powershell
@@ -243,6 +277,20 @@ servy-cli install `
   --params="C:\apps\rubyapp\app.rb" `
   --startupDir="C:\apps\rubyapp" `
   --startupType="Automatic"
+```
+
+## Run an Nginx Web Server as a Service
+
+Running the Windows port of Nginx as a service ensures the web server persists across reboots.
+
+```powershell
+servy-cli install `
+  --name="Nginx" `
+  --description="Nginx Web Server" `
+  --path="C:\nginx\nginx.exe" `
+  --startupDir="C:\nginx" `
+  --startupType="Automatic"
+
 ```
 
 ## Run a Haskell App as a Service
@@ -304,6 +352,11 @@ servy-cli install `
 
 ## Run an AutoHotkey script as a Service
 
+Running AutoHotkey (AHK) as a service allows scripts to execute before user login.
+
+> [!Warning]
+> **Desktop Interaction:** Windows services run in Session 0. This means scripts requiring GUI interaction, mouse movements, or keystrokes sent to active windows will not function correctly. Use service mode for background file monitoring or logic-only scripts.
+
 ```powershell
 servy-cli install `
   --name="MyAutoHotkeyService" `
@@ -313,7 +366,7 @@ servy-cli install `
   --startupDir="C:\scripts" `
   --startupType="Automatic"
 ```
-
+<!--
 You can find a sample AutoHotkey script [here](https://github.com/aelassas/servy/blob/main/tests/AutoHotkey.ahk).
 
 Running an AutoHotkey script as a service gives you clear advantages, but also some limits, and it really depends on what your script does.
@@ -323,7 +376,7 @@ When a script runs as a service, it can start immediately when Windows starts. I
 The main limitation is that Windows services cannot normally interact with the desktop. This means hotkeys, mouse actions, sending keystrokes and interacting with windows on the screen will not work when the script runs as a service. These kinds of features require a user session, so they only work if the script runs after login, for example through the Startup folder or the Task Scheduler with "run at logon".
 
 A service is useful when you want something to run early and silently with no user involved. But if your AutoHotkey script needs to press keys, respond to hotkeys, show windows or control applications on the screen, then running it as a service will not work well. In that case, starting it after login is the right option.
-
+-->
 ## Run a VBScript as a Service
 
 ```powershell
@@ -515,7 +568,9 @@ For Erlang, the `-s` parameters start the desired module and function. Adjust ac
 
 ## Tips & Notes
 
-**Tip:** You can view and manage all installed services visually using Servy Manager, or automate deployments via Servy CLI or Servy PowerShell Module.
+* **Environment Variables:** If your application relies on specific environment variables (like `JAVA_HOME`), ensure they are set as System variables, as services run under the SYSTEM account by default.
+* **Logging:** Use the Servy Manager to configure log rotation and capture `stdout`/`stderr` for debugging background services.
+* **Permissions:** Ensure the service account has NTFS read/write permissions for the application's startup directory and `%ProgramData\Servy%`.
 
 ## See Also
 * [Installation Guide](./Installation-Guide)
