@@ -24,6 +24,12 @@ This documentation shows how to run almost any application as a native Windows s
 1. [Redis](#run-a-redis-server-as-a-service)
 1. [PocketBase](#run-a-pocketbase-instance-as-a-service)
 
+### AI and Modern Tools
+
+1. [Ollama AI Instance](#run-an-ollama-ai-instance-as-a-service)
+1. [Ghost CMS](#run-a-ghost-cms-instance-as-a-service)
+
+
 ### Compiled Languages
 1. [Go](#run-a-go-app-as-a-service)
 1. [Rust](#run-a-rust-app-as-a-service)
@@ -371,6 +377,32 @@ servy-cli install `
   --path="C:\apps\pocketbase\pocketbase.exe" `
   --params="serve --http=0.0.0.0:8090" `
   --startupDir="C:\apps\pocketbase" `
+  --startupType="Automatic"
+```
+
+## AI and Modern Tools
+
+### Run an Ollama AI Instance as a Service
+
+Keep your local LLM API available in the background.
+
+```powershell
+servy-cli install `
+  --name="Ollama" `
+  --description="Ollama Local AI API" `
+  --path="C:\Users\Admin\AppData\Local\Programs\Ollama\ollama.exe" `
+  --params="serve" `
+  --startupType="Automatic"
+```
+
+### Run a Ghost CMS Instance as a Service
+
+```powershell
+servy-cli install `
+  --name="GhostCMS" `
+  --path="C:\Program Files\nodejs\node.exe" `
+  --params="current\index.js" `
+  --startupDir="C:\var\www\ghost" `
   --startupType="Automatic"
 ```
 
