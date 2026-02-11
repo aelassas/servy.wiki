@@ -56,6 +56,7 @@ This FAQ is intended for IT administrators modernizing legacy workloads as well 
 1. [Can I capture stdout and stderr logs?](#can-i-capture-stdout-and-stderr-logs)
 1. [Is there a way to view service logs in real time?](#is-there-a-way-to-view-service-logs-in-real-time)
 1. [Can Servy send notifications or emails on service failures or restarts?](#can-servy-send-notifications-or-emails-on-service-failures-or-restarts)
+1. [Does Servy provide CPU and RAM monitoring?](#does-servy-provide-cpu-and-ram-monitoring)
 
 ### [Shutdown & Process Handling](#shutdown--process-handling-1)
 
@@ -273,6 +274,9 @@ Yes, Servy Manager includes a log viewer with filtering and search, so you can q
 
 Yes, Servy can generate notifications and send emails when an error occurs, helping you stay informed about service health.
 
+### Does Servy provide CPU and RAM monitoring?
+
+Yes, Servy Manager includes a dedicated Performance tab that allows you to monitor service CPU and RAM usage in real time. These metrics align with Windows Task Manager standards to ensure accuracy and consistency with system-level reporting. By utilizing this live performance view, administrators can track resource consumption trends and identify potential bottlenecks directly within the Servy interface without needing external monitoring tools.
 
 ## Shutdown & Process Handling
 
