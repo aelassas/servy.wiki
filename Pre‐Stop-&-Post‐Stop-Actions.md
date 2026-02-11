@@ -106,7 +106,7 @@ $installParams = @{
 
     PreStopPath            = "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
     PreStopStartupDir      = "C:\Scripts"
-    PreStopParams          = "-File C:\Scripts\PreStop.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets"
+    PreStopParams          = "-File C:\Scripts\PreStop.ps1 -VaultUrl https://vault.example.com"
     PreStopTimeout         = 60
     PreStopLogAsError      = $true
 }
@@ -159,7 +159,7 @@ $installParams = @{
 
     PostStopPath            = "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
     PostStopStartupDir      = "C:\Scripts"
-    PostStopParams          = "-File C:\Scripts\Notify.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets"
+    PostStopParams          = "-File C:\Scripts\Notify.ps1 -VaultUrl https://vault.example.com"
 }
 
 Install-ServyService @installParams
