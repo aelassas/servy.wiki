@@ -85,7 +85,7 @@ servy-cli install `
   --params="--mode=production" `
   --preLaunchPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
   --preLaunchStartupDir="C:\Scripts" `
-  --preLaunchParams="-File C:\Scripts\GenerateConfig.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets" `
+  --preLaunchParams="-File C:\Scripts\GenerateConfig.ps1 -VaultUrl https://vault.example.com" `
   --preLaunchEnv="ENV=production;API_KEY=abcdef123" `
   --preLaunchStdout="C:\Logs\prelaunch_stdout.log" `
   --preLaunchStderr="C:\Logs\prelaunch_stderr.log" `
@@ -109,7 +109,7 @@ $installParams = @{
 
     PreLaunchPath            = "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
     PreLaunchStartupDir      = "C:\Scripts"
-    PreLaunchParams          = "-File C:\Scripts\GenerateConfig.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets"
+    PreLaunchParams          = "-File C:\Scripts\GenerateConfig.ps1 -VaultUrl https://vault.example.com"
     PreLaunchEnv             = "ENV=production;API_KEY=abcdef123"
     PreLaunchStdout          = "C:\Logs\prelaunch_stdout.log"
     PreLaunchStderr          = "C:\Logs\prelaunch_stderr.log"
@@ -147,7 +147,7 @@ servy-cli install `
   --params="--mode=production" `
   --postLaunchPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
   --postLaunchStartupDir="C:\Scripts" `
-  --postLaunchParams="-File C:\Scripts\Notify.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets" `
+  --postLaunchParams="-File C:\Scripts\Notify.ps1 -VaultUrl https://vault.example.com" `
 ```
 
 ## PowerShell Example
@@ -165,7 +165,7 @@ $installParams = @{
 
     PostLaunchPath         = "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
     PostLaunchStartupDir   = "C:\Scripts"
-    PostLaunchParams       = "-File C:\Scripts\Notify.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets"
+    PostLaunchParams       = "-File C:\Scripts\Notify.ps1 -VaultUrl https://vault.example.com"
 }
 
 Install-ServyService @installParams
