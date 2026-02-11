@@ -77,10 +77,12 @@ This FAQ is intended for IT administrators modernizing legacy workloads as well 
 
 ### [Advanced & Specific Scenarios](#advanced--specific-scenarios-1)
 
+1. [Does Servy support environment variables for the wrapped process?](#does-servy-support-environment-variables-for-the-wrapped-process)
+1. [Does Servy support service dependencies?](#does-servy-support-service-dependencies)
 1. [Why does Excel COM automation fail when my application runs as a Windows service?](#why-does-excel-com-automation-fail-when-my-application-runs-as-a-windows-service)
-2. [Can Servy run OneDrive as a Service using Azure Login?](#can-servy-run-onedrive-as-a-service-using-azure-login)
-3. [Does Servy support ClickOnce-like update behavior?](#does-servy-support-clickonce-like-update-behavior)
-4. [Can Servy run Windows Update from a PowerShell script as a service?](#can-servy-run-windows-update-from-a-powershell-script-as-a-service)
+1. [Can Servy run OneDrive as a Service using Azure Login?](#can-servy-run-onedrive-as-a-service-using-azure-login)
+1. [Does Servy support ClickOnce-like update behavior?](#does-servy-support-clickonce-like-update-behavior)
+1. [Can Servy run Windows Update from a PowerShell script as a service?](#can-servy-run-windows-update-from-a-powershell-script-as-a-service)
 
 
 ## General Overview
@@ -322,10 +324,18 @@ Yes. The portable `servy-cli.exe` is only 38 MB and requires no additional frame
 
 ### What happens if I uninstall Servy?
 
-Services installed with Servy remain registered in Windows until you explicitly uninstall them. You can remove them safely through Servy Manager or the CLI. The service continues to function because it is a standard SCM-registered service, not dependent on the Servy UI.
+Services installed with Servy remain registered in Windows and working until you explicitly uninstall them. You can remove them safely through Servy Manager or the CLI. The service continues to function because it is a standard SCM-registered service, not dependent on the Servy UI or CLI.
 
 
 ## Advanced & Specific Scenarios
+
+### Does Servy support environment variables for the wrapped process?
+
+Yes, Servy provides full support for environment variables. You can configure these through the Advanced tab in the Servy Desktop App, the `--env` flag in the Servy CLI, or the `-Env` parameter within the PowerShell module. Furthermore, Servy allows for environment variable expansion within process paths, working directories, and parameters, ensuring your configuration remains dynamic and flexible across different environments.
+
+### Does Servy support service dependencies?
+
+Yes, service dependencies can be managed easily within the ecosystem. You can define these dependencies via the Advanced tab in the Servy Desktop App, the `--deps` flag in the CLI, or the `-Deps` parameter in the PowerShell module. For better oversight, the Servy Manager allows you to visualize these relationships alongside real-time status indicators, where green signifies a running service, red indicates a stopped service, and orange warns of a dependency cycle.
 
 ### Why does Excel COM automation fail when my application runs as a Windows service?
 
