@@ -9,53 +9,53 @@ This FAQ is intended for IT administrators modernizing legacy workloads as well 
 ### [General Overview](#general-overview-1)
 
 1. [What's the use case for Servy?](#whats-the-use-case-for-servy)
-2. [Should I run an app as a service or a tray app?](#should-i-run-an-app-as-a-service-or-a-tray-app)
-3. [Things that should be a service should just already be a service?](#things-that-should-be-a-service-should-just-already-be-a-service)
-4. [Why choose a Windows service instead of building outside the Windows ecosystem?](#why-choose-a-windows-service-instead-of-building-outside-the-windows-ecosystem)
+1. [Should I run an app as a service or a tray app?](#should-i-run-an-app-as-a-service-or-a-tray-app)
+1. [Things that should be a service should just already be a service?](#things-that-should-be-a-service-should-just-already-be-a-service)
+1. [Why choose a Windows service instead of building outside the Windows ecosystem?](#why-choose-a-windows-service-instead-of-building-outside-the-windows-ecosystem)
 
 ### [Comparisons](#comparisons-1)
 
 1. [Is Servy the same as Windows Task Scheduler?](#is-servy-the-same-as-windows-task-scheduler)
-2. [How does Servy compare to NSSM?](#how-does-servy-compare-to-nssm)
-3. [How does Servy compare to WinSW?](#how-does-servy-compare-to-winsw)
-4. [How does Servy compare to SrvAny?](#how-does-servy-compare-to-srvany)
-5. [How does Servy compare to Tanuki's wrapper and is it compatible with Waratek RASP?](#how-does-servy-compare-to-tanukis-wrapper-and-is-it-compatible-with-waratek-rasp)
-6. [Can Servy replace PM2 for Node.js on Windows?](#can-servy-replace-pm2-for-nodejs-on-windows)
-7. [Why not Microsoft.Extensions.Hosting.WindowsServices?](#why-not-microsoftextensionshostingwindowsservices)
+1. [How does Servy compare to NSSM?](#how-does-servy-compare-to-nssm)
+1. [How does Servy compare to WinSW?](#how-does-servy-compare-to-winsw)
+1. [How does Servy compare to SrvAny?](#how-does-servy-compare-to-srvany)
+1. [How does Servy compare to Tanuki's wrapper and is it compatible with Waratek RASP?](#how-does-servy-compare-to-tanukis-wrapper-and-is-it-compatible-with-waratek-rasp)
+1. [Can Servy replace PM2 for Node.js on Windows?](#can-servy-replace-pm2-for-nodejs-on-windows)
+1. [Why not Microsoft.Extensions.Hosting.WindowsServices?](#why-not-microsoftextensionshostingwindowsservices)
 
 ### [Technical Configuration](#technical-configuration-1)
 
 1. [What types of applications can Servy run as a service?](#what-types-of-applications-can-servy-run-as-a-service)
-2. [How do I run scripts like batch or PowerShell with Servy?](#how-do-i-run-scripts-like-batch-or-powershell-with-servy)
-3. [Does Servy support both console apps and GUI apps?](#does-servy-support-both-console-apps-and-gui-apps)
-4. [Can I set a custom working directory?](#can-i-set-a-custom-working-directory)
-5. [Does Servy support running services under custom user accounts?](#does-servy-support-running-services-under-custom-user-accounts)
-6. [How do I update a service configuration?](#how-do-i-update-a-service-configuration)
-7. [Can I use Servy in automated deployments (CI/CD)?](#can-i-use-servy-in-automated-deployments-cicd)
+1. [How do I run scripts like batch or PowerShell with Servy?](#how-do-i-run-scripts-like-batch-or-powershell-with-servy)
+1. [Does Servy support both console apps and GUI apps?](#does-servy-support-both-console-apps-and-gui-apps)
+1. [Can I set a custom working directory?](#can-i-set-a-custom-working-directory)
+1. [Does Servy support running services under custom user accounts?](#does-servy-support-running-services-under-custom-user-accounts)
+1. [How do I update a service configuration?](#how-do-i-update-a-service-configuration)
+1. [Can I use Servy in automated deployments (CI/CD)?](#can-i-use-servy-in-automated-deployments-cicd)
 
 ### [Service Lifecycle & Hooks](#service-lifecycle--hooks-1)
 
 1. [Does Servy support automatic restarts?](#does-servy-support-automatic-restarts)
-2. [What happens if the monitored process crashes?](#what-happens-if-the-monitored-process-crashes)
-3. [Does Servy support running a script on service failure?](#does-servy-support-running-a-script-on-service-failure)
-4. [What is the pre-launch hook in Servy?](#what-is-the-pre-launch-hook-in-servy)
-5. [What happens if the pre-launch hook fails?](#what-happens-if-the-pre-launch-hook-fails)
-6. [Can I pass arguments and environment variables to the pre-launch process?](#can-i-pass-arguments-and-environment-variables-to-the-pre-launch-process)
-7. [Is the pre-launch hook synchronous or asynchronous?](#is-the-pre-launch-hook-synchronous-or-asynchronous)
-8. [What is the post-launch hook in Servy?](#what-is-the-post-launch-hook-in-servy)
-9. [When is the post-launch process executed?](#when-is-the-post-launch-process-executed)
-10. [What happens if the service stops while the post-launch process is waiting?](#what-happens-if-the-service-stops-while-the-post-launch-process-is-waiting)
-11. [Can I pass arguments to the post-launch process?](#can-i-pass-arguments-to-the-post-launch-process)
-12. [Can I use post-launch for long-running scripts?](#can-i-use-post-launch-for-long-running-scripts)
-13. [What is the difference between a Pre-Stop and a Post-Stop hook?](#what-is-the-difference-between-a-pre-stop-and-a-post-stop-hook)
-14. [If the timeout is 0, does the Pre-Stop hook still run?](#if-the-timeout-is-0-does-the-pre-stop-hook-still-run)
-15. [What is the danger of a 0-second timeout on a Pre-Stop hook?](#what-is-the-danger-of-a-0-second-timeout-on-a-pre-stop-hook)
+1. [What happens if the monitored process crashes?](#what-happens-if-the-monitored-process-crashes)
+1. [Does Servy support running a script on service failure?](#does-servy-support-running-a-script-on-service-failure)
+1. [What is the pre-launch hook in Servy?](#what-is-the-pre-launch-hook-in-servy)
+1. [What happens if the pre-launch hook fails?](#what-happens-if-the-pre-launch-hook-fails)
+1. [Can I pass arguments and environment variables to the pre-launch process?](#can-i-pass-arguments-and-environment-variables-to-the-pre-launch-process)
+1. [Is the pre-launch hook synchronous or asynchronous?](#is-the-pre-launch-hook-synchronous-or-asynchronous)
+1. [What is the post-launch hook in Servy?](#what-is-the-post-launch-hook-in-servy)
+1. [When is the post-launch process executed?](#when-is-the-post-launch-process-executed)
+1. [What happens if the service stops while the post-launch process is waiting?](#what-happens-if-the-service-stops-while-the-post-launch-process-is-waiting)
+1. [Can I pass arguments to the post-launch process?](#can-i-pass-arguments-to-the-post-launch-process)
+1. [Can I use post-launch for long-running scripts?](#can-i-use-post-launch-for-long-running-scripts)
+1. [What is the difference between a Pre-Stop and a Post-Stop hook?](#what-is-the-difference-between-a-pre-stop-and-a-post-stop-hook)
+1. [If the timeout is 0, does the Pre-Stop hook still run?](#if-the-timeout-is-0-does-the-pre-stop-hook-still-run)
+1. [What is the danger of a 0-second timeout on a Pre-Stop hook?](#what-is-the-danger-of-a-0-second-timeout-on-a-pre-stop-hook)
 
 ### [Logging & Monitoring](#logging--monitoring-1)
 
 1. [Can I capture stdout and stderr logs?](#can-i-capture-stdout-and-stderr-logs)
-2. [Is there a way to view service logs in real time?](#is-there-a-way-to-view-service-logs-in-real-time)
-3. [Can Servy send notifications or emails on service failures or restarts?](#can-servy-send-notifications-or-emails-on-service-failures-or-restarts)
+1. [Is there a way to view service logs in real time?](#is-there-a-way-to-view-service-logs-in-real-time)
+1. [Can Servy send notifications or emails on service failures or restarts?](#can-servy-send-notifications-or-emails-on-service-failures-or-restarts)
 
 ### [Shutdown & Process Handling](#shutdown--process-handling-1)
 
@@ -66,19 +66,19 @@ This FAQ is intended for IT administrators modernizing legacy workloads as well 
 1. [When exactly does the Pre-Shutdown signal occur?](#when-exactly-does-the-pre-shutdown-signal-occur)
 1. [What happens if the OS shuts down or reboots?](#what-happens-if-the-os-shuts-down-or-reboots)
 
-
 ### [Environment & Compatibility](#environment--compatibility-1)
 
 1. [Why do I need admin privileges?](#why-do-i-need-admin-privileges)
-2. [Is Servy compatible with older Windows versions?](#is-servy-compatible-with-older-windows-versions)
-3. [Does Servy work on offline servers?](#does-servy-work-on-offline-servers)
-4. [Can Servy be used as part of an installer without requiring extra dependencies?](#can-servy-be-used-as-part-of-an-installer-without-requiring-extra-dependencies)
-5. [What happens if I uninstall Servy?](#what-happens-if-i-uninstall-servy)
+1. [Is Servy compatible with older Windows versions?](#is-servy-compatible-with-older-windows-versions)
+1. [Does Servy work on offline servers?](#does-servy-work-on-offline-servers)
+1. [Can Servy be used as part of an installer without requiring extra dependencies?](#can-servy-be-used-as-part-of-an-installer-without-requiring-extra-dependencies)
+1. [What happens if I uninstall Servy?](#what-happens-if-i-uninstall-servy)
 
 ### [Advanced & Specific Scenarios](#advanced--specific-scenarios-1)
 
 1. [Does Servy support environment variables for the wrapped process?](#does-servy-support-environment-variables-for-the-wrapped-process)
 1. [Does Servy support service dependencies?](#does-servy-support-service-dependencies)
+1. [Does Servy support gMSA and AD log on?](#does-servy-support-gmsa-and-ad-log-on)
 1. [Why does Excel COM automation fail when my application runs as a Windows service?](#why-does-excel-com-automation-fail-when-my-application-runs-as-a-windows-service)
 1. [Can Servy run OneDrive as a Service using Azure Login?](#can-servy-run-onedrive-as-a-service-using-azure-login)
 1. [Does Servy support ClickOnce-like update behavior?](#does-servy-support-clickonce-like-update-behavior)
@@ -336,6 +336,10 @@ Yes, Servy provides full support for environment variables. You can configure th
 ### Does Servy support service dependencies?
 
 Yes, service dependencies can be managed easily within the ecosystem. You can define these dependencies via the Advanced tab in the Servy Desktop App, the `--deps` flag in the CLI, or the `-Deps` parameter in the PowerShell module. For better oversight, the Servy Manager allows you to visualize these relationships alongside real-time status indicators, where green signifies a running service, red indicates a stopped service, and orange warns of a dependency cycle.
+
+### Does Servy support gMSA and AD log on?
+
+Yes, Servy provides comprehensive support for Group Managed Service Accounts (gMSA) and Active Directory (AD) logons, alongside standard domain and local accounts. It is also compatible with passwordless accounts and built-in Windows service identities such as NetworkService and LocalService. You can configure these credentials within the Log On tab of the Servy Desktop App, by using the `--user` and `--password` flags in the CLI, or via the `-User` and `-Password` parameters in the PowerShell module. For gMSA and passwordless accounts, the password field should be left blank, allowing Servy to manage the authentication handshake automatically with the domain controller.
 
 ### Why does Excel COM automation fail when my application runs as a Windows service?
 
