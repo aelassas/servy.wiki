@@ -91,7 +91,7 @@ servy-cli install `
   --preLaunchStderr="C:\Logs\prelaunch_stderr.log" `
   --preLaunchTimeout="60" `
   --preLaunchRetryAttempts="2" `
-  --preLaunchIgnoreFailure `
+  --preLaunchIgnoreFailure
 ```
 
 ## PowerShell Example
@@ -147,7 +147,7 @@ servy-cli install `
   --params="--mode=production" `
   --postLaunchPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
   --postLaunchStartupDir="C:\Scripts" `
-  --postLaunchParams="-File C:\Scripts\Notify.ps1 -VaultUrl https://vault.example.com" `
+  --postLaunchParams="-File C:\Scripts\Notify.ps1 -VaultUrl https://vault.example.com"
 ```
 
 ## PowerShell Example
