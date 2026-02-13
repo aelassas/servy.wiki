@@ -78,7 +78,7 @@ The main command for installing a Windows service is `install`.
 
 The following command installs `MyApp.exe` as a Windows service named `MyService`:
 
-```powershell
+```
 PS> servy-cli install --name="MyService" --path="C:\path\to\MyApp.exe"
 ```
 
