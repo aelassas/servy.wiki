@@ -74,7 +74,7 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 ## Install Command
 The main command for installing a Windows service is `install`.
 
-**Quick Example:**
+**Quick Example**
 
 The following command installs `MyApp.exe` as a Windows service named `MyService`:
 
@@ -82,7 +82,7 @@ The following command installs `MyApp.exe` as a Windows service named `MyService
 servy-cli install --name="MyService" --path="C:\path\to\MyApp.exe"
 ```
 
-**Detailed Usage:**
+**Detailed Usage**
 
 Here is its detailed usage:
 
