@@ -333,7 +333,8 @@ Copyright © 2026 Akram El Assas. All rights reserved.
   --version                     Display version information.
 ```
 
-**Note:** If the value of `--params` in `install` command includes arguments that start with `--`, use an equals sign (=) to prevent parsing issues. Example: `--params="--mode=production --port=7008"` Without the equals sign, the CLI might interpret `--mode` or `--port` as its own options instead of part of the service parameters.
+> [!NOTE]
+> If the value of `--params` in `install` command includes arguments that start with `--`, use an equals sign (=) to prevent parsing issues. Example: `--params="--mode=production --port=7008"` Without the equals sign, the CLI might interpret `--mode` or `--port` as its own options instead of part of the service parameters.
 
 Below is an example usage of the `install` command:
 ````powershell
