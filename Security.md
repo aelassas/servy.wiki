@@ -12,7 +12,7 @@
 
 ## Overview
 
-Servy securely encrypts stored passwords, environment variables, and process parameters using AES encryption.
+Servy securely encrypts stored passwords, environment variables, and process parameters using AES encryption. If the database is compromised, sensitive values remain protected and cannot be viewed in plain text.
 
 The AES encryption key and initialization vector (IV) are protected using Windows Data Protection API (DPAPI) with the `LocalMachine` scope. This ensures the key material can only be decrypted on the same machine where it was created, and is protected by the operating system.
 
