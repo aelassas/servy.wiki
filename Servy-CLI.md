@@ -27,7 +27,7 @@ After installation, the Servy directory is automatically added to the system **P
 > Starting with Servy v6.4+, the CLI automatically detects when no console is attached. You no longer need to pass `--quiet` manually. The CLI automatically suppresses spinners and console animations in non-interactive sessions (like SYSTEM tasks).
 
 ## Basic Usage
-To get started, open a command prompt or PowerShell window (admin), and run:
+To get started, open an elevated Command Prompt or PowerShell window and run:
 ```
 PS> servy-cli help
 Servy.CLI 4.3.0+aa6728bb5456d9ac0b1dced4d756d211fe0fcc14
@@ -72,7 +72,17 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 ```
 
 ## Install Command
-The main command for installing a Windows service is `install`. Here is its detailed usage:
+The main command for installing a Windows service is `install`.
+
+**Quick Example:**
+The following command installs `MyApp.exe` as a Windows service named `MyService`:
+
+```powershell
+servy-cli install --name="MyService" --path="C:\path\to\MyApp.exe"
+```
+
+**Detailed Usage:**
+Here is its detailed usage:
 
 ```
 PS> servy-cli install --help
