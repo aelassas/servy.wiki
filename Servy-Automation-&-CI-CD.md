@@ -26,17 +26,17 @@ Servy is designed for programmatic management, making it ideal for automated env
 ### Manual Download & Silent Install
 **.NET 10 version (x64)**  
 ```
-https://github.com/aelassas/servy/releases/download/v6.3/servy-6.3-x64-installer.exe
+https://github.com/aelassas/servy/releases/download/v6.4/servy-6.4-x64-installer.exe
 ```
 **.NET 4.8 version (x64)**  
 ```
-https://github.com/aelassas/servy/releases/download/v6.3/servy-6.3-net48-x64-installer.exe
+https://github.com/aelassas/servy/releases/download/v6.4/servy-6.4-net48-x64-installer.exe
 ```
 
 **Silent installation commands:**  
 ```
-.\servy-6.3-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-
-.\servy-6.3-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-
+.\servy-6.4-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-
+.\servy-6.4-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-
 ```
 
 ### Package Manager Installation
