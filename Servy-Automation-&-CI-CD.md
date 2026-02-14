@@ -14,12 +14,12 @@
 ## Introduction
 
 Servy is designed for programmatic management, making it ideal for automated environments and CI/CD pipelines.
-
+<!--
 > [!Important]
 > If you face any issues with the CLI in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `--quiet` or `-q` options to suppress interactive output such as spinners or loading animations.
 >
 > Starting with Servy v6.4+, the CLI automatically detects when no console is attached. You no longer need to pass `--quiet` manually. The CLI automatically suppresses spinners and console animations in non-interactive sessions (like SYSTEM tasks).
-
+-->
 
 ## Installation Options
 
