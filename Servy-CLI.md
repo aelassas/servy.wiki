@@ -20,18 +20,18 @@ Once you install Servy, the CLI executable will be available at:
 ```
 
 After installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli.exe` directly from any elevated Command Prompt or PowerShell session.
-
+<!--
 > [!Important]
 > If you face any issues with the CLI in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `--quiet` or `-q` options to suppress interactive output such as spinners or loading animations.
 >
 > Starting with Servy v6.4+, the CLI automatically detects when no console is attached. You no longer need to pass `--quiet` manually. The CLI automatically suppresses spinners and console animations in non-interactive sessions (like SYSTEM tasks).
-
+-->
 ## Basic Usage
 To get started, open an elevated Command Prompt or PowerShell window and run:
 ```
 PS> servy-cli help
-Servy.CLI 4.3.0+aa6728bb5456d9ac0b1dced4d756d211fe0fcc14
-Copyright © 2025 Akram El Assas. All rights reserved.
+Servy.CLI 6.0.0+a94501300356b60f770276a15cb5a7c3adeaafa1
+Copyright © 2026 Akram El Assas. All rights reserved.
 
   install      Install a new service.
 
@@ -59,8 +59,8 @@ Copyright © 2025 Akram El Assas. All rights reserved.
 For detailed help on any command, append the command name after `--help`. For example, to get help for the `start` command:
 ```
 PS> servy-cli start --help
-Servy.CLI 4.3.0+aa6728bb5456d9ac0b1dced4d756d211fe0fcc14
-Copyright © 2025 Akram El Assas. All rights reserved.
+Servy.CLI 6.0.0+a94501300356b60f770276a15cb5a7c3adeaafa1
+Copyright © 2026 Akram El Assas. All rights reserved.
 
   -n, --name     Required. Name of the service to start.
 
