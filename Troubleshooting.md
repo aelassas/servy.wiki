@@ -137,9 +137,9 @@ To resolve this issue, add the service account to the "Log on as a service" poli
 
 If the server is not joined to a domain, you can configure the setting locally using `secpol.msc` and navigating to the same User Rights Assignment location.
 
-When this problem occurs, Windows records the failure in Event Viewer under Windows Logs (`eventvwr.msc`), System, with the source set to Service Control Manager. The log entry typically states that the service could not log on because the user does not have the requested logon type on the computer. This confirms that the issue is related to Windows security policy rather than Servy itself.
+When this issue occurs, Windows records the failure in Event Viewer (`eventvwr.msc`) under Windows Logs, System, with the source set to Service Control Manager. The log entry typically states that the service could not log on because the user does not have the requested logon type on the computer. This confirms that the issue is related to Windows security policy rather than Servy itself.
 
-
+Also, make sure the domain account has write access to `%ProgramData%\Servy`.
 
 
 ### Servy `Check for updates...` not working on Windows 7
