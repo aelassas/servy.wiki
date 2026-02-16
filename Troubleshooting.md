@@ -131,13 +131,13 @@ Possible causes & fixes:
 
 If a service configured to run under a domain account starts successfully after installation but fails to start following a server reboot, the most common cause is that the account has lost the "Log on as a service" right.
 
-During installation, Servy grants this right locally to the specified account. However, if a Domain Group Policy defines the "Log on as a service" setting, it overrides the local configuration during startup or Group Policy refresh. After the reboot, the domain policy replaces the local assignment, the account no longer has the required permission, and Windows prevents the service from starting.
+During service installation, Servy grants this right locally to the specified account. However, if a Domain Group Policy defines the "Log on as a service" setting, it overrides the local configuration during startup or Group Policy refresh. After the reboot, the domain policy replaces the local assignment, the account no longer has the required permission, and Windows prevents the service from starting.
 
 To resolve this issue, add the service account to the "Log on as a service" policy at the domain level. Open the Group Policy Management Console by running `gpmc.msc`, edit the appropriate Group Policy Object that applies to the target server, then navigate to Computer Configuration, Windows Settings, Security Settings, Local Policies, User Rights Assignment, and select Log on as a service. Add the domain service account to the list and apply the changes. Run `gpupdate /force` on the server or wait for the next policy refresh cycle, and reboot if necessary.
 
 If the server is not joined to a domain, you can configure the setting locally using `secpol.msc` and navigating to the same User Rights Assignment location.
 
-When this problem occurs, Windows records the failure in Event Viewer under Windows Logs, System, with the source set to Service Control Manager. The log entry typically states that the service could not log on because the user does not have the requested logon type on the computer. This indicates a Windows security policy configuration issue rather than a Servy defect.
+When this problem occurs, Windows records the failure in Event Viewer under Windows Logs (`eventvwr.msc`), System, with the source set to Service Control Manager. The log entry typically states that the service could not log on because the user does not have the requested logon type on the computer. This confirms that the issue is related to Windows security policy rather than Servy itself.
 
 
 
