@@ -132,6 +132,7 @@ If your application cannot run unattended, requires a desktop session, or expect
 
 > [!Note]
 > If the value of `--params` in `install` command includes arguments that start with `--`, use an equals sign (=) to prevent parsing issues. Example: `--params="--mode=production --port=7008"` Without the equals sign, the CLI might interpret `--mode` or `--port` as its own options instead of part of the service parameters.
+<!--
 >
 > Common `--params` examples (PowerShell):
 > ```powershell
@@ -147,7 +148,6 @@ If your application cannot run unattended, requires a desktop session, or expect
 > # Batch files
 > --params='/c "C:\scripts\backup job.bat"'
 >```
-
 > [!Warning]
 > The following **will not work** and will cause parsing errors:
 >
@@ -160,6 +160,7 @@ If your application cannot run unattended, requires a desktop session, or expect
 > ```powershell
 >--params="--port=8080 --env=prod"
 > ```
+-->
 
 ## Service Account & Permissions
 
