@@ -351,7 +351,6 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 Below is an example usage of the `install` command:
 ````powershell
 servy-cli install `
-  --quiet `
   --name="My NodeJS Service" `
   --description="My NodeJS Server" `
   --path="C:\Program Files\nodejs\node.exe" `
@@ -377,7 +376,6 @@ servy-cli install `
 Below is an example usage of the `install` command with a pre-launch script:
 ```powershell
   servy-cli install `
-  --quiet `
   --name="MyLegacyService" `
   --description="Runs legacy app with dynamic config" `
   --path="C:\Apps\LegacyApp\LegacyApp.exe" `
