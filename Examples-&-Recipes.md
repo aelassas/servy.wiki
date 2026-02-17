@@ -522,6 +522,8 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
+By using `%JAVA_HOME%` system environment variable, Servy resolves the correct Java installation path at runtime instead of relying on a hardcoded version. This ensures the service continues to work after Java updates and keeps the configuration portable across different environments.
+
 ### Run an Elixir Script as a Service
 
 ```powershell
