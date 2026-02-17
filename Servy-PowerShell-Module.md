@@ -34,7 +34,7 @@ Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
 Display the version:
 
 ```powershell
-Show-ServyVersion -Quiet
+Show-ServyVersion
 ```
 
 Display help:
@@ -67,7 +67,6 @@ Splatting also:
 ```powershell
 # CORRECT: Switch flags are included by presence or set to $true in the splat hashtable
 $installParams = @{
-    Quiet             = $true
     Name              = "WexflowServer"
     Description       = "Wexflow Workflow Engine"
     Path              = "C:\Program Files\dotnet\dotnet.exe"
@@ -97,7 +96,6 @@ Install-ServyService @installParams
 
 ```powershell
 $exportXmlParams = @{
-    Quiet          = $true
     Name           = "WexflowServer"
     ConfigFileType = "xml"
     Path           = "C:\WexflowServer.xml"
@@ -106,7 +104,6 @@ $exportXmlParams = @{
 Export-ServyServiceConfig @exportXmlParams
 
 $exportJsonParams = @{
-    Quiet          = $true
     Name           = "WexflowServer"
     ConfigFileType = "json"
     Path           = "C:\WexflowServer.json"
@@ -120,7 +117,6 @@ Export-ServyServiceConfig @exportJsonParams
 ```powershell
 # CORRECT: Switch flags are included by presence or set to $true in the splat hashtable
 $importXmlParams = @{
-    Quiet          = $true
     ConfigFileType = "xml"
     Path           = "C:\WexflowServer.xml"
     Install        = $true
@@ -129,7 +125,6 @@ $importXmlParams = @{
 Import-ServyServiceConfig @importXmlParams
 
 $importJsonParams = @{
-    Quiet          = $true
     ConfigFileType = "json"
     Path           = "C:\WexflowServer.json"
 }
@@ -145,7 +140,6 @@ The Servy PowerShell cmdlets shown below are provided as **convenience wrappers*
 
 ```powershell
 $serviceParams = @{
-    Quiet = $true
     Name  = "WexflowServer"
 }
 
@@ -181,7 +175,6 @@ Once installed, the service behaves like any other native Windows service and do
 
 ```powershell
 $uninstallParams = @{
-    Quiet = $true
     Name  = "WexflowServer"
 }
 
