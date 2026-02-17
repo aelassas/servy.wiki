@@ -133,4 +133,4 @@ Service definitions and non-sensitive configuration are restored automatically.
 * **Corrupted files:** If either file is corrupted or partially overwritten, previously encrypted passwords will be unrecoverable
 * **Permissions issues:** Ensure Servy app have sufficient access to read the key and IV files in `%ProgramData%\Servy\security`
 * **User account mismatch:** Although `LocalMachine` scope is used, very restrictive security settings may prevent some service accounts from accessing the files
-**Service using a domain account does not start after reboot:** See solution [here](./Troubleshooting#service-using-a-domain-account-does-not-start-after-reboot)
+* **Service using a domain account does not start after reboot:** See solution [here](./Troubleshooting#service-using-a-domain-account-does-not-start-after-reboot)
