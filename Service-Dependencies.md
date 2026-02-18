@@ -56,7 +56,6 @@ The `-Deps` parameter lets you specify one or more Windows service dependencies 
 Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
 
 $installParams = @{
-    Quiet        = $true
     Name         = "My NodeJS Service"
     Description  = "My NodeJS Server"
     Path         = "C:\Program Files\nodejs\node.exe"
