@@ -64,7 +64,7 @@ You can set up recovery actions (restart service, restart process, restart compu
 ## CLI Example
 ```powershell
 servy-cli install `
-  --name="MyNodeJSService" `
+  --name="MyNodeService" `
   --description="My NodeJS Server" `
   --path="C:\Program Files\nodejs\node.exe" `
   --startupDir="C:\Apps\App" `
@@ -98,7 +98,7 @@ The following parameters are the PowerShell equivalents of the CLI health monito
 Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
 
 $installParams = @{
-    Name                  = "MyNodeJSService"
+    Name                  = "MyNodeService"
     Description           = "My NodeJS Server"
     Path                  = "C:\Program Files\nodejs\node.exe"
     StartupDir            = "C:\Apps\App"
