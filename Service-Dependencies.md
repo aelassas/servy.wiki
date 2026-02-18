@@ -33,7 +33,7 @@ The `--deps` command-line option lets you specify one or more Windows service de
 ## CLI Example
 ```powershell
 servy-cli install `
-  --name="My NodeJS Service" `
+  --name="MyNodeJSService" `
   --description="My NodeJS Server" `
   --path="C:\Program Files\nodejs\node.exe" `
   --startupDir="C:\Apps\App" `
@@ -56,7 +56,7 @@ The `-Deps` parameter lets you specify one or more Windows service dependencies 
 Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
 
 $installParams = @{
-    Name         = "My NodeJS Service"
+    Name         = "MyNodeJSService"
     Description  = "My NodeJS Server"
     Path         = "C:\Program Files\nodejs\node.exe"
     StartupDir   = "C:\Apps\App"
