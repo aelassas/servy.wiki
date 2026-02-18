@@ -75,7 +75,7 @@ The `--env` command-line option lets you specify environment variables for the s
 
 ```powershell
 servy-cli install `
-  --name="My NodeJS Service" `
+  --name="MyNodeService" `
   --description="My NodeJS Server" `
   --path="%ProgramFiles%\nodejs\node.exe" `
   --startupDir="C:\Apps\App" `
@@ -99,7 +99,7 @@ The `-Env` parameter lets you define environment variables when installing a ser
 Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
 
 $installParams = @{
-    Name         = "My NodeJS Service"
+    Name         = "MyNodeService"
     Description  = "My NodeJS Server"
     Path         = "C:\Program Files\nodejs\node.exe"
     StartupDir   = "C:\Apps\App"
