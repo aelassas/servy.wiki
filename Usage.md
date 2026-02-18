@@ -120,6 +120,7 @@ Servy provides four distinct hook points to manage your service lifecycle:
 **Next Step:** Ready to deploy? Check out the [Examples & Recipes](./Examples-&-Recipes) for pre-configured setups for Node.js, Python, and Java applications.
 
 ## See Also
+* [Servy Desktop App](./Servy-Desktop-App)
 * [Servy Manager](./Servy-Manager)
 * [Servy CLI](./Servy-CLI)
 * [PowerShell Module](./Servy-PowerShell-Module)
