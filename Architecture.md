@@ -127,7 +127,7 @@ flowchart TB
     subgraph Core ["Servy.Core"]
         B[IServiceRepository]
         C[Xml/Json Serialization Services]
-        D[SecurePassword Service]
+        D[SecureData Service]
         E[Service Domain] 
         F[IServiceManager]
     end
