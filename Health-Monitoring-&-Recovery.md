@@ -98,7 +98,6 @@ The following parameters are the PowerShell equivalents of the CLI health monito
 Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
 
 $installParams = @{
-    Quiet                 = $true
     Name                  = "MyNodeJSService"
     Description           = "My NodeJS Server"
     Path                  = "C:\Program Files\nodejs\node.exe"
