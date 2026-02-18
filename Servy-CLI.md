@@ -20,6 +20,7 @@ Once you install Servy, the CLI executable will be available at:
 ```
 
 After installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli.exe` directly from any elevated Command Prompt or PowerShell session.
+
 <!--
 > [!Important]
 > If you face any issues with the CLI in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `--quiet` or `-q` options to suppress interactive output such as spinners or loading animations.
