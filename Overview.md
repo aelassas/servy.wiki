@@ -167,9 +167,11 @@ Servy writes logs to the Windows Event Log, and its built-in log viewer lets you
 
 ## CLI / PowerShell
 
-Servy also comes with a PowerShell module and CLI commands, enabling full automation and integration into CI/CD pipelines.
+Servy also comes with a [PowerShell module](./Servy-PowerShell-Module) and [CLI commands](./Servy-CLI), enabling full automation and integration into CI/CD pipelines.
 
 ### CLI
+
+After installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli.exe` directly from any elevated Command Prompt or PowerShell session.
 
 <img alt="servy-cli" src="https://github.com/user-attachments/assets/b47127dd-8e83-4920-acbf-d5bc64ca6f12" />
 
