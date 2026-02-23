@@ -38,14 +38,14 @@ Servy is provided in two distinct builds to ensure compatibility across modern a
 
 ## Installation Options
 
-You have two options to install Servy. Download and install manually or use a package manager such as WinGet, Chocolatey, or Scoop.
+You have two options to install Servy. [Download](https://github.com/aelassas/servy/releases/latest) and install manually or use a package manager such as WinGet, Chocolatey, or Scoop.
 
 ### Quick Install
-
+<!--
 Make sure you have [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/), [Chocolatey](https://chocolatey.org/install), or [Scoop](https://scoop.sh/) installed.
 
 Run one of the following commands as administrator from Command Prompt or PowerShell:
-
+-->
 **WinGet**
 ```powershell
 winget install servy
