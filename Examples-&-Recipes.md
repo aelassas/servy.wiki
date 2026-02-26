@@ -812,16 +812,22 @@ servy-cli install `
 This way, you can run either scripts or compiled OCaml apps as Windows services using Servy.
 
 ### Run Kopia as a Service
-Setting up Kopia as a Windows service is a smart move. It ensures your backups run in the background without needing a user to be logged in, and using Servy makes the process straightforward.
+Setting up Kopia as a Windows service is a smart move. It ensures your backups run in the background without needing a user to be logged in, and using Servy makes the process straightforward:
 
 ```powershell
 servy-cli install `
   --name="KopiaService" `
   --description="Kopia Service" `
-  --path="C:\Path\To\kopia.exe" `
+  --path="C:\Path\To\kopia\kopia.exe" `
+  --startupDir="C:\Path\To\kopia\" `
   --params="server start --insecure --address 127.0.0.1:51515" `
-  --startupType="Automatic"
+  --startupType="Automatic" `
+  --stdout="C:\Path\To\kopia\stdout.log" `
+  --stderr="C:\Path\To\kopia\stderr.log" `
+  --enableSizeRotation `
+  --rotationSize="10"
 ```
+
 * `server start`: This keeps Kopia running in the background as a local server.
 * `​--insecure`: Since it's only listening on 127.0.0.1 (localhost), this is generally fine for a home setup, but you can set up TLS if preferred.
 * `--address`: Defines the port where the Kopia UI/API will live.
