@@ -59,7 +59,7 @@ This documentation shows how to run almost any application as a native Windows s
 1. [Julia](#run-a-julia-script-as-a-service)
 1. [R](#run-an-r-script-as-a-service)
 
-### [Other Languages & Tools](#other-languages--tools)
+### [Other Languages & Tools](#other-languages--tools-1)
 1. [Haskell](#run-a-haskell-app-as-a-service)
 1. [Lua](#run-a-lua-script-as-a-service)
 1. [Perl](#run-a-perl-script-as-a-service)
@@ -812,12 +812,14 @@ servy-cli install `
 This way, you can run either scripts or compiled OCaml apps as Windows services using Servy.
 
 ### Run Kopia as a Service
+Setting up Kopia as a Windows service is a smart move. It ensures your backups run in the background without needing a user to be logged in, and using Servy makes the process straightforward.
+
 ```powershell
 servy-cli install `
   --name="KopiaService" `
   --description="Kopia Service" `
   --path="C:\Path\To\kopia.exe" `
-  --params="erver start --insecure --address 127.0.0.1:51515" `
+  --params="server start --insecure --address 127.0.0.1:51515" `
   --startupType="Automatic"
 ```
 * `server start`: This keeps Kopia running in the background as a local server.
@@ -825,6 +827,8 @@ servy-cli install `
 * `--address`: Defines the port where the Kopia UI/API will live.
 
 Adjust Kopia command args as needed. See the [official docs](https://kopia.io/docs/reference/command-line/common/server-start/).
+
+Once Kopia is running as a service (server mode), use Kopia's internal Policy system via the Web UI (easiest) or via the Command Line to schedule your snapshots.
 
 ## Tips & Notes
 
