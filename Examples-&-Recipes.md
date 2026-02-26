@@ -59,12 +59,12 @@ This documentation shows how to run almost any application as a native Windows s
 1. [Julia](#run-a-julia-script-as-a-service)
 1. [R](#run-an-r-script-as-a-service)
 
-### [Other Languages](#other-languages-1)
+### [Other Languages & Tools](#other-languages--tools)
 1. [Haskell](#run-a-haskell-app-as-a-service)
 1. [Lua](#run-a-lua-script-as-a-service)
 1. [Perl](#run-a-perl-script-as-a-service)
 1. [OCaml](#run-an-ocaml-script-or-app-as-a-service)
-
+1. [Kopia](#run-kopia-as-a-service)
 
 ## Introduction
 
@@ -737,7 +737,7 @@ servy-cli install `
 
 
 
-## Other Languages
+## Other Languages & Tools
 
 ### Run a Haskell App as a Service
 ```powershell
@@ -811,8 +811,20 @@ servy-cli install `
 
 This way, you can run either scripts or compiled OCaml apps as Windows services using Servy.
 
+### Run Kopia as a Service
+```powershell
+servy-cli install `
+  --name="KopiaService" `
+  --description="Kopia Service" `
+  --path="C:\Path\To\kopia.exe" `
+  --params="erver start --insecure --address 127.0.0.1:51515" `
+  --startupType="Automatic"
+```
+* `server start`: This keeps Kopia running in the background as a local server.
+* `​--insecure`: Since it's only listening on 127.0.0.1 (localhost), this is generally fine for a home setup, but you can set up TLS if preferred.
+* `--address`: Defines the port where the Kopia UI/API will live.
 
-
+Adjust Kopia command args as needed. See the [official docs](https://kopia.io/docs/reference/command-line/common/server-start/).
 
 ## Tips & Notes
 
