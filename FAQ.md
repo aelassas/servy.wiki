@@ -271,11 +271,11 @@ If you make changes to the configuration, click Install, and then restart the se
 
 When Install updates the existing service in place, the Service Control Manager entry remains the same. The service name does not change, and Windows does not generate a new Service SID. Since the Service SID is derived from the service name, it remains stable across configuration updates.
 
-As a result, any permissions granted to NT SERVICE\\YourService on folders, files, or other resources continue to apply.
+As a result, any permissions granted to `NT SERVICE\YourService` on folders, files, or other resources continue to apply.
 
 Windows generates the Service SID based on the service name. As long as the service is not deleted and recreated, and the service name does not change, the Service SID remains the same.
 
-If you configure a Servy service to run as Local Service and grant modify permissions to NT SERVICE\\YourService on a folder, those permissions remain valid after changes to:
+If you configure a Servy service to run as Local Service and grant modify permissions to `NT SERVICE\YourService` on a folder, those permissions remain valid after changes to:
 
 * Application path
 * Command line parameters
