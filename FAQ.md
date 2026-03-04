@@ -50,6 +50,7 @@ This FAQ is intended for IT administrators modernizing legacy workloads as well 
 1. [What is the difference between a Pre-Stop and a Post-Stop hook?](#what-is-the-difference-between-a-pre-stop-and-a-post-stop-hook)
 1. [If the timeout is 0, does the Pre-Stop hook still run?](#if-the-timeout-is-0-does-the-pre-stop-hook-still-run)
 1. [What is the danger of a 0-second timeout on a Pre-Stop hook?](#what-is-the-danger-of-a-0-second-timeout-on-a-pre-stop-hook)
+1. [is the service recreated after config change?](#is-the-service-recreated-after-config-change)
 
 ### [Logging & Monitoring](#logging--monitoring-1)
 
@@ -259,6 +260,39 @@ Yes, the hook is triggered, but the orchestrator does not block or wait for it t
 
 ### What is the danger of a 0-second timeout on a Pre-Stop hook?
 The main risk is race conditions. If your Pre-Stop hook is meant to "drain" traffic or save a state, and the main process exits 10 milliseconds later, the hook will likely be terminated mid-execution. Use a 0 timeout only for non-critical side effects (like sending a "Goodbye" message to a Slack channel).
+
+### is the service recreated after config change?
+
+Servy does not recreate the Windows service when you change the application path, parameters, or other runtime settings.
+
+Servy acts as a service wrapper. The Windows service that gets registered in the Service Control Manager is Servy.Service.exe itself. The executable path, arguments, working directory, and other settings are stored in Servy's internal configuration. When you modify those settings, Servy updates its own configuration and uses it when launching the target process. The Windows service entry is not deleted and recreated for those changes.
+
+If you make changes to the configuration, click Install, and then restart the service so that the changes take effect, that does not affect the Service SID or any permissions granted to it, as long as the service is not deleted and recreated.
+
+When Install updates the existing service in place, the Service Control Manager entry remains the same. The service name does not change, and Windows does not generate a new Service SID. Since the Service SID is derived from the service name, it remains stable across configuration updates.
+
+As a result, any permissions granted to NT SERVICE\\YourService on folders, files, or other resources continue to apply.
+
+Windows generates the Service SID based on the service name. As long as the service is not deleted and recreated, and the service name does not change, the Service SID remains the same.
+
+If you configure a Servy service to run as Local Service and grant modify permissions to NT SERVICE\\YourService on a folder, those permissions remain valid after changes to:
+
+* Application path
+* Command line parameters
+* Working directory
+* Other internal Servy wrapper settings
+
+These changes do not affect the service identity or its SID.
+
+The Service SID will only change if you:
+
+* Delete and reinstall (uninstall then install) the service
+* Recreate it under a different name
+* Explicitly change the service name
+
+In those cases, Windows generates a new SID and any permissions granted to the old SID will not carry over.
+
+In short, configuration changes inside Servy do not impact the service SID or permissions. Only removing and recreating the Windows service itself would do that.
 
 ## Logging & Monitoring
 
