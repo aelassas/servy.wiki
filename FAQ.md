@@ -50,7 +50,7 @@ This FAQ is intended for IT administrators modernizing legacy workloads as well 
 1. [What is the difference between a Pre-Stop and a Post-Stop hook?](#what-is-the-difference-between-a-pre-stop-and-a-post-stop-hook)
 1. [If the timeout is 0, does the Pre-Stop hook still run?](#if-the-timeout-is-0-does-the-pre-stop-hook-still-run)
 1. [What is the danger of a 0-second timeout on a Pre-Stop hook?](#what-is-the-danger-of-a-0-second-timeout-on-a-pre-stop-hook)
-1. [is the service recreated after config change?](#is-the-service-recreated-after-config-change)
+1. [Is the service recreated after config change?](#is-the-service-recreated-after-config-change)
 
 ### [Logging & Monitoring](#logging--monitoring-1)
 
@@ -261,7 +261,7 @@ Yes, the hook is triggered, but the orchestrator does not block or wait for it t
 ### What is the danger of a 0-second timeout on a Pre-Stop hook?
 The main risk is race conditions. If your Pre-Stop hook is meant to "drain" traffic or save a state, and the main process exits 10 milliseconds later, the hook will likely be terminated mid-execution. Use a 0 timeout only for non-critical side effects (like sending a "Goodbye" message to a Slack channel).
 
-### is the service recreated after config change?
+### Is the service recreated after config change?
 
 Servy does not recreate the Windows service when you change the application path, parameters, or other runtime settings.
 
