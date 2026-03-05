@@ -217,6 +217,8 @@ Or open **Servy Manager** to:
 * View logs
 * Adjust restart and failure policies
 * View CPU / RAM live performance graphs
+* Preview service `stdout`/`stderr`
+* Preview service dependencies
 
 ## Common Problems & Fixes
 
