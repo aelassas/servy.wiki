@@ -24,6 +24,9 @@ Servy provides an intuitive interface to run any app as a native Windows service
 
 Whether you are hosting a web server, a background worker, or a database, the Servy Desktop App simplifies the process of deployment and maintenance through a clean, tabbed interface.
 
+> [!NOTE]
+> If you get a blank screen on remote management tools (like MeshCentral, TeamViewer, or AnyDesk), run the desktop app from an admin command prompt with the following command: `Servy.exe --force-sr`
+
 ## Overview
 
 The following sections illustrate the key components of the Desktop App, showing how you can customize every aspect of your service lifecycle.
