@@ -6,6 +6,9 @@
 1. [Usage](#usage)
 1. [See Also](#see-also)
 
+> [!NOTE]
+> If you get a blank screen on remote management tools (like MeshCentral, TeamViewer, or AnyDesk), run the Manager app from an admin command prompt with the following command: `Servy.Manager.exe --force-sr`
+
 ## Overview
 
 ### Services Tab
