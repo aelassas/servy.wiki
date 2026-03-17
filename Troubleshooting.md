@@ -1,7 +1,7 @@
 ## Table of Contents
 
 1. [Introduction](#introduction)
-1. [Blank screen on remote management tools (like MeshCentral, TeamViewer, or AnyDesk)](#blank-screen-on-remote-management-tools-like-meshcentral-teamviewer-or-anydesk)
+1. [Blank screen on remote management tools](#blank-screen-on-remote-management-tools)
 1. [Service won't start](#service-wont-start)
 1. ["Access Denied" errors](#access-denied-errors)
 1. [Logs not appearing](#logs-not-appearing)
@@ -18,7 +18,7 @@
 
 This page lists the most common issues people run into when using Servy, along with clear, real-world fixes. If something isn't working the way you expect, start here, as the solution may already be covered below.
 
-### Blank screen on remote management tools (like MeshCentral, TeamViewer, or AnyDesk)
+### Blank screen on remote management tools
 
 If you get a blank screen on remote management tools (like MeshCentral, TeamViewer, or AnyDesk), run the desktop app from an admin command prompt with the following command:
 ```
