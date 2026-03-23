@@ -363,9 +363,32 @@ servy-cli install `
   --name="Nginx" `
   --description="Nginx Web Server" `
   --path="C:\nginx\nginx.exe" `
+  --params='-g "daemon off;"' `
   --startupDir="C:\nginx" `
   --startupType="Automatic"
 ```
+
+To ensure consistent UTF-8 output for logs (especially when shipping logs or using non-ASCII characters), wrap Nginx with cmd.exe and force code page 65001:
+
+```powershell
+servy-cli install `
+  --name="Nginx" `
+  --description="Nginx Web Server" `
+  --path="C:\Windows\System32\cmd.exe" `
+  --params='/c "C:\nginx\start-nginx.cmd"' `
+  --startupDir="C:\nginx" `
+  --startupType="Automatic"
+```
+
+Where `start-nginx.cmd` is as follows:
+```bat
+@echo off
+chcp 65001 >nul
+cd /d C:\nginx
+nginx.exe -g "daemon off;"
+```
+
+Nginx logs go to: `C:\nginx\logs\`
 
 ### Run a Redis Server as a Service
 
