@@ -32,7 +32,7 @@ The following figures illustrate the key parts of the desktop app, Manager app, 
 
 ### Service Details
 
-This tab lets you configure the main service properties such as name, description, executable path, startup directory, and startup type.
+This tab lets you configure the main service properties such as name, description, executable path, arguments, startup directory, and startup type.
 
 <img alt="main" src="https://github.com/user-attachments/assets/835aab1a-539d-4402-bb1f-8e10d2b9aa01" />
 
