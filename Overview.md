@@ -183,6 +183,7 @@ After installation, the Servy directory is automatically added to the system **P
 ## See Also
 * [Installation Guide](./Installation-Guide)
 * [Usage](./Usage)
+* [Servy Desktop App](./Servy-Desktop-App)
 * [Servy Manager](./Servy-Manager)
 * [Servy CLI](./Servy-CLI)
 * [Servy PowerShell Module](./Servy-PowerShell-Module)
