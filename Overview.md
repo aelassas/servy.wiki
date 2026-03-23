@@ -1,7 +1,7 @@
 ## Table of Contents
 
-1. [Introduction](#introduction)
-1. [Servy](#servy)
+1. [Get Started](#get-started)
+1. [Desktop App](#desktop-app)
    1. [Service Details](#service-details)
    1. [Logging](#logging)
    1. [Recovery](#recovery)
@@ -11,7 +11,7 @@
    1. [Post-Launch](#post-launch)
    1. [Pre-Stop](#pre-stop)
    1. [Post-Stop](#post-stop)
-1. [Manager](#manager)
+1. [Manager App](#manager-app)
    1. [Services](#services)
    1. [Performance](#performance)
    1. [Console](#console)
@@ -22,7 +22,7 @@
    1. [PowerShell](#powershell)
 1. [See Also](#see-also)
 
-## Introduction
+## Get Started
 
 Servy provides a modern and intuitive interface to run any app as a native windows service with powerful configuration and management options.
 
@@ -45,9 +45,11 @@ scoop update innounp
 scoop install servy
 ```
 
+<!--
 The following figures illustrate the key parts of the desktop app, Manager app, and CLI/PowerShell integration.
+-->
 
-## Servy
+## Desktop App
 
 ### Service Details
 
@@ -140,7 +142,7 @@ Configure an optional script or executable to run after the wrapped process and 
 
 For detailed information about post-stop hook, check out [Pre‐Stop & Post‐Stop Actions](https://github.com/aelassas/servy/wiki/Pre%E2%80%90Stop-&-Post%E2%80%90Stop-Actions) documentation.
 
-## Manager
+## Manager App
 
 Servy Manager is a utility for Servy that provides a centralized interface to manage all services installed or imported into Servy.
 
