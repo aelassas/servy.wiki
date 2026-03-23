@@ -187,5 +187,6 @@ After installation, the Servy directory is automatically added to the system **P
 * [Servy Manager](./Servy-Manager)
 * [Servy CLI](./Servy-CLI)
 * [Servy PowerShell Module](./Servy-PowerShell-Module)
+* [Examples & Recipes](./Examples-&-Recipes)
 * [Export/Import Services](./Export-Import-Services)
 * [Service Event Notifications](./Service-Event-Notifications)
