@@ -26,6 +26,25 @@
 
 Servy provides a modern and intuitive interface to run any app as a native windows service with powerful configuration and management options.
 
+To get started, download the latest release from [GitHub](https://github.com/aelassas/servy/releases/latest) or install via a package manager:
+
+**WinGet**
+```powershell
+winget install servy
+```
+
+**Chocolatey**
+```powershell
+choco install -y servy
+```
+
+**Scoop**
+```powershell
+scoop bucket add extras
+scoop update innounp
+scoop install servy
+```
+
 The following figures illustrate the key parts of the desktop app, Manager app, and CLI/PowerShell integration.
 
 ## Servy
