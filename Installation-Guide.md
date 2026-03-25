@@ -94,6 +94,11 @@ Start-Process -FilePath ".\servy-6.7-net48-x64-installer.exe" -ArgumentList '/VE
 $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine")
 ```
 
+To install the CLI only, use these options:
+```
+/SetupType=custom /Components=install_cli
+```
+
 You need to wait a little while for Servy to finish installing.
 
 If you face any issues, enable logging by adding the following option:
