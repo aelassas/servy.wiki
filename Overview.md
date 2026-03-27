@@ -57,7 +57,11 @@ The following figures illustrate the key parts of the desktop app, Manager app, 
 Here's a minimal example using the CLI to turn a Node.js app into a Windows service:
 
 ```bash
-servy-cli install --name="MyService" --path="C:\Program Files\nodejs\node.exe" --startupDir="C:\MyServer" --params="C:\MyServer\server.js"    
+servy-cli install `
+--name="MyService" `
+--path="C:\Program Files\nodejs\node.exe" `
+--startupDir="C:\MyServer" `
+--params="C:\MyServer\server.js"    
 ```
 
 This creates a service named `MyService` that runs your Node.js server in the background and starts automatically with Windows.
