@@ -94,16 +94,38 @@ Start-Process -FilePath ".\servy-6.7-net48-x64-installer.exe" -ArgumentList '/VE
 $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine")
 ```
 
-To install the CLI only, use these options:
-```
-/SetupType=custom /Components=install_cli
-```
-
 You need to wait a little while for Servy to finish installing.
 
 If you face any issues, enable logging by adding the following option:
 ```powershell
 /LOG="servy-install.log"
+```
+
+#### Custom Silent Install
+
+To install the CLI only, use these options:
+```
+/SetupType=custom /Components=install_cli
+```
+
+To install the desktop app only, use these options:
+```
+/SetupType=custom /Components=install_main_app
+```
+
+To install the manager app only, use these options:
+```
+/SetupType=custom /Components=install_manager
+```
+
+To install the desktop app and CLI only, use these options:
+```
+/SetupType=custom /Components=install_main_app,install_cli
+```
+
+To install the manager app and CLI only, use these options:
+```
+/SetupType=custom /Components=install_manager,install_cli
 ```
 
 #### Silent Uninstall
