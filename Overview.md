@@ -1,6 +1,7 @@
 ## Table of Contents
 
 1. [Get Started](#get-started)
+1. [Quick Example (CLI)](#quick-example-cli)
 1. [Desktop App](#desktop-app)
    1. [Service Details](#service-details)
    1. [Logging](#logging)
@@ -48,6 +49,13 @@ scoop install servy
 <!--
 The following figures illustrate the key parts of the desktop app, Manager app, and CLI/PowerShell integration.
 -->
+
+# Quick Example (CLI)
+
+Turn a Node.js app into a Windows service:
+```bash
+servy-cli install --name="MyService" --path="C:\Program Files\nodejs\node.exe" --startupDir="C:\MyServer" --params="C:\MyServer\server.js"
+```
 
 ## Desktop App
 
