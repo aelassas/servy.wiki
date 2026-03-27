@@ -1,7 +1,7 @@
 ## Table of Contents
 
 1. [Get Started](#get-started)
-1. [Quick Example (CLI)](#quick-example-cli)
+1. [Quick Example](#quick-example)
 1. [Desktop App](#desktop-app)
    1. [Service Details](#service-details)
    1. [Logging](#logging)
@@ -52,7 +52,9 @@ scoop install servy
 The following figures illustrate the key parts of the desktop app, Manager app, and CLI/PowerShell integration.
 -->
 
-## Quick Example (CLI)
+## Quick Example
+
+You can manage services using the desktop app (GUI), the CLI (`servy-cli`), or PowerShell.
 
 Here's a minimal example using the CLI to turn a Node.js app into a Windows service:
 
