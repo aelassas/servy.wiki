@@ -72,6 +72,8 @@ Then start the service:
 servy-cli start --name="MyService"    
 ```
 
+Explore more [examples and recipes](./Examples-&-Recipes) for Python, Java, Go, and other popular frameworks.
+
 ## Desktop App
 
 ### Service Details
