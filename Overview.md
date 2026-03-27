@@ -194,9 +194,13 @@ Servy also comes with a [PowerShell module](./Servy-PowerShell-Module) and [CLI 
 
 After installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli.exe` directly from any elevated Command Prompt or PowerShell session.
 
+[CLI commands](./Servy-CLI)
+
 <img alt="servy-cli" src="https://github.com/user-attachments/assets/b47127dd-8e83-4920-acbf-d5bc64ca6f12" />
 
 ### PowerShell
+
+[PowerShell module](./Servy-PowerShell-Module)
 
 <img alt="servy-powershell" src="https://github.com/user-attachments/assets/7c3684ee-7337-4967-bf70-d3056a54d8c7" />
 
