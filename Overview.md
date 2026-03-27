@@ -25,7 +25,9 @@
 
 ## Get Started
 
-Servy provides a modern and intuitive interface to run any app as a native windows service with powerful configuration and management options.
+Servy lets you run any application as a native Windows service with full control over startup, environment, logging, and lifecycle management.
+
+You can manage services using the desktop app (GUI), the CLI (`servy-cli`), or PowerShell.
 
 To get started, download the latest release from [GitHub](https://github.com/aelassas/servy/releases/latest) or install via a package manager:
 
@@ -50,11 +52,20 @@ scoop install servy
 The following figures illustrate the key parts of the desktop app, Manager app, and CLI/PowerShell integration.
 -->
 
-# Quick Example (CLI)
+## Quick Example (CLI)
 
-Turn a Node.js app into a Windows service:
+Here's a minimal example using the CLI to turn a Node.js app into a Windows service:
+
 ```bash
 servy-cli install --name="MyService" --path="C:\Program Files\nodejs\node.exe" --startupDir="C:\MyServer" --params="C:\MyServer\server.js"
+```
+
+This creates a service named MyService that runs your Node.js server in the background and starts automatically with Windows.
+
+Then start the service:
+
+```bash
+servy-cli start --name="MyService"
 ```
 
 ## Desktop App
