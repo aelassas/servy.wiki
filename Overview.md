@@ -65,7 +65,7 @@ This creates a service named `MyService` that runs your Node.js server in the ba
 Then start the service:
 
 ```bash
-servy-cli start --name="MyService"
+servy-cli start --name="MyService"    
 ```
 
 ## Desktop App
