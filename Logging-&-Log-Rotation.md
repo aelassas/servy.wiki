@@ -57,8 +57,12 @@ Servy includes a built-in, thread-safe rotation engine. By default, logs are rot
 * **Atomic Rename:** When a rotation threshold is met, the active log is renamed using a `Delete` right-granting handle, ensuring no log entries are dropped during the transition.
 * **Archiving:** Rotated logs are suffixed with a timestamp (e.g., `Servy.Service.20260325_001611.log`).
 
-> [!Note]
+> [!CAUTION]
 > Because Servy uses strict Win32 file rights, ensure that the `%ProgramData%\Servy` folder grants `Modify` permissions to the account running the **Servy Service** (typically `LocalSystem` or a dedicated Service Account).
+
+## Configuration
+
+To modify log verbosity (LogLevel) or adjust refresh intervals, refer to the [Advanced Configuration Guide](https://github.com/aelassas/servy/wiki/Advanced-Configuration).
 
 <!--
 ### Troubleshooting Access Issues
