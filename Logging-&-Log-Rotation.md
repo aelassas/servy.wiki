@@ -37,6 +37,7 @@ Servy assigns specific **Event IDs** to distinguish between types of service log
 
 ## Internal Servy Logs
 
+### Native Win32 Atomic Append
 Servy utilizes a **Native Win32 Atomic Append** engine. Unlike standard logging libraries, Servy communicates directly with the Windows Kernel using the `AppendData` flag. This ensures that even if a log file is truncated or cleared by an external process while the service is running, the next log entry will start at the beginning of the file, preventing "NULL holes" or file corruption.
 
 ### Log File Locations
