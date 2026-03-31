@@ -30,7 +30,6 @@ Servy uses a granular logging system to help troubleshoot service behavior. The 
 | **WARN** | Logs non-fatal issues, such as a process taking longer than expected to stop. |
 | **ERROR** | Logs critical failures, such as process crashes or access denied errors. |
 
------
 
 ## .NET 10.0+ Build
 
@@ -85,7 +84,6 @@ Modern builds use `appsettings.json` files for configuration.
 }
 ```
 
------
 
 ## .NET Framework 4.8 Build
 
