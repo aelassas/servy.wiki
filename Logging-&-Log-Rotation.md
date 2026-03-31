@@ -60,11 +60,12 @@ Servy includes a built-in, thread-safe rotation engine. By default, logs are rot
 > [!Note]
 > Because Servy uses strict Win32 file rights, ensure that the `%ProgramData%\Servy` folder grants `Modify` permissions to the account running the **Servy Service** (typically `LocalSystem` or a dedicated Service Account).
 
+<!--
 ### Troubleshooting Access Issues
 If you encounter an "Access Denied" error when trying to view logs in real-time (e.g., using `tail` or VS Code):
 1. Servy opens logs with `FileShare.ReadWrite`, allowing external viewers to read the file while the service is active.
 2. If the file cannot be opened, verify that your user account has inherited permissions from the `%ProgramData%\Servy` directory.
-
+-->
 
 ## Logging Settings
 
