@@ -1,6 +1,7 @@
 1. [Home](./Home)
 1. [Overview](./Overview)
 1. [Installation Guide](./Installation-Guide)
+1. [Advanced Configuration](./Advanced-Configuration)
 1. [Usage](./Usage)
 1. [Servy Desktop App](./Servy-Desktop-App)
 1. [Servy Manager](./Servy-Manager)
