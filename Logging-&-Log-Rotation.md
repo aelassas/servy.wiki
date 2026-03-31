@@ -41,15 +41,15 @@ Servy assigns specific **Event IDs** to distinguish between types of service log
 Servy utilizes a **Native Win32 Atomic Append** engine. Unlike standard logging libraries, Servy communicates directly with the Windows Kernel using the `AppendData` flag. This ensures that even if a log file is truncated or cleared by an external process while the service is running, the next log entry will start at the beginning of the file, preventing "NULL holes" or file corruption.
 
 ### Log File Locations
-All Servy components write their operational logs to `%ProgramData%\Servy\`.
+All Servy components write their operational logs to `%ProgramData%\Servy\logs\`.
 
 | Component | Log File Path |
 | :--- | :--- |
-| **Desktop App** | `%ProgramData%\Servy\Servy.log` |
-| **CLI** | `%ProgramData%\Servy\Servy.CLI.log` |
-| **Manager App** | `%ProgramData%\Servy\Servy.Manager.log` |
-| **Windows Service** | `%ProgramData%\Servy\Servy.Service.log` |
-| **Restarter** | `%ProgramData%\Servy\Servy.Restarter.log` |
+| **Desktop App** | `%ProgramData%\Servy\logs\Servy.log` |
+| **CLI** | `%ProgramData%\Servy\logs\Servy.CLI.log` |
+| **Manager App** | `%ProgramData%\Servy\logs\Servy.Manager.log` |
+| **Windows Service** | `%ProgramData%\Servy\logs\Servy.Service.log` |
+| **Restarter** | `%ProgramData%\Servy\logs\Servy.Restarter.log` |
 
 ### Rotation Policy
 Servy includes a built-in, thread-safe rotation engine. By default, logs are rotated based on **Size** (10MB default) to prevent disk exhaustion. 
