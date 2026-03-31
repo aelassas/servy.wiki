@@ -34,6 +34,36 @@ Servy assigns specific **Event IDs** to distinguish between types of service log
 
 **Note:** Event IDs are **per type of event**, not unique per log entry.  
 
+## Internal Servy Logs
+
+Servy utilizes a **Native Win32 Atomic Append** engine. Unlike standard logging libraries, Servy communicates directly with the Windows Kernel using the `AppendData` flag. This ensures that even if a log file is truncated or cleared by an external process while the service is running, the next log entry will start at the beginning of the file, preventing "NULL holes" or file corruption.
+
+### Log File Locations
+All Servy components write their operational logs to `%ProgramData%\Servy\`.
+
+| Component | Log File Path |
+| :--- | :--- |
+| **Desktop App** | `%ProgramData%\Servy\Servy.log` |
+| **CLI** | `%ProgramData%\Servy\Servy.CLI.log` |
+| **Manager App** | `%ProgramData%\Servy\Servy.Manager.log` |
+| **Windows Service** | `%ProgramData%\Servy\Servy.Service.log` |
+| **Restarter** | `%ProgramData%\Servy\Servy.Restarter.log` |
+
+### Rotation Policy
+Servy includes a built-in, thread-safe rotation engine. By default, logs are rotated based on **Size** (10MB default) to prevent disk exhaustion. 
+
+* **Atomic Rename:** When a rotation threshold is met, the active log is renamed using a `Delete` right-granting handle, ensuring no log entries are dropped during the transition.
+* **Archiving:** Rotated logs are suffixed with a timestamp (e.g., `Servy.Service.20260325_001611.log`).
+
+> [!Note]
+> Because Servy uses strict Win32 file rights, ensure that the `%ProgramData%\Servy` folder grants `Modify` permissions to the account running the **Servy Service** (typically `LocalSystem` or a dedicated Service Account).
+
+### Troubleshooting Access Issues
+If you encounter an "Access Denied" error when trying to view logs in real-time (e.g., using `tail` or VS Code):
+1. Servy opens logs with `FileShare.ReadWrite`, allowing external viewers to read the file while the service is active.
+2. If the file cannot be opened, verify that your user account has inherited permissions from the `%ProgramData%\Servy` directory.
+
+
 ## Logging Settings
 
 The Logging tab lets you configure `stdout`/`stderr` logging, including size-based log rotation, date-based log rotation, the maximum number of rotated log files to retain, and additional options such as enabling debug logs.
