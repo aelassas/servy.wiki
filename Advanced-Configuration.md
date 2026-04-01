@@ -21,17 +21,20 @@ While the **Servy Manager** provides a graphical interface for most operations, 
 
 ## Logging Levels
 
-Servy uses a granular logging system to help troubleshoot service behavior. The `LogLevel` key accepts the following values (case-insensitive):
+Servy uses a granular logging system to help troubleshoot service behavior. The `LogLevel` key accepts the following values (case-insensitive). 
 
-Logs are written in the Windows Event Log and in log files (`%ProgramData%\Servy\logs`). `DEBUG` logs are written in log files only.
+### Storage Strategy
+* **Dual-Channel (INFO, WARN, ERROR):** Written to both the **Windows Event Log** (Source: `Servy`) and local log files in `%ProgramData%\Servy\logs`. This allows for high-level monitoring via Event Viewer while maintaining detailed local records.
+* **File-Only (DEBUG):** To prevent cluttering the Windows Event Log, `DEBUG` entries are written **exclusively** to the local log files.
+* **No Logging (NONE):** Disables the logging engine entirely.
 
 | Level | Description |
 | :--- | :--- |
-| **DEBUG** | Most verbose; logs internal state changes and detailed process heartbeats. |
-| **INFO** | Default level; logs service starts, stops, and major configuration changes. |
-| **WARN** | Logs non-fatal issues, such as a process taking longer than expected to stop. |
-| **ERROR** | Logs critical failures, such as process crashes or access denied errors. |
-| **NONE** | **Disables all internal logging.** No log files or event logs will be created or updated. |
+| **DEBUG** | **(File Only)** Most verbose; logs internal state changes, detailed process heartbeats, and low-level threading info. |
+| **INFO** | **(Default)** Logs major operational milestones such as service starts, stops, and configuration changes. |
+| **WARN** | Logs non-fatal issues, such as a process taking longer than expected to stop or minor configuration typos. |
+| **ERROR** | Logs critical failures, including process crashes, access denied errors, or failed service dependencies. |
+| **NONE** | **Disables all logging.** No log files or Windows Event Log entries will be created or updated. |
 
 
 ## .NET 10.0+ Build
