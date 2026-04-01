@@ -3,11 +3,11 @@
 ## Table of Contents
 
 1.  [Introduction](#introduction)
-2.  [Prerequisites](#prerequisites)
-3.  [Logging Levels](#logging-levels)
-4.  [.NET 10.0+ Build Configuration](#net-100-build)
-5.  [.NET Framework 4.8 Build Configuration](#net-framework-48-build)
-6.  [Settings Detail](#settings-detail)
+1.  [Prerequisites](#prerequisites)
+1.  [Logging Levels](#logging-levels)
+1.  [Settings Detail](#settings-detail)
+1.  [.NET 10.0+ Build Configuration](#net-100-build)
+1.  [.NET Framework 4.8 Build Configuration](#net-framework-48-build)
 
 ## Introduction
 
@@ -36,6 +36,25 @@ Servy uses a granular logging system to help troubleshoot service behavior. The 
 | **ERROR** | Logs critical failures, including process crashes, access denied errors, or failed service dependencies. |
 | **NONE** | **Disables all logging.** No log files or Windows Event Log entries will be created or updated. |
 
+
+## Settings Detail
+
+### General Logging Settings
+
+These settings apply to all Servy components:
+
+  * **LogLevel**: Sets the verbosity of the internal logs.
+  * **LogRotationSizeMB**: Defines the maximum size (in Megabytes) a log file can reach before the rotation engine renames it and starts a new file. Default is **10**.
+
+### Manager App Settings
+
+The following settings are specific to the **Servy Manager** UI:
+
+  * **RefreshIntervalInSeconds**: Controls how often the main service status (Running, Stopped, Paused) is polled from the system.
+  * **PerformanceRefreshIntervalInMs**: The frequency of CPU and Memory usage updates in the performance monitoring tab.
+  * **ConsoleRefreshIntervalInMs**: Determines the polling rate for new standard output (stdout) and error (stderr) data from the wrapped process.
+  * **ConsoleMaxLines**: Limits the number of lines kept in the UI console buffer to prevent excessive memory consumption.
+  * **DependenciesRefreshIntervalInMs**: Controls the update frequency for the service dependencies tree view.
 
 ## .NET 10.0+ Build
 
@@ -171,22 +190,5 @@ Legacy builds utilize standard XML-based `.config` files.
 
 The restarter (`%ProgramData%\Servy\Servy.Restarter.Net48.exe`) does not have logging in the .NET Framework 4.8 build.
 
-## Settings Detail
 
-### General Logging Settings
-
-These settings apply to all Servy components:
-
-  * **LogLevel**: Sets the verbosity of the internal logs.
-  * **LogRotationSizeMB**: Defines the maximum size (in Megabytes) a log file can reach before the rotation engine renames it and starts a new file. Default is **10**.
-
-### Manager App Settings
-
-The following settings are specific to the **Servy Manager** UI:
-
-  * **RefreshIntervalInSeconds**: Controls how often the main service status (Running, Stopped, Paused) is polled from the system.
-  * **PerformanceRefreshIntervalInMs**: The frequency of CPU and Memory usage updates in the performance monitoring tab.
-  * **ConsoleRefreshIntervalInMs**: Determines the polling rate for new standard output (stdout) and error (stderr) data from the wrapped process.
-  * **ConsoleMaxLines**: Limits the number of lines kept in the UI console buffer to prevent excessive memory consumption.
-  * **DependenciesRefreshIntervalInMs**: Controls the update frequency for the service dependencies tree view.
 
