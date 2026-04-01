@@ -167,6 +167,10 @@ Legacy builds utilize standard XML-based `.config` files.
 </configuration>
 ```
 
+### Restarter
+
+The restarter (`%ProgramData%\Servy\Servy.Restarter.Net48.exe`) does not have logging in the .NET Framework 4.8 build.
+
 ## Settings Detail
 
 ### General Logging Settings
