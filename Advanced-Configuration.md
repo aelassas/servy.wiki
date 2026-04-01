@@ -29,7 +29,7 @@ Servy uses a granular logging system to help troubleshoot service behavior. The 
 | **INFO** | Default level; logs service starts, stops, and major configuration changes. |
 | **WARN** | Logs non-fatal issues, such as a process taking longer than expected to stop. |
 | **ERROR** | Logs critical failures, such as process crashes or access denied errors. |
-| **NONE** | **Disables all internal logging.** No log files will be created or updated. |
+| **NONE** | **Disables all internal logging.** No log files or event logs will be created or updated. |
 
 
 ## .NET 10.0+ Build
@@ -85,6 +85,16 @@ Modern builds use `appsettings.json` files for configuration.
 }
 ```
 
+### Restarter
+
+`%ProgramData%\Servy\appsettings.restarter.json`
+
+```json
+{
+  "LogLevel": "INFO",
+  "LogRotationSizeMB": 10
+}
+```
 
 ## .NET Framework 4.8 Build
 
