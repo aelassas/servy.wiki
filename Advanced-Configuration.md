@@ -23,6 +23,8 @@ While the **Servy Manager** provides a graphical interface for most operations, 
 
 Servy uses a granular logging system to help troubleshoot service behavior. The `LogLevel` key accepts the following values (case-insensitive):
 
+Logs are written in the Windows Event Log and in log files (`%ProgramData%\Servy\logs`). `DEBUG` logs are written in log files only.
+
 | Level | Description |
 | :--- | :--- |
 | **DEBUG** | Most verbose; logs internal state changes and detailed process heartbeats. |
