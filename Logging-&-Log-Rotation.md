@@ -1,151 +1,134 @@
+This guide explains how to fine-tune the Servy ecosystem, from app refresh rates to advanced log rotation strategies.
+
+
 ## Table of Contents
 
-1.  [Introduction](#introduction)
-2.  [Logs in Servy Manager](#logs-in-servy-manager)
-3.  [Event IDs](#event-ids)
-4.  [Internal Servy Logs](#internal-servy-logs)
-5.  [Logging Settings](#logging-settings)
-6.  [CLI Options](#cli-options)
-7.  [CLI Example](#cli-example)
-8.  [PowerShell Options](#powershell-options)
-9.  [PowerShell Example](#powershell-example)
+1.  [File Locations & Prerequisites](#file-locations--prerequisites)
+2.  [Logging Configuration](#logging-configuration)
+3.  [Settings Reference](#settings-reference)
+4.  [Build Configuration Examples](#build-configuration-examples)
+5.  [See Also](#see-also)
 
-## Introduction
 
-Servy provides flexible logging to monitor your services in real time, capturing both important events in Windows Event Logs as well as standard output and error streams (`stdout`/`stderr`). You can adjust the verbosity of internal logs via **Log Levels**, allowing you to balance detailed troubleshooting data with disk space conservation.
+## File Locations & Prerequisites
 
-## Logs in Servy Manager
+### Prerequisites
 
-<img alt="servy-gui-logs" src="https://github.com/user-attachments/assets/53eba82a-a879-4aa6-8af8-68928fa5aa5a" />
+  * **Administrator Privileges**: You must run your text editor (Notepad++, VS Code, etc.) as an **Administrator** to save changes to `%ProgramFiles%` or `%ProgramData%`.
+  * **Restart Required**: Changes to `.json` or `.config` files require a restart of the associated application or service to take effect.
 
-  - **Unified View**: Important events are logged in the **Windows Event Log** and can be browsed directly from **Servy Manager**.
-  - **Search & Filter**: The Logs Tab allows you to quickly filter entries by log level (Info, Warning, Error), date range, and keyword.
-  - **Message Format**: Each log entry from a managed service is prefixed with `[ServiceName]` for easy identification.
-      - Example: `[MyService] Health monitoring started.`
+### Where to Find Settings
 
-## Event IDs
+| Component | Modern Build (.NET 10+) | Legacy Build (.NET 4.8) |
+| :--- | :--- | :--- |
+| **Desktop App** | `%ProgramFiles%\Servy\appsettings.json` | `...\Servy.exe.config` |
+| **CLI** | `%ProgramFiles%\Servy\appsettings.cli.json` | `...\Servy.CLI.exe.config` |
+| **Manager App** | `%ProgramFiles%\Servy\appsettings.manager.json` | `...\Servy.Manager.exe.config` |
+| **Windows Service** | `%ProgramData%\Servy\appsettings.json` | `...\Servy.Service.Net48.exe.config` |
+| **Restarter** | `%ProgramData%\Servy\appsettings.restarter.json` | N/A |
 
-Servy assigns specific **Event IDs** to distinguish between types of operational logs. These are recorded in the **Windows Event Viewer** under the `Application` log (Source: `Servy`).
 
-| Level    | Event ID | Description |
-|----------|----------|-------------|
-| **Info** | 1000     | Informational events such as service starts, successful health checks, or routine milestones. |
-| **Warning** | 2000     | Warnings indicating potential issues that do not stop the service, such as recovery retries. |
-| **Error** | 3000     | Critical failures, unhandled exceptions, or service crashes. |
+## Logging Configuration
 
-**Note:** Event IDs are categorized by severity level to facilitate system-wide monitoring and automated alerts.
+Servy uses a dual-channel logging engine that writes to both the Windows Event Log (high-level monitoring) and local flat files (detailed diagnostics).
 
-## Internal Servy Logs
+All components write their logs to: `%ProgramData%\Servy\logs\`
 
-Internal logs track the behavior of the Servy components themselves (Desktop App, Manager App, CLI, the Windows Service wrapper, and Restarter).
+### Log File Map
 
-### Log Levels & Dual-Channel Storage
-
-Servy uses a dual-channel strategy to ensure accessibility for both administrators and developers:
-
-  * **INFO, WARN, ERROR**: These levels are written to **both** the Windows Event Log and the local `.log` files.
-  * **DEBUG**: High-verbosity diagnostic data is written **exclusively** to the local `.log` files to avoid cluttering the system Event Viewer.
-  * **NONE**: Disables all internal logging entirely. No files are created and no event entries are generated.
-
-### Native Win32 Atomic Append
-
-To ensure log integrity, Servy utilizes a **Native Win32 Atomic Append** engine. By communicating directly with the Windows Kernel using the `AppendData` flag, Servy guarantees that entries are never overwritten or corrupted, even if an external process truncates the file while the service is active.
-
-### Log File Locations
-
-All Servy components write their operational logs to `%ProgramData%\Servy\logs\`.
-
-| Component | Log File Path |
+| Component | Log File Name |
 | :--- | :--- |
-| **Desktop App** | `%ProgramData%\Servy\logs\Servy.log` |
-| **CLI** | `%ProgramData%\Servy\logs\Servy.CLI.log` |
-| **Manager App** | `%ProgramData%\Servy\logs\Servy.Manager.log` |
-| **Windows Service** | `%ProgramData%\Servy\logs\Servy.Service.log` |
-| **Restarter** | `%ProgramData%\Servy\logs\Servy.Restarter.log` |
+| **Desktop App** | `Servy.log` |
+| **CLI** | `Servy.CLI.log` |
+| **Manager App** | `Servy.Manager.log` |
+| **Windows Service** | `Servy.Service.log` |
+| **Restarter** | `Servy.Restarter.log` |
 
-### Rotation Policy
+### Logging Levels (`LogLevel`)
 
-Internal logs are protected by a thread-safe rotation engine to prevent disk exhaustion.
+Determines the verbosity of the output. Values are case-insensitive.
 
-  * **Threshold:** By default, files are rotated when they reach **10MB**. This is configurable via the `LogRotationSizeMB` setting in the `appsettings.json` files.
-  * **Naming Convention:** Rotated logs are archived with a local timestamp inserted before the extension (e.g., `Servy.Service.20260325_001611.log`).
+| Level | Target | Description |
+| :--- | :--- | :--- |
+| **DEBUG** | **File Only** | Most verbose; logs internal state and heartbeats. Not recommended for production use. |
+| **INFO** | **Both** | **(Default)** Logs major milestones (starts, stops, config changes). |
+| **WARN** | **Both** | Logs non-fatal issues like slow shutdowns or configuration typos. |
+| **ERROR** | **Both** | Logs critical failures, crashes, or access denied errors. |
+| **NONE** | **None** | Disables the logging engine entirely. |
 
-> [!CAUTION]
-> Ensure that the `%ProgramData%\Servy` folder grants `Modify` permissions to the account running the **Servy Service** (typically `LocalSystem`) to allow the rotation engine to rename and create files.
+### Log Rolling Interval (`LogRollingInterval`)
 
-## Configuration
+Determines how often a new log file is created.
 
-To modify the internal log verbosity (`LogLevel`) or the rotation size (`LogRotationSizeMB`), refer to the [Advanced Configuration Guide](https://github.com/aelassas/servy/wiki/Advanced-Configuration).
+> **Important: Size Rotation Precedence**
+> The `LogRotationSizeMB` limit always takes precedence. If the log reaches the size limit (e.g., 10MB) before the time interval (e.g., `Monthly`), it will rotate immediately to prevent disk overflow.
 
-<!--
-### Troubleshooting Access Issues
-If you encounter an "Access Denied" error when trying to view logs in real-time (e.g., using `tail` or VS Code):
-1. Servy opens logs with `FileShare.ReadWrite`, allowing external viewers to read the file while the service is active.
-2. If the file cannot be opened, verify that your user account has inherited permissions from the `%ProgramData%\Servy` directory.
--->
+  * `Daily`: Rotates at midnight local time.
+  * `Weekly`: Rotates once per calendar week (ISO 8601, starting on Monday).
+  * `Monthly`: Rotates on the first day of every month.
+  * `None`: `(Default)` Files only rotate when they hit the size limit.
 
-## Logging Settings
 
-The Logging tab in the **Servy Manager** configures the `stdout` and `stderr` streams for the **managed (wrapped) process**, separate from Servy's internal logs.
+## Settings Reference
 
-<img alt="servy-config-logging-4 0-2" src="https://github.com/user-attachments/assets/0aa10551-e113-4a54-9ecb-ca56a4c2d681" />
+### General Logging
 
-  - **Stdout/Stderr File Paths**: Specify where the managed application's output should be saved.
-  - **Rotation Size**: Maximum size in MB before the wrapped application's logs are rotated.
-  - **Date Rotation Interval**: Optional rotation based on Daily, Weekly, or Monthly intervals.
-  - **Max Rotations**: Number of archived logs to retain (set to `0` for unlimited).
+  * `LogRotationSizeMB`: (Default: `10`) Max size in MB before a file is archived.
+  * `LogRollingInterval`: (Default: `NONE`) Periodic rotation (Daily, Weekly, Monthly).
+  * `EnableEventLog`: (`true`/`false`) Mirrors logs to the Windows Event Log.
 
-## CLI Options
+> [!Note]
+> The CLI and Desktop App do not provide the `EnableEventLog` setting; all other components do, particularly the Servy Windows Service. Setting this in the CLI or Desktop App configuration has no effect and will be ignored.
 
-  - `--stdout`: Path to stdout log file.
-  - `--stderr`: Path to stderr log file.
-  - `--enableSizeRotation`: Enable size-based log rotation.
-  - `--rotationSize`: Log rotation size in Megabytes (MB).
-  - `--enableDateRotation`: Enable date-based log rotation.
-  - `--dateRotationType`: Date rotation type (Daily, Weekly, Monthly).
-  - `--maxRotations`: Maximum rotated log files to retain.
+> [!Warning]
+> If `EnableEventLog` is set to `false`, the "Event Logs" tab in the Manager App will appear empty.
 
-## CLI Example
+### Manager App Settings
 
-```powershell
-servy-cli install `
-  --name="My NodeJS Service" `
-  --path="C:\Program Files\nodejs\node.exe" `
-  --params="C:\Apps\App\index.js" `
-  --stdout="C:\Apps\App\stdout.log" `
-  --stderr="C:\Apps\App\stderr.log" `
-  --enableSizeRotation `
-  --rotationSize="10" `
-  --maxRotations="5"
-```
+  * `RefreshIntervalInSeconds`: Update frequency for the main service list.
+  * `PerformanceRefreshIntervalInMs`: Frequency of CPU/RAM updates in the performance tab.
+  * `ConsoleRefreshIntervalInMs`: Polling rate for new `stdout`/`stderr` from the wrapped process.
+  * `ConsoleMaxLines`: (Default: `20000`) Maximum lines kept in the Console tab buffer.
+  * `DependenciesRefreshIntervalInMs`: Frequency of updates for the dependency tree.
 
-## PowerShell Options
 
-  - `-Stdout` (string): Path to the standard output log file.
-  - `-Stderr` (string): Path to the standard error log file.
-  - `-EnableSizeRotation` (switch): Enables size-based log rotation.
-  - `-RotationSize` (int): Maximum log file size in MB.
-  - `-EnableDateRotation` (switch): Enables date-based log rotation.
-  - `-DateRotationType` (string): `Daily`, `Weekly`, or `Monthly`.
-  - `-MaxRotations` (int): Maximum number of rotated log files to retain.
+## Build Configuration Examples
 
-## PowerShell Example
+### Modern Build (.NET 10.0+)
 
-```powershell
-Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
+Example `appsettings.json`:
 
-$installParams = @{
-    Name               = "My NodeJS Service"
-    Path               = "C:\Program Files\nodejs\node.exe"
-    Params             = "C:\Apps\App\index.js"
-    Stdout             = "C:\Apps\App\stdout.log"
-    Stderr             = "C:\Apps\App\stderr.log"
-    EnableSizeRotation = $true
-    RotationSize       = 10
-    MaxRotations       = 5
+```json
+{
+  "LogLevel": "INFO",
+  "EnableEventLog": true,
+  "LogRotationSizeMB": 10,
+  "LogRollingInterval": "Daily"
 }
-
-Install-ServyService @installParams
 ```
 
-**Tip:** For production environments, use `LogLevel: INFO` to maintain a clear audit trail in the Windows Event Log without excessive disk usage.
+### Legacy Build (.NET Framework 4.8)
+
+Example `Servy.Service.Net48.exe.config`:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <appSettings>
+    <add key="LogLevel" value="INFO" />
+    <add key="EnableEventLog" value="true" />
+    <add key="LogRotationSizeMB" value="10" />
+    <add key="LogRollingInterval" value="Daily" />
+  </appSettings>
+</configuration>
+```
+
+> [!Note]
+> The Restarter does not support logging in the .NET 4.8 build.
+
+
+## See Also
+
+  * [Advanced Logging & Log Rotation](https://github.com/aelassas/servy/wiki/Logging-&-Log-Rotation)
+  * [Troubleshooting Service Startup](https://github.com/aelassas/servy/wiki/Troubleshooting)
+
