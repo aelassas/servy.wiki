@@ -1,11 +1,12 @@
 This documentation shows how to run almost any application as a native Windows service using the Servy CLI, with practical examples across languages, runtimes, and infrastructure tools.
 
 ## Table of Contents
-
+<!--
+1. [Note on `--params` Usage](#note-on---params-usage)
+-->
 1. [Introduction](#introduction)
 1. [Quick Start (Any App)](#quick-start-any-app)
 1. [How Servy Runs Your App](#how-servy-runs-your-app)
-1. [Note on `--params` Usage](#note-on---params-usage)
 1. [Service Account & Permissions](#service-account--permissions)
 1. [Verifying the Service](#verifying-the-service)
 1. [Common Problems & Fixes](#common-problems--fixes)
@@ -127,11 +128,12 @@ Key characteristics:
 
 If your application cannot run unattended, requires a desktop session, or expects user interaction, it is not suitable to run as a Windows service.
 
-
+<!--
 ## Note on `--params` Usage
 
 > [!Note]
 > If the value of `--params` in `install` command includes arguments that start with `--`, use an equals sign (=) to prevent parsing issues. Example: `--params="--mode=production --port=7008"` Without the equals sign, the CLI might interpret `--mode` or `--port` as its own options instead of part of the service parameters.
+-->
 <!--
 >
 > Common `--params` examples (PowerShell):
