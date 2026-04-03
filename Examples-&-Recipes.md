@@ -72,13 +72,13 @@ This documentation shows how to run almost any application as a native Windows s
 Servy can turn any app into a native Windows service. This page provides examples for the most popular languages and frameworks, ready to run as background services.
 
 Services can be installed and configured easily through the Servy Desktop App or the PowerShell module, but this page focuses on real-world examples using the Servy CLI for automation, scripting, and CI/CD pipelines.
-
+<!--
 Once installed, the CLI executable is available at:  
 ```
 %ProgramFiles%\Servy\servy-cli.exe
 ```
-
-After installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli.exe` directly from any elevated Command Prompt or PowerShell session.
+-->
+Once installed, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli.exe` directly from any elevated Command Prompt or PowerShell session.
 <!--
 > [!Important]
 > If you face any issues with the CLI in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `--quiet` or `-q` options to suppress interactive output such as spinners or loading animations.
