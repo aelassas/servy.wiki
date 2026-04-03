@@ -1,185 +1,115 @@
+This guide explains how to fine-tune the Servy ecosystem, from app refresh rates to advanced log rotation strategies.
 
 
 ## Table of Contents
 
-1.  [Introduction](#introduction)
-1.  [Prerequisites](#prerequisites)
-1.  [Logging Levels](#logging-levels)
-1.  [Settings Detail](#settings-detail)
-1.  [.NET 10.0+ Build Configuration](#net-100-build)
-1.  [.NET Framework 4.8 Build Configuration](#net-framework-48-build)
+1.  [File Locations & Prerequisites](#file-locations--prerequisites)
+2.  [Logging Configuration](#logging-configuration)
+3.  [Settings Reference](#settings-reference)
+4.  [Build Configuration Examples](#build-configuration-examples)
+5.  [See Also](#see-also)
 
-## Introduction
 
-While the **Servy Manager** provides a graphical interface for most operations, certain low-level behaviors such as UI refresh rates, log verbosity, and console buffer limits can be fine-tuned through configuration files. This guide details the manual adjustment of these parameters.
+## File Locations & Prerequisites
 
-## Prerequisites
+### Prerequisites
 
-  * **Administrator Privileges**: Modifying files within `%ProgramFiles%` or `%ProgramData%` requires an elevated text editor.
-  * **Installation Path**: This guide assumes the default installation directory is `%ProgramFiles%\Servy`.
-  * **Log Location**: Internal diagnostic logs for all Servy components are stored in `%ProgramData%\Servy\logs`.
+  * **Administrator Privileges**: You must run your text editor (Notepad++, VS Code, etc.) as an **Administrator** to save changes to `%ProgramFiles%` or `%ProgramData%`.
+  * **Restart Required**: Changes to `.json` or `.config` files require a restart of the associated application or service to take effect.
 
-## Logging Levels
+### Where to Find Settings
 
-Servy uses a granular logging system to help troubleshoot service behavior. The `LogLevel` key accepts the following values (case-insensitive). 
+| Component | Modern Build (.NET 10+) | Legacy Build (.NET 4.8) |
+| :--- | :--- | :--- |
+| **Desktop App** | `%ProgramFiles%\Servy\appsettings.json` | `...\Servy.exe.config` |
+| **CLI** | `%ProgramFiles%\Servy\appsettings.cli.json` | `...\Servy.CLI.exe.config` |
+| **Manager App** | `%ProgramFiles%\Servy\appsettings.manager.json` | `...\Servy.Manager.exe.config` |
+| **Windows Service** | `%ProgramData%\Servy\appsettings.json` | `...\Servy.Service.Net48.exe.config` |
+| **Restarter** | `%ProgramData%\Servy\appsettings.restarter.json` | N/A |
 
-### Storage Strategy
-* **Dual-Channel (INFO, WARN, ERROR):** Written to both the **Windows Event Log** (Source: `Servy`) and local log files in `%ProgramData%\Servy\logs`. This allows for high-level monitoring via Event Viewer while maintaining detailed local records.
-* **File-Only (DEBUG):** To prevent cluttering the Windows Event Log, `DEBUG` entries are written **exclusively** to the local log files.
-* **No Logging (NONE):** Disables the logging engine entirely.
 
-| Level | Description |
+## Logging Configuration
+
+Servy uses a dual-channel logging engine that writes to both the Windows Event Log (high-level monitoring) and local flat files (detailed diagnostics).
+
+All components write their logs to: `%ProgramData%\Servy\logs\`
+
+### Log File Map
+
+| Component | Log File Name |
 | :--- | :--- |
-| **DEBUG** | **(File Only)** Most verbose; logs internal state changes, detailed process heartbeats, and low-level threading info. |
-| **INFO** | **(Default)** Logs major operational milestones such as service starts, stops, and configuration changes. |
-| **WARN** | Logs non-fatal issues, such as a process taking longer than expected to stop or minor configuration typos. |
-| **ERROR** | Logs critical failures, including process crashes, access denied errors, or failed service dependencies. |
-| **NONE** | **Disables all logging.** No log files or Windows Event Log entries will be created or updated. |
+| **Desktop App** | `Servy.log` |
+| **CLI** | `Servy.CLI.log` |
+| **Manager App** | `Servy.Manager.log` |
+| **Windows Service** | `Servy.Service.log` |
+| **Restarter** | `Servy.Restarter.log` |
+
+### Logging Levels (`LogLevel`)
+
+Determines the verbosity of the output. Values are case-insensitive.
+
+| Level | Target | Description |
+| :--- | :--- | :--- |
+| **DEBUG** | **File Only** | Most verbose; logs internal state and heartbeats. Not recommended for production use. |
+| **INFO** | **Both** | **(Default)** Logs major milestones (starts, stops, config changes). |
+| **WARN** | **Both** | Logs non-fatal issues like slow shutdowns or configuration typos. |
+| **ERROR** | **Both** | Logs critical failures, crashes, or access denied errors. |
+| **NONE** | **None** | Disables the logging engine entirely. |
+
+### Log Rolling Interval (`LogRollingInterval`)
+
+Determines how often a new log file is created.
+
+> **Important: Size Rotation Precedence**
+> The `LogRotationSizeMB` limit always takes precedence. If the log reaches the size limit (e.g., 10MB) before the time interval (e.g., `Monthly`), it will rotate immediately to prevent disk overflow.
+
+  * `Daily`: Rotates at midnight local time.
+  * `Weekly`: Rotates once per calendar week (ISO 8601, starting on Monday).
+  * `Monthly`: Rotates on the first day of every month.
+  * `None`: `(Default)` Files only rotate when they hit the size limit.
 
 
-## Settings Detail
+## Settings Reference
 
-### General Logging Settings
+### General Logging
 
-These settings apply to all Servy components:
+  * `LogRotationSizeMB`: (Default: `10`) Max size in MB before a file is archived.
+  * `LogRollingInterval`: (Default: `NONE`) Periodic rotation (Daily, Weekly, Monthly).
+  * `EnableEventLog`: (`true`/`false`) Mirrors logs to the Windows Event Log.
 
-  * **LogLevel**: Sets the verbosity of the internal logs.
-  * **EnableEventLog**: Specifies whether logs are mirrored to the Windows Event Log. Default is `true`. If set to `false` especially for the wrapper service in `%ProgramData%\Servy\appsettings.json`, logs will be written to local files only. Be aware that the Event Logs viewer within the Servy Manager UI will be empty, as it relies specifically on the Windows Event Log provider to display data.
-  * **LogRotationSizeMB**: Defines the maximum size (in Megabytes) a log file can reach before the rotation engine renames it and starts a new file. Default is **10**.
+> [!Note]
+> The CLI and Desktop App do not provide the `EnableEventLog` setting; all other components do, particularly the Servy Windows Service. Setting this in the CLI or Desktop App configuration has no effect and will be ignored.
+
+> [!Warning]
+> If `EnableEventLog` is set to `false`, the "Event Logs" tab in the Manager App will appear empty.
 
 ### Manager App Settings
 
-The following settings are specific to the **Servy Manager** UI:
+  * `RefreshIntervalInSeconds`: Update frequency for the main service list.
+  * `PerformanceRefreshIntervalInMs`: Frequency of CPU/RAM updates in the performance tab.
+  * `ConsoleRefreshIntervalInMs`: Polling rate for new `stdout`/`stderr` from the wrapped process.
+  * `ConsoleMaxLines`: (Default: `20000`) Maximum lines kept in the Console tab buffer.
+  * `DependenciesRefreshIntervalInMs`: Frequency of updates for the dependency tree.
 
-  * **RefreshIntervalInSeconds**: Controls how often the main service status (Running, Stopped, Paused) is polled from the system.
-  * **PerformanceRefreshIntervalInMs**: The frequency of CPU and Memory usage updates in the performance monitoring tab.
-  * **ConsoleRefreshIntervalInMs**: Determines the polling rate for new standard output (stdout) and error (stderr) data from the wrapped process.
-  * **ConsoleMaxLines**: Limits the number of lines kept in the UI console buffer to prevent excessive memory consumption.
-  * **DependenciesRefreshIntervalInMs**: Controls the update frequency for the service dependencies tree view.
 
-## .NET 10.0+ Build
+## Build Configuration Examples
 
-Modern builds use `appsettings.json` files for configuration.
+### Modern Build (.NET 10.0+)
 
-### Desktop App
-
-`%ProgramFiles%\Servy\appsettings.json`
-
-```json
-{
-  "LogLevel": "INFO",
-  "LogRotationSizeMB": 10
-}
-```
-
-### CLI
-
-`%ProgramFiles%\Servy\appsettings.cli.json`
-
-```json
-{
-  "LogLevel": "INFO",
-  "LogRotationSizeMB": 10
-}
-```
-
-### Manager App
-
-`%ProgramFiles%\Servy\appsettings.manager.json`
-
-```json
-{
-  "RefreshIntervalInSeconds": 4,
-  "PerformanceRefreshIntervalInMs": 800,
-  "ConsoleRefreshIntervalInMs": 800,
-  "ConsoleMaxLines": 20000,
-  "DependenciesRefreshIntervalInMs": 800,
-  "LogLevel": "INFO",
-  "EnableEventLog": true,
-  "LogRotationSizeMB": 10
-}
-```
-
-### Windows Service
-
-`%ProgramData%\Servy\appsettings.json`
+Example `appsettings.json`:
 
 ```json
 {
   "LogLevel": "INFO",
   "EnableEventLog": true,
-  "LogRotationSizeMB": 10
+  "LogRotationSizeMB": 10,
+  "LogRollingInterval": "Daily"
 }
 ```
 
-### Restarter
+### Legacy Build (.NET Framework 4.8)
 
-`%ProgramData%\Servy\appsettings.restarter.json`
-
-```json
-{
-  "LogLevel": "INFO",
-  "EnableEventLog": true,
-  "LogRotationSizeMB": 10
-}
-```
-
-## .NET Framework 4.8 Build
-
-Legacy builds utilize standard XML-based `.config` files.
-
-### Desktop App
-
-`%ProgramFiles%\Servy\Servy.exe.config`
-
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<configuration>
-  <appSettings>
-    <add key="LogLevel" value="INFO" />
-    <add key="LogRotationSizeMB" value="10" />
-  </appSettings>
-</configuration>
-```
-
-### CLI
-
-`%ProgramFiles%\Servy\Servy.CLI.exe.config`
-
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<configuration>
-  <appSettings>
-    <add key="LogLevel" value="INFO" />
-    <add key="LogRotationSizeMB" value="10" />
-  </appSettings>
-</configuration>
-```
-
-### Manager App
-
-`%ProgramFiles%\Servy\Servy.Manager.exe.config`
-
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<configuration>
-  <appSettings>
-    <add key="RefreshIntervalInSeconds" value="4" />
-    <add key="PerformanceRefreshIntervalInMs" value="800" />
-    <add key="ConsoleRefreshIntervalInMs" value="800" />
-    <add key="ConsoleMaxLines" value="20000" />
-    <add key="DependenciesRefreshIntervalInMs" value="800" />
-    <add key="LogLevel" value="INFO" />
-    <add key="EnableEventLog" value="true" />
-    <add key="LogRotationSizeMB" value="10" />
-  </appSettings>
-</configuration>
-```
-
-### Windows Service
-
-`%ProgramData%\Servy\Servy.Service.Net48.exe.config`  
-`%ProgramData%\Servy\Servy.Service.Net48.CLI.exe.config`
+Example `Servy.Service.Net48.exe.config`:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -188,13 +118,17 @@ Legacy builds utilize standard XML-based `.config` files.
     <add key="LogLevel" value="INFO" />
     <add key="EnableEventLog" value="true" />
     <add key="LogRotationSizeMB" value="10" />
+    <add key="LogRollingInterval" value="Daily" />
   </appSettings>
 </configuration>
 ```
 
-### Restarter
+> [!Note]
+> The Restarter does not support logging in the .NET 4.8 build.
 
-The restarter (`%ProgramData%\Servy\Servy.Restarter.Net48.exe`) does not have logging in the .NET Framework 4.8 build.
 
+## See Also
 
+  * [Advanced Logging & Log Rotation](https://github.com/aelassas/servy/wiki/Logging-&-Log-Rotation)
+  * [Troubleshooting Service Startup](https://github.com/aelassas/servy/wiki/Troubleshooting)
 
