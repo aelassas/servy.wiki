@@ -3,13 +3,13 @@ This documentation shows how to run almost any application as a native Windows s
 ## Table of Contents
 <!--
 1. [Note on `--params` Usage](#note-on---params-usage)
+1. [Common Problems & Fixes](#common-problems--fixes)
 -->
 1. [Introduction](#introduction)
 1. [Quick Start (Any App)](#quick-start-any-app)
 1. [How Servy Runs Your App](#how-servy-runs-your-app)
 1. [Service Account & Permissions](#service-account--permissions)
 1. [Verifying the Service](#verifying-the-service)
-1. [Common Problems & Fixes](#common-problems--fixes)
 1. [Tips & Notes](#tips--notes)
 1. [See Also](#see-also)
 
@@ -221,7 +221,7 @@ Or open **Servy Manager** to:
 * View CPU / RAM live performance graphs
 * Preview service `stdout`/`stderr`
 * Preview service dependencies
-
+<!--
 ## Common Problems & Fixes
 
 ### Service starts then stops immediately
@@ -243,7 +243,7 @@ Or open **Servy Manager** to:
 - Startup directory is incorrect
 
 **Fix:** Set `--startupDir` explicitly and verify log paths.
-
+-->
 ## JavaScript & TypeScript Runtimes
 
 ### Run a Node.js / Next.js / Express App as a Service
