@@ -58,6 +58,9 @@ Determines the verbosity of the output. Values are case-insensitive.
 
 ### Log Rolling Interval (`LogRollingInterval`)
 
+> [!Note]
+> `LogRollingInterval` is available starting from Servy v7.8.
+
 Determines how often a new log file is created.
 
 > [!Important]
