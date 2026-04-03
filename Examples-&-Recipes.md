@@ -221,29 +221,7 @@ Or open **Servy Manager** to:
 * View CPU / RAM live performance graphs
 * Preview service `stdout`/`stderr`
 * Preview service dependencies
-<!--
-## Common Problems & Fixes
 
-### Service starts then stops immediately
-- The executable exits immediately
-- Missing arguments in `--params`
-- Incorrect working directory
-
-**Fix:** Run the same command manually from a terminal.
-
-### Works in terminal but not as a service
-- App relies on user-specific environment variables
-- Uses mapped network drives
-- Insufficient NTFS permissions
-
-**Fix:** Use a dedicated service account and system-wide environment variables.
-
-### No logs are produced
-- App logs to relative paths
-- Startup directory is incorrect
-
-**Fix:** Set `--startupDir` explicitly and verify log paths.
--->
 ## JavaScript & TypeScript Runtimes
 
 ### Run a Node.js / Next.js / Express App as a Service
@@ -862,6 +840,28 @@ servy-cli install `
 Adjust Kopia command args as needed. See the [official docs](https://kopia.io/docs/reference/command-line/common/server-start/).
 
 Once Kopia is running as a service (server mode), use Kopia's internal Policy system via the Web UI (easiest) or via the Command Line to schedule your snapshots.
+
+## Common Problems & Fixes
+
+### Service starts then stops immediately
+- The executable exits immediately
+- Missing arguments in `--params`
+- Incorrect working directory
+
+**Fix:** Run the same command manually from a terminal.
+
+### Works in terminal but not as a service
+- App relies on user-specific environment variables
+- Uses mapped network drives
+- Insufficient NTFS permissions
+
+**Fix:** Use a dedicated service account and system-wide environment variables.
+
+### No logs are produced
+- App logs to relative paths
+- Startup directory is incorrect
+
+**Fix:** Set `--startupDir` explicitly and verify log paths.
 
 ## Tips & Notes
 
