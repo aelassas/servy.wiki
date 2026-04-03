@@ -44,6 +44,7 @@ Servy uses a granular logging system to help troubleshoot service behavior. The 
 These settings apply to all Servy components:
 
   * **LogLevel**: Sets the verbosity of the internal logs.
+  * **EnableEventLog**: Specifies whether logs are mirrored to the Windows Event Log. Default is `true`. If set to `false` especially for the wrapper service in `%ProgramData%\Servy\appsettings.json`, logs will be written to local files only. Be aware that the Event Logs viewer within the Servy Manager UI will be empty, as it relies specifically on the Windows Event Log provider to display data.
   * **LogRotationSizeMB**: Defines the maximum size (in Megabytes) a log file can reach before the rotation engine renames it and starts a new file. Default is **10**.
 
 ### Manager App Settings
@@ -94,6 +95,7 @@ Modern builds use `appsettings.json` files for configuration.
   "ConsoleMaxLines": 20000,
   "DependenciesRefreshIntervalInMs": 800,
   "LogLevel": "INFO",
+  "EnableEventLog": true,
   "LogRotationSizeMB": 10
 }
 ```
@@ -105,6 +107,7 @@ Modern builds use `appsettings.json` files for configuration.
 ```json
 {
   "LogLevel": "INFO",
+  "EnableEventLog": true,
   "LogRotationSizeMB": 10
 }
 ```
@@ -116,6 +119,7 @@ Modern builds use `appsettings.json` files for configuration.
 ```json
 {
   "LogLevel": "INFO",
+  "EnableEventLog": true,
   "LogRotationSizeMB": 10
 }
 ```
@@ -166,6 +170,7 @@ Legacy builds utilize standard XML-based `.config` files.
     <add key="ConsoleMaxLines" value="20000" />
     <add key="DependenciesRefreshIntervalInMs" value="800" />
     <add key="LogLevel" value="INFO" />
+    <add key="EnableEventLog" value="true" />
     <add key="LogRotationSizeMB" value="10" />
   </appSettings>
 </configuration>
@@ -181,6 +186,7 @@ Legacy builds utilize standard XML-based `.config` files.
 <configuration>
   <appSettings>
     <add key="LogLevel" value="INFO" />
+    <add key="EnableEventLog" value="true" />
     <add key="LogRotationSizeMB" value="10" />
   </appSettings>
 </configuration>
