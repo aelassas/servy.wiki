@@ -61,9 +61,7 @@ Determines the verbosity of the output. Values are case-insensitive.
 Determines how often a new log file is created.
 
 > [!Important]
-> **Size Rotation Precedence**
-> 
-> The `LogRotationSizeMB` limit always takes precedence. If the log reaches the size limit (e.g., 10MB) before the time interval (e.g., `Monthly`), it will rotate immediately to prevent disk overflow.
+> **Size Rotation Precedence**: The `LogRotationSizeMB` limit always takes precedence. If the log reaches the size limit (e.g., 10MB) before the time interval (e.g., `Monthly`), it will rotate immediately to prevent disk overflow.
 
   * `Daily`: Rotates at midnight local time.
   * `Weekly`: Rotates once per calendar week (ISO 8601, starting on Monday).
