@@ -88,11 +88,11 @@ Determines how often a new log file is created.
 
 ### Manager App Settings
 
-  * `RefreshIntervalInSeconds`: Update frequency for the main service list.
-  * `PerformanceRefreshIntervalInMs`: Frequency of CPU/RAM updates in the performance tab.
-  * `ConsoleRefreshIntervalInMs`: Polling rate for new `stdout`/`stderr` from the wrapped process.
+  * `RefreshIntervalInSeconds`: (Default: `4`) Update frequency for the main service list.
+  * `PerformanceRefreshIntervalInMs`: (Default: `800`) Frequency of CPU/RAM updates in the performance tab.
+  * `ConsoleRefreshIntervalInMs`: (Default: `800`) Polling rate for new `stdout`/`stderr` from the wrapped process.
   * `ConsoleMaxLines`: (Default: `20000`) Maximum lines kept in the Console tab buffer.
-  * `DependenciesRefreshIntervalInMs`: Frequency of updates for the dependency tree.
+  * `DependenciesRefreshIntervalInMs`: (Default: `800`) Frequency of updates for the dependency tree.
 
 
 ## Build Configuration Examples
