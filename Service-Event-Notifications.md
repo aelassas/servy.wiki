@@ -62,7 +62,14 @@ To setup email notifications in case of service failures, proceed as follows:
    This script sends an email in case of service failures.
    To configure your SMTP settings, open this script file, set your SMTP settings:
    ```powershell
-    # Configure your SMTP settings
+    # ---------------------------------------------------------------
+    # IMPORTANT: These are placeholder values. Replace them before use.
+    # For production environments, consider using encrypted credentials:
+    #   $cred = Get-Credential
+    #   $cred | Export-Clixml "C:\Secure\smtp-cred.xml"
+    # Then load with:
+    #   $cred = Import-Clixml "C:\Secure\smtp-cred.xml"
+    # ---------------------------------------------------------------
     $smtpServer = "smtp.example.com"
     $smtpPort   = 587
     $smtpUser   = "username@example.com"
