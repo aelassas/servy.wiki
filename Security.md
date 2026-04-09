@@ -108,4 +108,4 @@ The Export file is unencrypted. Treat it like a physical key to your office: do 
 
 Servy v7.9+ is designed to be invisible but invincible. By automating the routine parts of Windows security, including Access Control Lists and Registry GUIDs, we ensure your infrastructure stays locked down without needing a degree in cryptography.
 
-Questions? Check our full [Troubleshooting Guide](https://www.google.com/search?q=./Troubleshooting) or join the community discussion.
+Questions? Check our full [Troubleshooting Guide](./Troubleshooting) or join the community discussion.
