@@ -1,4 +1,3 @@
-
 ## Table of Contents
 
 1.  [Security Overview](#overview)
@@ -7,54 +6,58 @@
 4.  [The Servy Trust Boundary](#the-servy-trust-boundary)
 5.  [File Locations & Recovery](#file-locations-and-recovery)
 6.  [Best Practices](#best-practices)
-
+7.  [Troubleshooting](#troubleshooting)
 
 ## Overview
 
-Servy acts as a secure vault for your Windows service configurations. We encrypt sensitive data, such as passwords and environment variables, using industry-standard AES-256 encryption. If the database is compromised, your actual passwords remain unreadable text.
+Servy acts as a secure vault for your Windows service configurations. We encrypt sensitive data, including passwords, environment variables, and all execution arguments (`Parameters`, `EnvironmentVariables`, `FailureProgramParameters`, `PreLaunchParameters`, `PreLaunchEnvironmentVariables`, `PostLaunchParameters`, `PreStopParameters`, and `PostStopParameters`), using industry-standard AES-256 encryption. If the database is compromised, your actual secrets remain unreadable text.
 
 ### The Double-Lock System
 
 Starting in version 7.9, we use a two-layer defense strategy to keep your secrets safe:
 
-* **The Locked Room (ACLs):** We automatically restrict who can even view the Servy folders on your hard drive.
-* **The Machine-Unique Key (Dynamic Entropy):** We tie your encryption key to the unique fingerprint of your specific computer. If the files are stolen and moved to another PC, they cannot be opened.
+  * **The Locked Room (ACLs):** We automatically restrict who can even view the Servy folders on your hard drive.
+  * **The Machine-Unique Key (Dynamic Entropy):** We tie your encryption key to the unique fingerprint of your specific computer. If the files are stolen and moved to another PC, they cannot be opened.
 
 ## How We Protect Your Data
 
 We have overhauled our security model to be proactive rather than reactive.
 
-### 1. Automatic Directory Hardening (ACLs)
+### 1\. Automatic Directory Hardening (ACLs)
 
 In previous versions, we relied on Windows defaults for the `%ProgramData%\Servy` folder. In v7.9+, Servy takes control. Upon installation or startup, the application automatically performs the following actions:
 
-* **Breaks Inheritance:** We disconnect the folder from the open permissions of the parent drive.
-* **Explicit Purge:** We surgically remove access for the Users, Authenticated Users, and Everyone groups.
-* **Restricted Entry:** Only SYSTEM and Administrators are allowed in. This prevents Local Privilege Escalation: the risk of a standard user tampering with a service to gain Admin rights.
+  * **Breaks Inheritance:** We disconnect the folder from the open permissions of the parent drive.
+  * **Explicit Purge:** We surgically remove access for the Users, Authenticated Users, and Everyone groups.
+  * **Restricted Entry:** Only SYSTEM and Administrators are allowed in. This prevents Local Privilege Escalation: the risk of a standard user tampering with a service to gain Admin rights.
 
-
-
-### 2. Machine-Unique Encryption (Dynamic Entropy)
+### 2\. Machine-Unique Encryption (Dynamic Entropy)
 
 We use the Windows Data Protection API (DPAPI) with an added security layer. To prevent binary analysis (where someone reads our code to find a secret), we derive our encryption entropy from your computer's unique `MachineGuid`.
 
-* **Why it is safe:** The combination to the vault is not written in our code; it is hidden in your Windows Registry.
-* **Non-Portable:** Because every computer has a different ID, your `aes_key.dat` file is useless if copied to another machine.
+  * **Why it is safe:** The combination to the vault is not written in our code; it is hidden in your Windows Registry.
+  * **Non-Portable:** Because every computer has a different ID, your `aes_key.dat` file is useless if copied to another machine.
 
+### 3\. Cryptographic Key Derivation (HKDF)
 
+To adhere to strict cryptographic best practices, we use **HKDF (RFC 5869)** to derive independent sub-keys from your master key. By combining a cryptographic salt with distinct context strings (`V2_AES_ENCRYPTION` and `V2_HMAC_AUTHENTICATION`), we guarantee absolute key separation between our encryption operations and our authentication layers.
 
-### 3. Authenticated Encryption (v6.5+)
+### 4\. Authenticated Encryption (v6.5+)
 
 We use AES-256-CBC with HMAC-SHA256. This does not just hide your data; it wraps it in a digital seal. If an attacker tries to modify even a single bit of the encrypted data, Servy will detect the tampering and refuse to decrypt it, preventing bit-flipping attacks.
+
+### 5\. In-Memory Defense (Memory Zeroing)
+
+Security doesn't stop at the hard drive. To protect against advanced memory scraping attacks, Servy securely handles secrets in RAM. Our `SecureData` class implements `IDisposable` to immediately wipe all temporary plaintext and ciphertext buffers using `Array.Clear()`, and securely zeroes out all four master and sub-key buffers using `CryptographicOperations.ZeroMemory()` the moment they are no longer needed.
 
 ## Supply Chain and Trust
 
 We believe security requires transparency. You should not have to guess if our software is safe.
 
-* **Digitally Signed:** All executables are signed by SignPath. This proves the code has not been altered since it left our build server.
-* **SBOM (Software Bill of Materials):** We publish a full list of every ingredient used to build Servy in the CycloneDX format.
-* **Vulnerability Scanning:** We use GitHub Dependabot to monitor for holes in our dependencies 24/7.
-* **Verified Safe:** Servy is regularly reviewed by Microsoft Security Intelligence and passes clean scans on VirusTotal.
+  * **Digitally Signed:** All executables are signed by SignPath. This proves the code has not been altered since it left our build server.
+  * **SBOM (Software Bill of Materials):** We publish a full list of every ingredient used to build Servy in the CycloneDX format.
+  * **Vulnerability Scanning:** We use GitHub Dependabot to monitor for holes in our dependencies 24/7.
+  * **Verified Safe:** Servy is regularly reviewed by Microsoft Security Intelligence and passes clean scans on VirusTotal.
 
 ## The Servy Trust Boundary
 
@@ -62,9 +65,9 @@ Servy operates on a Single Trust Boundary model. All services managed by Servy l
 
 ### What this means for you
 
-* **Shared Influence:** If you give a specific service account Write access to the Servy folder, it can technically see the configuration of other services in that same folder.
-* **Intended Use:** Servy is designed for dedicated app servers, CI/CD agents, and workstations.
-* **Isolation Tip:** If you need absolute Zero Trust isolation between two services, they should be run on separate Virtual Machines or in Windows Containers.
+  * **Shared Influence:** If you give a specific service account Write access to the Servy folder, it can technically see the configuration of other services in that same folder.
+  * **Intended Use:** Servy is designed for dedicated app servers, CI/CD agents, and workstations.
+  * **Isolation Tip:** If you need absolute Zero Trust isolation between two services, they should be run on separate Virtual Machines or in Windows Containers.
 
 ### Automatic Permissions Table (v7.9+)
 
@@ -75,21 +78,21 @@ Servy operates on a Single Trust Boundary model. All services managed by Servy l
 | Custom Service Accounts | Modify | User (Manual) |
 | Standard Users | None | Servy (Automatic) |
 
-> [!NOTE]
+> [\!NOTE]
 > If you run a service under a custom Service Account, you must manually grant that account Modify rights to `%ProgramData%\Servy`. Standard users are blocked by default for your protection.
 
 ## File Locations and Recovery
 
 Your master encryption keys are stored here:
 
-* **Key:** %ProgramData%\Servy\security\aes_key.dat
-* **IV:** %ProgramData%\Servy\security\aes_iv.dat
+  * **Key:** `%ProgramData%\Servy\security\aes_key.dat`
+  * **IV:** `%ProgramData%\Servy\security\aes_iv.dat`
 
 The IV file is kept for backward compatibility with versions below 6.5. Versions above 6.5 do not require this file and use a dynamic IV.
 
 ### Critical Warning: Machine Migration
 
-Because our encryption is tied to your specific Windows installation, you cannot simply copy these .dat files to a new server.
+Because our encryption is tied to your specific Windows installation, you cannot simply copy these `.dat` files to a new server.
 
 To move Servy to a new PC: You must Export your services (which saves them in a temporary, sensitive plaintext format), move the Export file, and Import them on the new machine.
 
@@ -97,14 +100,14 @@ The Export file is unencrypted. Treat it like a physical key to your office: do 
 
 ## Best Practices
 
-* **Backup the Security Folder:** Before doing a Windows Reset or Refresh, back up your keys.
-* **Use Managed Accounts:** When possible, run services under Managed Service Accounts (MSA) for the best balance of security and ease of use.
-* **Audit Access:** Periodically check the Security tab of the `%ProgramData%\Servy` folder to ensure no unauthorized users have been added manually.
+  * **Backup the Security Folder:** Before doing a Windows Reset or Refresh, back up your keys.
+  * **Use Managed Accounts:** When possible, run services under Managed Service Accounts (MSA) for the best balance of security and ease of use.
+  * **Audit Access:** Periodically check the Security tab of the `%ProgramData%\Servy` folder to ensure no unauthorized users have been added manually.
 
 ## Troubleshooting
 
-* **Access Denied on Startup:** This usually means the account running the service does not have permissions to the `%ProgramData%\Servy` folder. Refer to the Permissions Table above.
-* **Decryption Error:** This happens if the .dat files were moved from another computer or if the Windows `MachineGuid` was altered. You will need to re-enter your service passwords in the Manager.
+  * **Access Denied on Startup:** This usually means the account running the service does not have permissions to the `%ProgramData%\Servy` folder. Refer to the Permissions Table above.
+  * **Decryption Error:** This happens if the `.dat` files were moved from another computer or if the Windows `MachineGuid` was altered. You will need to re-enter your service passwords in the Manager.
 
 Servy v7.9+ is designed to be invisible but invincible. By automating the routine parts of Windows security, including Access Control Lists and Registry GUIDs, we ensure your infrastructure stays locked down without needing a degree in cryptography.
 
