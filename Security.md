@@ -85,6 +85,8 @@ Your master encryption keys are stored here:
 * **Key:** %ProgramData%\Servy\security\aes_key.dat
 * **IV:** %ProgramData%\Servy\security\aes_iv.dat
 
+The IV file is kept for backward compatibility with versions below 6.5. Versions above 6.5 do not require this file and use a dynamic IV.
+
 ### Critical Warning: Machine Migration
 
 Because our encryption is tied to your specific Windows installation, you cannot simply copy these .dat files to a new server.
