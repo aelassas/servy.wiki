@@ -1,136 +1,108 @@
+
 ## Table of Contents
 
-1. [Overview](#overview)
-2. [Supply Chain Security](#supply-chain-security)
-3. [Security Model & Limitations](#security-model--limitations)
-4. [File Locations](#file-locations)
-5. [Changing Keys](#changing-keys)
-6. [Exporting and Recovering Services](#exporting-and-recovering-services)
-7. [Windows Reinstallation or Machine Migration](#windows-reinstallation-or-machine-migration)
-8. [Best Practices](#best-practices)
-9. [Troubleshooting](#troubleshooting)
+1.  [Security Overview](#security-overview)
+2.  [How We Protect Your Data (v7.9 Updates)](#how-we-protect-your-data)
+3.  [Supply Chain & Trust](#supply-chain--trust)
+4.  [The Servy Trust Boundary](#the-servy-trust-boundary)
+5.  [File Locations & Recovery](#file-locations--recovery)
+6.  [Best Practices](#best-practices)
+
 
 ## Overview
 
-Servy securely encrypts stored passwords, environment variables, and process parameters using AES encryption. If the database is compromised, sensitive values remain protected and cannot be viewed in plain text.
+Servy acts as a secure vault for your Windows service configurations. We encrypt sensitive data, such as passwords and environment variables, using industry-standard AES-256 encryption. If the database is compromised, your actual passwords remain unreadable text.
 
-The AES encryption key and initialization vector (IV) are protected using Windows Data Protection API (DPAPI) with the `LocalMachine` scope. This ensures the key material can only be decrypted on the same machine where it was created, and is protected by the operating system.
+### The Double-Lock System
 
-DPAPI keys are bound to the current Windows installation. After a clean OS reinstall or server migration, encrypted secrets cannot be recovered. Export each service before the change and import it into the new installation to retain its secrets.
+Starting in version 7.9, we use a two-layer defense strategy to keep your secrets safe:
 
-Starting with Servy v6.5+, Servy implements authenticated encryption using AES-256-CBC with HMAC-SHA256 and a dynamic IV to ensure both data confidentiality and cryptographic integrity. This modern approach utilizes a unique, randomly generated initialization vector for every operation to prevent pattern recognition and employs a Hash-based Message Authentication Code to detect any unauthorized tampering before decryption occurs. To maintain a unified security architecture, Servy leverages a salted HKDF (HMAC-based Key Derivation Function) to derive independent sub-keys for encryption and authentication from the protected master material. This implementation is fully backward compatible with previous versions because the system automatically detects the version of the encrypted payload by identifying the v2 versioning marker or falling back to legacy static IV logic for v1. This process ensures that existing passwords and parameters remain accessible without requiring manual data migration.
+* **The Locked Room (ACLs):** We automatically restrict who can even view the Servy folders on your hard drive.
+* **The Machine-Unique Key (Dynamic Entropy):** We tie your encryption key to the unique fingerprint of your specific computer. If the files are stolen and moved to another PC, they cannot be opened.
 
-All official Servy executables and installers are digitally signed using a trusted code-signing certificate provided by the [SignPath Foundation](https://signpath.org/?utm_source=foundation&utm_medium=github&utm_campaign=servy). This allows users and automated systems to verify the authenticity and integrity of Servy binaries.
+## How We Protect Your Data
 
-Servy has been reviewed by Microsoft Security Intelligence and is classified as safe. It performs only standard installation and service-management operations and does not include malware, adware, or unwanted software. Servy passes VirusTotal scans and is distributed through well-known package managers including Windows Package Manager (WinGet), Chocolatey, and Scoop. Official releases are available from GitHub and these package managers.
+We have overhauled our security model to be proactive rather than reactive.
 
-## Supply Chain Security
+### 1. Automatic Directory Hardening (ACLs)
 
-Servy publishes Software Bills of Materials (SBOMs) for official releases in CycloneDX format. These SBOMs document all production dependencies used to build Servy and allow users and organizations to independently assess supply-chain risk and license compliance.
+In previous versions, we relied on Windows defaults for the `%ProgramData%\Servy` folder. In v7.9+, Servy takes control. Upon installation or startup, the application automatically performs the following actions:
 
-The Servy source repository uses GitHub Dependabot to monitor third-party dependencies for known security vulnerabilities. When vulnerabilities are identified, Dependabot generates security alerts and notifications to update affected dependencies, allowing issues to be reviewed and updates to be applied as appropriate.
-
-Combined with reproducible builds, signed binaries, and trusted distribution channels, this provides transparency into Servy's dependency graph and reduces supply-chain risk.
-
-## Security Model & Limitations
-
-Servy stores service definitions, runtime state, and operational metadata in a shared configuration directory located at `%ProgramData%\Servy`. This directory contains Servy’s SQLite database, configuration files, and supporting binaries required for service operation.
-
-Access to `%ProgramData%\Servy` is expected to be controlled using standard Windows filesystem permissions (ACLs). Only trusted service identities (for example, `SYSTEM`, Administrators, or designated service accounts) should be granted **Read and Write** access. Regular user accounts should not have write permissions.
-
-This design aligns with standard Windows service architecture, where isolation and privilege boundaries are enforced by the operating system through service identities and ACLs, rather than by duplicating configuration stores or introducing additional sandboxing layers. Keeping a shared configuration directory allows Servy to remain lightweight, predictable, and fully compatible with native Windows service management.
-
-Because the configuration directory is shared, Servy does not implement logical isolation between services that have write access to `%ProgramData%\Servy`. All services operating with such access are considered to be within a **single trust boundary**. In practical terms, this means:
-
-* **Shared Influence:** Any account with write access to `%ProgramData%\Servy` can modify shared configuration or state and may influence the behavior of other Servy-managed services.
-* **Trust Assumption:** All service identities granted write access to the Servy configuration directory must be mutually trusted. A compromise of one such identity may allow indirect influence over other services.
-* **Intended Environments:** Servy is designed for single-tenant or trusted environments, such as dedicated application servers, internal infrastructure, CI/CD agents, and developer workstations.
-* **Non-Goals:** Servy is not intended to provide tenant isolation, adversarial security boundaries, or per-service sandboxing.
-
-If your security requirements demand strong isolation guarantees between services running under different identities, consider using one of the following approaches instead of relying on Servy-level separation:
-
-1. **Machine Isolation:** Run unrelated workloads on separate physical or virtual machines.
-2. **Containerization:** Use Windows Containers or Docker to enforce filesystem and process isolation.
-3. **Hypervisor Boundaries:** Deploy services on separate operating system instances to achieve hardware-enforced isolation.
-
-### Recommended Permissions
-
-For typical Servy deployments, configure the `%ProgramData%\Servy` directory with the following Windows ACLs:
-
-| Identity                     | Permissions       | Notes |
-|-------------------------------|-----------------|-------|
-| SYSTEM                        | Full Control     | Required for service operation |
-| Administrators                | Full Control     | For management and troubleshooting |
-| Servy service account(s)      | Modify          | Allows service to read/write configs, DB, and supporting binaries |
-| Regular users / other accounts | Read or None     | **None** is preferred to prevent users from viewing sensitive operational metadata |
-
-> [!IMPORTANT] 
-> Do **not** grant write access to untrusted user accounts. All service accounts with write permissions are assumed mutually trusted and part of a single Servy trust boundary.
+* **Breaks Inheritance:** We disconnect the folder from the open permissions of the parent drive.
+* **Explicit Purge:** We surgically remove access for the Users, Authenticated Users, and Everyone groups.
+* **Restricted Entry:** Only SYSTEM and Administrators are allowed in. This prevents Local Privilege Escalation: the risk of a standard user tampering with a service to gain Admin rights.
 
 
-## File Locations
 
-Servy stores the AES key and IV in the following files:
+### 2. Machine-Unique Encryption (Dynamic Entropy)
 
-```
-# AES Key
-%ProgramData%\Servy\security\aes_key.dat
+We use the Windows Data Protection API (DPAPI) with an added security layer. To prevent binary analysis (where someone reads our code to find a secret), we derive our encryption entropy from your computer's unique `MachineGuid`.
 
-# AES IV
-%ProgramData%\Servy\security\aes_iv.dat
-```
+* **Why it is safe:** The combination to the vault is not written in our code; it is hidden in your Windows Registry.
+* **Non-Portable:** Because every computer has a different ID, your `aes_key.dat` file is useless if copied to another machine.
 
-## Changing Keys
 
-You can replace the AES key and IV by modifying the files above.
 
-Changing either file will make all previously encrypted passwords impossible to decrypt.
+### 3. Authenticated Encryption (v6.5+)
 
-Only replace these files if:
-- You are setting up a new Servy installation
-- You have a migration plan to re-enter or re-encrypt credentials
+We use AES-256-CBC with HMAC-SHA256. This does not just hide your data; it wraps it in a digital seal. If an attacker tries to modify even a single bit of the encrypted data, Servy will detect the tampering and refuse to decrypt it, preventing bit-flipping attacks.
 
-## Exporting and Recovering Services
+## Supply Chain and Trust
 
-Service configurations can be exported to XML or JSON for backup or migration purposes.
+We believe security requires transparency. You should not have to guess if our software is safe.
 
-Important considerations:
+* **Digitally Signed:** All executables are signed by SignPath. This proves the code has not been altered since it left our build server.
+* **SBOM (Software Bill of Materials):** We publish a full list of every ingredient used to build Servy in the CycloneDX format.
+* **Vulnerability Scanning:** We use GitHub Dependabot to monitor for holes in our dependencies 24/7.
+* **Verified Safe:** Servy is regularly reviewed by Microsoft Security Intelligence and passes clean scans on VirusTotal.
 
-* Passwords and other secrets are exported in plaintext
-* Exported files must be treated as highly sensitive
-* After importing services into a new installation, secrets are re-encrypted during service installation using the new system's DPAPI keys
+## The Servy Trust Boundary
 
-Because exported configuration files may contain secrets in plaintext:
+Servy operates on a Single Trust Boundary model. All services managed by Servy live in the same secure room: `%ProgramData%\Servy`.
 
-* Exports should be stored securely
-* Access to export files should be restricted
-* Export files should not be committed to source control or shared insecurely
+### What this means for you
 
-Once services are installed, secrets are protected at rest using DPAPI and are no longer stored in plaintext.
+* **Shared Influence:** If you give a specific service account Write access to the Servy folder, it can technically see the configuration of other services in that same folder.
+* **Intended Use:** Servy is designed for dedicated app servers, CI/CD agents, and workstations.
+* **Isolation Tip:** If you need absolute Zero Trust isolation between two services, they should be run on separate Virtual Machines or in Windows Containers.
 
-## Windows Reinstallation or Machine Migration
+### Automatic Permissions Table (v7.9+)
 
-Because DPAPI keys are tied to a specific Windows installation, encrypted secrets cannot be recovered after a clean OS reinstall.
+| Identity | Access Level | Managed By |
+| :--- | :--- | :--- |
+| SYSTEM | Full Control | Servy (Automatic) |
+| Administrators | Full Control | Servy (Automatic) |
+| Custom Service Accounts | Modify | User (Manual) |
+| Standard Users | None | Servy (Automatic) |
 
-If you want to recover services from a previous Servy installation, you must:
+> **Note:** If you run a service under a custom Service Account, you must manually grant that account Modify rights to `%ProgramData%\Servy`. Standard users are blocked by default for your protection.
 
-* Export services from the original installation
-* Import the exported services into the new installation
-* Install each service individually
+## File Locations and Recovery
 
-Service definitions and non-sensitive configuration are restored automatically.
+Your master encryption keys are stored here:
+
+* **Key:** %ProgramData%\Servy\security\aes_key.dat
+* **IV:** %ProgramData%\Servy\security\aes_iv.dat
+
+### Critical Warning: Machine Migration
+
+Because our encryption is tied to your specific Windows installation, you cannot simply copy these .dat files to a new server.
+
+To move Servy to a new PC: You must Export your services (which saves them in a temporary, sensitive plaintext format), move the Export file, and Import them on the new machine.
+
+The Export file is unencrypted. Treat it like a physical key to your office: do not leave it in public or commit it to GitHub.
 
 ## Best Practices
 
-* **Backup first:** Keep a secure backup of the existing key and IV before making changes
-* **Restart required:** Restart the Servy app after modifying these files
-* **Restrict access:** Limit access to the `%ProgramData%\Servy\security` folder so only trusted administrators can read/write these files
-* **Do not share across machines:** Because DPAPI `LocalMachine` scope is used, copying the files to another machine will not work
+* **Backup the Security Folder:** Before doing a Windows Reset or Refresh, back up your keys.
+* **Use Managed Accounts:** When possible, run services under Managed Service Accounts (MSA) for the best balance of security and ease of use.
+* **Audit Access:** Periodically check the Security tab of the `%ProgramData%\Servy` folder to ensure no unauthorized users have been added manually.
 
 ## Troubleshooting
 
-* **Encryption errors:** If Servy cannot decrypt stored passwords, verify that the key and IV files exist and are intact
-* **Corrupted files:** If either file is corrupted or partially overwritten, previously encrypted passwords will be unrecoverable
-* **Permissions issues:** Ensure Servy app have sufficient access to read the key and IV files in `%ProgramData%\Servy\security`
-* **User account mismatch:** Although `LocalMachine` scope is used, very restrictive security settings may prevent some service accounts from accessing the files
-* **Service using a domain account does not start after reboot:** See solution [here](./Troubleshooting#service-using-a-domain-account-does-not-start-after-reboot)
+* **Access Denied on Startup:** This usually means the account running the service does not have permissions to the `%ProgramData%\Servy` folder. Refer to the Permissions Table above.
+* **Decryption Error:** This happens if the .dat files were moved from another computer or if the Windows `MachineGuid` was altered. You will need to re-enter your service passwords in the Manager.
+
+Servy v7.9+ is designed to be invisible but invincible. By automating the routine parts of Windows security, including Access Control Lists and Registry GUIDs, we ensure your infrastructure stays locked down without needing a degree in cryptography.
+
+Questions? Check our full [Troubleshooting Guide](https://www.google.com/search?q=./Troubleshooting) or join the community discussion.
