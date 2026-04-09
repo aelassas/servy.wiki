@@ -41,7 +41,7 @@ This tab lets you configure the main service properties such as name, descriptio
 
 This tab lets you configure `stdout` and `stderr` logging, including size-based log rotation, date-based log rotation, the maximum number of rotated log files to retain, and additional options such as enabling debug logs.
 
-<img alt="logging" src="https://github.com/user-attachments/assets/873df716-9e1f-4554-a07d-a7ac7f8ed14b" />
+<img alt="logging" src="https://github.com/user-attachments/assets/b79978ec-1740-464d-b9c7-57b2151cc853" />
 
 For detailed information about logging, check out the [Logging & Log Rotation](https://github.com/aelassas/servy/wiki/Logging-&-Log-Rotation) documentation.
 
@@ -69,7 +69,7 @@ This tab allows you to configure the service account, including support for loca
 
 Servy securely encrypts stored passwords using AES. For more details, see the [Security](https://github.com/aelassas/servy/wiki/Security) page.
 
-<img alt="logon" src="https://github.com/user-attachments/assets/26373d9d-6f7c-4c4d-bd2d-97c833be6d6f" />
+<img alt="logon" src="https://github.com/user-attachments/assets/e1d8e4cd-dcbb-4126-8928-a0428566a6dc" />
 
 You can also run the service under: 
 
@@ -77,7 +77,7 @@ You can also run the service under:
 * `NT AUTHORITY\LocalService`
 * Passwordless accounts
 
-<img alt="logon-networkservice" src="https://github.com/user-attachments/assets/5f907a56-724c-495e-9d52-a4d3a3d169fa" />
+<img alt="logon" src="https://github.com/user-attachments/assets/5681b397-6f38-4a19-9754-c5999e670fd7" />
 
 > [!IMPORTANT]
 > **Permissions:** If the service runs under an account other than `LocalSystem`, `NetworkService`, or `LocalService`, you **must** grant **Write** access to `%ProgramData%\Servy` for that account. See the [Security](https://github.com/aelassas/servy/wiki/Security) page for more information.
