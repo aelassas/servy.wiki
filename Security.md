@@ -2,7 +2,7 @@
 ## Table of Contents
 
 1.  [Security Overview](#security-overview)
-2.  [How We Protect Your Data (v7.9 Updates)](#how-we-protect-your-data)
+2.  [How We Protect Your Data](#how-we-protect-your-data)
 3.  [Supply Chain & Trust](#supply-chain--trust)
 4.  [The Servy Trust Boundary](#the-servy-trust-boundary)
 5.  [File Locations & Recovery](#file-locations--recovery)
