@@ -58,7 +58,7 @@ You can set up recovery actions (restart service, restart process, restart compu
 - `--recoveryAction`: Recovery action on failure. Options: `None`, `RestartService`, `RestartProcess`, `RestartComputer`.  
 - `--maxRestartAttempts`: Maximum restart attempts on failure.  
 - `--failureProgramPath`: Path to an optional program to execute if all recovery attempts fail.  
-- `--failureStartupDir`: Optional working directory for the failure program.  
+- `--failureProgramStartupDir`: Optional working directory for the failure program.  
 - `--failureProgramParams`: Optional parameters to pass to the failure program.
 
 ## CLI Example
@@ -76,7 +76,7 @@ servy-cli install `
   --recoveryAction="RestartService" `
   --maxRestartAttempts="3" `
   --failureProgramPath="C:\Apps\FailureHandler.exe" `
-  --failureStartupDir="C:\Apps" `
+  --failureProgramStartupDir="C:\Apps" `
   --failureProgramParams="-log C:\Logs\failure.log"
 ```
 
