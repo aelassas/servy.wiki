@@ -18,7 +18,7 @@ Servy is available in two versions, each maintained in a separate branch:
 ### Requirements
 To build and run either version locally, you will need:  
 
-* [Visual Studio 2026](https://visualstudio.microsoft.com/vs/) (Community, Professional, or Enterprise edition) 
+* Visual Studio 2022 or later
 * .NET SDK matching the target version:  
   * [.NET 10.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) for the `main` branch  
   * .NET Framework 4.8 Developer Pack (included with Visual Studio) for the `net48` branch
