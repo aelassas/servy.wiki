@@ -42,68 +42,7 @@ Servy assigns specific **Event IDs** to distinguish between types of service log
 
 ## Internal Servy Logs
 
-Servy uses a dual-channel logging engine that writes to both the Windows Event Log (high-level monitoring) and local flat files (detailed diagnostics).
-
-All components write their logs to: `%ProgramData%\Servy\logs\`
-
-### Prerequisites
-
-  * **Administrator Privileges**: You must run your text editor (Notepad++, VS Code, etc.) as an **Administrator** to save changes to `%ProgramFiles%` or `%ProgramData%`.
-  * **Restart Required**: Changes to `.json` or `.config` files require a restart of the associated application or service to take effect.
-
-### Where to Find Settings
-
-| Component | Modern Build (.NET 10+) | Legacy Build (.NET 4.8) |
-| :--- | :--- | :--- |
-| **Desktop App** | `%ProgramFiles%\Servy\appsettings.json` | `...\Servy.exe.config` |
-| **CLI** | `%ProgramFiles%\Servy\appsettings.cli.json` | `...\Servy.CLI.exe.config` |
-| **Manager App** | `%ProgramFiles%\Servy\appsettings.manager.json` | `...\Servy.Manager.exe.config` |
-| **Windows Service** | `%ProgramData%\Servy\appsettings.json` | `...\Servy.Service.Net48.exe.config` |
-| **Restarter** | `%ProgramData%\Servy\appsettings.restarter.json` | `...\Servy.Restarter.Net48.exe.config` |
-
-All components write their logs to: `%ProgramData%\Servy\logs\`
-
-### Log File Map
-
-| Component | Log File Name |
-| :--- | :--- |
-| **Desktop App** | `Servy.log` |
-| **CLI** | `Servy.CLI.log` |
-| **Manager App** | `Servy.Manager.log` |
-| **Windows Service** | `Servy.Service.log` |
-| **Restarter** | `Servy.Restarter.log` |
-
-### Logging Levels (`LogLevel`)
-
-Determines the verbosity of the output. Values are case-insensitive.
-
-| Level | Target | Description |
-| :--- | :--- | :--- |
-| **DEBUG** | **File Only** | Most verbose; logs internal state and heartbeats. Not recommended for production use. |
-| **INFO** | **Both** | **(Default)** Logs major milestones (starts, stops, config changes). |
-| **WARN** | **Both** | Logs non-fatal issues like slow shutdowns or configuration typos. |
-| **ERROR** | **Both** | Logs critical failures, crashes, or access denied errors. |
-| **NONE** | **None** | Disables the logging engine entirely. |
-
-### Log Rolling Interval (`LogRollingInterval`)
-
-Determines how often a new log file is created.
-
-> **Important: Size Rotation Precedence**
-> The `LogRotationSizeMB` limit always takes precedence. If the log reaches the size limit (e.g., 10MB) before the time interval (e.g., `Monthly`), it will rotate immediately to prevent disk overflow.
-
-  * `Daily`: Rotates at midnight local time.
-  * `Weekly`: Rotates once per calendar week (ISO 8601, starting on Monday).
-  * `Monthly`: Rotates on the first day of every month.
-  * `None`: `(Default)` Files only rotate when they hit the size limit.
-
-
-### General Logging
-
-  * `LogRotationSizeMB`: (Default: `10`) Max size in MB before a file is archived.
-  * `LogRollingInterval`: (Default: `NONE`) Periodic rotation (Daily, Weekly, Monthly).
-  * `EnableEventLog`: (`true`/`false`) Mirrors logs to the Windows Event Log.
-  * `UseLocalTimeForRotation`: (`true`/`false`) Whether to use local time or UTC (Default: UTC).
+See [Advanced Configuration](./Advanced-Configuration).
 
 ## CLI Options
 
