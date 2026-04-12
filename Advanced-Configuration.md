@@ -79,6 +79,7 @@ Determines how often a new log file is created.
   * `LogRotationSizeMB`: (Default: `10`) Max size in MB before a file is archived.
   * `LogRollingInterval`: (Default: `NONE`) Periodic rotation (Daily, Weekly, Monthly).
   * `EnableEventLog`: (`true`/`false`) Mirrors logs to the Windows Event Log.
+  * `UseLocalTimeForRotation`: (`true`/`false`) Whether to use local time or UTC for local logs (Default: UTC).
 
 > [!Note]
 > The CLI and Desktop App do not provide the `EnableEventLog` setting; all other components do, particularly the Servy Windows Service. Setting this in the CLI or Desktop App configuration has no effect and will be ignored.
