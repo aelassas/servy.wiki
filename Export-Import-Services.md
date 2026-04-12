@@ -329,22 +329,22 @@ If valid, the configuration is saved to the database and the service is installe
   ```
 * Import service configuration from XML:
   ```powershell
-  Import-ServyService -Format Xml -Path "C:\MyRegisteredService.xml"
+  Import-ServyService -ConfigFileType Xml -Path "C:\MyRegisteredService.xml"
   ````
 
 * Import service configuration from JSON:
   ```powershell
-  Import-ServyService -Format Json -Path "C:\MyRegisteredService.json"
+  Import-ServyService -ConfigFileType Json -Path "C:\MyRegisteredService.json"
   ```
 
 * Import service configuration from XML and install the service:
   ```powershell
-  Import-ServyService -Format Xml -Path "C:\MyRegisteredService.xml" -Install
+  Import-ServyService -ConfigFileType Xml -Path "C:\MyRegisteredService.xml" -Install
   ```
 
 * Import service configuration from JSON and install the service:
   ```powershell
-  Import-ServyService -Format Json -Path "C:\MyRegisteredService.json" -Install
+  Import-ServyService -ConfigFileType Json -Path "C:\MyRegisteredService.json" -Install
   ```
 
 If the configuration is valid, it is saved to the Servy database and the service is installed if the `-Install` switch is provided.
