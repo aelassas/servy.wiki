@@ -103,7 +103,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | StartTimeout | int? | No | The timeout in seconds to wait for the process to start successfully before considering the startup as failed. |
 | StopTimeout | int? | No | The timeout in seconds to wait for the process to exit. |
 | EnableRotation | bool? | No | Whether size-based log rotation is enabled. |
-| RotationSize | int? | No | Maximum size of the log file in bytes before rotation. |
+| RotationSize | int? | No | Maximum size of the log file in Megabytes (MB) before rotation. |
 | EnableDateRotation | bool? | No | Whether date-based log rotation is enabled. |
 | DateRotationType | int? | No | Date rotation type. (integer value from [DateRotationType](#daterotationtype) table). |
 | MaxRotations| int? | No | Max log files to keep. Set to `0` for unlimited. |
