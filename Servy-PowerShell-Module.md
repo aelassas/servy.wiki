@@ -35,13 +35,13 @@ Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
 Display the version:
 
 ```powershell
-Show-ServyVersion
+Get-ServyVersion
 ```
 
 Display help:
 
 ```powershell
-Show-ServyHelp
+Get-ServyHelp
 ```
 
 
@@ -196,8 +196,8 @@ Uninstall-ServyService @uninstallParams
 | ``Get-ServyServiceStatus`` | `-Name` (string, **required**)<br>`-Quiet` (switch, optional) | **Retrieves the current status of the service.**<br>Queries the SCM for the real-time state of the process.<br><br>**Possible Results:** `Stopped`, `StartPending`, `Running`, `StopPending`, `Paused`.<br><br>**Example:**<br>• `Get-ServyServiceStatus -Name "MyApp"` |
 | ``Export-ServyServiceConfig`` | `-Name` (string, **required**)<br>`-ConfigFileType` (string, **required**: `xml`, `json`)<br>`-Path` (string, **required**)<br>`-Quiet` (switch, optional) | **Exports the service configuration to a file.**<br>Saves all metadata (paths, timeouts, health checks, etc.) to an external file for backup or template creation.<br><br>**Examples:**<br>• `Export-ServyServiceConfig -Name "MyApp" -ConfigFileType "json" -Path "C:\Backups\MyApp.json"`<br>• `Export-ServyServiceConfig -Name "MyApp" -ConfigFileType "xml" -Path "C:\Backups\MyApp.xml"` |
 | ``Import-ServyServiceConfig`` | `-ConfigFileType` (string, **required**: `xml`, `json`)<br>`-Path` (string, **required**)<br>`-Install` (switch, optional)<br>`-Quiet` (switch, optional) | **Imports a configuration from a file.**<br>Loads settings from a previously exported file into the Servy database. Use the `-Install` switch to register the service with Windows immediately after import.<br><br>**Examples:**<br>• `Import-ServyServiceConfig -ConfigFileType "json" -Path "C:\Configs\NewApp.json" -Install`<br>• `Import-ServyServiceConfig -ConfigFileType "xml" -Path "C:\Configs\NewApp.xml"` |
-| ``Show-ServyHelp`` | `-Command` (string, optional)<br>`-Quiet` (switch, optional) | **Displays the Servy CLI help manual.**<br>Provides global usage instructions or detailed parameter explanations for a specific command if requested.<br><br>**Examples:**<br>• `Show-ServyHelp`<br>• `Show-ServyHelp -Command "install"` |
-| ``Show-ServyVersion`` | `-Quiet` (switch, optional) | **Displays the version of the Servy binary.**<br>Outputs the version string of the `servy-cli.exe` file being utilized by the module.<br><br>**Example:**<br>• `Show-ServyVersion -Quiet` |
+| ``Get-ServyHelp`` | `-Command` (string, optional)<br>`-Quiet` (switch, optional) | **Displays the Servy CLI help manual.**<br>Provides global usage instructions or detailed parameter explanations for a specific command if requested.<br><br>**Examples:**<br>• `Get-ServyHelp`<br>• `Get-ServyHelp -Command "install"` |
+| ``Get-ServyVersion`` | `-Quiet` (switch, optional) | **Displays the version of the Servy binary.**<br>Outputs the version string of the `servy-cli.exe` file being utilized by the module.<br><br>**Example:**<br>• `Get-ServyVersion -Quiet` |
 
 ## Troubleshooting
 1. Installation Fails When Passing `$true` or `$false`
