@@ -369,7 +369,7 @@ Services installed with Servy remain registered in Windows and working until you
 
 ### Does Servy support environment variables for the wrapped process?
 
-Yes, Servy provides full support for environment variables. You can configure these through the Advanced tab in the Servy Desktop App, the `--env` flag in the Servy CLI, or the `-Env` parameter within the PowerShell module. Furthermore, Servy allows for environment variable expansion within process paths, working directories, and parameters, ensuring your configuration remains dynamic and flexible across different environments.
+Yes, Servy provides full support for environment variables. You can configure these through the Advanced tab in the Servy Desktop App, the `--envVars` flag in the Servy CLI, or the `-Env` parameter within the PowerShell module. Furthermore, Servy allows for environment variable expansion within process paths, working directories, and parameters, ensuring your configuration remains dynamic and flexible across different environments.
 
 ### Does Servy support service dependencies?
 
