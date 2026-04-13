@@ -66,7 +66,7 @@ If the specified service is not found in Servy's database, the CLI will terminat
       Path        = "C:\MyRegisteredService.xml"
   }
 
-  Export-ServyService @exportParamsXml
+  Export-ServyServiceConfig @exportParamsXml
   ```
 * Run the following script to export in JSON format:
   ```powershell
@@ -76,7 +76,7 @@ If the specified service is not found in Servy's database, the CLI will terminat
       Path        = "C:\MyRegisteredService.json"
   }
 
-  Export-ServyService @exportParamsJson
+  Export-ServyServiceConfig @exportParamsJson
   ```
 
 If the specified service is not found in Servy's database, the PowerShell cmdlet will **throw an error**. You can handle this using `try/catch` to check for failure, similar to how the CLI exits with `exitCode 1`.
@@ -329,22 +329,22 @@ If valid, the configuration is saved to the database and the service is installe
   ```
 * Import service configuration from XML:
   ```powershell
-  Import-ServyService -ConfigFileType Xml -Path "C:\MyRegisteredService.xml"
+  Import-ServyServiceConfig -ConfigFileType Xml -Path "C:\MyRegisteredService.xml"
   ````
 
 * Import service configuration from JSON:
   ```powershell
-  Import-ServyService -ConfigFileType Json -Path "C:\MyRegisteredService.json"
+  Import-ServyServiceConfig -ConfigFileType Json -Path "C:\MyRegisteredService.json"
   ```
 
 * Import service configuration from XML and install the service:
   ```powershell
-  Import-ServyService -ConfigFileType Xml -Path "C:\MyRegisteredService.xml" -Install
+  Import-ServyServiceConfig -ConfigFileType Xml -Path "C:\MyRegisteredService.xml" -Install
   ```
 
 * Import service configuration from JSON and install the service:
   ```powershell
-  Import-ServyService -ConfigFileType Json -Path "C:\MyRegisteredService.json" -Install
+  Import-ServyServiceConfig -ConfigFileType Json -Path "C:\MyRegisteredService.json" -Install
   ```
 
 If the configuration is valid, it is saved to the Servy database and the service is installed if the `-Install` switch is provided.
