@@ -3,9 +3,9 @@
 1. [Introduction](#introduction)
 1. [Environment Variable Expansion](#environment-variable-expansion)
 1. [GUI](#gui)
-1. [CLI Option: `--envVars `](#cli-option---envVars )
+1. [CLI Option: `--envVars`](#cli-option---envVars)
 1. [CLI Example](#cli-example)
-1. [PowerShell Option: `-EnvVars `](#powershell-option--envVars )
+1. [PowerShell Option: `-EnvVars`](#powershell-option--envVars)
 1. [PowerShell Example](#powershell-example)
 1. [Tips](#tips)
 
@@ -18,7 +18,7 @@ Servy allows you to define **environment variables** for the service process, en
 - Service **binary paths** (`--path` / `-Path`)  
 - **Startup directories** (`--startupDir` / `-StartupDir`)  
 - **Process parameters** (`--params` / `-Params`)  
-- **Environment variables** (`--envVars ` / `-EnvVars `)  
+- **Environment variables** (`--envVars` / `-EnvVars`)  
 
 This makes it possible to reference existing system variables, user-defined variables, or paths dynamically in your configuration.
 
@@ -27,7 +27,7 @@ This makes it possible to reference existing system variables, user-defined vari
 Servy uses a sophisticated expansion engine that allows variables to reference each other. The resolution follows this specific order:
 
 1. **System Environment:** All current system and process environment variables are loaded first.
-2. **Custom Overrides:** Variables defined in the **Environment Variables** field (or `--envVars `) are added next. If a custom variable has the same name as a system variable, the **custom value wins**.
+2. **Custom Overrides:** Variables defined in the **Environment Variables** field (or `--envVars`) are added next. If a custom variable has the same name as a system variable, the **custom value wins**.
 3. **Cross-Reference Expansion:** Finally, all variables are scanned for `%VAR%` placeholders. These placeholders are resolved using the final merged set of variables.
 
 **Example of Expansion Logic:**
@@ -57,10 +57,10 @@ The advanced tab in Servy allows setting environment variables for the service p
 
 <img alt="servy-config-advanced-env" src="https://github.com/user-attachments/assets/351905e2-999b-4a77-9f59-255a882d5a20" />
 
-## CLI Option: `--envVars `
+## CLI Option: `--envVars`
 
-The `--envVars ` command-line option lets you specify environment variables for the service process.  
-- **Syntax:** `--envVars ="VAR1=value1; VAR2=value2"`  
+The `--envVars` command-line option lets you specify environment variables for the service process.  
+- **Syntax:** `--envVars="VAR1=value1; VAR2=value2"`  
 - Separate multiple variables with **semicolons (;)**  
 - Special characters can be escaped:
   - `\=` to escape `=`
@@ -68,7 +68,7 @@ The `--envVars ` command-line option lets you specify environment variables for 
   - `\;` to escape `;`
   - `\\` to escape `\`
 - Supports environment variable expansion. Example:  
-  `--envVars ="VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin"`  
+  `--envVars="VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin"`  
 - Useful for setting runtime context without changing system-wide environment variables.
 
 ## CLI Example
@@ -81,12 +81,12 @@ servy-cli install `
   --startupDir="C:\Apps\App" `
   --params="C:\Apps\App\index.js" `
   --startupType="Automatic" `
-  --envVars ="NODE_ENV=production; APP_CONFIG=C:\Apps\App\config.json"
+  --envVars="NODE_ENV=production; APP_CONFIG=C:\Apps\App\config.json"
 ```
 
-## PowerShell Option: `-EnvVars `
+## PowerShell Option: `-EnvVars`
 
-The `-EnvVars ` parameter lets you define environment variables when installing a service via PowerShell.
+The `-EnvVars` parameter lets you define environment variables when installing a service via PowerShell.
 
 * **Type:** `string` (semicolon-separated list, optional)
 * Apply the same escaping rules as the CLI.
@@ -119,7 +119,7 @@ Install-ServyService @installParams
 * **Safe Escaping:** If your variable value must contain a literal `%`, ensure it is not wrapped in another `%` or it may be treated as a failed expansion.
 * **Verification:** To troubleshoot, if you aren't sure if your variables are applying correctly, run this to dump the environment to a file (PowerShell Admin):
   ```powershell
-  servy-cli install --name="EnvTest" --path="C:\Windows\System32\cmd.exe" --params="/c set > %TEMP%\servy_env.txt && pause" --envVars ="MY_ROOT=C:\ServyApp; MY_LOGS=%MY_ROOT%\logs"
+  servy-cli install --name="EnvTest" --path="C:\Windows\System32\cmd.exe" --params="/c set > %TEMP%\servy_env.txt && pause" --envVars="MY_ROOT=C:\ServyApp; MY_LOGS=%MY_ROOT%\logs"
   servy-cli restart --name="EnvTest"
   Get-Content C:\Windows\Temp\servy_env.txt | Select-String "MY_LOGS"
   ```
