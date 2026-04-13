@@ -127,7 +127,7 @@ Post-stop hooks run after the service has stopped and are not tracked for orphan
 
 ### GUI Example
 
-<img alt="servy-config-post-stop" src="https://github.com/user-attachments/assets/c5b83f80-d2aa-428a-bbfc-8c4a015a3525" />
+<img alt="servy-config-post-stop" src="https://github.com/user-attachments/assets/43eb220c-f38a-41f7-ba36-cba9661a064c" />
 
 ### CLI Example
 
