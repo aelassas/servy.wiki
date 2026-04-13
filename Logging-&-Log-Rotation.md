@@ -74,7 +74,7 @@ servy-cli install `
   --stdout="C:\Apps\App\stdout.log" `
   --stderr="C:\Apps\App\stderr.log" `
   --enableSizeRotation `
-  --rotationSize="10"
+  --rotationSize="10" `
   --maxRotations="5"
 ````
 
