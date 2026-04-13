@@ -92,6 +92,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | Name | string | **Yes** | The unique name of the service. |
+| DisplayName | string? | No | The human-readable name shown in the Windows Services console. If empty, the service name is used. |
 | Description | string? | No | Optional description of the service. |
 | ExecutablePath | string | **Yes** | Path to the executable of the service. |
 | StartupDirectory | string? | No | Optional startup directory for the service executable. |
@@ -106,6 +107,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | RotationSize | int? | No | Maximum size of the log file in Megabytes (MB) before rotation. |
 | EnableDateRotation | bool? | No | Whether date-based log rotation is enabled. |
 | DateRotationType | int? | No | Date rotation type. (integer value from [DateRotationType](#daterotationtype) table). |
+| UseLocalTimeForRotation | bool? | No | Whether to use local server time for log rotation instead of UTC. Default is false (UTC). |
 | MaxRotations| int? | No | Max log files to keep. Set to `0` for unlimited. |
 | EnableDebugLogs | bool? | No | Whether to enable debug logs in the local log file. Not recommended on production environments, as these logs may contain sensitive data. |
 | EnableHealthMonitoring | bool? | No | Whether health monitoring is enabled. |
