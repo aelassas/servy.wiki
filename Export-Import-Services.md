@@ -29,8 +29,8 @@ The database is located at:
 
 Passwords are securely encrypted using AES with a key and IV protected via Windows DPAPI. You can find more details on the [Security](./Security) page.
 
-> [!Note]
-> Some fields, such as Password and Parameters, may contain sensitive information or credentials. Always handle exported files securely. Do not share them publicly, commit them to source control, or leave them in unprotected locations. Consider encrypting these files or restricting access to ensure they remain confidential.
+> [!IMPORTANT]
+> Passwords are not included in exports, but other sensitive fields like Parameters and EnvironmentVariables may still be present. Always handle exported files securely. Do not share them publicly, commit them to source control, or leave them in unprotected locations. Consider encrypting these files or restricting access to ensure they remain confidential.
 
 ## Export
 ### GUI
@@ -82,6 +82,9 @@ If the specified service is not found in Servy's database, the CLI will terminat
 If the specified service is not found in Servy's database, the PowerShell cmdlet will **throw an error**. You can handle this using `try/catch` to check for failure, similar to how the CLI exits with `exitCode 1`.
 
 ## Import
+> [!NOTE]
+> If a password and user are needed, they must be re-entered after import.
+
 ### Format
 You can import service configurations in XML or JSON formats.
 
@@ -121,8 +124,6 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | EnvironmentVariables | string? | No | Optional environment variables, in `key=value` format separated by semicolons. |
 | ServiceDependencies | string? | No | Optional names of dependent services, separated by semicolons. |
 | RunAsLocalSystem | bool? | No | Whether to run the service as LocalSystem account. |
-| UserAccount | string? | No | Optional user account name to run the service under. |
-| Password | string? | No | Optional password for the user account (stored encrypted in the database). |
 | PreLaunchExecutablePath | string? | No | Optional path to an executable that runs before the service starts. |
 | PreLaunchStartupDirectory | string? | No | Optional startup directory for the pre-launch executable. |
 | PreLaunchParameters | string? | No | Optional parameters for the pre-launch executable. |
@@ -143,6 +144,11 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | PostStopExecutablePath | string? | No | Optional path to an executable that runs after the service stops. |
 | PostStopStartupDirectory | string? | No | Optional startup directory for the post-stop executable. |
 | PostStopParameters | string? | No | Optional parameters for the post-stop executable. |
+
+<!--
+| UserAccount | string? | No | Optional user account name to run the service under. |
+| Password | string? | No | Optional password for the user account (stored encrypted in the database). |
+-->
 
 #### StartupType
 
@@ -215,8 +221,6 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <EnvironmentVariables>PATH=C:\Windows\System32;TEMP=C:\Temp</EnvironmentVariables>
   <ServiceDependencies>ServiceA;ServiceB</ServiceDependencies>
   <RunAsLocalSystem>false</RunAsLocalSystem>
-  <UserAccount>.\TestUser</UserAccount>
-  <Password>secret123</Password>
   <PreLaunchExecutablePath>C:\Program Files\TestService\PreLaunch.exe</PreLaunchExecutablePath>
   <PreLaunchStartupDirectory>C:\Program Files\TestService</PreLaunchStartupDirectory>
   <PreLaunchParameters>-preArg1 -preArg2</PreLaunchParameters>
@@ -272,8 +276,6 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "EnvironmentVariables": "PATH=C:\\Windows\\System32;TEMP=C:\\Temp",
   "ServiceDependencies": "ServiceA;ServiceB",
   "RunAsLocalSystem": false,
-  "UserAccount": ".\\TestUser",
-  "Password": "secret123",
   "PreLaunchExecutablePath": "C:\\Program Files\\TestService\\PreLaunch.exe",
   "PreLaunchStartupDirectory": "C:\\Program Files\\TestService",
   "PreLaunchParameters": "-preArg1 -preArg2",
