@@ -107,7 +107,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | EnableDateRotation | bool? | No | Whether date-based log rotation is enabled. |
 | DateRotationType | int? | No | Date rotation type. (integer value from [DateRotationType](#daterotationtype) table). |
 | MaxRotations| int? | No | Max log files to keep. Set to `0` for unlimited. |
-| EnableDebugLogs | bool? | No | Whether to enable debug logs in event log. Not recommended on production environments, as these logs may contain sensitive data. |
+| EnableDebugLogs | bool? | No | Whether to enable debug logs in the local log file. Not recommended on production environments, as these logs may contain sensitive data. |
 | EnableHealthMonitoring | bool? | No | Whether health monitoring is enabled. |
 | HeartbeatInterval | int? | No | Heartbeat interval in seconds for health monitoring. |
 | MaxFailedChecks | int? | No | Maximum number of consecutive failed health checks before triggering recovery. |
