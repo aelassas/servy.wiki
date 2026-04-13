@@ -2,14 +2,15 @@
 ## Table of Contents
 
 1. [Introduction](#introduction)
-2. [Logs in Servy Manager](#logs-in-servy-manager)
-3. [Event IDs](#event-ids)
-4. [Internal Servy Logs](#internal-servy-logs)
-5. [Logging Settings](#logging-settings)
-6. [CLI Options](#cli-options)
-7. [CLI Example](#cli-example)
-8. [PowerShell Options](#powershell-options)
-9. [PowerShell Example](#powershell-example)
+1. [Logs in Servy Manager](#logs-in-servy-manager)
+1. [Event IDs](#event-ids)
+1. [Logging Settings](#logging-settings)
+1. [Logging Settings](#logging-settings)
+1. [CLI Options](#cli-options)
+1. [CLI Example](#cli-example)
+1. [PowerShell Options](#powershell-options)
+1. [PowerShell Example](#powershell-example)
+1. [Internal Servy Logs](#internal-servy-logs)
 
 
 ## Introduction
@@ -39,10 +40,14 @@ Servy assigns specific **Event IDs** to distinguish between types of service log
 
 **Note:** Event IDs are per event type, not unique per entry.
 
+## Logging Settings
 
-## Internal Servy Logs
+The "Logging" tab in the desktop app lets you configure `stdout` and `stderr` logging, including size-based log rotation, date-based log rotation, the maximum number of rotated log files to retain, and additional options such as enabling debug logs.
 
-See [Advanced Configuration](./Advanced-Configuration).
+<img alt="logging" src="https://github.com/user-attachments/assets/b79978ec-1740-464d-b9c7-57b2151cc853" />
+
+> [!NOTE]
+> Enabling the debug option will record sensitive information in the local log file at `%ProgramData%\Servy\Servy.Service.log`. This behavior only occurs when local logging is enabled, which is the default setting. To maintain security, sensitive data is never recorded in the Windows Event Log or displayed within the CLI and PowerShell module.
 
 ## CLI Options
 
@@ -112,5 +117,8 @@ $installParams = @{
 Install-ServyService @installParams
 ```
 
+## Internal Servy Logs
+
+See [Advanced Configuration](./Advanced-Configuration).
 
 **Tip:** Combine log rotation with health monitoring and pre-launch scripts to avoid disk space issues.
