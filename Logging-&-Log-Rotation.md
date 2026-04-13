@@ -5,7 +5,6 @@
 1. [Logs in Servy Manager](#logs-in-servy-manager)
 1. [Event IDs](#event-ids)
 1. [Logging Settings](#logging-settings)
-1. [Logging Settings](#logging-settings)
 1. [CLI Options](#cli-options)
 1. [CLI Example](#cli-example)
 1. [PowerShell Options](#powershell-options)
