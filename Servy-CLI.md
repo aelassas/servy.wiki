@@ -384,9 +384,9 @@ Below is an example usage of the `install` command with a pre-launch script:
   --path="C:\Apps\LegacyApp\LegacyApp.exe" `
   --startupDir="C:\Apps\LegacyApp" `
   --params="--mode=production" `
-  --preLaunchPath="C:\Scripts\GenerateConfig.ps1" `
+  --preLaunchPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
   --preLaunchStartupDir="C:\Scripts" `
-  --preLaunchParams="-VaultUrl https://vault.example.com -SecretName AppSecrets" `
+  --preLaunchParams="-File C:\Scripts\GenerateConfig.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets" `
   --preLaunchEnv="ENV=production;API_KEY=abcdef123" `
   --preLaunchStdout="C:\Logs\prelaunch_stdout.log" `
   --preLaunchStderr="C:\Logs\prelaunch_stderr.log" `
