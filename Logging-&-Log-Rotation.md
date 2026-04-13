@@ -46,13 +46,14 @@ See [Advanced Configuration](./Advanced-Configuration).
 
 ## CLI Options
 
-- `--stdout` – stdout log path  
-- `--stderr` – stderr log path  
+- `--stdout` - stdout log path  
+- `--stderr` - stderr log path  
 - `--enableSizeRotation`  
-- `--rotationSize` – size in MB  
+- `--rotationSize` - size in MB  
 - `--enableDateRotation`  
-- `--dateRotationType` – Daily, Weekly, Monthly  
-- `--maxRotations` – number of files (0 = unlimited)  
+- `--dateRotationType` - Daily, Weekly, Monthly  
+- `--useLocalTimeForRotation` - use local time instead of UTC (default: false)
+- `--maxRotations` - number of files (0 = unlimited)  
 
 
 ## CLI Example
@@ -82,6 +83,7 @@ servy-cli install `
 * `-RotationSize` (int)
 * `-EnableDateRotation` (switch)
 * `-DateRotationType` (Daily, Weekly, Monthly)
+* `-UseLocalTimeForRotation` (switch)
 * `-MaxRotations` (int, 0 = unlimited)
 
 
