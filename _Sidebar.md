@@ -16,7 +16,7 @@
 1. [Pre‐Stop & Post‐Stop Actions](./Pre‐Stop-&-Post‐Stop-Actions)
 1. [Shutdown & Teardown](./Shutdown-&-Teardown)
 1. [Export/Import Services](./Export-Import-Services)
-1. [Automation & CI/CD](Servy-Automation-&-CI-CD)
+1. [Automation & CI/CD](./Servy-Automation-&-CI-CD)
 1. [Integration with Monitoring Tools](./Integration-with-Monitoring-Tools)
 1. [Service Event Notifications](./Service-Event-Notifications)
 1. [Comparison with Alternatives](./Comparison-with-Alternatives)
