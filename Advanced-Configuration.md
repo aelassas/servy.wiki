@@ -25,7 +25,7 @@ This guide explains how to fine-tune the Servy ecosystem, from app refresh rates
 | **CLI** | `%ProgramFiles%\Servy\appsettings.cli.json` | `...\Servy.CLI.exe.config` |
 | **Manager App** | `%ProgramFiles%\Servy\appsettings.manager.json` | `...\Servy.Manager.exe.config` |
 | **Windows Service** | `%ProgramData%\Servy\appsettings.json` | `...\Servy.Service.Net48.exe.config` |
-| **Restarter** | `%ProgramData%\Servy\appsettings.restarter.json` | N/A |
+| **Restarter** | `%ProgramData%\Servy\appsettings.restarter.json` |  `...\Servy.Restarter.Net48.exe.config` |
 
 
 ## Logging Configuration
