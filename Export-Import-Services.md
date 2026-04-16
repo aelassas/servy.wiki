@@ -33,6 +33,9 @@ Passwords are securely encrypted using AES with a key and IV protected via Windo
 > Passwords are not included in exports, but other sensitive fields like Parameters and EnvironmentVariables may still be present. Always handle exported files securely. Do not share them publicly, commit them to source control, or leave them in unprotected locations. Consider encrypting these files or restricting access to ensure they remain confidential.
 
 ## Export
+
+Password and User fields are not exported (needs to be re-entered for security reasons).
+
 ### GUI
 * Open Servy
 * Fill your service configuration
