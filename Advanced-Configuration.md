@@ -93,6 +93,37 @@ Determines how often a new log file is created.
 * `Timing:WaitChunkMs`: (Default: `5000`) The interval, in milliseconds, at which the launcher checks the process status and invokes the OnScmHeartbeat.
 * `Timing:ScmAdditionalTimeMs`: (Default: `15000`) Additional time, in milliseconds, used for Service Control Manager (SCM) operations.
 
+**appsettings.json:**
+```json
+{
+  "Timing": {
+    "WaitChunkMs": 5000,
+    "ScmAdditionalTimeMs": 15000
+  },
+  "LogLevel": "INFO",
+  "EnableEventLog": true,
+  "LogRotationSizeMB": 10,
+  "LogRollingInterval": "NONE",
+  "UseLocalTimeForRotation": false
+}
+
+```
+**Servy.Service.Net48.exe.config:**
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <appSettings>
+    <add key="Timing:WaitChunkMs" value="5000" />
+    <add key="Timing:ScmAdditionalTimeMs" value="15000" />
+    <add key="LogLevel" value="INFO" />
+    <add key="EnableEventLog" value="true" />
+    <add key="LogRotationSizeMB" value="10" />
+    <add key="LogRollingInterval" value="NONE" />
+    <add key="UseLocalTimeForRotation" value="false" />
+  </appSettings>
+</configuration>
+```
+
 ### Servy Restarter
 * `RestartTimeoutSeconds`: (Default: `120`) Windows service restart timeout.
 
