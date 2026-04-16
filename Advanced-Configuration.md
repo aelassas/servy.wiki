@@ -57,10 +57,10 @@ Determines the verbosity of the output. Values are case-insensitive.
 | **NONE** | **None** | Disables the logging engine entirely. |
 
 ### Log Rolling Interval (`LogRollingInterval`)
-
+<!--
 > [!Note]
 > `LogRollingInterval` is available starting from Servy v7.8.
-
+-->
 Determines how often a new log file is created.
 
 > [!Important]
@@ -81,9 +81,10 @@ Determines how often a new log file is created.
   * `LogRollingInterval`: (Default: `NONE`) Periodic rotation (Daily, Weekly, Monthly).
   * `EnableEventLog`: (`true`/`false`) Mirrors logs to the Windows Event Log (available for Servy Windows Service wrapper only).
   * `UseLocalTimeForRotation`: (`true`/`false`) Whether to use local time or UTC for local logs (Default: UTC).
-
+<!--
 > [!Note]
 > The CLI and Desktop App do not provide the `EnableEventLog` setting; all other components do, particularly the Servy Windows Service. Setting this in the CLI or Desktop App configuration has no effect and will be ignored.
+-->
 
 > [!Warning]
 > If `EnableEventLog` is set to `false`, the "Event Logs" tab in the Manager App will appear empty.
