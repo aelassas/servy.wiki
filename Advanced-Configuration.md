@@ -89,6 +89,13 @@ Determines how often a new log file is created.
 > [!Warning]
 > If `EnableEventLog` is set to `false`, the "Event Logs" tab in the Manager App will appear empty.
 
+### Servy Windows Service
+* `Timing:WaitChunkMs`: (Default: `5000`) The interval, in milliseconds, at which the launcher checks the process status and invokes the OnScmHeartbeat.
+* `Timing:ScmAdditionalTimeMs`: (Default: `15000`) Additional time, in milliseconds, used for Service Control Manager (SCM) operations.
+
+### Servy Restarter
+* `RestartTimeoutSeconds`: (Default: `120`) Windows service restart timeout.
+
 ### Manager App Settings
 
   * `RefreshIntervalInSeconds`: (Default: `4`) Update frequency for the main service list.
