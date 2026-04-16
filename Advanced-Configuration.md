@@ -76,9 +76,10 @@ Determines how often a new log file is created.
 
 ### General Logging
 
+  * `LogLevel`: (Default: `INFO`) verbosity of the output.
   * `LogRotationSizeMB`: (Default: `10`) Max size in MB before a file is archived.
   * `LogRollingInterval`: (Default: `NONE`) Periodic rotation (Daily, Weekly, Monthly).
-  * `EnableEventLog`: (`true`/`false`) Mirrors logs to the Windows Event Log.
+  * `EnableEventLog`: (`true`/`false`) Mirrors logs to the Windows Event Log (available for Servy Windows Service wrapper only).
   * `UseLocalTimeForRotation`: (`true`/`false`) Whether to use local time or UTC for local logs (Default: UTC).
 
 > [!Note]
@@ -94,7 +95,6 @@ Determines how often a new log file is created.
   * `ConsoleRefreshIntervalInMs`: (Default: `800`) Polling rate for new `stdout`/`stderr` from the wrapped process.
   * `ConsoleMaxLines`: (Default: `20000`) Maximum lines kept in the Console tab buffer.
   * `DependenciesRefreshIntervalInMs`: (Default: `800`) Frequency of updates for the dependency tree.
-
 
 ## Build Configuration Examples
 
