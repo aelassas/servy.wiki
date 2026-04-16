@@ -130,9 +130,6 @@ Example `Servy.Service.Net48.exe.config`:
 </configuration>
 ```
 
-> [!Note]
-> The Restarter does not support logging in the .NET 4.8 build.
-
 
 ## See Also
 
