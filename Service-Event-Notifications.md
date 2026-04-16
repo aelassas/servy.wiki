@@ -1,104 +1,105 @@
 ## Table of Contents
 
-1. [Introduction](#introduction)
-1. [Requirements](#requirements)
-1. [Setup Toast Notifications via Task Scheduler](#setup-toast-notifications-via-task-scheduler)
-1. [Manual Notification (Optional)](#manual-notification-optional)
-1. [Email Notifications](#email-notifications)
-1. [Limitations](#limitations)
-1. [Tips](#tips)
+1.  [Introduction](#introduction)
+2.  [Requirements](#requirements)
+3.  [Setup Toast Notifications via Task Scheduler](#setup-toast-notifications-via-task-scheduler)
+4.  [Manual Notification (Optional)](#manual-notification-optional)
+5.  [Email Notifications](#email-notifications)
+6.  [Limitations](#limitations)
+7.  [Tips](#tips)
 
 ## Introduction
 
-Servy can notify users when a managed service fails by showing Windows toast notifications or sending an email. This allows users to be immediately aware of service failures without constantly monitoring the application.
+Servy can notify users when a managed service fails by showing interactive Windows toast notifications or sending an email. This allows administrators to be immediately aware of service crashes or health check failures without constantly monitoring the application interface.
 
 ## Requirements
 
-- Windows 10 or 11, Windows Server  
-- User must be **logged in** for toast notifications to appear  
-- Servy must be installed  
-- PowerShell execution policy allows running scripts (`RemoteSigned` or `Bypass`)  
+  - Windows 10 or 11, Windows Server 2016+
+  - Servy must be installed and running.
+  - Access to the Windows Application Event Log.
+  - PowerShell execution policy must allow running scripts. If restricted, open PowerShell as Administrator and run: `Set-ExecutionPolicy RemoteSigned`
 
 ## Setup Toast Notifications via Task Scheduler
 
-1. Install Servy as usual  
-1. Ensure the notification script exists:  
-   ```
-   %ProgramFiles%\Servy\taskschd\ServyFailureNotification.ps1
-   ```
-   This script shows toast notifications for service failures  
-1. Import the Scheduled Task:  
-   - Open Task Scheduler  
-   - Click **Import Task…** 
-   - Select: 
-   ```
-   %ProgramFiles%\Servy\taskschd\ServyFailureNotification.xml
-   ``` 
+1.  Install Servy as usual.
+2.  Ensure the notification script exists at:
+    ```text
+    %ProgramFiles%\Servy\taskschd\ServyFailureNotification.ps1
+    ```
+3.  Import the Scheduled Task:
+      - Open **Task Scheduler**.
+      - Click **Import Task…** from the right-hand Actions pane.
+      - Navigate to and select:
+        ```text
+        %ProgramFiles%\Servy\taskschd\ServyFailureNotification.xml
+        ```
+      - In the **General Tab**:
+          - Ensure **"Run only when user is logged on"** is selected (Toasts cannot render if the user is not logged into an active desktop session).
+          - Check **"Run with highest privileges"** to ensure the script has permission to read the Event Log.
 
-Once configured, whenever Servy writes an Error event to the Application log, Windows will trigger the task and the user will see a toast notification.
+Once configured, Windows will automatically trigger this task whenever Servy writes a new Error event to the Application log.
 
 ## Manual Notification (Optional)
 
-You can also run the notification script manually in a PowerShell window:
+You can test or run the notification script manually in a PowerShell window:
 
-`%ProgramFiles%\Servy\taskschd\ServyFailureNotification.ps1`
+```powershell
+& "C:\Program Files\Servy\taskschd\ServyFailureNotification.ps1"
+```
 
-The script will automatically detect the **latest Servy error event** and show a toast with the **service name** and **error message**.
+The script will automatically parse the Event Log for the latest Servy errors and display a toast containing the service name and the specific error message.
 
 ## Email Notifications
 
-For environments where users may not be logged in, Servy can be configured to send **email notifications** on service failures:  
+For server environments where users may not have an active desktop session, Servy can be configured to send email notifications.
 
-- This requires setting up SMTP settings in Servy  
-- Email notifications are reliable even when no user is logged in  
+1.  Install Servy as usual.
 
-To setup email notifications in case of service failures, proceed as follows:
+2.  Configure your SMTP settings by editing `%ProgramFiles%\Servy\taskschd\smtp-config.xml`:
 
-1. Install Servy as usual  
-1. Ensure the email notification script exists and configure your SMTP settings:  
-   ```
-   %ProgramFiles%\Servy\taskschd\ServyFailureEmail.ps1
-   ```
-   This script sends an email in case of service failures.
-   To configure your SMTP settings, open this script file, set your SMTP settings:
-   ```powershell
-    # ---------------------------------------------------------------
-    # IMPORTANT: These are placeholder values. Replace them before use.
-    # For production environments, consider using encrypted credentials:
-    #   $cred = Get-Credential
-    #   $cred | Export-Clixml "C:\Secure\smtp-cred.xml"
-    # Then load with:
-    #   $cred = Import-Clixml "C:\Secure\smtp-cred.xml"
-    # ---------------------------------------------------------------
-    $smtpServer = "smtp.example.com"
-    $smtpPort   = 587
-    $smtpUser   = "username@example.com"
-    $smtpPass   = "password"
-    $from       = "servy.notifications@example.com"
-    $to         = "admin@example.com"
-   ```
-   Make sure your SMTP settings are working, save and close the script file.
-1. Import the Scheduled Task:  
-   - Open Task Scheduler  
-   - Click **Import Task…** 
-   - Select: 
-   ```
-   %ProgramFiles%\Servy\taskschd\ServyFailureEmail.xml
-   ```
-   In General Tab:
-    * Select Run whether user is logged on or not
-    * Check Run with highest privileges if needed
+    ```xml
+    <?xml version="1.0" encoding="UTF-8"?>
+     <SmtpConfig>
+         <Server>smtp.example.com</Server>
+         <Port>587</Port>
+         <From>servy.notifications@example.com</From>
+         <To>admin@example.com</To>
+     </SmtpConfig>
+    ```
 
-Once configured, whenever Servy writes an Error event to the Application log, Windows will send an email notification.
+3.  To avoid hardcoding passwords in plaintext, the email script requires an encrypted XML credential file. Open PowerShell as Administrator and run the following block:
+
+    ```powershell
+    $targetDir = "C:\Program Files\Servy\taskschd"
+    cd $targetDir
+    $cred = Get-Credential
+    $cred | Export-Clixml -Path (Join-Path $targetDir "smtp-cred.xml")
+    ```
+
+    > [!IMPORTANT]
+    > **CRITICAL SECURITY NOTE:** Windows encrypts this XML file using the Data Protection API (DPAPI). This means the file can **only be decrypted by the exact user account that created it**. You must run the `Get-Credential` command while logged in as the same user account that will run the Scheduled Task. If the task runs as `SYSTEM`, you must generate the credentials as `SYSTEM`.
+
+4.  Import the Scheduled Task:
+
+      - Open **Task Scheduler**.
+      - Click **Import Task…**
+      - Select:
+        ```text
+        %ProgramFiles%\Servy\taskschd\ServyFailureEmail.xml
+        ```
+      - In the **General Tab**:
+          - Select **"Run whether user is logged on or not"**.
+          - Check **"Run with highest privileges"**.
+          - Ensure the user specified in the security options matches the user who generated `smtp-cred.xml` in Step 3.
 
 ## Limitations
 
-- Interactive session required: Toast notifications only appear if the user is logged in  
-- Task Scheduler: Must be set to "Run only when user is logged on" for toast notifications
-- Event Log dependency: Notifications trigger only on Servy Error events (Level=2) written to the Application log  
+  - **Interactive Session Required:** Toast notifications operate strictly in the user context (Session 1+). They will not appear if the task is run as `SYSTEM` (Session 0) or if the user is completely logged out.
+  - **Event Log Dependency:** The Task Scheduler triggers are bound to the Windows Event Log. Notifications will only fire for events logged specifically by the "Servy" source with an Error level.
+  - **Credential Portability:** The `smtp-cred.xml` file cannot be copied to another machine or used by another user account without being regenerated.
 
 ## Tips
 
-- You can **customize the toast script** if you want different titles or messages  
-- Keep the PowerShell script paths consistent with the Scheduled Task  
-- Combine with email notifications for maximum reliability
+  - **State Tracking:** The PowerShell scripts maintain a `.dat` timestamp file (e.g., `last-processed-toast.dat`) in the `taskschd` directory to ensure they do not send duplicate alerts for the same error. If you need to replay old notifications for testing, you can safely delete this file.
+  - **Customization:** You can safely edit the `.ps1` scripts to customize the toast notification titles, icons, or email HTML bodies to fit your organization's monitoring standards.
+  - **Defense in Depth:** Combine both Toast and Email notifications. Toasts are great for developers working locally, while emails ensure server administrators never miss an alert.
