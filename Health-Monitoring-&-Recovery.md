@@ -90,7 +90,7 @@ The following parameters are the PowerShell equivalents of the CLI health monito
 - `-RecoveryAction`: Recovery action on failure. Valid values: `None`, `RestartService`, `RestartProcess`, `RestartComputer`.
 - `-MaxRestartAttempts`: Maximum number of recovery attempts before the service is stopped.
 - `-FailureProgramPath`: Path to an optional program to execute after all recovery attempts have failed.
-- `-FailureStartupDir`: Optional working directory for the failure program.
+- `-FailureProgramStartupDir`: Optional working directory for the failure program.
 - `-FailureProgramParams`: Optional parameters passed to the failure program.
 
 ## PowerShell Example
@@ -98,22 +98,22 @@ The following parameters are the PowerShell equivalents of the CLI health monito
 Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
 
 $installParams = @{
-    Name                  = "MyNodeService"
-    Description           = "My NodeJS Server"
-    Path                  = "C:\Program Files\nodejs\node.exe"
-    StartupDir            = "C:\Apps\App"
-    Params                = "C:\Apps\App\index.js"
-    StartupType           = "Automatic"
+    Name                     = "MyNodeService"
+    Description              = "My NodeJS Server"
+    Path                     = "C:\Program Files\nodejs\node.exe"
+    StartupDir               = "C:\Apps\App"
+    Params                   = "C:\Apps\App\index.js"
+    StartupType              = "Automatic"
 
-    EnableHealth          = $true
-    HeartbeatInterval     = 10
-    MaxFailedChecks       = 3
-    RecoveryAction        = "RestartService"
-    MaxRestartAttempts    = 3
+    EnableHealth             = $true
+    HeartbeatInterval        = 10
+    MaxFailedChecks          = 3
+    RecoveryAction           = "RestartService"
+    MaxRestartAttempts       = 3
 
-    FailureProgramPath    = "C:\Apps\FailureHandler.exe"
-    FailureStartupDir     = "C:\Apps"
-    FailureProgramParams  = "-log C:\Logs\failure.log"
+    FailureProgramPath       = "C:\Apps\FailureHandler.exe"
+    FailureProgramStartupDir = "C:\Apps"
+    FailureProgramParams     = "-log C:\Logs\failure.log"
 }
 
 Install-ServyService @installParams
