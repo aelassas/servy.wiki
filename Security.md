@@ -19,6 +19,16 @@ Starting in version 7.9, we use a two-layer defense strategy to keep your secret
   * **The Locked Room (ACLs):** We automatically restrict who can even view the Servy folders on your hard drive.
   * **The Machine-Unique Key (Dynamic Entropy):** We tie your encryption key to the unique fingerprint of your specific computer. If the files are stolen and moved to another PC, they cannot be opened.
 
+You can verify that the "Locked Room" is active by checking the Access Control List (ACL) of the data directory. Run the following command in an elevated PowerShell window:
+```powershell
+(Get-Acl "C:\ProgramData\Servy").Access | Select-Object IdentityReference, IsInherited, AccessControlType
+```
+
+**What to look for in the output:**
+* **IdentityReference:** You should only see `NT AUTHORITY\SYSTEM` and `BUILTIN\Administrators`.
+* **IsInherited:** This should ideally be `False`, indicating that the folder has been intentionally isolated from the more permissive `ProgramData` defaults.
+* **AccessControlType:** This should be `Allow` for the authorized groups, with no entries for `Everyone` or `Users`.
+
 ## How We Protect Your Data
 
 We have overhauled our security model to be proactive rather than reactive.
