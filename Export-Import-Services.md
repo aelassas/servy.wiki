@@ -64,9 +64,9 @@ If the specified service is not found in Servy's database, the CLI will terminat
 * Run the following script to export in XML format:
   ```powershell
   $exportParamsXml = @{
-      Name        = "MyRegisteredService"
-      Format      = "Xml"
-      Path        = "C:\MyRegisteredService.xml"
+      Name           = "MyRegisteredService"
+      ConfigFileType = "Xml"
+      Path           = "C:\MyRegisteredService.xml"
   }
 
   Export-ServyServiceConfig @exportParamsXml
@@ -74,9 +74,9 @@ If the specified service is not found in Servy's database, the CLI will terminat
 * Run the following script to export in JSON format:
   ```powershell
   $exportParamsJson = @{
-      Name        = "MyRegisteredService"
-      Format      = "Json"
-      Path        = "C:\MyRegisteredService.json"
+      Name           = "MyRegisteredService"
+      ConfigFileType = "Json"
+      Path           = "C:\MyRegisteredService.json"
   }
 
   Export-ServyServiceConfig @exportParamsJson
