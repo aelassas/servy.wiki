@@ -30,3 +30,4 @@ Use the sidebar to browse installation guides, configuration options, and more.
 * Developers: Run development servers, scripts, or custom tools as services without extra setup.
 * Sysadmins and IT professionals: Ensure critical background processes stay alive, monitored, and properly logged.
 * Teams or organizations: Automate background services reliably across multiple machines.
+
