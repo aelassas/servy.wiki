@@ -1,12 +1,21 @@
+
 ## Table of Contents
 
-1.  [Security Overview](#overview)
-2.  [How We Protect Your Data](#how-we-protect-your-data)
-3.  [Supply Chain & Trust](#supply-chain-and-trust)
-4.  [The Servy Trust Boundary](#the-servy-trust-boundary)
-5.  [File Locations & Recovery](#file-locations-and-recovery)
-6.  [Best Practices](#best-practices)
-7.  [Troubleshooting](#troubleshooting)
+1. [Security Overview](#overview)
+1. [How We Protect Your Data](#how-we-protect-your-data)
+      1. [Automatic Directory Hardening (ACLs)](#1-automatic-directory-hardening-acls)
+      1. [Machine-Unique Encryption (Dynamic Entropy)](#2-machine-unique-encryption-dynamic-entropy)
+      1. [Cryptographic Key Derivation (HKDF)](#3-cryptographic-key-derivation-hkdf)
+      1. [Authenticated Encryption (v6.5+)](#4-authenticated-encryption-v65)
+      1. [In-Memory Defense (Memory Zeroing)](#5-in-memory-defense-memory-zeroing)
+      1. [Service Account Credentials (SERVY\_PASSWORD)](#6-service-account-credentials-servy_password)
+1. [Supply Chain & Trust](#supply-chain-and-trust)
+1. [The Servy Trust Boundary](#the-servy-trust-boundary)
+1. [File Locations & Recovery](#file-locations-and-recovery)
+1. [Best Practices](#best-practices)
+1. [Troubleshooting](#troubleshooting)
+
+-----
 
 ## Overview
 
@@ -20,14 +29,16 @@ Starting in version 7.9, we use a two-layer defense strategy to keep your secret
   * **The Machine-Unique Key (Dynamic Entropy):** We tie your encryption key to the unique fingerprint of your specific computer. If the files are stolen and moved to another PC, they cannot be opened.
 
 You can verify that the "Locked Room" is active by checking the Access Control List (ACL) of the data directory. Run the following command in an elevated PowerShell window:
+
 ```powershell
 (Get-Acl "C:\ProgramData\Servy").Access | Select-Object IdentityReference, IsInherited, AccessControlType
 ```
 
 **What to look for in the output:**
-* **IdentityReference:** You should only see `NT AUTHORITY\SYSTEM` and `BUILTIN\Administrators`.
-* **IsInherited:** This should ideally be `False`, indicating that the folder has been intentionally isolated from the more permissive `ProgramData` defaults.
-* **AccessControlType:** This should be `Allow` for the authorized groups, with no entries for `Everyone` or `Users`.
+
+  * **IdentityReference:** You should only see `NT AUTHORITY\SYSTEM` and `BUILTIN\Administrators`.
+  * **IsInherited:** This should ideally be `False`, indicating that the folder has been intentionally isolated from the more permissive `ProgramData` defaults.
+  * **AccessControlType:** This should be `Allow` for the authorized groups, with no entries for `Everyone` or `Users`.
 
 ## How We Protect Your Data
 
@@ -59,6 +70,25 @@ We use AES-256-CBC with HMAC-SHA256. This does not just hide your data; it wraps
 ### 5\. In-Memory Defense (Memory Zeroing)
 
 Security doesn't stop at the hard drive. To protect against advanced memory scraping attacks, Servy securely handles secrets in RAM. Our `SecureData` class implements `IDisposable` to immediately wipe all temporary plaintext and ciphertext buffers using `Array.Clear()`, and securely zeroes out all four master and sub-key buffers using `CryptographicOperations.ZeroMemory()` the moment they are no longer needed.
+
+### 6\. Service Account Credentials (SERVY\_PASSWORD)
+
+While Servy supports a `--password` flag for convenience, passing credentials via CLI flags is **insecure**. Command-line arguments are visible to any user or process able to enumerate the process list (e.g., `Get-Process`, `pslist`, or Event Tracing for Windows) and are often recorded in shell history files.
+
+**The Preferred Method:** Use the `SERVY_PASSWORD` environment variable. Servy reads this variable transparently at install time, ensuring the secret never touches the process argument string.
+
+#### PowerShell Example:
+
+```powershell
+# Set the secret in the process-level environment
+$env:SERVY_PASSWORD = 'p@ssw0rd_123!'
+
+# Install the service (omit --password or leave it empty)
+servy install --name "MySecureService" --path "C:\App\app.exe" --user "DOMAIN\svc_account"
+
+# Clear the variable immediately after use
+Remove-Item Env:SERVY_PASSWORD
+```
 
 ## Supply Chain and Trust
 
