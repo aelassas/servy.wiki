@@ -106,8 +106,8 @@ Servy provides four distinct hook points to manage your service lifecycle:
 | **Pre-Stop** | Graceful drain of connections, flushing buffers. |
 | **Post-Stop** | Temporary file cleanup, post-mortem logging. |
 
-* Detailed Startup Guide: [Pre-Launch & Post-Launch Actions](./Pre‐Launch-&-Post‐Launch-Actions)
-* Detailed Shutdown Guide: [Pre-Stop & Post-Stop Actions](./Pre‐Stop-&-Post‐Stop-Actions)
+* Detailed Startup Guide: [Pre-Launch & Post-Launch Actions](./Pre-Launch-&-Post-Launch-Actions)
+* Detailed Shutdown Guide: [Pre-Stop & Post-Stop Actions](./Pre-Stop-&-Post-Stop-Actions)
 
 
 ## Managing Services
