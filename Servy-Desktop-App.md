@@ -97,7 +97,7 @@ Orphaned fire-and-forget pre-launch hooks are cleaned up when the service stops.
 
 <img alt="servy-config-pre-launch" src="https://github.com/user-attachments/assets/74dc7d88-60cf-453d-b070-9bf270a42e77" />
 
-For detailed information about the pre-launch hook, check out the [Pre‐Launch & Post‐Launch Actions](https://github.com/aelassas/servy/wiki/Pre%E2%80%90Launch-&-Post%E2%80%90Launch-Actions) documentation.
+For detailed information about the pre-launch hook, check out the [Pre‐Launch & Post‐Launch Actions](./Pre-Launch-&-Post-Launch-Actions) documentation.
 
 ### Post-Launch
 
@@ -115,7 +115,7 @@ Configure an optional script or executable to run before the main service stops.
 
 <img alt="servy-config-pre-stop" src="https://github.com/user-attachments/assets/8b69bf5b-1e74-4d5d-b64f-55635e3cb798" />
 
-For detailed information about the pre-stop hook, check out the [Pre‐Stop & Post‐Stop Actions](https://github.com/aelassas/servy/wiki/Pre%E2%80%90Stop-&-Post%E2%80%90Stop-Actions) documentation.
+For detailed information about the pre-stop hook, check out the [Pre‐Stop & Post‐Stop Actions](./Pre-Stop-&-Post-Stop-Actions) documentation.
 
 ### Post-Stop
 
