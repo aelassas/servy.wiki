@@ -336,6 +336,41 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 > [!NOTE]
 > If the value of `--params` in `install` command includes arguments that start with `--`, use an equals sign (=) to prevent parsing issues. Example: `--params="--mode=production --port=7008"` Without the equals sign, the CLI might interpret `--mode` or `--port` as its own options instead of part of the service parameters.
 
+> [\!IMPORTANT]
+> **Security Best Practice:** Avoid using the `--password` flag in production or scripts. Passing passwords as CLI arguments makes them visible in the Windows Process List and shell history. Instead, set the `SERVY_PASSWORD` environment variable before running the install command.
+
+Below is the **recommended** way to install a service with credentials:
+
+```powershell
+# 1. Set the password in the current process environment
+$env:SERVY_PASSWORD = "your_secret_password"
+
+# 2. Run the install command without the --password flag
+servy-cli install `
+  --name="My NodeJS Service" `
+  --description="My NodeJS Server" `
+  --path="C:\Program Files\nodejs\node.exe" `
+  --startupDir="C:\Apps\App" `
+  --params="C:\Apps\App\index.js" `
+  --startupType="Automatic" `
+  --priority="Normal" `
+  --stdout="C:\Apps\App\stdout.log" `
+  --stderr="C:\Apps\App\stderr.log" `
+  --enableSizeRotation `
+  --rotationSize=10 `
+  --enableHealth `
+  --heartbeatInterval=10 `
+  --maxFailedChecks=3 `
+  --recoveryAction="RestartService" `
+  --maxRestartAttempts=5 `
+  --envVars="ENV_VAR1=VAL1; ENV_VAR2=VAL2;" `
+  --deps="MongoDB; MySQL80" `
+  --user=".\serviceuser"
+
+# 3. Clear the variable from memory immediately after use
+Remove-Item Env:SERVY_PASSWORD
+```
+
 Below is an example usage of the `install` command:
 ````powershell
 servy-cli install `
