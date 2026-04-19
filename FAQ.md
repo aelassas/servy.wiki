@@ -16,9 +16,11 @@ This FAQ is intended for IT administrators modernizing legacy workloads as well 
 ### [Comparisons](#comparisons-1)
 
 1. [Is Servy the same as Windows Task Scheduler?](#is-servy-the-same-as-windows-task-scheduler)
+1. [How does Servy compare to sc.exe?](#how-does-servy-compare-to-sc-exe)
 1. [How does Servy compare to NSSM?](#how-does-servy-compare-to-nssm)
 1. [How does Servy compare to WinSW?](#how-does-servy-compare-to-winsw)
 1. [How does Servy compare to SrvAny?](#how-does-servy-compare-to-srvany)
+1. [How does Servy compare to Docker Desktop?](#how-does-servy-compare-to-docker-desktop)
 1. [How does Servy compare to Tanuki's wrapper and is it compatible with Waratek RASP?](#how-does-servy-compare-to-tanukis-wrapper-and-is-it-compatible-with-waratek-rasp)
 1. [Can Servy replace PM2 for Node.js on Windows?](#can-servy-replace-pm2-for-nodejs-on-windows)
 1. [Why not Microsoft.Extensions.Hosting.WindowsServices?](#why-not-microsoftextensionshostingwindowsservices)
@@ -132,6 +134,12 @@ Where Servy differs is in intent and ergonomics rather than raw capability. Task
 
 Servy is purpose-built to manage a single long-running process as a Windows service. It starts at boot, runs under the Service Control Manager, continuously supervises the process, and applies restart, health, logging, and lifecycle rules in one place.
 
+### How does Servy compare to sc.exe?
+
+`sc.exe` doesn't wrap any app as a service; it only manages binaries already specifically written to communicate with the Windows Service API. If you try to force a regular executable through it, the service will usually time out and fail because it doesn't know how to talk to the Service Control Manager (SCM). Servy acts as that necessary bridge, allowing you to run any app as a service without rewriting a single line of code.
+
+​Beyond just staying alive, Servy replaces many tools with a single dashboard. Instead of jumping between Task Manager for RAM, Event Viewer for system errors, and raw text files for logs, you get live telemetry and searchable stdout/stderr in one view. It also handles complex lifecycle logic like running cleanup scripts, post-stop hooks, checking dependencies or pre-launch hooks, that sc.exe simply isn't built to handle.
+
 ### How does Servy compare to NSSM?
 
 Servy and NSSM let you run any app as a native Windows service, but they solve related but slightly different problems.
@@ -147,6 +155,12 @@ WinSW is a solid tool but lacks some flexibility. It doesn't have a graphical us
 ### How does Servy compare to SrvAny?
 
 For very simple scenarios, SrvAny can be sufficient when the goal is simply to start a process as a service. The trade-offs tend to appear around the service lifecycle and day-to-day operations. Once clean startup and shutdown behavior, recovery actions, and consistent logging become important, the limitations of SrvAny show. Servy provides the operational control and visibility that SrvAny lacks.
+
+### How does Servy compare to Docker Desktop?
+
+Just as Docker Desktop takes the black box of containers and gives you a visual dashboard for logs, resource usage, and lifecycle management, Servy does the same for the Windows Service Control Manager. It essentially modernizes the management of native background tasks so you don't have to hunt through system tools like Event Viewer or Services.msc just to see if your app is behaving.
+
+The key difference is that while Docker provides an isolated environment (containers), Servy provides observability and control for native processes. It's perfect for scenarios where you want the Docker-like visibility of live stdout/stderr and resource telemetry, but you need your application to run directly on the host OS with full access to the Windows environment. It brings that modern, container-style management workflow to traditional Windows infrastructure.
 
 ### How does Servy compare to Tanuki's wrapper and is it compatible with Waratek RASP?
 
