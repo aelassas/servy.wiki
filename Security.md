@@ -50,6 +50,7 @@ In previous versions, we relied on Windows defaults for the `%ProgramData%\Servy
 * **Explicit Purge:** We surgically remove access for the Users, Authenticated Users, and Everyone groups.
 * **Restricted Entry:** Only SYSTEM and Administrators are allowed in. This prevents Local Privilege Escalation: the risk of a standard user tampering with a service to gain Admin rights.
 * **Downward Inheritance:** All subfolders and files within `%ProgramData%\Servy` automatically inherit these strict parent ACLs, ensuring new service directories, configurations, and logs remain locked down by default.
+* **Custom Permissions Preserved:** While broad, insecure defaults are purged, any explicit, custom ACLs you have manually applied to `%ProgramData%\Servy` or its subfolders are retained and respected.
 
 ### 2\. Machine-Unique Encryption (Dynamic Entropy)
 
