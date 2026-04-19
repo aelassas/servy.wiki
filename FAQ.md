@@ -16,7 +16,7 @@ This FAQ is intended for IT administrators modernizing legacy workloads as well 
 ### [Comparisons](#comparisons-1)
 
 1. [Is Servy the same as Windows Task Scheduler?](#is-servy-the-same-as-windows-task-scheduler)
-1. [How does Servy compare to sc.exe?](#how-does-servy-compare-to-sc-exe)
+1. [How does Servy compare to sc.exe?](#how-does-servy-compare-to-scexe)
 1. [How does Servy compare to NSSM?](#how-does-servy-compare-to-nssm)
 1. [How does Servy compare to WinSW?](#how-does-servy-compare-to-winsw)
 1. [How does Servy compare to SrvAny?](#how-does-servy-compare-to-srvany)
