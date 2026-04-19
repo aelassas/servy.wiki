@@ -46,9 +46,10 @@ We have overhauled our security model to be proactive rather than reactive.
 
 In previous versions, we relied on Windows defaults for the `%ProgramData%\Servy` folder. In v7.9+, Servy takes control. Upon installation or startup, the application automatically performs the following actions:
 
-  * **Breaks Inheritance:** We disconnect the folder from the open permissions of the parent drive.
-  * **Explicit Purge:** We surgically remove access for the Users, Authenticated Users, and Everyone groups.
-  * **Restricted Entry:** Only SYSTEM and Administrators are allowed in. This prevents Local Privilege Escalation: the risk of a standard user tampering with a service to gain Admin rights.
+* **Breaks Inheritance:** We disconnect the folder from the open permissions of the parent drive.
+* **Explicit Purge:** We surgically remove access for the Users, Authenticated Users, and Everyone groups.
+* **Restricted Entry:** Only SYSTEM and Administrators are allowed in. This prevents Local Privilege Escalation: the risk of a standard user tampering with a service to gain Admin rights.
+* **Downward Inheritance:** All subfolders and files within `%ProgramData%\Servy` automatically inherit these strict parent ACLs, ensuring new service directories, configurations, and logs remain locked down by default.
 
 ### 2\. Machine-Unique Encryption (Dynamic Entropy)
 
