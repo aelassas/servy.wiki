@@ -34,7 +34,7 @@ Passwords are securely encrypted using AES with a key and IV protected via Windo
 
 ## Export
 
-Password and User fields are not exported (needs to be re-entered for security reasons).
+Password and UserAccount fields are not exported (needs to be re-entered for security reasons).
 
 ### GUI
 * Open Servy
