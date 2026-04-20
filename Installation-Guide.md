@@ -76,19 +76,19 @@ You can install Servy silently (without any UI) from an administrator command pr
 
 ```powershell
 # For .NET 10.0+
-.\servy-7.3-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
+.\servy-8.0-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
 
 # For .NET Framework 4.8
-.\servy-7.3-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
+.\servy-8.0-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
 ```
 
 Using PowerShell:
 ```powershell
 # For .NET 10.0
-Start-Process -FilePath ".\servy-7.3-x64-installer.exe" -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /CLOSEAPPLICATIONS /NOCANCEL' -Verb RunAs -Wait
+Start-Process -FilePath ".\servy-8.0-x64-installer.exe" -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /CLOSEAPPLICATIONS /NOCANCEL' -Verb RunAs -Wait
 
 # For .NET Framework 4.8
-Start-Process -FilePath ".\servy-7.3-net48-x64-installer.exe" -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /CLOSEAPPLICATIONS /NOCANCEL' -Verb RunAs -Wait
+Start-Process -FilePath ".\servy-8.0-net48-x64-installer.exe" -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /CLOSEAPPLICATIONS /NOCANCEL' -Verb RunAs -Wait
 
 # Refresh PATH in current session
 $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine")
