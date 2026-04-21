@@ -34,7 +34,7 @@ After installation, the Servy directory is automatically added to the system **P
 To get started, open an elevated Command Prompt or PowerShell window and run:
 ```
 PS> servy-cli help
-Servy.CLI 8.0.0+d1bf213966d13dab418672b359ed35d6ed7cd582
+Servy.CLI <version>+<commit>
 Copyright © 2026 Akram El Assas. All rights reserved.
 
   install      Install a new service.
@@ -63,7 +63,7 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 For detailed help on any command, append the command name after `--help`. For example, to get help for the `start` command:
 ```
 PS> servy-cli start --help
-Servy.CLI 8.0.0+d1bf213966d13dab418672b359ed35d6ed7cd582
+Servy.CLI <version>+<commit>
 Copyright © 2026 Akram El Assas. All rights reserved.
 
   -n, --name     Required. Name of the service to start.
@@ -92,7 +92,7 @@ Here is its detailed usage:
 
 ```
 PS> servy-cli install --help
-Servy.CLI 8.0.0+d1bf213966d13dab418672b359ed35d6ed7cd582
+Servy.CLI <version>+<commit>
 Copyright © 2026 Akram El Assas. All rights reserved.
 
   -n, --name                    Required. Unique service name to install.
