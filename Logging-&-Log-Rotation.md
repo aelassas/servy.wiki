@@ -55,7 +55,7 @@ The "Logging" tab in the desktop app lets you configure `stdout` and `stderr` lo
 - `--enableSizeRotation`  
 - `--rotationSize` - size in MB  
 - `--enableDateRotation`  
-- `--dateRotationType` - Daily, Weekly, Monthly  
+- `--dateRotationType` - Daily, Weekly, Monthly, None (None disables date-based rotation; use when only size rotation is desired)
 - `--useLocalTimeForRotation` - use local time instead of UTC (default: false)
 - `--maxRotations` - number of files (0 = unlimited)  
 
