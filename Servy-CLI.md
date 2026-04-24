@@ -113,7 +113,8 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
   --params                      Additional parameters for the process. Supports
                                 environment variable expansion, example:
-                                --param="%ProgramData%\MyApp" --param="%MY_VAR%\bin"
+                                --param="%ProgramData%\MyApp"
+                                --param="%MY_VAR%\bin"
 
   --startupType                 Service startup type. Options: Automatic,
                                 AutomaticDelayedStart, Manual, Disabled.
@@ -131,18 +132,20 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
   --enableSizeRotation          Enable size-based log rotation.
 
-  --rotationSize                Log rotation size in Megabytes (MB). Must be greater
-                                than or equal to 1 MB.
+  --rotationSize                Log rotation size in Megabytes (MB). Must be
+                                greater than or equal to 1 MB.
 
   --enableDateRotation          Enable date-based log rotation based on the date
                                 interval specified by --dateRotationType. When both
-                                size-based and date-based rotation are enabled, size
-                                rotation takes precedence.
+                                size-based and date-based rotation are enabled,
+                                size rotation takes precedence.
 
-  --dateRotationType            Date rotation type. Options: Daily, Weekly, Monthly.
+  --dateRotationType            Date rotation type. Options: Daily, Weekly,
+                                Monthly, None (None disables date-based rotation;
+                                use when only size rotation is desired).
 
-  --maxRotations                Maximum rotated log files to keep. Set to 0 or leave
-                                empty for unlimited.
+  --maxRotations                Maximum rotated log files to keep. Set to 0 or
+                                leave empty for unlimited.
 
   --useLocalTimeForRotation     Use local server time for log rotation instead of
                                 UTC. Default is false.
@@ -155,12 +158,12 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
   --recoveryAction              Recovery action on failure. Options: None,
                                 RestartService, RestartProcess, RestartComputer.
-                                Restart service and restart computer actions are not
-                                available if the service runs under NT
-                                AUTHORITY\NetworkService, NT AUTHORITY\LocalService,
-                                or a user account without the required privileges.
-                                Only the restart process action will be available
-                                for these accounts.
+                                Restart service and restart computer actions are
+                                not available if the service runs under NT
+                                AUTHORITY\NetworkService, NT
+                                AUTHORITY\LocalService, or a user account without
+                                the required privileges. Only the restart process
+                                action will be available for these accounts.
 
   --maxRestartAttempts          Maximum restart attempts on failure. Set to 0 for
                                 unlimited restart attempts.
@@ -174,8 +177,8 @@ Copyright © 2026 Akram El Assas. All rights reserved.
                                 failed. Supports environment variable expansion,
                                 example: %JAVA_HOME%\bin\java.exe
 
-  --failureProgramStartupDir    Specifies the directory in which the failure program
-                                will start. Defaults to the failure program
+  --failureProgramStartupDir    Specifies the directory in which the failure
+                                program will start. Defaults to the failure program
                                 directory. Supports environment variable expansion,
                                 example: %PROGRAMDATA%\MyApp
 
@@ -190,8 +193,8 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
   --deps                        Specify one or more Windows service names (not
                                 display names) that this service depends on
-                                separated with semicolons (;). Use service key names
-                                without spaces or special characters. Each
+                                separated with semicolons (;). Use service key
+                                names without spaces or special characters. Each
                                 dependency service must be installed and running
                                 before this service can start. If a dependency's
                                 start type is Automatic, Windows will try to start
@@ -200,9 +203,9 @@ Copyright © 2026 Akram El Assas. All rights reserved.
                                 service will not start.
 
   --user                        The service account username (e.g., .\username,
-                                DOMAIN\username, or DOMAIN\gMSA$). If this option is
-                                not set, the service runs under Local System. If the
-                                service runs under an account other than Local
+                                DOMAIN\username, or DOMAIN\gMSA$). If this option
+                                is not set, the service runs under Local System. If
+                                the service runs under an account other than Local
                                 System, you must grant write access to
                                 %ProgramData%\Servy for the account that runs the
                                 service.
@@ -212,8 +215,8 @@ Copyright © 2026 Akram El Assas. All rights reserved.
                                 avoid exposing credentials in OS process listings.
 
   --preLaunchPath               The pre-launch executable path. Configure an
-                                optional script or executable to run before the main
-                                service starts. This is useful for preparing
+                                optional script or executable to run before the
+                                main service starts. This is useful for preparing
                                 configurations, fetching secrets, or other setup
                                 tasks. If the pre-launch script fails, the service
                                 will not start unless you enable
@@ -226,14 +229,16 @@ Copyright © 2026 Akram El Assas. All rights reserved.
                                 working directory. Supports environment variable
                                 expansion, example: %PROGRAMDATA%\MyApp
 
-  --preLaunchParams             Additional parameters for the pre-launch executable.
+  --preLaunchParams             Additional parameters for the pre-launch
+                                executable.
 
-  --preLaunchEnv                Environment variables for the pre-launch executable.
-                                Enter variables in the format varName=varValue
-                                separated by semicolons (;). Use \= to escape '=',
-                                \" to escape '"', \; to escape ';' and \\ to escape
-                                '\'. Supports environment variable expansion,
-                                example: VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin
+  --preLaunchEnv                Environment variables for the pre-launch
+                                executable. Enter variables in the format
+                                varName=varValue separated by semicolons (;). Use
+                                \= to escape '=', \" to escape '"', \; to escape
+                                ';' and \\ to escape '\'. Supports environment
+                                variable expansion, example:
+                                VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin
 
   --preLaunchStdout             Path to stdout log file of the pre-launch
                                 executable.
@@ -305,24 +310,24 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
   --preStopParams               Additional parameters for the pre-stop executable.
 
-  --preStopTimeout              Timeout for the pre-stop executable. Set the timeout
-                                to 0 to run the pre-stop process in fire-and-forget
-                                mode.
+  --preStopTimeout              Timeout for the pre-stop executable. Set the
+                                timeout to 0 to run the pre-stop process in
+                                fire-and-forget mode.
 
   --preStopLogAsError           Log pre-stop failure as error.
 
-  --postStopPath                The post-stop executable path. Configure an optional
-                                script or executable to run after the wrapped
-                                process and all of its child processes have exited.
-                                The post-stop process is started in fire-and-forget
-                                mode and does not block service shutdown. Supports
-                                environment variable expansion, example:
-                                %JAVA_HOME%\bin\java.exe
+  --postStopPath                The post-stop executable path. Configure an
+                                optional script or executable to run after the
+                                wrapped process and all of its child processes have
+                                exited. The post-stop process is started in
+                                fire-and-forget mode and does not block service
+                                shutdown. Supports environment variable expansion,
+                                example: %JAVA_HOME%\bin\java.exe
 
   --postStopStartupDir          Specifies the directory in which the post-stop
                                 executable will start. Defaults to the directory of
-                                the post-stop program. Supports environment variable
-                                expansion, example: %PROGRAMDATA%\MyApp
+                                the post-stop program. Supports environment
+                                variable expansion, example: %PROGRAMDATA%\MyApp
 
   --postStopParams              Additional parameters for the post-stop executable.
 
