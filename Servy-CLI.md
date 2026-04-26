@@ -8,6 +8,10 @@
 1. [Tips](#tips)
 1. [See Also](#see-also)
 
+> [!IMPORTANT]
+> **Console UI Compatibility**
+> If your application utilizes "naive" console APIs such as `Console.CursorVisible`, `Console.WindowWidth`, `Console.SetCursorPosition`, or `Console.Clear`, it will likely crash with a `System.IO.IOException` (Invalid Handle) when running as a service. This occurs because Windows Services run in **Session 0**, which lacks an attached console (`CONOUT$`) by default. To resolve this without modifying your application's source code, enable the `--enableConsoleUI` option in the service configuration while installing your service.
+
 ## Introduction
 
 Servy includes a command-line interface (CLI) designed for full scripting, automated deployments, and seamless integration into CI/CD pipelines.
