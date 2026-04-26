@@ -18,6 +18,10 @@ Servy is a Windows service wrapper that allows you to transform any executable, 
 1. [Usage](#usage)
 1. [See Also](#see-also)
 
+> [!IMPORTANT]
+> **Console UI Compatibility**
+> If your application utilizes "naive" console APIs such as `Console.CursorVisible`, `Console.WindowWidth`, `Console.SetCursorPosition`, or `Console.Clear`, it will likely crash with a `System.IO.IOException` (Invalid Handle) when running as a service. This occurs because Windows Services run in **Session 0**, which lacks an attached console (`CONOUT$`) by default. To resolve this without modifying your application's source code, enable the **Enable Console UI** option in the service configuration while installing your service.
+
 ## Introduction
 
 Servy provides an intuitive interface to run any app as a native Windows service with powerful configuration and management options. By using Servy, you can ensure that your applications start automatically when the system boots, restart following unexpected crashes, and maintain detailed logs without modifying a single line of your application code. 
