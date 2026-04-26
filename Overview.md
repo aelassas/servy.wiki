@@ -23,6 +23,10 @@
    1. [PowerShell](#powershell)
 1. [See Also](#see-also)
 
+> [!IMPORTANT]
+> **Console UI Compatibility**
+> If your application utilizes "naive" console APIs such as `Console.CursorVisible`, `Console.WindowWidth`, `Console.SetCursorPosition`, or `Console.Clear`, it will likely crash with a `System.IO.IOException` (Invalid Handle) when running as a service. This occurs because Windows Services run in **Session 0**, which lacks an attached console (`CONOUT$`) by default. To resolve this without modifying the application's source code, enable the **Enable Console UI** option in the service configuration.
+
 ## Get Started
 
 Servy lets you run any application as a native Windows service with full control over startup, environment, logging, and lifecycle management.
