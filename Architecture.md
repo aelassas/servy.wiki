@@ -347,8 +347,6 @@ The **Factory Method** pattern appears in many parts of the system. It is used t
 
 The **Adapter** pattern is used in multiple places to wrap system classes or internal utilities. For example, `ServiceControllerWrapper` adapts `System.ServiceProcess.ServiceController` to `IServiceControllerWrapper`. `RotatingStreamWriterAdapter` wraps `Servy.Core.IO.RotatingStreamWriter` behind the `IStreamWriter` interface. `TimerAdapter` adapts `System.Timers.Timer` to `ITimer`. The Dapper repositories also act as adapters by mapping raw SQL queries to strongly-typed DTOs.
 
-Servy also uses the **Singleton** pattern. For example, `StartOptionsParser` is implemented as a static class, providing a single global entry point for parsing command-line arguments. This lives in `Servy.Service/CommandLine/StartOptionsParser.cs`.
-
 The **Strategy** pattern is used throughout the `Service` class. It depends on interfaces like `ILogger`, `IProcessFactory`, `IStreamWriterFactory`, `ITimerFactory`, and `IPathValidator`, each representing a different strategy for logging, process creation, stream writing, timing, or path validation. These strategies can be swapped at runtime. The Dapper repositories also use different query strategies depending on the data operation being performed. 
 
 The architecture applies the **Observer** pattern as well. The `IProcessWrapper` interface defines events such as `OutputDataReceived`, `ErrorDataReceived`, and `Exited`, allowing other components to observe and react to changes in process state.
