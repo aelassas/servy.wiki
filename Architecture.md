@@ -23,33 +23,33 @@
 
 ## Overview
 
-Servy is a Windows application that lets you run any executable as a Windows service through a simple CLI, PowerShell module or GUI interface. It provides a reliable, fully managed solution to automate app startup, monitor running processes, and ensure background execution on Windows platforms ranging from Windows 7 SP1 up to Windows 11 and Windows Server editions.
+Servy is a Windows application that lets you run any executable as a Windows service through a simple CLI, PowerShell module, or GUI interface. It provides a reliable solution for modern environments (**Windows 10/11**) and maintains deep compatibility for legacy infrastructure (**Windows 7/8 and older Server editions**).
 
-Designed as an alternative to NSSM, WinSW and FireDaemon Pro, Servy is built entirely in C# for simplicity, transparency, and seamless integration into your workflows and automation pipelines.
+Designed as a modern alternative to NSSM and WinSW, Servy is built in C# to ensure transparency and modularity. The codebase is strictly organized to separate core logic, service management, and UI layers, making it highly maintainable for future .NET evolutions.
 
-The Servy codebase has grown to around 50,000 lines of code, with approximately 35,000 lines of production code and 15,000 lines of test code, excluding build scripts and automation workflows. It's a fairly large project that covers everything from the core logic and service management engine to the desktop app, CLI, and background service. Even though it has many parts, the code is organized into clear, separate projects to keep things modular, maintainable and easy to understand. This structure makes it easier to work on specific features or fix bugs without affecting other parts of the system.
 
 
 ## Technology Stack
 
 ### Core Technologies
-- **.NET 10.0+** - Primary development framework
-- **.NET Framework 4.8** - Development framework for compatibility with older Windows versions
-- **WPF (Windows Presentation Foundation)** - User interface
-- **Windows API** - Service management and system integration
-- **Windows Services** - Background process hosting
+* **Modern Build:** .NET 10.0+ (Primary framework for current Windows 10/11 features).
+* **Legacy Build:** .NET Framework 4.8 (Maintained for compatibility with Windows 7/8/Server 2008 R2).
+* **WPF (Windows Presentation Foundation):** Powers the Servy Manager interface.
+* **Windows API:** Direct integration for service lifecycle and ACL management.
 
-### Development Tools
-- **C#** - Primary programming language
-- **PowerShell** - Automation and scripting
-- **Visual Studio 2026** - IDE
-- **Inno Setup** - Installer creation
-- **Mermaid** - Architecture diagrams
+### Development & Automation
+* **C#:** Primary language for core and UI development.
+* **PowerShell:** High-level automation via the `Servy` module.
+* **Inno Setup:** Used to generate signed, production-ready installers.
 
 ### System Requirements
-- **Operating System**: Windows 7 SP1 / 8 / 10 / 11 (x64) / Windows Server
-- **Runtime**: .NET 10.0+ / .NET Framework 4.8
-- **Privileges**: Administrator privileges (required for service installation)
+
+| Requirement | Modern Build (Default) | Legacy Build (net48) |
+| :--- | :--- | :--- |
+| **Operating System** | Windows 10 (1607+) / 11 / Server 2016+ | Windows 7 SP1 / 8 / 8.1 / Server 2008 R2+ |
+| **Runtime** | .NET 10.0 Desktop Runtime | .NET Framework 4.8 |
+| **Architecture** | x64 | x64 |
+| **Privileges** | Administrator | Administrator |
 
 
 ## Project Structure
