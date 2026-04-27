@@ -41,7 +41,7 @@ Servy also supports running an optional script or executable after the service p
 > 
 > Directly specifying `--preStopPath="C:\Scripts\PreStop.ps1"` **will not work**.
 
-### Shutdown Hook Lifecycle
+## Shutdown Hook Lifecycle
 
 | Hook Type | Mode | Trigger | Failure Impact | Orphan Cleanup |
 | :--- | :--- | :--- | :--- | :--- |
@@ -91,7 +91,7 @@ servy-cli install `
   --preStopLogAsError
 ```
 
-## PowerShell Example
+### PowerShell Example
 
 ```powershell
 Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
@@ -143,7 +143,7 @@ servy-cli install `
   --postStopParams="-File C:\Scripts\Notify.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets"
 ```
 
-## PowerShell Example
+### PowerShell Example
 
 ```powershell
 Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
