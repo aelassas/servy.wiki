@@ -79,6 +79,7 @@ Determines how often a new log file is created.
   * `LogLevel`: (Default: `INFO`) verbosity of the output.
   * `LogRotationSizeMB`: (Default: `10`) Max size in MB before a file is archived.
   * `LogRollingInterval`: (Default: `NONE`) Periodic rotation (Daily, Weekly, Monthly).
+  * `MaxBackupLogFiles`: (Default: `10`) Maximum number of backup log files to keep. Set to 0 for unlimited.
   * `EnableEventLog`: (`true`/`false`) Mirrors logs to the Windows Event Log (available for Servy Windows Service wrapper only).
   * `UseLocalTimeForRotation`: (`true`/`false`) Whether to use local time or UTC for local logs (Default: UTC).
 <!--
@@ -104,6 +105,7 @@ Determines how often a new log file is created.
   "EnableEventLog": true,
   "LogRotationSizeMB": 10,
   "LogRollingInterval": "NONE",
+  "MaxBackupLogFiles": 10,
   "UseLocalTimeForRotation": false
 }
 
@@ -119,6 +121,7 @@ Determines how often a new log file is created.
     <add key="EnableEventLog" value="true" />
     <add key="LogRotationSizeMB" value="10" />
     <add key="LogRollingInterval" value="NONE" />
+    <add key="MaxBackupLogFiles" value="10" />
     <add key="UseLocalTimeForRotation" value="false" />
   </appSettings>
 </configuration>
