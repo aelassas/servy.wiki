@@ -45,9 +45,9 @@ The final environment seen by your process will be:
 
 > [!NOTE]
 > **Variable Ordering and Circular References:**
-> To ensure reliable expansion when custom variables reference one another, define the "parent" variable (e.g., `MY_ROOT`) before the "child" variable (e.g., `MY_LOGS`) in your configuration list.
-> Avoid circular references (for example, setting `A=%B%` and `B=%A%`), as these cannot be resolved and may result in the literal placeholder string remaining in your environment.
-
+> Variables are resolved using a multi-pass fixed-point algorithm, so the **order in which you define them does not matter** — `MY_LOGS=%MY_ROOT%\logs` resolves correctly even if `MY_ROOT` is defined later in the list. The expansion engine runs up to 5 passes; chains deeper than that will leave unresolved `%VAR%` placeholders and Servy logs a warning (\"Environment variable expansion reached maximum pass limit\").
+>
+> **Avoid circular references:** Setting `A=%B%` together with `B=%A%` is detected, logged as a warning, and leaves the literal placeholder in the final value because the cycle cannot be resolved.
 
 
 
