@@ -38,6 +38,11 @@ Servy assigns specific **Event IDs** to distinguish between types of service log
 | Error | 3000-3099 | Core errors (DPAPI failures, DB init failures, ...) |
 | Error | 3100-3199 | Script / scheduled-task errors (`ServyFailureEmail.ps1` etc.) |
 
+* 3001 = key unprotect failed
+* 3003 = persistent migration failure
+* 3103 = scheduled-task script error
+* 3104 = scheduled-task script dependency error
+
 **Note:** Event IDs are per event type, not unique per entry.
 
 ## Logging Settings
