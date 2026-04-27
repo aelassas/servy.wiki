@@ -150,6 +150,7 @@ Example `appsettings.json`:
   "EnableEventLog": true,
   "LogRotationSizeMB": 10,
   "LogRollingInterval": "Daily",
+  "MaxBackupLogFiles": 10,
   "UseLocalTimeForRotation": true
 }
 ```
@@ -166,6 +167,7 @@ Example `Servy.Service.Net48.exe.config`:
     <add key="EnableEventLog" value="true" />
     <add key="LogRotationSizeMB" value="10" />
     <add key="LogRollingInterval" value="Daily" />
+    <add key="MaxBackupLogFiles" value="10" />
     <add key="UseLocalTimeForRotation" value="true" />
   </appSettings>
 </configuration>
