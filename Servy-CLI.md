@@ -121,8 +121,8 @@ Copyright © 2026 Akram El Assas. All rights reserved.
   --params                      Additional parameters for the process.
                                 Supports environment variable
                                 expansion, example:
-                                --param="%ProgramData%\MyApp"
-                                --param="%MY_VAR%\bin"
+                                --params="%ProgramData%\MyApp"
+                                --params="%MY_VAR%\bin"
 
   --startupType                 Service startup type. Options:
                                 Automatic, AutomaticDelayedStart,
