@@ -10,7 +10,7 @@
     
 > [!IMPORTANT]
 > **Console UI Compatibility**
-> If your application utilizes "naive" console APIs such as `Console.CursorVisible`, `Console.WindowWidth`, `Console.SetCursorPosition`, or `Console.Clear`, it will likely crash with a `System.IO.IOException` (Invalid Handle) when running as a service. This occurs because Windows Services run in **Session 0**, which lacks an attached console (`CONOUT$`) by default. To resolve this without modifying your application's source code, enable the `-EnableConsoleUI` option in the service configuration while installing your service.
+> If your app tries to visually update the command prompt (like clearing the screen or moving the cursor), it will crash when running as a background service since services don't have visible windows. To fix this without changing your code, simply turn on `-EnableConsoleUI` option in the service configuration while installing your service.
 
 ## Introduction
 
