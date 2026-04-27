@@ -330,7 +330,7 @@ Yes, Servy Manager includes a dedicated Performance tab that allows you to monit
 
 ### How does Servy stop the app?
 
-If the child process is a console app, Servy sends a `Ctrl+C` signal to stop it gracefully. It waits by default 5 seconds (configurable) for the process to exit; if it doesn't, Servy forces a kill. This procedure is repeated for each child process and its descendants recursively.
+If the child process is a console app, Servy sends a `Ctrl+C` signal to stop it gracefully. It waits a few seconds (configurable) for the process to exit; if it doesn't, Servy forces a kill. This procedure is repeated for each child process and its descendants recursively.
 
 ### How does Servy prevent zombie processes?
 
@@ -346,7 +346,7 @@ Yes. When the service receives a stop request, Servy sends a `Ctrl+C` console co
 
 ### Does Servy make requests for additional service shutdown time?
 
-Yes. Servy explicitly requests extra time from the SCM when the configured stop timeout exceeds 25 seconds (or start timeout exceeds 20 seconds) using the standard `RequestAdditionalTime` mechanism.
+Yes. Servy explicitly requests extra time from the SCM when the configured start/stop timeout exceeds a threshold (configurable) using the standard `RequestAdditionalTime` mechanism.
 
 ### When exactly does the Pre-Shutdown signal occur?
 
