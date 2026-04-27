@@ -39,7 +39,7 @@ servy-cli install `
   --startupDir="C:\Apps\App" `
   --params="C:\Apps\App\index.js" `
   --startupType="Automatic" `
-  --deps="MongoDB; MySQL80" `
+  --deps="MongoDB; MySQL80"
 ```
 
 ## PowerShell Option: `-Deps`
