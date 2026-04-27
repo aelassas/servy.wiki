@@ -148,7 +148,7 @@ Orphaned fire-and-forget pre-launch hooks are cleaned up when the service stops.
 
 <img alt="servy-config-pre-launch" src="https://github.com/user-attachments/assets/74dc7d88-60cf-453d-b070-9bf270a42e77" />
 
-For detailed information about pre-launch hook, check out [Pre‐Launch & Post‐Launch Actions](./Pre-Launch-&-Post-Launch-Actions) documentation.
+For detailed information about pre-launch hook, check out [Pre-Launch & Post-Launch Actions](./Pre-Launch-&-Post-Launch-Actions) documentation.
 
 ### Post-Launch
 
@@ -158,7 +158,7 @@ Configure an optional post-launch program that runs after the process starts suc
 
 Orphaned post-launch hooks are cleaned up when the service stops.
 
-For detailed information about post-launch hook, check out [Pre‐Launch & Post‐Launch Actions](https://github.com/aelassas/servy/wiki/Pre%E2%80%90Launch-&-Post%E2%80%90Launch-Actions) documentation.
+For detailed information about post-launch hook, check out [Pre-Launch & Post-Launch Actions](./Pre-Launch-&-Post-Launch-Actions) documentation.
 
 ### Pre-Stop
 
@@ -174,7 +174,7 @@ Configure an optional script or executable to run after the wrapped process and 
 
 <img alt="servy-config-post-stop" src="https://github.com/user-attachments/assets/43eb220c-f38a-41f7-ba36-cba9661a064c" />
 
-For detailed information about post-stop hook, check out [Pre‐Stop & Post‐Stop Actions](https://github.com/aelassas/servy/wiki/Pre%E2%80%90Stop-&-Post%E2%80%90Stop-Actions) documentation.
+For detailed information about post-stop hook, check out [Pre‐Stop & Post‐Stop Actions](./Pre-Stop-&-Post-Stop-Actions) documentation.
 
 ## Manager App
 
