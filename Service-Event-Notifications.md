@@ -14,10 +14,12 @@ Servy can notify users when a managed service fails by showing interactive Windo
 
 ## Requirements
 
-  - Windows 10 or 11, Windows Server 2016+
-  - Servy must be installed and running.
-  - Access to the Windows Application Event Log.
-  - PowerShell execution policy must allow running scripts. If restricted, open PowerShell as Administrator and run: `Set-ExecutionPolicy RemoteSigned`
+* Windows 10 or 11, Windows Server 2016+
+* Servy must be installed and running.
+* Access to the Windows Application Event Log.
+* PowerShell execution policy must allow running scripts. If restricted, open PowerShell as Administrator and run: `Set-ExecutionPolicy RemoteSigned`
+* **PowerShell 5.1+** is required for Toast notifications (`ServyFailureNotification.ps1`) to utilize Windows Runtime toast APIs.
+* **PowerShell 3.0+** is required for Email notifications (`ServyFailureEmail.ps1`) to perform event log queries via `Get-WinEvent`.
 
 ## Setup Toast Notifications via Task Scheduler
 
@@ -27,15 +29,15 @@ Servy can notify users when a managed service fails by showing interactive Windo
     %ProgramFiles%\Servy\taskschd\ServyFailureNotification.ps1
     ```
 3.  Import the Scheduled Task:
-      - Open **Task Scheduler**.
-      - Click **Import Task…** from the right-hand Actions pane.
-      - Navigate to and select:
+      * Open **Task Scheduler**.
+      * Click **Import Task…** from the right-hand Actions pane.
+      * Navigate to and select:
         ```text
         %ProgramFiles%\Servy\taskschd\ServyFailureNotification.xml
         ```
-      - In the **General Tab**:
-          - Ensure **"Run only when user is logged on"** is selected (Toasts cannot render if the user is not logged into an active desktop session).
-          - Check **"Run with highest privileges"** to ensure the script has permission to read the Event Log.
+      * In the **General Tab**:
+          * Ensure **"Run only when user is logged on"** is selected (Toasts cannot render if the user is not logged into an active desktop session).
+          * Check **"Run with highest privileges"** to ensure the script has permission to read the Event Log.
 
 Once configured, Windows will automatically trigger this task whenever Servy writes a new Error event to the Application log.
 
@@ -81,25 +83,25 @@ For server environments where users may not have an active desktop session, Serv
 
 4.  Import the Scheduled Task:
 
-      - Open **Task Scheduler**.
-      - Click **Import Task…**
-      - Select:
+      * Open **Task Scheduler**.
+      * Click **Import Task…**
+      * Select:
         ```text
         %ProgramFiles%\Servy\taskschd\ServyFailureEmail.xml
         ```
-      - In the **General Tab**:
-          - Select **"Run whether user is logged on or not"**.
-          - Check **"Run with highest privileges"**.
-          - Ensure the user specified in the security options matches the user who generated `smtp-cred.xml` in Step 3.
+      * In the **General Tab**:
+          * Select **"Run whether user is logged on or not"**.
+          * Check **"Run with highest privileges"**.
+          * Ensure the user specified in the security options matches the user who generated `smtp-cred.xml` in Step 3.
 
 ## Limitations
 
-  - **Interactive Session Required:** Toast notifications operate strictly in the user context (Session 1+). They will not appear if the task is run as `SYSTEM` (Session 0) or if the user is completely logged out.
-  - **Event Log Dependency:** The Task Scheduler triggers are bound to the Windows Event Log. Notifications will only fire for events logged specifically by the "Servy" source with an Error level.
-  - **Credential Portability:** The `smtp-cred.xml` file cannot be copied to another machine or used by another user account without being regenerated.
+* **Interactive Session Required:** Toast notifications operate strictly in the user context (Session 1+). They will not appear if the task is run as `SYSTEM` (Session 0) or if the user is completely logged out.
+* **Event Log Dependency:** The Task Scheduler triggers are bound to the Windows Event Log. Notifications will only fire for events logged specifically by the "Servy" source with an Error level.
+* **Credential Portability:** The `smtp-cred.xml` file cannot be copied to another machine or used by another user account without being regenerated.
 
 ## Tips
 
-  - **State Tracking:** The PowerShell scripts maintain a `.dat` timestamp file (e.g., `last-processed-toast.dat`) in the `taskschd` directory to ensure they do not send duplicate alerts for the same error. If you need to replay old notifications for testing, you can safely delete this file.
-  - **Customization:** You can safely edit the `.ps1` scripts to customize the toast notification titles, icons, or email HTML bodies to fit your organization's monitoring standards.
-  - **Defense in Depth:** Combine both Toast and Email notifications. Toasts are great for developers working locally, while emails ensure server administrators never miss an alert.
+* **State Tracking:** The PowerShell scripts maintain a `.dat` timestamp file (e.g., `last-processed-toast.dat`) in the `taskschd` directory to ensure they do not send duplicate alerts for the same error. If you need to replay old notifications for testing, you can safely delete this file.
+* **Customization:** You can safely edit the `.ps1` scripts to customize the toast notification titles, icons, or email HTML bodies to fit your organization's monitoring standards.
+* **Defense in Depth:** Combine both Toast and Email notifications. Toasts are great for developers working locally, while emails ensure server administrators never miss an alert.
