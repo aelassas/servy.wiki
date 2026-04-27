@@ -834,7 +834,7 @@ servy-cli install `
 ```
 
 * `server start`: This keeps Kopia running in the background as a local server.
-* `​--insecure`: Since it's only listening on 127.0.0.1 (localhost), this is generally fine for a home setup, but you can set up TLS if preferred.
+* `--insecure`: Since it's only listening on 127.0.0.1 (localhost), this is generally fine for a home setup, but you can set up TLS if preferred.
 * `--address`: Defines the port where the Kopia UI/API will live.
 
 Adjust Kopia command args as needed. See the [official docs](https://kopia.io/docs/reference/command-line/common/server-start/).
