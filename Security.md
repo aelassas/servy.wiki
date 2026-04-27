@@ -69,7 +69,13 @@ We use AES-256-CBC with HMAC-SHA256. This does not just hide your data; it wraps
 
 ### 5\. In-Memory Defense (Memory Zeroing)
 
-Security doesn't stop at the hard drive. To protect against advanced memory scraping attacks, Servy securely handles secrets in RAM. Our `SecureData` class implements `IDisposable` to immediately wipe all temporary plaintext and ciphertext buffers using `Array.Clear()`, and securely zeroes out all four master and sub-key buffers using `CryptographicOperations.ZeroMemory()` the moment they are no longer needed.
+Security doesn't stop at the hard drive. To protect against advanced memory scraping attacks, Servy securely handles secrets in RAM. Our `SecureData` class implements `IDisposable` and utilizes `CryptographicOperations.ZeroMemory()` to wipe every sensitive buffer as soon as it is no longer needed: 
+
+* **Transient Data:** Plaintext and ciphertext buffers are zeroed immediately after each encryption/decryption call.
+* **Initialization Material:** The master key clone passed during construction is wiped as soon as sub-keys are derived.
+* **Key Material:** All four derived sub-keys are securely zeroed upon the object's disposal.
+
+Unlike standard array clearing methods, this approach ensures that the memory wipe is never elided by the JIT compiler's release optimizations, significantly reducing the window of opportunity for an attacker to extract keying material from a memory dump.
 
 ### 6\. Service Account Credentials (SERVY\_PASSWORD)
 
