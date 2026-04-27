@@ -14,9 +14,14 @@
 
 ## Introduction
 
-The Servy PowerShell Module allows you to manage Windows services easily using PowerShell. You can install, start, stop, restart, export/import configurations, check service status, show help, display the version, and uninstall services.
+The Servy PowerShell Module provides a lightweight, scriptable interface for managing background services. It is designed to be highly portable, allowing sysadmins to automate deployments across diverse Windows environments.
 
-The PowerShell module is compatible with PowerShell 2.0+, Windows 7 SP1+ and Windows Server 2008 R2+. If Servy is installed, the module is available at `%ProgramFiles%\Servy\Servy.psm1` and will automatically locate the CLI executable. For the portable version of Servy, place the module `Servy.psm1` in the same folder as `servy-cli.exe`. The module will automatically detect and use the local executable.
+### Compatibility & Runtime Requirements
+
+The PowerShell module (`Servy.psm1`) is authored to be compatible with **PowerShell 2.0 and later**. However, its ability to run on older operating systems depends on which version of the Servy CLI is present:
+
+* **For Windows 10 / 11 / Server 2016+**: Use the **Modern CLI (.NET 10)**. This version offers the best performance and utilizes the latest Windows security features.
+* **For Windows 7 SP1 / 8 / Server 2008 R2**: Use the **Legacy CLI (.NET Framework 4.8)**. When paired with this build, the PowerShell module is fully functional on older distributions.
 
 <!--
 You can find detailed examples of how to use it [here](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/servy-module-examples.ps1).
