@@ -51,7 +51,7 @@ Servy can be integrated with external monitoring and automation tools to streaml
   --recoveryAction="RestartService" `
   --stdout="C:\Logs\MyNodeApp_stdout.log" `
   --stderr="C:\Logs\MyNodeApp_stderr.log" `
-  --enableRotation `
+  --enableSizeRotation `
   --rotationSize="10"
 ```
 
