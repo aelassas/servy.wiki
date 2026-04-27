@@ -202,7 +202,7 @@ The following table demonstrates how the watchdog adapts to different heartbeat 
 
 **Pre-Launch Considerations**
 
-If `PreLaunchEnabled` is active, the stability timer does not effectively start until the process has completed its initialization. For example, if a service has a **30-minute detection window** but takes **10 minutes to load its database** (`PreLaunchTimeout`), the final reset threshold will be **40 minutes** (30m stability + 10m warm-up). This prevents the "warm-up" period from consuming the "stability" period.
+If `PreLaunchEnabled` is active, the stability timer does not effectively start until the process has completed its initialization. For example, if a service has a **15-minute detection window**, its base stability requirement is **30 minutes** (15m window + 15m buffer). If it also takes **10 minutes to load its database** (`PreLaunchTimeout`), the final reset threshold will be **40 minutes** (30m stability + 10m warm-up). This prevents the "warm-up" period from consuming the "stability" period.
 
 ### Health Monitoring Logic Flow
 
