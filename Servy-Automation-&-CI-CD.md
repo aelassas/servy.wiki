@@ -183,7 +183,7 @@ servy-cli start --quiet --name="MyApp"
 * **Health Checks:** Use `servy-cli status --name="MyApp"` in your pipelines to verify the service reached the "Running" state after a deployment.
 * **Exit Codes:** Servy CLI returns standard exit codes (`0` for success, non-zero for failure). Ensure your CI/CD platform is configured to fail the build on non-zero returns.
 * **Shutdown Handling:** For CI/CD environments that use ephemeral runners or auto-scaling groups, ensure your services are installed with **Servy v6.2+** to take advantage of `SERVICE_CONTROL_PRESHUTDOWN` for graceful teardowns.
-* **Quote Parameters:** In PowerShell, use single quotes (`'`) for paths or environment variables containing spaces or symbols (like `%TEMP%`) to ensure the literal string is passed to Servy instead of being expanded prematurely by the local shell.
+* **Quote Parameters:** In PowerShell, double-quoted strings expand `$variable` and `$(...)` before the CLI receives them. Use single quotes (`'...'`) when you need the CLI to receive the literal `$`/`` ` ``/`"` characters — for example: `--params='Set-Item Env:Foo "$bar"'`. Use double quotes when you actually want PowerShell to substitute, e.g. `--path="$env:ProgramFiles\MyApp\app.exe"`.
 
 ## References
 
