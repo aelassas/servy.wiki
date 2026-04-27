@@ -2,7 +2,7 @@
 
 Servy is a Windows tool that lets you run any executable as a Windows service, with full control over configuration, monitoring, management and recovery, all via a clean graphical interface, CLI or PowerShell.
 
-It supports Windows 7 SP1 through Windows 11 and Windows Server editions, and is designed for developers, sysadmins, and IT professionals who need reliable background execution for applications without rewriting them as services.
+The modern build supports **Windows 10 (1809+)**, **Windows 11**, and **Windows Server 2016+**. Legacy systems such as Windows 7 SP1 and Server 2008 R2 are also supported via a dedicated **.NET 4.8 build**. See the [Installation Guide](./Installation-Guide#version-comparison) to choose the right version for your OS.
 
 Use the sidebar to browse installation guides, configuration options, and more.
 
@@ -23,10 +23,4 @@ Use the sidebar to browse installation guides, configuration options, and more.
 * Redirect stdout and stderr to log files with automatic size-based and date-based rotations.
 * Prevent orphaned and zombie processes with improved lifecycle management and resource cleanup.
 * Monitor and manage services in real time.
-* Compatible with Windows 7-11 x64 and Windows Server editions.
-
-## Who is it for?
-
-* Developers: Run development servers, scripts, or custom tools as services without extra setup.
-* Sysadmins and IT professionals: Ensure critical background processes stay alive, monitored, and properly logged.
-* Teams or organizations: Automate background services reliably across multiple machines.
+* **Broad Compatibility:** Native support for x64 architectures across modern and legacy Windows environments.
