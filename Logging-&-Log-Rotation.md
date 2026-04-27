@@ -31,11 +31,12 @@ Servy provides flexible logging to monitor your services in real time, capturing
 
 Servy assigns specific **Event IDs** to distinguish between types of service logs. These IDs are recorded in **Windows Event Viewer** and are useful for filtering, searching, and automation.
 
-| Level   | Event ID | Description |
-|--------|--------|------------|
-| Info   | 1000   | Informational events such as service start or health checks. Example: `[MyService] Health monitoring started.` |
-| Warning| 2000   | Potential issues that do not stop the service. Example: `[MyService] Performing recovery action 'RestartService' (1/3).` |
-| Error  | 3000   | Critical errors such as crashes or failures. Example: `[MyService] Recovery disabled and child process failed. Stopping service.` |
+| Level | Event ID Range | Purpose |
+|-------|----------------|---------|
+| Info | 1000-1099 | Lifecycle milestones (start, stop, recovery success) |
+| Warning | 2000-2099 | Recoverable degradations (retries, fallback paths) |
+| Error | 3000-3099 | Core errors (DPAPI failures, DB init failures, ...) |
+| Error | 3100-3199 | Script / scheduled-task errors (`ServyFailureEmail.ps1` etc.) |
 
 **Note:** Event IDs are per event type, not unique per entry.
 
