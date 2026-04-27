@@ -267,10 +267,10 @@ Yes, you can configure both arguments and working directory for the post-launch 
 Yes, the post-launch process runs independently of the main service process.
 
 ### What is the difference between a Pre-Stop and a Post-Stop hook?
-A **Pre-Stop hook** executes *before* the main stop signal (like SIGTERM) is sent to the process. It is used for tasks like removing a node from a load balancer or finishing current work. A **Post-Stop hook** runs *after* the process has fully exited, typically used for cleaning up temporary files, releasing locks, or sending final logs.
+A **Pre-Stop hook** executes *before* the main stop signal (a `Ctrl+C` console control event, `CTRL_C_EVENT`) is sent to the process. It is used for tasks like removing a node from a load balancer or finishing current work. A **Post-Stop hook** runs *after* the process has fully exited, typically used for cleaning up temporary files, releasing locks, or sending final logs.
 
 ### If the timeout is 0, does the Pre-Stop hook still run?
-Yes, the hook is triggered, but the orchestrator does not block or wait for it to complete. It immediately proceeds to send the stop signal (SIGTERM/SIGKILL) to the main process. This is useful for "notification-only" hooks where you want to log an event but don't need to clean up before the process dies.
+Yes, the hook is triggered, but the orchestrator does not block or wait for it to complete. It immediately proceeds to send the stop signal (`Ctrl+C` first, falling back to `TerminateProcess` after the stop timeout) to the main process. This is useful for "notification-only" hooks where you want to log an event but don't need to clean up before the process dies.
 
 ### What is the danger of a 0-second timeout on a Pre-Stop hook?
 The main risk is race conditions. If your Pre-Stop hook is meant to "drain" traffic or save a state, and the main process exits 10 milliseconds later, the hook will likely be terminated mid-execution. Use a 0 timeout only for non-critical side effects (like sending a "Goodbye" message to a Slack channel).
