@@ -364,7 +364,7 @@ Creating and controlling Windows services requires elevated permissions.
 
 ### Is Servy compatible with older Windows versions?
 
-Yes, Servy supports Windows 7 and later, including all x64 Windows Server editions.
+The modern build supports **Windows 10 (1809+)**, **Windows 11**, and **Windows Server 2016+**. Legacy systems such as Windows 7 SP1 and Server 2008 R2 are also supported via a dedicated **.NET 4.8 build**. See the [Installation Guide](./Installation-Guide#version-comparison) to choose the right version for your OS.
 
 ### Does Servy work on offline servers?
 
