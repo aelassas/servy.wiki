@@ -16,9 +16,6 @@ Servy is provided in two distinct builds to ensure compatibility across modern a
 * **Modern Build (.NET 10.0+):** Best for Windows 10, 11, and modern Windows Server.
 * **Legacy Build (.NET Framework 4.8):** Best for Windows 7, 8, and older Server editions.
 
-<!--
-> Servy may be flagged as a Potentially Unwanted Application (PUA) by Microsoft Defender because it manages Windows services. The installer performs only standard installation tasks and does not contain malware, adware, or unwanted software. It passes VirusTotal scans and is published in the Windows Package Manager (WinGet), Chocolatey and Scoop. This is a known false positive. You can safely allow the installation if downloaded from GitHub, WinGet, Chocolatey, or Scoop.
--->
 
 ## System Requirements
 
@@ -41,11 +38,7 @@ Servy is provided in two distinct builds to ensure compatibility across modern a
 You have two options to install Servy. [Download](https://github.com/aelassas/servy/releases/latest) and install manually or use a package manager such as WinGet, Chocolatey, or Scoop.
 
 ### Quick Install
-<!--
-Make sure you have [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/), [Chocolatey](https://chocolatey.org/install), or [Scoop](https://scoop.sh/) installed.
 
-Run one of the following commands as administrator from Command Prompt or PowerShell:
--->
 **WinGet**
 ```powershell
 winget install servy
