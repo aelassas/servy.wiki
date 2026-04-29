@@ -90,7 +90,7 @@ While Servy supports a `--password` flag for convenience, passing credentials vi
 $env:SERVY_PASSWORD = 'p@ssw0rd_123!'
 
 # Install the service (omit --password or leave it empty)
-servy install --name "MySecureService" --path "C:\App\app.exe" --user "DOMAIN\svc_account"
+servy-cli install --name="MySecureService" --path="C:\App\app.exe" --user="DOMAIN\svc_account"
 
 # Clear the variable immediately after use
 Remove-Item Env:SERVY_PASSWORD
