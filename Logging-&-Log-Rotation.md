@@ -92,7 +92,7 @@ servy-cli install `
 * `-EnableSizeRotation` (switch)
 * `-RotationSize` (int)
 * `-EnableDateRotation` (switch)
-* `-DateRotationType` (Daily, Weekly, Monthly)
+* `-DateRotationType` (Daily, Weekly, Monthly, None - None disables date-based rotation; use when only size rotation is desired)
 * `-UseLocalTimeForRotation` (switch)
 * `-MaxRotations` (int, 0 = unlimited)
 
