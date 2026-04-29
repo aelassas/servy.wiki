@@ -166,7 +166,7 @@ The main WPF application provides the user interface for creating and managing W
 
 **Key Features:**
 - Service name & description configuration
-- Startup type selection (Automatic, Manual, Disabled)
+- Startup type selection (Automatic, AutomaticDelayedStart, Manual, Disabled)
 - Process priority settings (Idle to Real Time)
 - Custom working directory and parameters
 - Output redirection with log rotation
