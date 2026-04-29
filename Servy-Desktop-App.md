@@ -39,7 +39,7 @@ The following sections illustrate the key components of the Desktop App, showing
 
 This tab lets you configure the main service properties such as name, description, executable path, startup directory, and startup type.
 
-<img alt="main" src="https://github.com/user-attachments/assets/835aab1a-539d-4402-bb1f-8e10d2b9aa01" />
+<img alt="main" src="https://github.com/user-attachments/assets/afdce3d4-ca5a-4f49-92ea-ead32f711464" />
 
 ### Logging
 
