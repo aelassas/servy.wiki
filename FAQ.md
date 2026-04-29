@@ -372,7 +372,7 @@ Yes. Servy works perfectly on offline servers. Installation does not require int
 
 ### Can Servy be used as part of an installer without requiring extra dependencies?
 
-Yes. The portable `servy-cli.exe` is only 38 MB and requires no additional frameworks. The .NET 10.0+ build is fully self-contained.
+Yes. The portable `servy-cli.exe` is a single self-contained executable and requires no additional frameworks.
 
 ### What happens if I uninstall Servy?
 
