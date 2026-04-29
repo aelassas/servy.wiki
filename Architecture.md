@@ -46,7 +46,7 @@ Designed as a modern alternative to NSSM and WinSW, Servy is built in C# to ensu
 
 | Requirement | Modern Build (Default) | Legacy Build (net48) |
 | :--- | :--- | :--- |
-| **Operating System** | Windows 10 (1607+) / 11 / Server 2016+ | Windows 7 SP1 / 8 / 8.1 / Server 2008 R2+ |
+| **Operating System** | Windows 10 (1809+) / 11 / Server 2016+ | Windows 7 SP1 / 8 / 8.1 / Server 2008 R2+ |
 | **Runtime** | .NET 10.0 Desktop Runtime | .NET Framework 4.8 |
 | **Architecture** | x64 | x64 |
 | **Privileges** | Administrator | Administrator |
