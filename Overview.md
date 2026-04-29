@@ -86,7 +86,7 @@ Explore more [examples and recipes](./Examples-&-Recipes) for Python, Java, Go, 
 
 This tab lets you configure the main service properties such as name, description, executable path, arguments, startup directory, and startup type.
 
-<img alt="main" src="https://github.com/user-attachments/assets/835aab1a-539d-4402-bb1f-8e10d2b9aa01" />
+<img alt="main" src="https://github.com/user-attachments/assets/b9817311-b2f2-42d4-8e47-67d9ef8afab5" />
 
 ### Logging
 
