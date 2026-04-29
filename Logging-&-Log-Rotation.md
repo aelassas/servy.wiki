@@ -83,7 +83,7 @@ servy-cli install `
   --enableSizeRotation `
   --rotationSize="10" `
   --maxRotations="5"
-````
+```
 
 
 ## PowerShell Options
