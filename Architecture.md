@@ -300,8 +300,12 @@ Windows Service executable that wraps and manages target processes.
 - Prevent orphaned/zombie processes and ensuring resource cleanup
 
 **Service Lifecycle:**
-1. **OnStart** - Load configuration and start target process
-2. **OnStop** - Gracefully terminate target process
+1. **OnStart** - Load configuration, start target process, register SERVICE_ACCEPT_PRESHUTDOWN with SCM.
+2. **OnCustomCommand(SERVICE_CONTROL_PRESHUTDOWN)** - High-priority teardown for OS reboot/shutdown (extended SCM wait hint).
+3. **OnShutdown** - Final shutdown notification (short OS-controlled window).
+4. **OnStop** - Standard SCM stop.
+
+For more information check out [Shutdown & Teardown](./Shutdown-&-Teardown) documentation.
 
 ### Servy.Restarter (Restart Manager)
 
