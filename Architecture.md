@@ -32,8 +32,8 @@ Designed as a modern alternative to NSSM and WinSW, Servy is built in C# to ensu
 ## Technology Stack
 
 ### Core Technologies
-* **Modern Build:** .NET 10.0+ (Primary framework for current Windows 10/11 features).
-* **Legacy Build:** .NET Framework 4.8 (Maintained for compatibility with Windows 7/8/Server 2008 R2).
+* **Modern Build:** .NET 10.0+ (Primary framework for current Windows 10 (1809+) / 11 / Server 2016+).
+* **Legacy Build:** .NET Framework 4.8 (Maintained for compatibility with Windows 7 SP1 / 8 / 8.1 / Server 2008 R2+).
 * **WPF (Windows Presentation Foundation):** Powers the Servy Manager interface.
 * **Windows API:** Direct integration for service lifecycle and ACL management.
 
