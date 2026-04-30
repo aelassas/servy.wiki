@@ -138,11 +138,15 @@ The IV file is kept for backward compatibility with versions below 6.5. Versions
 
 ### Critical Warning: Machine Migration
 
-Because our encryption is tied to your specific Windows installation, you cannot simply copy these `.dat` files to a new server.
+Because our encryption is tied to your specific Windows installation, you cannot simply copy the `.dat` files to a new server.
 
-To move Servy to a new PC: You must Export your services (which saves them in a temporary, sensitive plaintext format), move the Export file, and Import them on the new machine.
+To move Servy to a new PC:
+1. Export your services on the old machine (the export is unencrypted; treat it like a physical key — `Parameters`, `EnvironmentVariables`, etc. are written in plaintext).
+1. Move the Export file to the new machine.
+1. Import the services. Because Servy never persists the LogOn account/password into the export, **the imported services will run as LocalSystem by default**.
+1. **Re-enter the service account credentials manually** in Servy Manager (or via `servy-cli install`) for any service that should not run as LocalSystem.
 
-The Export file is unencrypted. Treat it like a physical key to your office: do not leave it in public or commit it to GitHub.
+Step 4 is mandatory if your services run under a domain account, MSA, or local account.
 
 ## Best Practices
 
