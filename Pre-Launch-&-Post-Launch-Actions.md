@@ -94,7 +94,7 @@ servy-cli install `
   --preLaunchIgnoreFailure
 ```
 
-## PowerShell Example
+### PowerShell Example
 
 ```powershell
 Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
@@ -149,7 +149,7 @@ servy-cli install `
   --postLaunchParams="-File C:\Scripts\Notify.ps1 -VaultUrl https://vault.example.com"
 ```
 
-## PowerShell Example
+### PowerShell Example
 
 ```powershell
 Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
