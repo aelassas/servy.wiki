@@ -109,7 +109,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | StderrPath | string? | No | Optional path for the standard error log. |
 | StartTimeout | int? | No | The timeout in seconds to wait for the process to start successfully before considering the startup as failed. |
 | StopTimeout | int? | No | The timeout in seconds to wait for the process to exit. |
-| EnableRotation | bool? | No | Whether size-based log rotation is enabled. |
+| EnableSizeRotation | bool? | No | Whether size-based log rotation is enabled. |
 | RotationSize | int? | No | Maximum size of the log file in Megabytes (MB) before rotation. |
 | EnableDateRotation | bool? | No | Whether date-based log rotation is enabled. |
 | DateRotationType | int? | No | Date rotation type. (integer value from [DateRotationType](#daterotationtype) table). |
@@ -207,7 +207,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <StderrPath>C:\Logs\TestService_err.log</StderrPath>
   <StartTimeout>10</StartTimeout>
   <StopTimeout>5</StopTimeout>
-  <EnableRotation>true</EnableRotation>
+  <EnableSizeRotation>true</EnableSizeRotation>
   <RotationSize>10</RotationSize>
   <EnableDateRotation>false</EnableDateRotation>
   <DateRotationType>0</DateRotationType>
@@ -262,7 +262,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "StderrPath": "C:\\Logs\\TestService_err.log",
   "StartTimeout": 10,
   "StopTimeout": 5,
-  "EnableRotation": true,
+  "EnableSizeRotation": true,
   "RotationSize": 10,
   "EnableDateRotation": false,
   "DateRotationType": 0,
