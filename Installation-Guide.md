@@ -27,7 +27,7 @@ Servy is provided in two distinct builds to ensure compatibility across modern a
 | Feature | .NET 10.0+ Version (Modern) | .NET Framework 4.8 Version (Legacy) |
 | :--- | :--- | :--- |
 | **Filename** | `servy-x.x-x64-installer.exe` | `servy-x.x-net48-x64-installer.exe` |
-| **OS Support** | Windows 10, 11, Server 2016+ | Windows 7 SP1, 8.x, 10, 11, Server 2008 R2+ |
+| **OS Support** | Windows 10 (1809+), 11, Server 2016+ | Windows 7 SP1, 8.x, Server 2008 R2+ |
 | **Dependencies** | None (Self-contained) | [.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48) |
 | **Performance** | Optimized (Modern Runtime) | Standard (Legacy Runtime) |
 
