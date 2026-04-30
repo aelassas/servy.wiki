@@ -12,6 +12,7 @@
 1. [Supply Chain & Trust](#supply-chain-and-trust)
 1. [The Servy Trust Boundary](#the-servy-trust-boundary)
 1. [File Locations & Recovery](#file-locations-and-recovery)
+1. [Critical Warning: Machine Migration](#critical-warning-machine-migration)
 1. [Best Practices](#best-practices)
 1. [Troubleshooting](#troubleshooting)
 
