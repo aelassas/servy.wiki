@@ -463,9 +463,7 @@ servy-cli install `
   --recoveryAction="RestartService" `
   --maxRestartAttempts=5 `
   --envVars="ENV_VAR1=VAL1; ENV_VAR2=VAL2;" `
-  --deps="MongoDB; MySQL80" `
-  --user=".\username" `
-  --password="secret"
+  --deps="MongoDB; MySQL80"
 ````
 
 Below is an example usage of the `install` command with a pre-launch script:
@@ -485,8 +483,6 @@ Below is an example usage of the `install` command with a pre-launch script:
   --preLaunchTimeout="60" `
   --preLaunchRetryAttempts="2" `
   --preLaunchIgnoreFailure `
-  --user=".\serviceuser" `
-  --password="P@ssw0rd!" `
   --enableHealth `
   --heartbeatInterval="30" `
   --maxFailedChecks="3" `
