@@ -14,12 +14,19 @@ Servy can notify users when a managed service fails by showing interactive Windo
 
 ## Requirements
 
-* Windows 10 or 11, Windows Server 2016+
+### Common
 * Servy must be installed and running.
 * Access to the Windows Application Event Log.
-* PowerShell execution policy must allow running scripts. If restricted, open PowerShell as Administrator and run: `Set-ExecutionPolicy RemoteSigned`
-* **PowerShell 5.1+** is required for Toast notifications (`ServyFailureNotification.ps1`) to utilize Windows Runtime toast APIs.
-* **PowerShell 3.0+** is required for Email notifications (`ServyFailureEmail.ps1`) to perform event log queries via `Get-WinEvent`.
+* PowerShell execution policy must allow running scripts. If restricted, run `Set-ExecutionPolicy RemoteSigned` from an elevated session.
+
+### For Toast notifications (`ServyFailureNotification.ps1`)
+* Windows 10 or 11, Windows Server 2016+
+* PowerShell 5.1+ (Windows Runtime toast APIs)
+
+### For Email notifications (`ServyFailureEmail.ps1`)
+* Windows 7 SP1+ / Windows Server 2008 R2+
+* PowerShell 3.0+ (`Get-WinEvent`)
+* SMTP relay reachable from the host
 
 ## Setup Toast Notifications via Task Scheduler
 
