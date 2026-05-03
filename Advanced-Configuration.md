@@ -137,7 +137,6 @@ Determines how often a new log file is created.
   * `ConsoleRefreshIntervalInMs`: (Default: `800`) Polling rate for new `stdout`/`stderr` from the wrapped process.
   * `ConsoleMaxLines`: (Default: `20000`) Maximum lines kept in the Console tab buffer.
   * `DependenciesRefreshIntervalInMs`: (Default: `800`) Frequency of updates for the dependency tree.
-  
   * `LogsWindowDays`: (Default: `3`) Window period in days for the logs tab search.
   * `SearchDebounceDelayMs`: (Default: `300`) Delay in milliseconds to debounce search keystrokes before filtering in console tab.
   * `MaxBulkOperationParallelism`: (Default: `8`) Maximum number of concurrent Service Control Manager (SCM) operations permitted during bulk lifecycle tasks (start, stop, or restart). To prevent thread starvation and SCM contention, the actual degree of parallelism is throttled by a hardware-aware ceiling: `Math.Min(Environment.ProcessorCount * 2, MaxBulkOperationParallelism)`.
