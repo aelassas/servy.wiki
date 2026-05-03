@@ -3,10 +3,13 @@ This guide explains how to fine-tune the Servy ecosystem, from application refre
 ## Table of Contents
 
 1. [File Locations & Prerequisites](#file-locations--prerequisites)
-2. [Logging Configuration](#logging-configuration)
-3. [Settings Reference](#settings-reference)
-4. [Build Configuration Examples](#build-configuration-examples)
-5. [See Also](#see-also)
+1. [Logging Configuration](#logging-configuration)
+1. [Settings Reference](#settings-reference)
+    1. [General Logging](#general-logging)
+    1. [Servy Windows Service](#servy-windows-service)
+    1. [Manager App Settings](#manager-app-settings)
+1. [Build Configuration Examples](#build-configuration-examples)
+1. [See Also](#see-also)
 
 
 ## File Locations & Prerequisites
