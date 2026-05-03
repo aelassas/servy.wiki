@@ -6,6 +6,9 @@ This guide explains how to fine-tune the Servy ecosystem, from app refresh rates
 1.  [File Locations & Prerequisites](#file-locations--prerequisites)
 1.  [Logging Configuration](#logging-configuration)
 1.  [Settings Reference](#settings-reference)
+    1.  [General Logging](#general-logging)
+    1.  [Servy Windows Service](#servy-windows-service)
+    1.  [Manager App Settings](#manager-app-settings)
 1.  [Build Configuration Examples](#build-configuration-examples)
 1.  [See Also](#see-also)
 
