@@ -7,6 +7,7 @@
 5.  [Email Notifications](#email-notifications)
 6.  [Limitations](#limitations)
 7.  [Tips](#tips)
+8.  [Troubleshooting](#troubleshooting)
 
 ## Introduction
 
@@ -34,7 +35,8 @@ Servy can notify users when a managed service fails by showing interactive Windo
 2.  Ensure the notification script exists at:
     ```text
     %ProgramFiles%\Servy\taskschd\ServyFailureNotification.ps1
-    ```
+    
+```
 3.  Import the Scheduled Task:
       * Open **Task Scheduler**.
       * Click **Import Task…** from the right-hand Actions pane.
@@ -51,7 +53,6 @@ Once configured, Windows will automatically trigger this task whenever Servy wri
 ## Manual Notification (Optional)
 
 You can test or run the notification script manually in a PowerShell window:
-
 ```powershell
 & "C:\Program Files\Servy\taskschd\ServyFailureNotification.ps1"
 ```
@@ -90,6 +91,22 @@ For server environments where users may not have an active desktop session, Serv
     > [!IMPORTANT]
     > **CRITICAL SECURITY NOTE:** Windows encrypts this XML file using the Data Protection API (DPAPI). This means the file can **only be decrypted by the exact user account that created it**. You must run the `Get-Credential` command while logged in as the same user account that will run the Scheduled Task. If the task runs as `SYSTEM`, you must generate the credentials as `SYSTEM`.
 
+    ### Generating credentials as SYSTEM
+
+    If your Scheduled Task runs as `NT AUTHORITY\SYSTEM` (the default for "Run whether user is logged on or not" + "Run with highest privileges"), you must generate `smtp-cred.xml` from a SYSTEM-context PowerShell session. The recommended approach is via [PsExec](https://learn.microsoft.com/sysinternals/downloads/psexec):
+
+    ```powershell
+    # From an elevated admin prompt, after downloading PsExec:
+    psexec.exe -i -s powershell.exe
+
+    # In the new SYSTEM-context window (verify with: whoami → "nt authority\system"):
+    $targetDir = "C:\Program Files\Servy\taskschd"
+    $cred = Get-Credential
+    $cred | Export-Clixml -Path (Join-Path $targetDir "smtp-cred.xml")
+    ```
+
+    If you cannot use PsExec, change the Scheduled Task to run under a dedicated service account instead - that account can then generate `smtp-cred.xml` from its own logon session.
+
 4.  Import the Scheduled Task:
 
       * Open **Task Scheduler**.
@@ -114,3 +131,9 @@ For server environments where users may not have an active desktop session, Serv
 * **State Tracking:** The PowerShell scripts maintain a `.dat` timestamp file (e.g., `last-processed-toast.dat`) in the `taskschd` directory to ensure they do not send duplicate alerts for the same error. If you need to test the notification pipeline, delete this file. **Note:** Only the single most recent error will be processed on the next run; older unread errors will be dropped to prevent alert floods. To replay history, set the file's contents to a timestamp older than the events you want to see (in ISO 8601 `o` format, e.g. `2026-01-01T00:00:00.0000000Z`).
 * **Customization:** You can safely edit the `.ps1` scripts to customize the toast notification titles, icons, or email HTML bodies to fit your organization's monitoring standards.
 * **Defense in Depth:** Combine both Toast and Email notifications. Toasts are great for developers working locally, while emails ensure server administrators never miss an alert.
+
+## Troubleshooting
+
+* **Symptom:** Emails are never sent, and the fallback log (`ServyFailureEmail.log`) shows `"Key not valid for use in specified state"` or a similar `CryptographicException`.
+  * **Cause:** This indicates the `smtp-cred.xml` credential file was encrypted by a different Windows account than the Scheduled Task's Run-As identity. 
+  * **Fix:** Refer to the *Generating credentials as SYSTEM* section to regenerate the credential file using the exact user context configured in the task.
