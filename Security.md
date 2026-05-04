@@ -135,7 +135,8 @@ Your master encryption keys are stored here:
   * **Key:** `%ProgramData%\Servy\security\aes_key.dat`
   * **IV:** `%ProgramData%\Servy\security\aes_iv.dat`
 
-The IV file is kept for backward compatibility with versions below 6.5. Versions above 6.5 do not require this file and use a dynamic IV.
+The `aes_iv.dat` file holds the static IV used by the legacy v1 cipher format (Servy < 6.5). Servy 6.5+ uses a per-message random IV that is embedded in the ciphertext, so the static IV is only read when [`AllowLegacyV1Decryption`](https://github.com/aelassas/servy/blob/becf466de384204abd86aa9e2db388bc5c60980b/src/Servy.Core/Config/AppConfig.cs#L797) is explicitly enabled to migrate old data. The file is still created on every fresh install for forward-compatibility - do not delete it.
+
 
 ## Critical Warning: Machine Migration
 
