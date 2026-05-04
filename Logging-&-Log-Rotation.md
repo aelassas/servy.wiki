@@ -38,8 +38,8 @@ Servy assigns specific **Event IDs** to distinguish between types of service log
 | Error | 3000-3099 | Core errors (DPAPI failures, DB init failures, ...) |
 | Error | 3100-3199 | Script / scheduled-task errors (`ServyFailureEmail.ps1` etc.) |
 
+* 2002 = transient migration warning (pre-escalation; auto-clears on next successful read)
 * 3001 = key unprotect failed
-* 3002 = transient migration warning (pre-escalation; auto-clears on next successful read)
 * 3003 = persistent migration failure
 * 3103 = scheduled-task script error
 * 3104 = scheduled-task script dependency error
