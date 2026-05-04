@@ -34,9 +34,8 @@ Servy can notify users when a managed service fails by showing interactive Windo
 1.  Install Servy as usual.
 2.  Ensure the notification script exists at:
     ```text
-    %ProgramFiles%\Servy\taskschd\ServyFailureNotification.ps1
-    
-```
+    %ProgramFiles%\Servy\taskschd\ServyFailureNotification.ps1 
+    ```
 3.  Import the Scheduled Task:
       * Open **Task Scheduler**.
       * Click **Import Task…** from the right-hand Actions pane.
