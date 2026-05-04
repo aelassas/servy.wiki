@@ -87,24 +87,24 @@ For server environments where users may not have an active desktop session, Serv
     $cred | Export-Clixml -Path (Join-Path $targetDir "smtp-cred.xml")
     ```
 
-    > [!IMPORTANT]
-    > **CRITICAL SECURITY NOTE:** Windows encrypts this XML file using the Data Protection API (DPAPI). This means the file can **only be decrypted by the exact user account that created it**. You must run the `Get-Credential` command while logged in as the same user account that will run the Scheduled Task. If the task runs as `SYSTEM`, you must generate the credentials as `SYSTEM`.
+> [!IMPORTANT]
+> **CRITICAL SECURITY NOTE:** Windows encrypts this XML file using the Data Protection API (DPAPI). This means the file can **only be decrypted by the exact user account that created it**. You must run the `Get-Credential` command while logged in as the same user account that will run the Scheduled Task. If the task runs as `SYSTEM`, you must generate the credentials as `SYSTEM`.
 
-    ### Generating credentials as SYSTEM
+### Generating credentials as SYSTEM
 
-    If your Scheduled Task runs as `NT AUTHORITY\SYSTEM` (the default for "Run whether user is logged on or not" + "Run with highest privileges"), you must generate `smtp-cred.xml` from a SYSTEM-context PowerShell session. The recommended approach is via [PsExec](https://learn.microsoft.com/sysinternals/downloads/psexec):
+If your Scheduled Task runs as `NT AUTHORITY\SYSTEM` (the default for "Run whether user is logged on or not" + "Run with highest privileges"), you must generate `smtp-cred.xml` from a SYSTEM-context PowerShell session. The recommended approach is via [PsExec](https://learn.microsoft.com/sysinternals/downloads/psexec):
 
-    ```powershell
-    # From an elevated admin prompt, after downloading PsExec:
-    psexec.exe -i -s powershell.exe
+```powershell
+# From an elevated admin prompt, after downloading PsExec:
+psexec.exe -i -s powershell.exe
 
-    # In the new SYSTEM-context window (verify with: whoami → "nt authority\system"):
-    $targetDir = "C:\Program Files\Servy\taskschd"
-    $cred = Get-Credential
-    $cred | Export-Clixml -Path (Join-Path $targetDir "smtp-cred.xml")
-    ```
+# In the new SYSTEM-context window (verify with: whoami → "nt authority\system"):
+$targetDir = "C:\Program Files\Servy\taskschd"
+$cred = Get-Credential
+$cred | Export-Clixml -Path (Join-Path $targetDir "smtp-cred.xml")
+```
 
-    If you cannot use PsExec, change the Scheduled Task to run under a dedicated service account instead - that account can then generate `smtp-cred.xml` from its own logon session.
+If you cannot use PsExec, change the Scheduled Task to run under a dedicated service account instead - that account can then generate `smtp-cred.xml` from its own logon session.
 
 4.  Import the Scheduled Task:
 
