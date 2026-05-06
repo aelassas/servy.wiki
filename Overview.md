@@ -103,7 +103,7 @@ For detailed information about logging, check out the [Logging & Log Rotation](h
 
 Here you can set up recovery actions (restart service, restart process, restart computer, or run a failure program) to automatically handle process crashes and failed health checks.
 
-<img alt="recovery" src="https://github.com/user-attachments/assets/e8aa4df1-b92c-4c4e-93ea-11c074bde46f" />
+<img alt="servy-config-recovery-8 4" src="https://github.com/user-attachments/assets/9f302be8-827f-41a2-868c-d4ecac616f38" />
 
 For detailed information about health monitoring and recovery, check out the [Health Monitoring & Recovery](https://github.com/aelassas/servy/wiki/Health-Monitoring-&-Recovery) documentation.
 
