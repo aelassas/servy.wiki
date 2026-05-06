@@ -59,6 +59,7 @@ You can set up recovery actions (restart service, restart process, restart compu
 - `--heartbeatInterval`: Heartbeat interval in seconds.  
 - `--maxFailedChecks`: Maximum allowed failed health checks.  
 - `--recoveryAction`: Recovery action on failure. Options: `None`, `RestartService`, `RestartProcess`, `RestartComputer`.  
+- `--recoveryOnCleanExit`: Enable recovery actions even if the process exits with a clean exit code (0). (*Available starting from Servy 8.4*)
 - `--maxRestartAttempts`: Maximum restart attempts on failure.  
 - `--failureProgramPath`: Path to an optional program to execute if all recovery attempts fail.  
 - `--failureProgramStartupDir`: Optional working directory for the failure program.  
@@ -76,7 +77,8 @@ servy-cli install `
   --enableHealth `
   --heartbeatInterval="10" `
   --maxFailedChecks="3" `
-  --recoveryAction="RestartService" `
+  --recoveryAction="RestartProcess" `
+  --recoveryOnCleanExit `
   --maxRestartAttempts="3" `
   --failureProgramPath="C:\Apps\FailureHandler.exe" `
   --failureProgramStartupDir="C:\Apps" `
@@ -91,6 +93,7 @@ The following parameters are the PowerShell equivalents of the CLI health monito
 - `-HeartbeatInterval`: Heartbeat interval in seconds.
 - `-MaxFailedChecks`: Maximum number of consecutive failed health checks allowed before triggering recovery.
 - `-RecoveryAction`: Recovery action on failure. Valid values: `None`, `RestartService`, `RestartProcess`, `RestartComputer`.
+- `-RecoveryOnCleanExit`: Switch parameter to trigger recovery actions even on a clean process exit (exit code 0). (*Available starting from Servy 8.4*)
 - `-MaxRestartAttempts`: Maximum number of recovery attempts before the service is stopped.
 - `-FailureProgramPath`: Path to an optional program to execute after all recovery attempts have failed.
 - `-FailureProgramStartupDir`: Optional working directory for the failure program.
@@ -112,6 +115,7 @@ $installParams = @{
     HeartbeatInterval        = 10
     MaxFailedChecks          = 3
     RecoveryAction           = "RestartService"
+    RecoveryOnCleanExit      = $true
     MaxRestartAttempts       = 3
 
     FailureProgramPath       = "C:\Apps\FailureHandler.exe"
@@ -130,7 +134,7 @@ Servy implements a **Tiered Recovery Architecture** designed to maximize uptime 
 
 The service monitors the child process using a periodic heartbeat timer to filter out **noise** and transient glitches.
 
-* **Failed Checks:** If the process is missing or has crashed, a memory-based counter (`_failedChecks`) increments.
+* **Failed Checks:** If the process is missing, has crashed, or exited cleanly while `RecoveryOnCleanExit` is enabled, a memory-based counter (`_failedChecks`) increments. (By default, a clean exit code of 0 stops the service intentionally).
 * **Transient Reset:** If the process returns to a healthy state and the current failure count is greater than 0, the memory counter is immediately reset to `0`. This ensures that occasional missed heartbeats do not accumulate over long periods; recovery is only triggered by **consecutive** failures.
 * **Persistence Sync:** When the process is healthy, the `restartAttempts` file is reset to `0` only if it is determined to be **expired**. A counter is considered expired if its last modification (the last recorded failure) occurred longer ago than the calculated **Adaptive Stability Window**. This ensures that the failure history is only cleared after a proven period of consistent uptime, rather than being wiped by a single "lucky" heartbeat from a "flapping" service.
 * **Threshold:** Recovery is only triggered after the number of consecutive failures reaches `MaxFailedChecks`. This prevents unnecessary restarts due to momentary OS hiccups or slow process responses.
