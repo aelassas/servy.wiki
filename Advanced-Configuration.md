@@ -75,15 +75,15 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 *   `Timing:ScmAdditionalTimeMs`: (Default: `15000`) Buffer time in milliseconds added to Service Control Manager (SCM) operations to prevent premature timeouts.
 
 ### Manager App Settings
-*   `RefreshIntervalInSeconds`: (Default: `4`) Heartbeat interval in seconds for the main service list.
-*   `PerformanceRefreshIntervalInMs`: (Default: `800`) Frequency in milliseconds of CPU/RAM graph updates.
-*   `ConsoleRefreshIntervalInMs`: (Default: `800`) Polling rate in milliseconds for `stdout`/`stderr` updates in **Console tab**.
-*   `MaxBulkOperationParallelism`: (Default: `8`) Max concurrent SCM operations during bulk tasks. 
-    *   *Note:* To prevent SCM contention, the actual parallelism is capped by: `Math.Min(Environment.ProcessorCount * 2, MaxBulkOperationParallelism)`.
+*   `RefreshIntervalInSeconds`: (Default: `4`) Heartbeat interval in seconds for the main service list. Bounded to [1, 3600].
+*   `PerformanceRefreshIntervalInMs`: (Default: `800`) Frequency in milliseconds of CPU/RAM graph updates. Bounded to [100, 300000].
+*   `ConsoleRefreshIntervalInMs`: (Default: `800`) Polling rate in milliseconds for `stdout`/`stderr` updates in **Console tab**. Bounded to [100, 300000].
 * `ConsoleMaxLines`: (Default: `20000`) Maximum number of stdout/stderr lines retained in the Console tab buffer. Bounded to [100, 2 × default].
 * `DependenciesRefreshIntervalInMs`: (Default: `800`) Polling rate in milliseconds for the Dependencies tab. Bounded to [100, 300000].
-* `SearchDebounceDelayMs`: (Default: `300`) Debounce window in milliseconds before the search box re-runs the filter.
-* `LogsWindowDays`: (Default: `3`) Number of days of Windows Event Log history shown in the Logs tab.
+*   `MaxBulkOperationParallelism`: (Default: `8`) Max concurrent SCM operations during bulk tasks. 
+    *   *Note:* To prevent SCM contention, the actual parallelism is capped by: `Math.Min(Environment.ProcessorCount * 2, MaxBulkOperationParallelism)`.
+* `SearchDebounceDelayMs`: (Default: `300`) Debounce window in milliseconds before the search box re-runs the filter in Console tab. Bounded to [100, 2000].
+* `LogsWindowDays`: (Default: `3`) Number of days of Windows Event Log history shown in the Logs tab. Bounded to [1, 30].
 * `DesktopAppPublishPath`: (Default: `.\Servy.exe`) Path to the Servy desktop app launched from the Manager. Resolved relative to the Manager's base directory if not absolute.
 
 ## Build Configuration Examples
