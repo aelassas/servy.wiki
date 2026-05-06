@@ -64,7 +64,7 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 ```
 
 ## Command Help
-For detailed help on any command, append the command name after `--help`. For example, to get help for the `start` command:
+For detailed help on any command, append `--help` after the command name. For example, to get help for the `start` command:
 ```
 PS> servy-cli start --help
 Servy.CLI <version>+<commit>
