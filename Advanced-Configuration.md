@@ -106,7 +106,7 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 ```
 
 ### Legacy Build (.NET Framework 4.8)
-**File:** `ProgramData%\Servy\Servy.Service.Net48.exe.config` (Servy Windows Service Wrapper)
+**File:** `%ProgramData%\Servy\Servy.Service.Net48.exe.config` (Servy Windows Service Wrapper)
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
