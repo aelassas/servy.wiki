@@ -52,7 +52,7 @@ If health-monitoring is disabled, the failure program will run when the process 
 
 You can set up recovery actions (restart service, restart process, restart computer, or run a failure program) to automatically handle process crashes and failed health checks.
 
-<img alt="servy-config-recovery-3 2" src="https://github.com/user-attachments/assets/93203dfd-013b-41ee-b48d-9dd8acf58da0" />
+<img alt="servy-config-recovery-8 4" src="https://github.com/user-attachments/assets/9f302be8-827f-41a2-868c-d4ecac616f38" />
 
 ## CLI Options
 
