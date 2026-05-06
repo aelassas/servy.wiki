@@ -33,11 +33,21 @@ You can verify that the "Locked Room" is active by checking the Access Control L
 (Get-Acl "C:\ProgramData\Servy").Access | Select-Object IdentityReference, IsInherited, AccessControlType
 ```
 
+
 **What to look for in the output:**
 
-  * **IdentityReference:** You should only see `NT AUTHORITY\SYSTEM` and `BUILTIN\Administrators`.
-  * **IsInherited:** This should ideally be `False`, indicating that the folder has been intentionally isolated from the more permissive `ProgramData` defaults.
-  * **AccessControlType:** This should be `Allow` for the authorized groups, with no entries for `Everyone` or `Users`.
+*   **IdentityReference:** You should typically see three principals: `NT AUTHORITY\SYSTEM`, `BUILTIN\Administrators`, and the specific **user account** that installed Servy.
+    *   *Note:* The installer and the `SecurityHelper` class grant the current user Full Control as a "Manual Key" to ensure operational continuity. If the installation was performed strictly by a process already running as `SYSTEM`, only the first two will appear.
+*   **IsInherited:** This must be **False** for all entries. Servy explicitly breaks inheritance from the `C:\ProgramData` root to prevent "sideways" access from other applications or standard users.
+*   **AccessControlType:** This should be **Allow**. There should be **no entries** for broad identity groups such as `Everyone`, `Users`, or `Authenticated Users`, as these are surgically purged during the hardening phase.
+
+#### Implementation Context for Auditors
+To reconcile this with the source code, auditors can refer to the following logic gates:
+*   **Inno Setup (`servy.iss`):** The `ShouldAddCurrentUser` check ensures the interactive installer's account is added to the folder ACL.
+*   **Runtime (`SecurityHelper.cs`):** The `ApplySecurityRules` method checks if the current `UserSid` is the `SystemSid`. If they differ, it explicitly adds the `FileSystemRights.FullControl` rule to the directory.
+
+#### Subdirectory Inheritance Note
+While the root vault (`%ProgramData%\Servy`) has inheritance explicitly broken, all internal child folders such as `recovery`, `db`, and `security` are created with inheritance enabled relative to the vault root. This ensures the three-principal "Locked Room" security model is maintained consistently throughout the entire data structure without redundant ACL writes.
 
 ## How We Protect Your Data
 
