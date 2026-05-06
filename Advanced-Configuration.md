@@ -89,7 +89,7 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 ## Build Configuration Examples
 
 ### Modern Build (.NET 10.0+)
-**File:** `appsettings.json`
+**File:** `%ProgramData%\Servy\appsettings.json` (Servy Windows Service Wrapper)
 ```json
 {
   "Timing": {
@@ -106,7 +106,7 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 ```
 
 ### Legacy Build (.NET Framework 4.8)
-**File:** `Servy.Service.Net48.exe.config`
+**File:** `ProgramData%\Servy\Servy.Service.Net48.exe.config` (Servy Windows Service Wrapper)
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
