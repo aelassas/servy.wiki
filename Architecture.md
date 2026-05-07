@@ -234,8 +234,7 @@ The CLI is designed as a lightweight, script-friendly alternative to the WPF int
 
 
 ### Servy.UI
-**Type:** WPF Class Library  
-**Role:** Acts as the shared UI infrastructure and component library. It provides the "glue" that allows `Servy` (Desktop App) and `Servy.Manager` to share a consistent architecture, behavior, and visual style.
+Acts as the shared UI infrastructure and component library. It provides the "glue" that allows `Servy` (Desktop App) and `Servy.Manager` (Manager App) to share a consistent architecture, behavior, and visual style.
 
 **Key Responsibilities:**
 *   **AppBootstrapper:** Orchestrates the application lifecycle, manages the `CancellationTokenSource` for application shutdown, and handles dependency injection (DI) registration for UI-specific services.
