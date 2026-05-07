@@ -49,6 +49,9 @@ Servy can notify users when a managed service fails by showing interactive Windo
 
 Once configured, Windows will automatically trigger this task whenever Servy writes a new Error event to the Application log.
 
+> [!IMPORTANT]
+> If you are using the portable version of Servy, you must edit `ServyFailureNotification.xml` and replace `{SERVY_INSTALL_PATH}` with the absolute path to the directory containing your Servy executable.
+
 ## Manual Notification (Optional)
 
 You can test or run the notification script manually in a PowerShell window:
@@ -118,6 +121,9 @@ If you cannot use PsExec, change the Scheduled Task to run under a dedicated ser
           * Select **"Run whether user is logged on or not"**.
           * Check **"Run with highest privileges"**.
           * Ensure the user specified in the security options matches the user who generated `smtp-cred.xml` in Step 3.
+
+> [!IMPORTANT]
+> If you are using the portable version of Servy, you must edit `ServyFailureEmail.xml` and replace `{SERVY_INSTALL_PATH}` with the absolute path to the directory containing your Servy executable.
 
 ## Limitations
 
