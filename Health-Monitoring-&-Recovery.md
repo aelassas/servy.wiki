@@ -43,7 +43,7 @@ If you are just getting started, here are the core behaviors of the Servy health
 - **Failure Startup Directory**: optional failure program startup directory.
 - **Failure Program Parameters**: optional failure program parameters.
 
-If health-monitoring is disabled, the failure program will run when the process fails to start. If health-monitoring is enabled, the failure program will only run after all recovery action retries have failed.
+If health-monitoring is disabled, the failure program will run when the **child process exits with a non-zero code**. If health-monitoring is enabled, the failure program will only run after all recovery action retries have failed. Note: **start-up failures (e.g. a missing executable path) currently do not trigger the failure program** - check the Windows Event Log under Source `Servy` for those.
 
 > [!WARNING]
 > Setting Max Restart Attempts to 0 (unlimited retries) bypasses the FailureProgram path, because the "quota reached" condition is never met.
