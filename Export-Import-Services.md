@@ -235,7 +235,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <PreLaunchIgnoreFailure>true</PreLaunchIgnoreFailure>
   <PostLaunchExecutablePath>C:\Program Files\TestService\PostLaunch.exe</PostLaunchExecutablePath>
   <PostLaunchStartupDirectory>C:\Program Files\TestService</PostLaunchStartupDirectory>
-  <PostLaunchParameters>-preArg1 -preArg2</PostLaunchParameters>
+  <PostLaunchParameters>-postArg1 -postArg2</PostLaunchParameters>
   <PreStopExecutablePath>C:\Program Files\TestService\PreStop.exe</PreStopExecutablePath>
   <PreStopStartupDirectory>C:\Program Files\TestService</PreStopStartupDirectory>
   <PreStopParameters>-stopArg1 -stopArg2</PreStopParameters>
@@ -290,7 +290,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "PreLaunchIgnoreFailure": true,
   "PostLaunchExecutablePath": "C:\\Program Files\\TestService\\PostLaunch.exe",
   "PostLaunchStartupDirectory": "C:\\Program Files\\TestService",
-  "PostLaunchParameters": "-preArg1 -preArg2",
+  "PostLaunchParameters": "-postArg1 -postArg2",
   "PreStopExecutablePath": "C:\\Program Files\\TestService\\PreStop.exe",
   "PreStopStartupDirectory": "C:\\Program Files\\TestService",
   "PreStopParameters": "-stopArg1 -stopArg2",
