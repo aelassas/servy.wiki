@@ -27,7 +27,10 @@ Servy is a Windows application that lets you run any executable as a Windows ser
 
 Designed as a modern alternative to NSSM and WinSW, Servy is built in C# to ensure transparency and modularity. The codebase is strictly organized to separate core logic, service management, and UI layers, making it highly maintainable for future .NET evolutions.
 
+Servy is available in two versions, each maintained in a separate branch:
 
+* .NET 10.0+ version: located on the [`main`](https://github.com/aelassas/servy/tree/main) branch
+* .NET Framework 4.8 version: located on the [`net48`](https://github.com/aelassas/servy/tree/net48) branch
 
 ## Technology Stack
 
