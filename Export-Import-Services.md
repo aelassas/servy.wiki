@@ -176,11 +176,12 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 
 #### DateRotationType
 
-| Value | Name      | Description |
-|-------|-----------|-------------|
-| 0     | Daily | Rotates the log file once per calendar day (UTC). |
-| 1     | Weekly    | Rotates the log file once per calendar week (UTC). |
-| 2     | Monthly | Rotates the log file once per calendar month (UTC). |
+| Value | Name    | Description |
+|-------|---------|-------------|
+| 0     | Daily   | Rotates the log file once per calendar day (UTC by default; local if `UseLocalTimeForRotation` is true). |
+| 1     | Weekly  | Rotates the log file once per calendar week (UTC by default; local if `UseLocalTimeForRotation` is true; ISO FirstFourDayWeek, Monday as first day). |
+| 2     | Monthly | Rotates the log file once per calendar month (UTC by default; local if `UseLocalTimeForRotation` is true). |
+| 3     | None    | Disables date-based rotation. Use this when only size-based rotation is desired. |
 
 #### RecoveryAction
 
