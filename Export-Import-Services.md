@@ -109,6 +109,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | StderrPath | string? | No | Optional path for the standard error log. |
 | StartTimeout | int? | No | The timeout in seconds to wait for the process to start successfully before considering the startup as failed. |
 | StopTimeout | int? | No | The timeout in seconds to wait for the process to exit. |
+| EnableConsoleUI | bool? | No | When true, the wrapped process runs with a visible console window; stdout/stderr redirection is disabled. Default is false. |
 | EnableSizeRotation | bool? | No | Whether size-based log rotation is enabled. |
 | RotationSize | int? | No | Maximum size of the log file in Megabytes (MB) before rotation. |
 | EnableDateRotation | bool? | No | Whether date-based log rotation is enabled. |
