@@ -394,9 +394,9 @@ While developing Servy, I ensure the stability and reliability of the solution t
 
 ### Continuous Integration and Coverage
 
-All tests are automatically executed on every commit via the GitHub Actions workflow (`test.yml`). While code coverage is collected for all test projects to ensure execution integrity, the final reporting focuses primarily on the `Servy.Core` and `Servy.Infrastructure` projects. This approach highlights the status of the most critical business logic while acknowledging that UI and system-level behaviors require different validation strategies.
+All tests are automatically executed on every commit via the GitHub Actions workflow (`test.yml`). Code coverage is comprehensively collected and reported across the entire solution, including core logic, UI components, and integration suites. This global visibility ensures that every layer of the Servy platform—from low-level process management to high-level user interfaces—meets the project's quality standards.
 
-The workflow integrates with Codecov and Coveralls, providing a historical view of test health and coverage trends as the project evolves. This setup ensures that every change is verified before being merged, maintaining the professional-grade stability expected of the Servy platform.
+The workflow seamlessly integrates with Codecov and Coveralls to provide a historical view of test health and coverage trends as the codebase evolves. This rigorous CI/CD pipeline ensures that every change is verified before being merged, maintaining the professional-grade stability and reliability expected of the platform.
 
 
 ## Contributing
