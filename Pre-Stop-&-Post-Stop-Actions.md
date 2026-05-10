@@ -79,9 +79,9 @@ Fire-and-forget pre-stop hooks are executed as part of the stop sequence and are
 
 ```powershell
 servy-cli install `
-  -n="MyService" `
-  -d="Runs app with dynamic config" `
-  -p="C:\Apps\App\App.exe" `
+  --name="MyService" `
+  --description="Runs app with dynamic config" `
+  --path="C:\Apps\App\App.exe" `
   --startupDir="C:\Apps\App" `
   --params="--mode=production" `
   --preStopPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
@@ -133,9 +133,9 @@ Post-stop hooks run after the service has stopped and are not tracked for orphan
 
 ```powershell
 servy-cli install `
-  -n="MyService" `
-  -d="Runs app with dynamic config" `
-  -p="C:\Apps\App\App.exe" `
+  --name="MyService" `
+  --description="Runs app with dynamic config" `
+  --path="C:\Apps\App\App.exe" `
   --startupDir="C:\Apps\App" `
   --params="--mode=production" `
   --postStopPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
