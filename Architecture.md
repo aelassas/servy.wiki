@@ -7,7 +7,7 @@
 1. [Project Details](#project-details)
 1. [Integration Flow](#integration-flow)
 1. [Design Patterns](#design-patterns)
-1. [Unit Tests](#unit-tests)
+1. [Tests](#tests)
 1. [Contributing](#contributing)
 
 <!--
@@ -374,25 +374,29 @@ Servy employs **Dependency Injection** across many parts of the codebase. Constr
 Finally, the **Repository** pattern provides a clean abstraction over the SQLite database. Dapper queries and commands are wrapped inside repository classes, so the Core and Service layers operate on strongly-typed objects without needing to know any SQL details. 
 
 
-## Unit Tests
-While developing Servy, I made sure to write unit tests for every project in the solution. These tests help keep the code stable, prevent regressions, and make it easier to add new features with confidence.
+## Tests
+While developing Servy, I ensure the stability and reliability of the solution through a comprehensive suite of unit and integration tests. These projects help prevent regressions and provide the confidence needed to introduce new features or refactor existing logic.
 
-Project | Description
--- | --
-**Servy.UnitTests** | Tests for the main user interface used to configure and manage services.
-**Servy.Manager.UnitTests** | Tests for the interface that manages and monitors installed services.
-**Servy.UI.UnitTests** | Tests for shared UI components, helper services, and WPF utilities.
-**Servy.CLI.UnitTests** | Tests for the command-line interface that allows configuring and managing services through scripts or automation.
-**Servy.Core.UnitTests** | Tests for the shared logic, utilities, and data models used across the whole project.
-**Servy.Infrastructure.UnitTests** | Tests for data access, persistence, and integration with external systems like the SQLite database.
-**Servy.Service.UnitTests** | Tests for the Windows service executable that wraps and runs target applications.
-**Servy.Restarter.UnitTests** | Tests for the small utility responsible for restarting services when needed.
+| Project | Description |
+| --- | --- |
+| **Servy.UnitTests** | Tests for the main user interface used to configure and manage services. |
+| **Servy.Manager.UnitTests** | Tests for the interface that manages and monitors installed services. |
+| **Servy.UI.UnitTests** | Tests for shared UI components, helper services, and WPF utilities. |
+| **Servy.CLI.UnitTests** | Tests for the command-line interface used for service automation and scripting. |
+| **Servy.Core.UnitTests** | Tests for the shared logic, utilities, and data models used across the whole project. |
+| **Servy.Infrastructure.UnitTests** | Tests for data access, persistence, and SQLite database integrations. |
+| **Servy.Service.UnitTests** | Tests for the Windows service executable that wraps and runs target applications. |
+| **Servy.Restarter.UnitTests** | Tests for the utility responsible for performing service restarts. |
+| **Servy.Core.IntegrationTests** | Integration tests focusing on the interaction between core logic and external system dependencies. |
+| **Servy.Service.IntegrationTests** | Integration tests for the full service lifecycle and process management behaviors. |
+| **Servy.UI.IntegrationTests** | Integration tests for UI workflow orchestration and navigation logic. |
+| **Servy.Testing** | A shared utility project containing common test utilities used by all other test projects. |
 
-At the moment, code coverage is collected mainly for the `Servy.Core` and `Servy.Infrastructure` projects, since these contain the most critical business logic. The other projects focus more on UI or system-level behavior, which are harder to measure with automated coverage tools.
+### Continuous Integration and Coverage
 
-All tests are automatically run on every commit through the GitHub Actions workflow file (`test.yml`). This workflow also sends coverage reports to Codecov and Coveralls, making it easy to track how much of the code is tested over time.
+All tests are automatically executed on every commit via the GitHub Actions workflow (`test.yml`). While code coverage is collected for all test projects to ensure execution integrity, the final reporting focuses primarily on the `Servy.Core` and `Servy.Infrastructure` projects. This approach highlights the status of the most critical business logic while acknowledging that UI and system-level behaviors require different validation strategies.
 
-This setup helps catch issues early, ensures that every change is verified before being merged, and keeps Servy stable as it continues to grow.
+The workflow integrates with Codecov and Coveralls, providing a historical view of test health and coverage trends as the project evolves. This setup ensures that every change is verified before being merged, maintaining the professional-grade stability expected of the Servy platform.
 
 
 ## Contributing
