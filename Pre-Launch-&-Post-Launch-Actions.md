@@ -78,9 +78,9 @@ Fire-and-forget pre-launch hooks are executed as part of the start sequence and 
 
 ```powershell
 servy-cli install `
-  -n="MyService" `
-  -d="Runs app with dynamic config" `
-  -p="C:\Apps\App\App.exe" `
+  --name="MyService" `
+  --description="Runs app with dynamic config" `
+  --path="C:\Apps\App\App.exe" `
   --startupDir="C:\Apps\App" `
   --params="--mode=production" `
   --preLaunchPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
@@ -139,9 +139,9 @@ Post-launch hooks run after the service has started and are tracked for orphan c
 
 ```powershell
 servy-cli install `
-  -n="MyService" `
-  -d="Runs app with dynamic config" `
-  -p="C:\Apps\App\App.exe" `
+  --name="MyService" `
+  --description="Runs app with dynamic config" `
+  --path="C:\Apps\App\App.exe" `
   --startupDir="C:\Apps\App" `
   --params="--mode=production" `
   --postLaunchPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
