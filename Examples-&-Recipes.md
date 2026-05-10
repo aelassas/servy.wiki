@@ -184,14 +184,19 @@ Use the `--user` and `--password` options when installing the service, and ensur
 ### Example: Install using a dedicated service account
 
 ```powershell
+# Set the password in the current process environment first
+$env:SERVY_PASSWORD = "your_secret_password"
+
 servy-cli install `
   --name="MySecureService" `
   --path="C:\apps\secure\app.exe" `
   --startupDir="C:\apps\secure" `
   --user="DOMAIN\svc-myapp" `
-  --password="********" `
   --startupType="Automatic"
 ```
+
+> [!IMPORTANT]
+> **Security:** Avoid `--password` on the command line - it is visible in OS process listings and shell history. See [Servy CLI](./Servy-CLI) for details.
 
 For more details about service accounts, trust boundaries, and security considerations, see the [Security Model](./Security) documentation.
 
