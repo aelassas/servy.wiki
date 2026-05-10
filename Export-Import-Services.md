@@ -121,6 +121,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | HeartbeatInterval | int? | No | Heartbeat interval in seconds for health monitoring. |
 | MaxFailedChecks | int? | No | Maximum number of consecutive failed health checks before triggering recovery. |
 | RecoveryAction | int? | No | Recovery action (integer value from [RecoveryAction](#recoveryaction) table). |
+| RecoveryOnCleanExit | bool? | No | Whether to trigger the recovery action even when the wrapped process exits with a clean (zero) exit code. Default is `false`. (Available since 8.4) |
 | MaxRestartAttempts | int? | No | Maximum number of restart attempts if the service fails. |
 | FailureProgramPath | string? | No | Optional path to the process to run on failure. |
 | FailureProgramStartupDirectory| string? | No | Optional working directory for the failure program. |
