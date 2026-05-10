@@ -89,13 +89,15 @@ This happens when Servy thinks the app is unhealthy even though it's simply slow
 
 Possible causes & fixes:
 
-* Startup time too long for the provided heartbeat interval
-  Increase `HeartbeatInterval` and/or `MaxFailedChecks`.
-* Health endpoint slow or unavailable at boot
-  *Example:* Apps that load large ML models or warm up caches.
-* Temporary database/network failures during startup
-  If your app connects to SQL Server, Redis, or external APIs, a brief delay may trigger a false health-check failure.
-
+* The wrapped process is exiting on startup (most common)
+  Servy's heartbeat checks whether the wrapped process is still running, not an HTTP health endpoint. If the heartbeat trips,
+  it almost always means the process crashed or exited. Check stdout/stderr logs for the actual error.
+* Startup time exceeds HeartbeatInterval × MaxFailedChecks
+  Default is `30s × 3 = 90s` before recovery fires. If your app needs longer, increase HeartbeatInterval or MaxFailedChecks.
+* Use a Pre-Launch hook for slow warm-up
+  If your app fails to come up within the heartbeat budget because of a heavy initialization step (loading ML models,
+  opening a SQL connection pool, etc.), move that step to a Pre-Launch hook so it completes BEFORE the main process is
+  considered started.
 
 
 ### Process starts but exits immediately
