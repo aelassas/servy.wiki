@@ -121,5 +121,5 @@ Install-ServyService @installParams
   ```powershell
   servy-cli install --name="EnvTest" --path="C:\Windows\System32\cmd.exe" --params="/c set > C:\servy_env.txt && timeout /t 3600 /nobreak > nul" --envVars="MY_ROOT=C:\ServyApp; MY_LOGS=%MY_ROOT%\logs"
   servy-cli restart --name="EnvTest"
-  Get-Content C:\Windows\Temp\servy_env.txt | Select-String "MY_LOGS"
+  Get-Content C:\servy_env.txt | Select-String "MY_LOGS"
   ```
