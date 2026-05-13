@@ -23,6 +23,14 @@ The PowerShell module (`Servy.psm1`) is authored to be compatible with **PowerSh
 * **For Windows 10 / 11 / Server 2016+**: Use the **Modern CLI (.NET 10)**. This version offers the best performance and utilizes the latest Windows security features.
 * **For Windows 7 SP1 / 8 / Server 2008 R2**: Use the **Legacy CLI (.NET Framework 4.8)**. When paired with this build, the PowerShell module is fully functional on older distributions.
 
+> [!NOTE]
+> The Task Scheduler hooks shipped under `setup/taskschd/`
+> (`ServyFailureEmail.ps1`, `ServyFailureNotification.ps1`, `Get-ServyLastErrors.ps1`,
+> `Servy-Watermark.psm1`) have stricter requirements:
+> - `Get-WinEvent`-based scripts need **PowerShell 3.0+** (Windows Vista / Server 2008+).
+> - Toast notifications need **PowerShell 5.1+** (Windows 10 1607+).
+> Only `Servy.psm1` itself is fully PS 2.0 compatible.
+
 <!--
 You can find detailed examples of how to use it [here](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/servy-module-examples.ps1).
 -->
