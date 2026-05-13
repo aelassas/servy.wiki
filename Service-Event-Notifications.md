@@ -141,4 +141,4 @@ If you cannot use PsExec, change the Scheduled Task to run under a dedicated ser
 
 * **Symptom:** Emails are never sent, and the fallback log (`ServyFailureEmail.log`) shows `"Key not valid for use in specified state"` or a similar `CryptographicException`.
   * **Cause:** This indicates the `smtp-cred.xml` credential file was encrypted by a different Windows account than the Scheduled Task's Run-As identity. 
-  * **Fix:** Refer to the *Generating credentials as SYSTEM* section to regenerate the credential file using the exact user context configured in the task.
+  * **Fix:** Refer to the [Generating credentials as SYSTEM](#generating-credentials-as-system) section to regenerate the credential file using the exact user context configured in the task.
