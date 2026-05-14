@@ -596,7 +596,20 @@ servy-cli install `
   --params="C:\apps\scripts\job.py" `
   --startupDir="C:\apps\scripts" `
   --startupType="Automatic"
+
 ```
+
+#### Why `--enableConsoleUI` is Required for some Python apps
+
+Many Python libraries and orchestration frameworks (e.g., **Prefect**, **Rich**, **Colorama**) attempt to initialize interactive terminal features like colors, progress bars, or advanced logging. When running as a standard Windows service in **Session 0**, these applications typically fail to start because they cannot find a valid terminal handle (stdin/stdout/stderr).
+
+Setting the `--enableConsoleUI` option instructs Servy to:
+
+* **Allocate a real console buffer** for the wrapped process within Session 0.
+* **Provide a valid terminal handle**, satisfying the application's requirement for a console environment.
+* **Ensure stability** for scripts that would otherwise exit immediately with an `Illegal operation on a terminal` or `No such file or directory` error when trying to access the console.
+
+
 
 ### Run a PHP App as a Service
 
