@@ -58,10 +58,11 @@ Servy also supports running an optional script or executable after the service p
 ### Pre-Stop Settings
 
 * **Pre-Stop Executable Path**: Full path to the pre-stop script or executable
-* **Pre-Stop Startup Directory**: Working directory for the pre-stop process. Optional. Defaults to the directory of the pre-stop executable
+* **Pre-Stop Startup Directory**: Working directory for the pre-stop process. Optional. Defaults to the main service's working directory (same convention as the pre-launch hook). *Note: Post-stop falls back to the post-stop executable's directory*
 * **Pre-Stop Parameters**: Command line arguments for the pre-stop executable
 * **Pre-Stop Timeout (seconds)**: Maximum allowed execution time. Default is 5 seconds. Set to 0 to run in fire-and-forget mode
 * **Log Pre-Stop Failure as Error**: When enabled, pre-stop failures are logged as errors
+
 
 The pre-stop script is executed synchronously by default. Servy waits for the script to complete before continuing the service shutdown process.
 
