@@ -84,7 +84,7 @@ Security doesn't stop at the hard drive. To protect against advanced memory scra
 
 * **Transient Data:** Plaintext and ciphertext buffers are zeroed immediately after each encryption/decryption call.
 * **Initialization Material:** The master key clone passed during construction is wiped as soon as sub-keys are derived.
-* **Key Material:** All four derived sub-keys are securely zeroed upon the object's disposal.
+* **Key Material:** All four sensitive key/IV buffers are securely zeroed upon the object's disposal - the two HKDF-derived v2 sub-keys plus the two retained v1 buffers (master key clone and static IV) used for legacy decryption.
 
 Unlike standard array clearing methods, this approach ensures that the memory wipe is never elided by the JIT compiler's release optimizations, significantly reducing the window of opportunity for an attacker to extract keying material from a memory dump.
 
