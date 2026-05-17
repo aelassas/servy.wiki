@@ -52,9 +52,12 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 > [!IMPORTANT]
 > **Size Rotation Precedence**: The `LogRotationSizeMB` limit always takes precedence. If a log reaches the size limit (e.g., 10MB) before the time interval (e.g., `Monthly`), it will rotate immediately to prevent disk overflow.
 
-*   `Daily`: Rotates at midnight local time.
-*   `Weekly`: Rotates once per calendar week (ISO 8601, starting Monday).
-*   `Monthly`: Rotates on the first day of every month.
+*   `Daily`: Rotates at the start of each new calendar day. **Defaults to UTC**; set
+    `UseLocalTimeForRotation: true` to rotate at midnight in the server's local time.
+*   `Weekly`: Rotates once per calendar week (ISO 8601, FirstFourDayWeek, Monday as the
+    first day). **Defaults to UTC**; set `UseLocalTimeForRotation: true` to use local time.
+*   `Monthly`: Rotates on the first day of every calendar month. **Defaults to UTC**;
+    set `UseLocalTimeForRotation: true` to use local time.
 *   `None`: **(Default)** Files only rotate when they hit the size limit.
 
 
