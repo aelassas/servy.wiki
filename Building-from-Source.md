@@ -40,11 +40,8 @@ To build and run either version locally, you will need:
 4. Restore NuGet packages
 5. Build the solution
 
-**Important:**
-
-For the `net48` version, the build must target the `x64` platform. `Any CPU` is not supported because the `SourceGear.sqlite3` package does not support `Any CPU` builds.
-
-For the `main` version, `Any CPU` builds are fully supported.
+> [!IMPORTANT]
+> Both branches require an x64 build. On `main`, every csproj sets `<PlatformTarget>x64</PlatformTarget>` and `<RuntimeIdentifier>win-x64</RuntimeIdentifier>`, so the resulting binaries are x64 even if Visual Studio shows Any CPU as the active configuration. On `net48`, x64 is additionally mandatory because `SourceGear.sqlite3` does not provide an Any CPU build.
 
 ### Running the applications
 - To run the desktop app: set the startup project to **Servy** and run
