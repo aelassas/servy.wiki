@@ -30,7 +30,17 @@ Servy uses a sophisticated expansion engine that allows variables to reference e
 2. **Custom Overrides:** Variables defined in the **Environment Variables** field (or `--envVars`) are added next. If a custom variable has the same name as a system variable, the **custom value wins**.
 3. **Cross-Reference Expansion:** Finally, all variables are scanned for `%VAR%` placeholders. These placeholders are resolved using the final merged set of variables.
 
-**Example of Expansion Logic:**
+### Protected Variables
+
+For security reasons Servy refuses to let `--envVars` / `-EnvVars` override a hard-coded list of variables that would otherwise enable privilege escalation or runtime injection (DLL/JIT profiler hijacking, debugger probes, search-path attacks, etc.). Any attempt to override one of these is silently ignored at install time and a warning is recorded in `%ProgramData%\Servy\logs\Servy.Service.log`:
+
+Security: Blocked an attempt to override protected variable 'PATH'. Custom values for this variable are ignored to prevent privilege escalation.
+
+The current list includes: `PATH`, `COMSPEC`, `SYSTEMROOT`, `WINDIR`, `SYSTEMDRIVE`, `TEMP`, `TMP`, `PATHEXT`, `USERNAME`, `USERPROFILE`, `ALLUSERSPROFILE`, `PROGRAMDATA`, `PSMODULEPATH`, `COR_*` / `DOTNET_*`, `JAVA_TOOL_OPTIONS` / `_JAVA_OPTIONS` / `CLASSPATH` / `JAVA_HOME`, `NODE_OPTIONS` / `NODE_PATH`, `PYTHONSTARTUP` / `PYTHONPATH` / `PYTHONHOME`, `LD_PRELOAD` / `LD_LIBRARY_PATH`.
+
+If you need to extend `PATH` for the service process, modify the *system* `PATH` or use a custom variable name and reference it inside your application configuration.
+
+### Example of Expansion Logic
 If your system has `TEMP=C:\Windows\Temp` and you define:
 
 * `MY_ROOT=C:\ServyApp`
