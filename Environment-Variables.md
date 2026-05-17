@@ -33,8 +33,9 @@ Servy uses a sophisticated expansion engine that allows variables to reference e
 ### Protected Variables
 
 For security reasons Servy refuses to let `--envVars` / `-EnvVars` override a hard-coded list of variables that would otherwise enable privilege escalation or runtime injection (DLL/JIT profiler hijacking, debugger probes, search-path attacks, etc.). Any attempt to override one of these is silently ignored at install time and a warning is recorded in `%ProgramData%\Servy\logs\Servy.Service.log`:
-
+```
 Security: Blocked an attempt to override protected variable 'PATH'. Custom values for this variable are ignored to prevent privilege escalation.
+```
 
 The current list includes: `PATH`, `COMSPEC`, `SYSTEMROOT`, `WINDIR`, `SYSTEMDRIVE`, `TEMP`, `TMP`, `PATHEXT`, `USERNAME`, `USERPROFILE`, `ALLUSERSPROFILE`, `PROGRAMDATA`, `PSMODULEPATH`, `COR_*` / `DOTNET_*`, `JAVA_TOOL_OPTIONS` / `_JAVA_OPTIONS` / `CLASSPATH` / `JAVA_HOME`, `NODE_OPTIONS` / `NODE_PATH`, `PYTHONSTARTUP` / `PYTHONPATH` / `PYTHONHOME`, `LD_PRELOAD` / `LD_LIBRARY_PATH`.
 
