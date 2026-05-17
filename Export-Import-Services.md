@@ -128,7 +128,6 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | FailureProgramParameters| string? | No | Optional command-line parameters for the failure program. |
 | EnvironmentVariables | string? | No | Optional environment variables, in `key=value` format separated by semicolons. |
 | ServiceDependencies | string? | No | Optional names of dependent services, separated by semicolons. |
-| RunAsLocalSystem | bool? | No | Whether to run the service as LocalSystem account. |
 | PreLaunchExecutablePath | string? | No | Optional path to an executable that runs before the service starts. |
 | PreLaunchStartupDirectory | string? | No | Optional startup directory for the pre-launch executable. |
 | PreLaunchParameters | string? | No | Optional parameters for the pre-launch executable. |
@@ -151,9 +150,15 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | PostStopParameters | string? | No | Optional parameters for the post-stop executable. |
 
 <!--
+| RunAsLocalSystem | bool? | No | Whether to run the service as LocalSystem account. |
 | UserAccount | string? | No | Optional user account name to run the service under. |
 | Password | string? | No | Optional password for the user account (stored encrypted in the database). |
 -->
+
+> [!IMPORTANT]
+> The following fields are **never** exported and are silently ignored on import:
+> `UserAccount`, `Password`, `RunAsLocalSystem`, `Pid`, `PreviousStopTimeout`,
+> `ActiveStdoutPath`, `ActiveStderrPath`. These cannot be set through an import file.
 
 #### StartupType
 
@@ -226,7 +231,6 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <FailureProgramParameters>C:\Apps\Notify\index.js</FailureProgramParameters>
   <EnvironmentVariables>PATH=C:\Windows\System32;TEMP=C:\Temp</EnvironmentVariables>
   <ServiceDependencies>ServiceA;ServiceB</ServiceDependencies>
-  <RunAsLocalSystem>false</RunAsLocalSystem>
   <PreLaunchExecutablePath>C:\Program Files\TestService\PreLaunch.exe</PreLaunchExecutablePath>
   <PreLaunchStartupDirectory>C:\Program Files\TestService</PreLaunchStartupDirectory>
   <PreLaunchParameters>-preArg1 -preArg2</PreLaunchParameters>
@@ -281,7 +285,6 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "FailureProgramParameters": "C:\\Apps\\Notify\\index.js",
   "EnvironmentVariables": "PATH=C:\\Windows\\System32;TEMP=C:\\Temp",
   "ServiceDependencies": "ServiceA;ServiceB",
-  "RunAsLocalSystem": false,
   "PreLaunchExecutablePath": "C:\\Program Files\\TestService\\PreLaunch.exe",
   "PreLaunchStartupDirectory": "C:\\Program Files\\TestService",
   "PreLaunchParameters": "-preArg1 -preArg2",
