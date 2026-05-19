@@ -392,7 +392,7 @@ servy-cli install `
   --user=".\serviceuser"
 
 # 3. Clear the variable from memory immediately after use
-Remove-Item Env:SERVY_PASSWORD -ErrorAction SilentlyContinue
+Remove-Item Env:SERVY_PASSWORD
 ```
 
 Below is an example usage of the `install` command:
