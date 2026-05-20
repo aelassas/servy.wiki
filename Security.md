@@ -9,6 +9,7 @@
       1. [Authenticated Encryption (v6.5+)](#4-authenticated-encryption-v65)
       1. [In-Memory Defense (Memory Zeroing)](#5-in-memory-defense-memory-zeroing)
       1. [Service Account Credentials (SERVY\_PASSWORD)](#6-service-account-credentials-servy_password)
+1. [Infiltration Guard: Local Import Enforcement](#infiltration-guard-local-import-enforcement)
 1. [Supply Chain & Trust](#supply-chain-and-trust)
 1. [The Servy Trust Boundary](#the-servy-trust-boundary)
 1. [File Locations & Recovery](#file-locations-and-recovery)
@@ -106,6 +107,29 @@ servy-cli install --name="MySecureService" --path="C:\App\app.exe" --user="DOMAI
 # Clear the variable immediately after use
 Remove-Item Env:SERVY_PASSWORD
 ```
+
+## Infiltration Guard: Local Import Enforcement
+
+Importing service configurations from Universal Naming Convention (UNC) paths or through redirected paths (such as symbolic links or junctions) poses severe security risks. These techniques are designed to bypass system trust boundaries and expose the application execution layer to malicious configuration injection. 
+
+To preserve system integrity, the import pipeline explicitly blocks non-local paths. The primary attack vectors mitigated by this enforcement include:
+
+* **Attacker-Controlled Configuration Injection:** UNC targets (e.g., `\\attacker\share\evil.xml`) allow a remote adversary to host a malicious configuration file on an infrastructure node under their direct control. If ingested, an attacker can inject arbitrary executable paths, unauthorized parameters, or unverified environment variables, effectively hijacking the service's runtime behavior.
+* **Path Redirection Attacks:** By leveraging filesystem symbolic links, directory junctions, or specialized Win32 reparse points, an attacker can manipulate the path resolution mechanics. This can trick the engine into reading from an entirely different backend target than intended, exposing sensitive files or pulling parameters from unexpected network locations.
+* **Privilege Escalation and System Integrity:** Because the engine performs administrative elevation validation checks to operate securely, it possesses high-privilege access to the local machine. If an import task is manipulated into processing files from protected operating system directories (such as the `Windows` or `System32` namespaces), it can facilitate unintended system-level file access or manipulation.
+* **Network-Based Mapping Bypasses:** Virtual local paths—including mapped network drives (e.g., `Z:\config.json`) or local DOS device substitutions (`subst`)—frequently mask underlying remote storage volumes. These targets inherently lack the rigid security boundaries of localized storage hardware, introducing network-level interception vectors.
+
+### Mitigation: Defense-in-Depth Pipeline
+
+To counter these vectors, the engine pipes all configuration paths through a strict, sequential validation chain before any file access occurs across the CLI or GUI interfaces:
+
+1. **Explicit UNC Inspection:** Rejects any raw path strings starting with standard network prefixes (`\\`) or parsing as a remote URI.
+2. **Drive Interface Queries:** Evaluates the target volume via `DriveInfo` to proactively block network-backed logical drive letters.
+3. **Reparse Point Ancestor Walks:** Recursively traces the full directory tree to verify that no parent or sibling paths utilize symbolic links or directory junctions.
+4. **File-Level Symlink Evaluation:** Directly inspects filesystem attributes to confirm the target file is a physical, non-symbolic entity.
+5. **Reserved Device Blocks:** Prevents spoofing attempts using legacy system device designations (e.g., `CON`, `PRN`, `AUX`).
+6. **Protected System Directory Fencing:** Prevents configuration loading out of primary administrative operating system paths.
+7. **Win32 Kernel Handle Finalization:** Opens a temporary restricted read handle to execute a low-level volume query via `GetFinalPathNameByHandle`. This extracts the ultimate canonical storage path, stripping away any complex virtual loop devices or custom environment mappings to expose and block hidden UNC targets.
 
 ## Supply Chain and Trust
 
