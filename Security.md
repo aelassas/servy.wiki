@@ -117,7 +117,7 @@ To preserve system integrity, the import pipeline explicitly blocks non-local pa
 * **Attacker-Controlled Configuration Injection:** UNC targets (e.g., `\\attacker\share\evil.xml`) allow a remote adversary to host a malicious configuration file on an infrastructure node under their direct control. If ingested, an attacker can inject arbitrary executable paths, unauthorized parameters, or unverified environment variables, effectively hijacking the service's runtime behavior.
 * **Path Redirection Attacks:** By leveraging filesystem symbolic links, directory junctions, or specialized Win32 reparse points, an attacker can manipulate the path resolution mechanics. This can trick the engine into reading from an entirely different backend target than intended, exposing sensitive files or pulling parameters from unexpected network locations.
 * **Privilege Escalation and System Integrity:** Because the engine performs administrative elevation validation checks to operate securely, it possesses high-privilege access to the local machine. If an import task is manipulated into processing files from protected operating system directories (such as the `Windows` or `System32` namespaces), it can facilitate unintended system-level file access or manipulation.
-* **Network-Based Mapping Bypasses:** Virtual local paths—including mapped network drives (e.g., `Z:\config.json`) or local DOS device substitutions (`subst`)—frequently mask underlying remote storage volumes. These targets inherently lack the rigid security boundaries of localized storage hardware, introducing network-level interception vectors.
+* **Network-Based Mapping Bypasses:** Virtual local paths - including mapped network drives (e.g., `Z:\config.json`) or local DOS device substitutions (`subst`) - frequently mask underlying remote storage volumes. These targets inherently lack the rigid security boundaries of localized storage hardware, introducing network-level interception vectors.
 
 ### Mitigation: Defense-in-Depth Pipeline
 
@@ -177,7 +177,7 @@ The `aes_iv.dat` file holds the static IV used by the legacy v1 cipher format (S
 Because our encryption is tied to your specific Windows installation, you cannot simply copy the `.dat` files to a new server.
 
 To move Servy to a new PC:
-1. Export your services on the old machine (the export is unencrypted; treat it like a physical key — `Parameters`, `EnvironmentVariables`, etc. are written in plaintext).
+1. Export your services on the old machine (the export is unencrypted; treat it like a physical key - `Parameters`, `EnvironmentVariables`, etc. are written in plaintext).
 1. Move the Export file to the new machine.
 1. Import the services. Because Servy never persists the LogOn account/password into the export, **the imported services will run as LocalSystem by default**.
 1. **Re-enter the service account credentials manually** in Servy Manager (or via `servy-cli install`) for any service that should not run as LocalSystem.
