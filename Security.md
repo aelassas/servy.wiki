@@ -31,7 +31,7 @@ Starting in version 7.9, we use a two-layer defense strategy to keep your secret
 You can verify that the "Locked Room" is active by checking the Access Control List (ACL) of the data directory. Run the following command in an elevated PowerShell window:
 
 ```powershell
-(Get-Acl "C:\ProgramData\Servy").Access | Select-Object IdentityReference, IsInherited, AccessControlType
+(Get-Acl "$env:ProgramData\Servy").Access | Select-Object IdentityReference, IsInherited, AccessControlType
 ```
 
 
