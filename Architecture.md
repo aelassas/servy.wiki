@@ -290,11 +290,18 @@ Servy.Infrastructure uses [Dapper](https://github.com/DapperLib/Dapper), a light
 2. **Execute with Dapper** – `IDbConnection` is used with Dapper's extension methods such as `Query<T>()` and `Execute()`.  
 3. **Return Mapped Objects** – Results are returned as DTOs to the Business Logic Layer (`Servy.Core`).  
 ```cs
-public async Task<ServiceDto?> GetByNameAsync(string serviceName)
+public virtual async Task<ServiceDto?> GetByNameAsync(
+    string? name, 
+    bool decrypt = true, 
+    CancellationToken cancellationToken = default)
 {
-    return await _dapperExecutor.QuerySingleOrDefaultAsync<ServiceDto>(
-        "SELECT * FROM Services WHERE Name = @Name",
-        new { Name = serviceName });
+    if (string.IsNullOrWhiteSpace(name)) return null;
+    var sql = "SELECT * FROM Services WHERE LOWER(Name) = LOWER(@Name);";
+    var cmd = new CommandDefinition(sql, new { Name = name.Trim() }, cancellationToken: cancellationToken);
+    var dto = await _dapper.QuerySingleOrDefaultAsync<ServiceDto>(cmd);
+
+    if (decrypt) DecryptDto(dto);
+    return dto;
 }
 ```
 By keeping all persistence logic in `Servy.Infrastructure`, Servy maintains **separation of concerns**, ensuring that higher layers (Core, CLI, GUI) remain independent of the underlying storage mechanism.
