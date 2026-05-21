@@ -154,10 +154,10 @@ Servy Desktop App is distributed in multiple editions to cover modern and older 
 ## Usage
 
 1. **Launch:** Run the Servy Desktop App (Servy.exe).
-3. **Configure:** Enter your application path and service details in the "Main" tab.
-4. **Options:** Customize your environment variables, logging preferences, and recovery actions in the respective tabs.
-5. **Install:** Click the "Install" button to register the service with the Windows Service Control Manager.
-6. **Manage:** Use Servy Manager to monitor the performance of your new service and browse logs.
+1. **Configure:** Enter your application path and service details in the "Service Details" tab.
+1. **Options:** Customize your environment variables, logging preferences, and recovery actions in the respective tabs.
+1. **Install:** Click the "Install" button to register the service with the Windows Service Control Manager.
+1. **Manage:** Use Servy Manager to monitor the performance of your new service and browse logs.
 
 ## See Also
 * [Overview](./Overview) 
