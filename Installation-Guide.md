@@ -85,12 +85,11 @@ Start-Process -FilePath ".\servy-<version>-x64-installer.exe" -ArgumentList '/VE
 Start-Process -FilePath ".\servy-<version>-net48-x64-installer.exe" -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /CLOSEAPPLICATIONS /NOCANCEL' -Verb RunAs -Wait
 
 # Refresh PATH in current session
-$env:Path = ((
+$env:Path = (((
     [Environment]::GetEnvironmentVariable('Path', 'Machine'),
     [Environment]::GetEnvironmentVariable('Path', 'User')
 ) -join ';').Split(';', [StringSplitOptions]::RemoveEmptyEntries) |
-    Select-Object -Unique |
-    Join-String -Separator ';'
+    Select-Object -Unique) -join ';'
 ```
 
 You need to wait a little while for Servy to finish installing.
