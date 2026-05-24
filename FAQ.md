@@ -327,10 +327,13 @@ Yes, Servy can generate notifications and send emails when an error occurs, help
 Yes, Servy Manager includes CPU and RAM monitoring accessible in two views:
  * **Services Tab (Grid View):** Provides an overview of resource usage across your configured services in real time.
  * **Performance Tab (Real-Time Graphs):** Displays CPU and RAM usage in real time for detailed monitoring.
+
 Metrics details include:
+
  * **CPU:** Usage is reported as a percentage of total machine capacity, which aligns with Windows Task Manager's CPU column behavior.
  * **RAM:** Servy reports the process's **committed private memory** (the total unshared memory requested by the service, including memory currently paged to disk).
  * **Process Tree Aggregation:** Servy dynamically aggregates metrics across the entire process tree. This means the reported performance data includes the core wrapped service process as well as all active child and descendant processes spawned by it.
+
 **Note on RAM values:** Operators comparing Servy to Task Manager will notice that Servy's RAM values are generally higher than Task Manager's default "Memory" column. This is intentional. Task Manager defaults to showing the *Private Working Set* (only the memory currently sitting in physical RAM). Because Windows aggressively pages background service memory to disk under pressure, Working Set is an unreliable metric for monitoring background processes. Servy uses the Commit Size to ensure you see the true memory footprint of your service, making it much easier to detect memory leaks and actual resource consumption.
 
 ## Shutdown & Process Handling
