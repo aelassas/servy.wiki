@@ -80,6 +80,8 @@ Possible causes & fixes:
   Fix: Enable unbuffered output or add explicit flush calls.
 * Your app logs to its own file instead of stdout/stderr
   Check your internal logging settings.
+* **Console UI mode is enabled (`--enableConsoleUI`)**: stdout/stderr redirection is intentionally disabled when Console UI is on. 
+  Disable `--enableConsoleUI` if you need Servy to capture the app's output to the configured log files.
 
 
 
