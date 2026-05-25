@@ -193,7 +193,7 @@ Step 4 is mandatory if your services run under a domain account, MSA, or local a
 ## Troubleshooting
 
   * **Access Denied on Startup:** This usually means the account running the service does not have permissions to the `%ProgramData%\Servy` folder. Refer to the Permissions Table above.
-  * **Decryption Error:** This happens if the `.dat` files were moved from another computer or if the Windows `MachineGuid` was altered. You will need to re-enter your service passwords in the Manager.
+  * **Decryption Error:** This happens if the `.dat` files were moved from another computer or if the Windows `MachineGuid` was altered. You will need to re-enter every encrypted field - `Password`, `Parameters`, `EnvironmentVariables`, `PreLaunchEnvironmentVariables`, and the corresponding hook `Parameters` (`PreLaunchParameters`, `PostLaunchParameters`, `PreStopParameters`, `PostStopParameters`, `FailureProgramParameters`) - because all of them are stored under the same machine-bound AES key. If you have an Export from the original machine, import it now (per *Critical Warning: Machine Migration*) instead of reconfiguring each service by hand.
 
 Servy v7.9+ is designed to be invisible but invincible. By automating the routine parts of Windows security, including Access Control Lists and Registry GUIDs, we ensure your infrastructure stays locked down without needing a degree in cryptography.
 
