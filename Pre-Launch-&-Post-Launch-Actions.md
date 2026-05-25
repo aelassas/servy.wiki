@@ -127,11 +127,11 @@ Install-ServyService @installParams
 - **Post-Launch Startup Directory** – working directory for the post-launch process (optional; defaults to the directory of the post-launch program)  
 - **Post-Launch Parameters** – command-line arguments for the post-launch executable
 
+**Environment Variables:** This hook inherits the **main service's** `EnvironmentVariables`. There is no separate `Post-Launch / Pre-Stop / Post-Stop / Failure-Program EnvironmentVariables` setting - only `Pre-Launch` supports a per-hook override.
+
 The post-launch script is executed after the service process has fully started in fire-and-forget mode.
 
 Post-launch hooks run after the service has started and are tracked for orphan cleanup when the service stops.
-
-**Environment Variables:** This hook inherits the **main service's** `EnvironmentVariables`. There is no separate `Post-Launch / Pre-Stop / Post-Stop / Failure-Program EnvironmentVariables` setting - only `Pre-Launch` supports a per-hook override.
 
 ### GUI Example
 
