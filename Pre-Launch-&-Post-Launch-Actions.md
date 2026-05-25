@@ -131,6 +131,8 @@ The post-launch script is executed after the service process has fully started i
 
 Post-launch hooks run after the service has started and are tracked for orphan cleanup when the service stops.
 
+**Environment Variables:** This hook inherits the **main service's** `EnvironmentVariables`. There is no separate `Post-Launch / Pre-Stop / Post-Stop / Failure-Program EnvironmentVariables` setting - only `Pre-Launch` supports a per-hook override.
+
 ### GUI Example
 
 <img alt="servy-config-post-launch" src="https://github.com/user-attachments/assets/c5b83f80-d2aa-428a-bbfc-8c4a015a3525" />
