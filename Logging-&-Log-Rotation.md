@@ -82,7 +82,8 @@ servy-cli install `
   --stderr="C:\Apps\App\stderr.log" `
   --enableSizeRotation `
   --rotationSize="10" `
-  --maxRotations="5"
+  --maxRotations="5" `
+  --debug
 ```
 
 
@@ -119,6 +120,7 @@ $installParams = @{
     EnableSizeRotation = $true
     RotationSize       = 10
     MaxRotations       = 5
+    EnableDebugLogs    = $true
 }
 
 Install-ServyService @installParams
