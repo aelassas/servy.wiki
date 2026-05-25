@@ -63,6 +63,7 @@ Servy also supports running an optional script or executable after the service p
 * **Pre-Stop Timeout (seconds)**: Maximum allowed execution time. Default is 5 seconds. Set to 0 to run in fire-and-forget mode
 * **Log Pre-Stop Failure as Error**: When enabled, pre-stop failures are logged as errors
 
+**Environment Variables:** This hook inherits the **main service's** `EnvironmentVariables`. There is no separate `Post-Launch / Pre-Stop / Post-Stop / Failure-Program EnvironmentVariables` setting - only `Pre-Launch` supports a per-hook override.
 
 The pre-stop script is executed synchronously by default. Servy waits for the script to complete before continuing the service shutdown process.
 
@@ -121,6 +122,8 @@ Install-ServyService @installParams
 * **Post-Stop Executable Path**: Full path to the post-stop script or executable
 * **Post-Stop Startup Directory**: Working directory for the post-stop process. Optional. Defaults to the directory of the post-stop executable
 * **Post-Stop Parameters**: Command line arguments for the post-stop executable
+
+**Environment Variables:** This hook inherits the **main service's** `EnvironmentVariables`. There is no separate `Post-Launch / Pre-Stop / Post-Stop / Failure-Program EnvironmentVariables` setting - only `Pre-Launch` supports a per-hook override.
 
 The post-stop script is executed after the service process has fully stopped in fire-and-forget mode.
 
