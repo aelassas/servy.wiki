@@ -220,12 +220,15 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <EnableDateRotation>false</EnableDateRotation>
   <DateRotationType>0</DateRotationType>
   <MaxRotations>0</MaxRotations>
+  <UseLocalTimeForRotation>false</UseLocalTimeForRotation>
+  <EnableConsoleUI>false</EnableConsoleUI>
   <EnableDebugLogs>false</EnableDebugLogs>
   <EnableHealthMonitoring>true</EnableHealthMonitoring>
   <HeartbeatInterval>30</HeartbeatInterval>
   <MaxFailedChecks>3</MaxFailedChecks>
   <RecoveryAction>1</RecoveryAction>
   <MaxRestartAttempts>5</MaxRestartAttempts>
+  <RecoveryOnCleanExit>false</RecoveryOnCleanExit>
   <FailureProgramPath>C:\Program Files\nodejs\node.exe</FailureProgramPath>
   <FailureProgramStartupDirectory>C:\Apps\Notify</FailureProgramStartupDirectory>
   <FailureProgramParameters>C:\Apps\Notify\index.js</FailureProgramParameters>
@@ -274,12 +277,15 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "EnableDateRotation": false,
   "DateRotationType": 0,
   "MaxRotations": 0,
+  "UseLocalTimeForRotation": false,
+  "EnableConsoleUI": false,
   "EnableDebugLogs": false,
   "EnableHealthMonitoring": true,
   "HeartbeatInterval": 30,
   "MaxFailedChecks": 3,
   "RecoveryAction": 1,
   "MaxRestartAttempts": 5,
+  "RecoveryOnCleanExit": false,
   "FailureProgramPath": "C:\\Program Files\\nodejs\\node.exe",
   "FailureProgramStartupDirectory": "C:\\Apps\\Notify\\",
   "FailureProgramParameters": "C:\\Apps\\Notify\\index.js",
