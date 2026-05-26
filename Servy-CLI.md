@@ -454,7 +454,7 @@ Below is an example usage of the `install` command with a pre-launch script:
 * `status`: Get a Windows service status by name.
 * `export`: Export a Servy Windows service configuration to a configuration file.
 * `import`: Import a Windows service configuration into Servy's database and optionally install it.
-* `version`: Show CLI version.
+* `--version`: Show CLI version (it's a global flag).
 
 ## Tips
 * Always run the CLI with Administrator privileges when executing commands that modify Windows services.
