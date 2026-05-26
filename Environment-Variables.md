@@ -1,3 +1,4 @@
+
 ## Table of Contents
 
 1. [Introduction](#introduction)
@@ -33,6 +34,7 @@ Servy uses a sophisticated expansion engine that allows variables to reference e
 ### Protected Variables
 
 For security reasons Servy refuses to let `--envVars` / `-EnvVars` override a hard-coded list of variables that would otherwise enable privilege escalation or runtime injection (DLL/JIT profiler hijacking, debugger probes, search-path attacks, etc.). Any attempt to override one of these is silently ignored **each time the service starts** (during environment-variable expansion) and a warning is recorded in `%ProgramData%\Servy\logs\Servy.Service.log`:
+
 ```
 Security: Blocked an attempt to override protected variable 'PATH'. Custom values for this variable are ignored to prevent privilege escalation.
 ```
@@ -58,7 +60,7 @@ The final environment seen by your process will be:
 > **Variable Ordering and Circular References:**
 > Variables are resolved using a multi-pass fixed-point algorithm, so the **order in which you define them does not matter** — `MY_LOGS=%MY_ROOT%\logs` resolves correctly even if `MY_ROOT` is defined later in the list. The expansion engine runs up to 5 passes; chains deeper than that will leave unresolved `%VAR%` placeholders and Servy logs a warning (\"Environment variable expansion reached maximum pass limit\").
 >
-> **Avoid circular references:** Setting `A=%B%` together with `B=%A%` is detected, logged as a warning, and leaves the literal placeholder in the final value because the cycle cannot be resolved.
+> **Avoid circular references:** A *direct* two-variable cycle (`A=%B%`, `B=%A%`) is immediately caught and logged as a warning (`Direct cycle detected for variable...`), falling back to a safe literal placeholder state. Longer indirect cycles (`A=%B%\suffix`, `B=%C%\suffix`, `C=%A%\suffix`) are detected and logged as a warning once the 5-pass limit is exceeded.
 
 
 
@@ -72,14 +74,14 @@ The advanced tab in Servy allows setting environment variables for the service p
 
 The `--envVars` command-line option lets you specify environment variables for the service process.  
 - **Syntax:** `--envVars="VAR1=value1; VAR2=value2"`  
-- Separate multiple variables with **semicolons (;)**  
-- Special characters can be escaped:
+- Separate multiple variables with **semicolons (;)** - Special characters can be escaped:
   - `\=` to escape `=`
   - `\"` to escape `"`
   - `\;` to escape `;`
   - `\\` to escape `\`
+  - `%%` to escape `%` (collapses to a single `%`, matching `cmd.exe` behaviors) (starting from v8.5+)
 - Supports environment variable expansion. Example:  
-  `--envVars="VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin"`  
+  `--envVars="VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin; CHANCE=100%%"`  
 - Useful for setting runtime context without changing system-wide environment variables.
 
 ## CLI Example
@@ -127,10 +129,10 @@ Install-ServyService @installParams
 
 * **Case Insensitivity:** Environment variable names are case-insensitive. Defining `node_env` will correctly override an existing `NODE_ENV`.
 * **Expansion Order:** You can reference both existing system variables (like `%ProgramData%`) and other custom variables defined in the same list.
-* **Safe Escaping:** If your variable value must contain a literal `%`, ensure it is not wrapped in another `%` or it may be treated as a failed expansion.
+* **Safe Percent Escaping:** To pass a literal percent character into your environment safely and prevent it from being processed as an expansion block, use a double percent sign (`%%`). For example, defining `ALERT_MSG=Battery at 100%%` will expand correctly to `Battery at 100%` inside the service process.
 * **Verification:** To troubleshoot, if you aren't sure if your variables are applying correctly, run this to dump the environment to a file (PowerShell Admin):
-  ```powershell
-  servy-cli install --name="EnvTest" --path="C:\Windows\System32\cmd.exe" --params="/c set > C:\servy_env.txt && timeout /t 3600 /nobreak > nul" --envVars="MY_ROOT=C:\ServyApp; MY_LOGS=%MY_ROOT%\logs"
-  servy-cli restart --name="EnvTest"
-  Get-Content C:\servy_env.txt | Select-String "MY_LOGS"
-  ```
+```powershell
+servy-cli install --name="EnvTest" --path="C:\Windows\System32\cmd.exe" --params="/c set > C:\servy_env.txt && timeout /t 3600 /nobreak > nul" --envVars="MY_ROOT=C:\ServyApp; MY_LOGS=%MY_ROOT%\logs"
+servy-cli restart --name="EnvTest"
+Get-Content C:\servy_env.txt | Select-String "MY_LOGS"
+```
