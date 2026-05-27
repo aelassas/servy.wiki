@@ -39,7 +39,21 @@ For security reasons Servy refuses to let `--envVars` / `-EnvVars` override a ha
 Security: Blocked an attempt to override protected variable 'PATH'. Custom values for this variable are ignored to prevent privilege escalation.
 ```
 
-The current list includes: `PATH`, `COMSPEC`, `SYSTEMROOT`, `WINDIR`, `SYSTEMDRIVE`, `TEMP`, `TMP`, `PATHEXT`, `PROGRAMFILES`, `PROGRAMFILES(X86)`, `PROGRAMW6432`, `COMMONPROGRAMFILES`, `COMMONPROGRAMFILES(X86)`, `COMMONPROGRAMW6432`, `APPDATA`, `LOCALAPPDATA`, `PUBLIC`, `HOMEDRIVE`, `HOMEPATH`, `HOME`, `USERDOMAIN`, `USERDOMAIN_ROAMINGPROFILE`, `LOGONSERVER`, `USERNAME`, `USERPROFILE`, `ALLUSERSPROFILE`, `PROGRAMDATA`, `PSMODULEPATH`, `COR_ENABLE_PROFILING`, `COR_PROFILER`, `COR_PROFILER_PATH`, `DOTNET_STARTUP_HOOKS`, `DOTNET_ROOT`, `DOTNET_ROOT(x86)`, `DOTNET_HOST_PATH`, `DOTNET_BUNDLE_EXTRACT_BASE_DIR`, `DOTNET_ADDITIONAL_DEPS`, `DOTNET_SHARED_STORE`, `JAVA_TOOL_OPTIONS`, `_JAVA_OPTIONS`, `CLASSPATH`, `JAVA_HOME`, `NODE_OPTIONS`, `NODE_PATH`, `PYTHONSTARTUP`, `PYTHONPATH`, `PYTHONHOME`, `LD_PRELOAD`, and `LD_LIBRARY_PATH`, `__COMPAT_LAYER`, `SHIM_FILE_LOG`, `SHIM_DEBUG_LEVEL`, `_NT_SYMBOL_PATH`, `_NT_ALT_SYMBOL_PATH`, `_NT_SOURCE_PATH`, `MICROSOFT_TELEMETRY_ENV_OVERRIDE`, `__PSLockDownPolicy`, `PSExecutionPolicyPreference`.
+The current list includes:
+
+| Category | Variables | Security / Integrity Purpose |
+| --- | --- | --- |
+| **System Integrity** | `PATH`, `COMSPEC`, `SYSTEMROOT`, `WINDIR`, `SYSTEMDRIVE`, `TEMP`, `TMP`, `PATHEXT`, `PROGRAMFILES*`, `COMMONPROGRAMFILES*` | Protects core OS paths, binary resolution, and temporary storage locations. |
+| **Identity Redirection** | `APPDATA`, `LOCALAPPDATA`, `PUBLIC`, `HOMEDRIVE`, `HOMEPATH`, `HOME`, `USERDOMAIN*`, `LOGONSERVER` | Prevents redirection of user profile data, credentials, and network identity. |
+| **User & Profile** | `USERNAME`, `USERPROFILE`, `ALLUSERSPROFILE`, `PROGRAMDATA`, `PSMODULEPATH` | Safeguards user profile boundaries and PowerShell module lookup paths. |
+| **.NET Injection** | `COR_*`, `CORECLR_*`, `DOTNET_STARTUP_HOOKS`, `DOTNET_ROOT`, `DOTNET_ADDITIONAL_DEPS` | Prevents unauthorized profiler loading, startup hooks, and shared library hijacking. |
+| **Java Injection** | `JAVA_*`, `CATALINA_*`, `MAVEN_*`, `M2_OPTS`, `GRADLE_OPTS`, `ANT_OPTS`, `JBOSS_*`, `WILDFLY_*`, `CLASSPATH` | Blocks RCE via `-javaagent` and other launch-time injections through wrapper scripts and JVM flags. |
+| **Node.js Injection** | `NODE_OPTIONS`, `NODE_PATH`, `NODE_EXTRA_CA_CERTS`, `NPM_CONFIG_*` | Prevents runtime hijacking, rogue CA injection (MITM), and npm configuration tampering. |
+| **Scripting (Python/Ruby/Perl/PHP)** | `PYTHON*`, `RUBY*`, `PERL*`, `PHPRC`, `PHP_INI_SCAN_DIR` | Blocks arbitrary code execution via interpreter library overrides and malicious configuration files. |
+| **Global/Unix Fallback** | `LD_PRELOAD`, `LD_LIBRARY_PATH` | Prevents dynamic linker hijacking in compatibility (WSL/MinGW) environments. |
+| **Windows AppCompat** | `__COMPAT_LAYER`, `SHIM_*`, `_NT_*`, `MICROSOFT_TELEMETRY_*` | Prevents debugger injection and application compatibility shim exploitation. |
+| **PowerShell Hardening** | `__PSLockDownPolicy`, `PSExecutionPolicyPreference` | Prevents bypasses of ExecutionPolicy and LanguageMode security restrictions. |
+
 
 If you need to extend `PATH` for the service process, modify the *system* `PATH` or use a custom variable name and reference it inside your application configuration.
 
