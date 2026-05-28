@@ -85,7 +85,7 @@ Security doesn't stop at the hard drive. To protect against advanced memory scra
 
 * **Transient Data:** Plaintext and ciphertext buffers are zeroed immediately after each encryption/decryption call.
 * **Initialization Material:** The master key clone passed during construction is wiped as soon as sub-keys are derived.
-* **Key Material:** All four sensitive key/IV buffers are securely zeroed upon the object's disposal - the two HKDF-derived v2 sub-keys plus the two retained v1 buffers (master key clone and static IV) used for legacy decryption.
+* **Key Material:** All active sensitive buffers are securely zeroed upon the object's disposal. This includes the two HKDF-derived V2 sub-keys required for modern AES encryption and HMAC authentication. (Note: The two legacy V1 buffers, used for master key cloning and static IV retention, remain unallocated in shipped production builds as `AllowLegacyV1Decryption` is permanently disabled at compile-time).
 
 Unlike standard array clearing methods, this approach ensures that the memory wipe is never elided by the JIT compiler's release optimizations, significantly reducing the window of opportunity for an attacker to extract keying material from a memory dump.
 
