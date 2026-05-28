@@ -119,7 +119,10 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
   --params                      Additional parameters for the process. Supports
                                 environment variable expansion, example:
-                                --params="%ProgramData%\MyApp" --params="%MY_VAR%\bin"
+                                --params="%ProgramData%\MyApp" --params="%MY_VAR%\bin".
+                                SECURITY WARNING: Use the SERVY_PROCESS_PARAMETERS
+                                environment variable instead to avoid exposing sensitive
+                                parameters in OS process listings.
 
   --startupType                 Service startup type. Options: Automatic,
                                 AutomaticDelayedStart, Manual, Disabled.
@@ -191,14 +194,20 @@ Copyright © 2026 Akram El Assas. All rights reserved.
                                 environment variable expansion, example:
                                 %PROGRAMDATA%\MyApp
 
-  --failureProgramParams        Additional parameters for the failure program.
+  --failureProgramParams        Additional parameters for the failure program. SECURITY
+                                WARNING: Use the SERVY_FAILURE_PROGRAM_PARAMETERS
+                                environment variable instead to avoid exposing sensitive
+                                parameters in OS process listings.
 
   --envVars                     Environment variables for the process. Enter variables in
                                 the format varName=varValue separated by semicolons (;).
                                 Use \= to escape '=', \" to escape '"', \; to escape ';'
                                 and \\ to escape '\'. Supports environment variable
                                 expansion, example: VAR1=%ProgramData%\MyApp;
-                                VAR2=%VAR1%\bin
+                                VAR2=%VAR1%\bin. SECURITY WARNING: Use the
+                                SERVY_ENVIRONMENT_VARIABLES environment variable instead
+                                to avoid exposing sensitive parameters in OS process
+                                listings.
 
   --deps                        Specify one or more Windows service names (not display
                                 names) that this service depends on separated with
@@ -235,13 +244,19 @@ Copyright © 2026 Akram El Assas. All rights reserved.
                                 %PROGRAMDATA%\MyApp
 
   --preLaunchParams             Additional parameters for the pre-launch executable.
+                                SECURITY WARNING: Use the SERVY_PRE_LAUNCH_PARAMETERS
+                                environment variable instead to avoid exposing sensitive
+                                parameters in OS process listings.
 
   --preLaunchEnv                Environment variables for the pre-launch executable. Enter
                                 variables in the format varName=varValue separated by
                                 semicolons (;). Use \= to escape '=', \" to escape '"', \;
                                 to escape ';' and \\ to escape '\'. Supports environment
                                 variable expansion, example: VAR1=%ProgramData%\MyApp;
-                                VAR2=%VAR1%\bin
+                                VAR2=%VAR1%\bin. SECURITY WARNING: Use the
+                                SERVY_PRE_LAUNCH_ENVIRONMENT_VARIABLES environment
+                                variable instead to avoid exposing sensitive parameters in
+                                OS process listings.
 
   --preLaunchStdout             Path to stdout log file of the pre-launch executable.
 
@@ -272,6 +287,9 @@ Copyright © 2026 Akram El Assas. All rights reserved.
                                 expansion, example: %PROGRAMDATA%\MyApp
 
   --postLaunchParams            Additional parameters for the post-launch executable.
+                                SECURITY WARNING: Use the SERVY_POST_LAUNCH_PARAMETERS
+                                environment variable instead to avoid exposing sensitive
+                                parameters in OS process listings.
 
   --debug                       Whether debug logs are enabled. When enabled, environment
                                 variables and process parameters are recorded in the
@@ -304,6 +322,9 @@ Copyright © 2026 Akram El Assas. All rights reserved.
                                 %PROGRAMDATA%\MyApp
 
   --preStopParams               Additional parameters for the pre-stop executable.
+                                SECURITY WARNING: Use the SERVY_PRE_STOP_PARAMETERS
+                                environment variable instead to avoid exposing sensitive
+                                parameters in OS process listings.
 
   --preStopTimeout              Timeout for the pre-stop executable. Set the timeout to 0
                                 to run the pre-stop process in fire-and-forget mode.
@@ -323,6 +344,9 @@ Copyright © 2026 Akram El Assas. All rights reserved.
                                 %PROGRAMDATA%\MyApp
 
   --postStopParams              Additional parameters for the post-stop executable.
+                                SECURITY WARNING: Use the SERVY_POST_STOP_PARAMETERS
+                                environment variable instead to avoid exposing sensitive
+                                parameters in OS process listings.
 
   -q, --quiet                   Suppress spinner and run in non-interactive mode.
 
