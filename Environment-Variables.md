@@ -76,7 +76,9 @@ The final environment seen by your process will be:
 > **Variable Ordering and Circular References:**
 > Variables are resolved using a multi-pass fixed-point algorithm, so the **order in which you define them does not matter** — `MY_LOGS=%MY_ROOT%\logs` resolves correctly even if `MY_ROOT` is defined later in the list. The expansion engine runs up to 5 passes; chains deeper than that will leave unresolved `%VAR%` placeholders and Servy logs a warning (\"Environment variable expansion reached maximum pass limit\").
 >
-> **Avoid circular references:** A *direct* two-variable cycle (`A=%B%`, `B=%A%`) is immediately caught and logged as a warning (`Direct cycle detected for variable...`), falling back to a safe literal placeholder state. Longer indirect cycles (`A=%B%\suffix`, `B=%C%\suffix`, `C=%A%\suffix`) are detected and logged as a warning once the 5-pass limit is exceeded.
+> **Avoid circular references:**
+> - **Self-reference** (`A=%A%`): caught as soon as the expansion engine encounters a value that contains its own `%NAME%` token. Logged as `Direct cycle detected for variable 'A'; leaving literal placeholder.` and the placeholder is left literal (unless the OS already exports a value for `A`, in which case the inherited value is substituted to mimic Windows `PATH`-append semantics).
+> - **Multi-variable cycles** (`A=%B%`, `B=%A%`, or longer chains like `A=%B%`, `B=%C%`, `C=%A%`): not detected by a dedicated check. The fixed-point loop is allowed up to 5 passes (`AppConfig.MaxEnvVarExpansionPasses`); if values are still changing when the limit is hit, the loop exits and Servy logs `Environment variable expansion reached maximum pass limit. Indirect circular reference detected (e.g., A=%B%, B=%A%).` Two-variable cycles typically degenerate into a self-reference inside the loop and so also surface as `Direct cycle detected` on a later pass.
 
 
 
