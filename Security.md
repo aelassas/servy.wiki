@@ -129,20 +129,6 @@ servy-cli install --name="MySecureService" --path="C:\App\app.exe" --user="DOMAI
 # Clear variables immediately after use
 Remove-Item Env:SERVY_PASSWORD
 Remove-Item Env:SERVY_ENVIRONMENT_VARIABLES
-
-```
-
-#### PowerShell Example:
-
-```powershell
-# Set the secret in the process-level environment
-$env:SERVY_PASSWORD = 'p@ssw0rd_123!'
-
-# Install the service (omit --password or leave it empty)
-servy-cli install --name="MySecureService" --path="C:\App\app.exe" --user="DOMAIN\svc_account"
-
-# Clear the variable immediately after use
-Remove-Item Env:SERVY_PASSWORD
 ```
 
 ## Infiltration Guard: Local Import Enforcement
