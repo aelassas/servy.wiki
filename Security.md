@@ -8,7 +8,7 @@
       1. [Cryptographic Key Derivation (HKDF)](#3-cryptographic-key-derivation-hkdf)
       1. [Authenticated Encryption (v6.5+)](#4-authenticated-encryption-v65)
       1. [In-Memory Defense (Memory Zeroing)](#5-in-memory-defense-memory-zeroing)
-      1. [Service Account Credentials (SERVY\_PASSWORD)](#6-service-account-credentials-servy_password)
+      1. [Sensitive Command-Line Arguments & Service Account Credentials](#6-sensitive-command-line-arguments--service-account-credentials)
 1. [Infiltration Guard: Local Import Enforcement](#infiltration-guard-local-import-enforcement)
 1. [Supply Chain & Trust](#supply-chain-and-trust)
 1. [The Servy Trust Boundary](#the-servy-trust-boundary)
@@ -54,7 +54,7 @@ While the root vault (`%ProgramData%\Servy`) has inheritance explicitly broken, 
 
 We have overhauled our security model to be proactive rather than reactive.
 
-### 1\. Automatic Directory Hardening (ACLs)
+### 1. Automatic Directory Hardening (ACLs)
 
 In previous versions, we relied on Windows defaults for the `%ProgramData%\Servy` folder. In v7.9+, Servy takes control. Upon installation or startup, the application automatically performs the following actions:
 
@@ -64,22 +64,22 @@ In previous versions, we relied on Windows defaults for the `%ProgramData%\Servy
 * **Downward Inheritance:** All subfolders and files within `%ProgramData%\Servy` automatically inherit these strict parent ACLs, ensuring new service directories, configurations, and logs remain locked down by default.
 * **Custom Permissions Preserved (with caveat):** Explicit `Allow` ACEs you have added for *named identities* (a specific user account or service account SID) are retained. However, any `Allow` *or* `Deny` rules targeting the broad groups `Users`, `Authenticated Users`, or `Everyone` are surgically purged on every run - including `Deny` rules you may have added yourself. If you need to deny those groups, add the Deny ACE to the *parent* `%ProgramData%` folder (where inheritance does not apply, since Servy breaks it on the vault root) rather than to `%ProgramData%\Servy`.
 
-### 2\. Machine-Unique Encryption (Dynamic Entropy)
+### 2. Machine-Unique Encryption (Dynamic Entropy)
 
 We use the Windows Data Protection API (DPAPI) with an added security layer. To prevent binary analysis (where someone reads our code to find a secret), we derive our encryption entropy from your computer's unique `MachineGuid`.
 
   * **Why it is safe:** The combination to the vault is not written in our code; it is hidden in your Windows Registry.
   * **Non-Portable:** Because every computer has a different ID, your `aes_key.dat` file is useless if copied to another machine.
 
-### 3\. Cryptographic Key Derivation (HKDF)
+### 3. Cryptographic Key Derivation (HKDF)
 
 To adhere to strict cryptographic best practices, we use **HKDF (RFC 5869)** to derive independent sub-keys from your master key. By combining a cryptographic salt with distinct context strings (`V2_AES_ENCRYPTION` and `V2_HMAC_AUTHENTICATION`), we guarantee absolute key separation between our encryption operations and our authentication layers.
 
-### 4\. Authenticated Encryption (v6.5+)
+### 4. Authenticated Encryption (v6.5+)
 
 We use AES-256-CBC with HMAC-SHA256. This does not just hide your data; it wraps it in a digital seal. If an attacker tries to modify even a single bit of the encrypted data, Servy will detect the tampering and refuse to decrypt it, preventing bit-flipping attacks.
 
-### 5\. In-Memory Defense (Memory Zeroing)
+### 5. In-Memory Defense (Memory Zeroing)
 
 Security doesn't stop at the hard drive. To protect against advanced memory scraping attacks, Servy securely handles secrets in RAM. Our `SecureData` class implements `IDisposable` and utilizes `CryptographicOperations.ZeroMemory()` to wipe every sensitive buffer as soon as it is no longer needed: 
 
@@ -89,11 +89,48 @@ Security doesn't stop at the hard drive. To protect against advanced memory scra
 
 Unlike standard array clearing methods, this approach ensures that the memory wipe is never elided by the JIT compiler's release optimizations, significantly reducing the window of opportunity for an attacker to extract keying material from a memory dump.
 
-### 6\. Service Account Credentials (SERVY\_PASSWORD)
+## 6. Sensitive Command-Line Arguments & Service Account Credentials
 
-While Servy supports a `--password` flag for convenience, passing credentials via CLI flags is **insecure**. Command-line arguments are visible to any user or process able to enumerate the process list (e.g., `Get-Process`, `pslist`, or Event Tracing for Windows) and are often recorded in shell history files.
+While Servy supports CLI flags for configuration convenience (e.g., `--password`, `--envVars`, `--params`), passing sensitive data via command-line arguments is **insecure**. Command-line arguments are visible to any user or process able to enumerate the process list (e.g., `Get-Process`, `pslist`, or Event Tracing for Windows) and are often recorded in shell history files and system audit logs.
 
-**The Preferred Method:** Use the `SERVY_PASSWORD` environment variable. Servy reads this variable transparently at install time, ensuring the secret never touches the process argument string.
+### The Preferred Methods
+
+Starting in **v8.5**, Servy provides two secure alternatives to handle sensitive data:
+
+1. **Environment Variables (Recommended for per-service secrets):** For each sensitive field, Servy supports an associated environment variable. Servy reads these variables transparently at install time, ensuring the secret never touches the process argument string.
+2. **Import Configuration (Recommended for complex deployments):** Use the `import` command with an XML or JSON configuration file. This keeps sensitive values entirely out of the command line and allows for structured, version-controlled configuration management.
+
+### Sensitive Fields Reference
+
+The following parameters are considered sensitive and should be provided via environment variables (v8.5+) or configuration files:
+
+| Parameter | Environment Variable | Description |
+| --- | --- | --- |
+| `--password` | `SERVY_PASSWORD` | Windows service account password. |
+| `--params` | `SERVY_PROCESS_PARAMETERS` | Command-line arguments for the service process. |
+| `--envVars` | `SERVY_ENVIRONMENT_VARIABLES` | Environment variables for the service process. |
+| `--failureProgramParams` | `SERVY_FAILURE_PROGRAM_PARAMETERS` | Arguments for the failure recovery program. |
+| `--preLaunchParams` | `SERVY_PRE_LAUNCH_PARAMETERS` | Arguments for the pre-launch executable. |
+| `--preLaunchEnv` | `SERVY_PRE_LAUNCH_ENVIRONMENT_VARIABLES` | Env vars for the pre-launch executable. |
+| `--postLaunchParams` | `SERVY_POST_LAUNCH_PARAMETERS` | Arguments for the post-launch executable. |
+| `--preStopParams` | `SERVY_PRE_STOP_PARAMETERS` | Arguments for the pre-stop executable. |
+| `--postStopParams` | `SERVY_POST_STOP_PARAMETERS` | Arguments for the post-stop executable. |
+
+#### PowerShell Example:
+
+```powershell
+# Set the secrets in the process-level environment
+$env:SERVY_PASSWORD = 'p@ssw0rd_123!'
+$env:SERVY_ENVIRONMENT_VARIABLES = 'API_KEY=secret_key_123;DB_URL=... '
+
+# Install the service (omit sensitive flags)
+servy-cli install --name="MySecureService" --path="C:\App\app.exe" --user="DOMAIN\svc_account"
+
+# Clear variables immediately after use
+Remove-Item Env:SERVY_PASSWORD
+Remove-Item Env:SERVY_ENVIRONMENT_VARIABLES
+
+```
 
 #### PowerShell Example:
 
