@@ -77,7 +77,7 @@ For server environments where users may not have an active desktop session, Serv
         <UseSsl>true</UseSsl>
         <TimeoutMs>30000</TimeoutMs>
         <From>servy.notifications@example.com</From>
-        <To>admin@example.com</To>
+        <To>admin1@example.com;admin2@example.com</To>
     </SmtpConfig>
     ```
 
