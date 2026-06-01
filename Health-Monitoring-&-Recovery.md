@@ -39,7 +39,7 @@ If you are just getting started, here are the core behaviors of the Servy health
   - `None`: take no action  
 - **Recovery On Clean Exit**: optional (*Available starting from Servy 8.4*). Triggers the defined recovery action even if the child process exits gracefully with a clean exit code (0). By default, a clean exit stops the service intentionally without triggering recovery.
 - **Max Restart Attempts**: optional, default is 3. Minimum is 0; set to 0 for unlimited restart attempts. The maximum number of recovery attempts before giving up.
-- **Failure Program Path**: optional failure program to run when the process fails to start or all recovery attempts have failed.
+- **Failure Program Path**: optional failure program to run after all recovery attempts have failed (and, when health-monitoring is disabled, when the child process exits with a non-zero code).
 - **Failure Startup Directory**: optional failure program startup directory.
 - **Failure Program Parameters**: optional failure program parameters.
 
