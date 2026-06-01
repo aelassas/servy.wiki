@@ -228,7 +228,7 @@ Servy executes the configured recovery action (restart service, restart process,
 
 ### Does Servy support running a script on service failure?
 
-Yes, Servy provides a script or executable to run when the process fails to start or after configured recovery retries have failed.
+Yes, Servy provides an optional failure program to run after all recovery attempts have failed (and, when health-monitoring is disabled, when the child process exits with a non-zero code).
 
 ### What is the pre-launch hook in Servy?
 
