@@ -232,7 +232,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <FailureProgramPath>C:\Program Files\nodejs\node.exe</FailureProgramPath>
   <FailureProgramStartupDirectory>C:\Apps\Notify</FailureProgramStartupDirectory>
   <FailureProgramParameters>C:\Apps\Notify\index.js</FailureProgramParameters>
-  <EnvironmentVariables>PATH=C:\Windows\System32;TEMP=C:\Temp</EnvironmentVariables>
+  <EnvironmentVariables>APP_ENV=production;APP_CONFIG=C:\Apps\App\config.json</EnvironmentVariables>
   <ServiceDependencies>ServiceA;ServiceB</ServiceDependencies>
   <PreLaunchExecutablePath>C:\Program Files\TestService\PreLaunch.exe</PreLaunchExecutablePath>
   <PreLaunchStartupDirectory>C:\Program Files\TestService</PreLaunchStartupDirectory>
@@ -289,7 +289,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "FailureProgramPath": "C:\\Program Files\\nodejs\\node.exe",
   "FailureProgramStartupDirectory": "C:\\Apps\\Notify\\",
   "FailureProgramParameters": "C:\\Apps\\Notify\\index.js",
-  "EnvironmentVariables": "PATH=C:\\Windows\\System32;TEMP=C:\\Temp",
+  "EnvironmentVariables": "APP_ENV=production;APP_CONFIG=C:\\Apps\\App\\config.json",
   "ServiceDependencies": "ServiceA;ServiceB",
   "PreLaunchExecutablePath": "C:\\Program Files\\TestService\\PreLaunch.exe",
   "PreLaunchStartupDirectory": "C:\\Program Files\\TestService",
