@@ -89,18 +89,18 @@ Security doesn't stop at the hard drive. To protect against advanced memory scra
 
 Unlike standard array clearing methods, this approach ensures that the memory wipe is never elided by the JIT compiler's release optimizations, significantly reducing the window of opportunity for an attacker to extract keying material from a memory dump.
 
-## 6. Sensitive Command-Line Arguments & Service Account Credentials
+### 6. Sensitive Command-Line Arguments & Service Account Credentials
 
 While Servy supports CLI flags for configuration convenience (e.g., `--password`, `--envVars`, `--params`), passing sensitive data via command-line arguments is **insecure**. Command-line arguments are visible to any user or process able to enumerate the process list (e.g., `Get-Process`, `pslist`, or Event Tracing for Windows) and are often recorded in shell history files and system audit logs.
 
-### The Preferred Methods
+#### The Preferred Methods
 
 Starting in **v8.5**, Servy provides two secure alternatives to handle sensitive data:
 
 1. **Environment Variables (Recommended for per-service secrets):** For each sensitive field, Servy supports an associated environment variable. Servy reads these variables transparently at install time, ensuring the secret never touches the process argument string.
 2. **Import Configuration (Recommended for complex deployments):** Use the `import` command with an XML or JSON configuration file. This keeps sensitive values entirely out of the command line and allows for structured, version-controlled configuration management.
 
-### Sensitive Fields Reference
+#### Sensitive Fields Reference
 
 The following parameters are considered sensitive and should be provided via environment variables (v8.5+) or configuration files:
 
@@ -116,7 +116,7 @@ The following parameters are considered sensitive and should be provided via env
 | `--preStopParams` | `SERVY_PRE_STOP_PARAMETERS` | Arguments for the pre-stop executable. |
 | `--postStopParams` | `SERVY_POST_STOP_PARAMETERS` | Arguments for the post-stop executable. |
 
-#### PowerShell Example:
+##### PowerShell Example:
 
 ```powershell
 # Set the secrets in the process-level environment
