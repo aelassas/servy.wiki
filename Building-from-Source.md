@@ -41,7 +41,9 @@ To build and run either version locally, you will need:
 5. Build the solution
 
 > [!IMPORTANT]
-> Both branches require an x64 build. On `main`, every csproj sets `<PlatformTarget>x64</PlatformTarget>` and `<RuntimeIdentifier>win-x64</RuntimeIdentifier>`, so the resulting binaries are x64 even if Visual Studio shows Any CPU as the active configuration. On `net48`, x64 is additionally mandatory because `SourceGear.sqlite3` does not provide an Any CPU build.
+> On `main`, the executable projects (`Servy`, `Servy.CLI`, `Servy.Manager`, `Servy.Restarter`, `Servy.Service`) declare `<RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>`; the shared libraries (`Servy.Core`, `Servy.Infrastructure`, `Servy.UI`) do not pin a RID. Select the desired RID (e.g. `win-x64`) when publishing. 
+> 
+> On `net48`, x64 is mandatory because `SourceGear.sqlite3` does not provide an Any CPU build.
 
 ### Running the applications
 - To run the desktop app: set the startup project to **Servy** and run
