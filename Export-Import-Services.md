@@ -156,9 +156,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 -->
 
 > [!IMPORTANT]
-> The following fields are **never** exported and are silently ignored on import:
-> `UserAccount`, `Password`, `RunAsLocalSystem`, `Pid`, `PreviousStopTimeout`,
-> `ActiveStdoutPath`, `ActiveStderrPath`. These cannot be set through an import file.
+> `UserAccount`, `Password`, and `RunAsLocalSystem` are never exported. On import, any custom identity in the file is **discarded** (the service is reset to a password-less LocalSystem baseline) and a warning is logged; re-enter the account and password manually after import. `Pid`, `PreviousStopTimeout`, `ActiveStdoutPath`, and `ActiveStderrPath` are silently ignored and cannot be set through an import file.
 
 #### StartupType
 
