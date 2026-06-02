@@ -397,6 +397,7 @@ While developing Servy, I ensure the stability and reliability of the solution t
 | **Servy.Service.UnitTests** | Tests for the Windows service executable that wraps and runs target applications. |
 | **Servy.Restarter.UnitTests** | Tests for the utility responsible for performing service restarts. |
 | **Servy.Core.IntegrationTests** | Integration tests focusing on the interaction between core logic and external system dependencies. |
+| **Servy.Infrastructure.IntegrationTests** | Integration tests for data persistence against a real SQLite database (schema initialization and Dapper execution). |
 | **Servy.Service.IntegrationTests** | Integration tests for the full service lifecycle and process management behaviors. |
 | **Servy.UI.IntegrationTests** | Integration tests for UI workflow orchestration and navigation logic. |
 | **Servy.Testing** | A shared utility project containing common test utilities used by all other test projects. |
