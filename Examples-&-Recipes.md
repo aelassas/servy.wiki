@@ -62,6 +62,7 @@ This documentation shows how to run almost any application as a native Windows s
 
 ### [Other Languages & Tools](#other-languages--tools-1)
 1. [Haskell](#run-a-haskell-app-as-a-service)
+1; [Run a Dart Server or Script as a Service](#run-a-dart-server-or-script-as-a-service)
 1. [Lua](#run-a-lua-script-as-a-service)
 1. [Perl](#run-a-perl-script-as-a-service)
 1. [OCaml](#run-an-ocaml-script-or-app-as-a-service)
