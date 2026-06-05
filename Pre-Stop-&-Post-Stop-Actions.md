@@ -58,7 +58,7 @@ Servy also supports running an optional script or executable after the service p
 ### Pre-Stop Settings
 
 * **Pre-Stop Executable Path**: Full path to the pre-stop script or executable
-* **Pre-Stop Startup Directory**: Working directory for the pre-stop process. Optional. Defaults to the main service's working directory (same convention as the pre-launch hook). *Note: Post-stop falls back to the post-stop executable's directory.*
+* **Pre-Stop Startup Directory**: Working directory for the pre-stop process (optional; defaults to the main service's working directory)
 * **Pre-Stop Parameters**: Command line arguments for the pre-stop executable
 * **Pre-Stop Timeout (seconds)**: Maximum allowed execution time. Default is 5 seconds. Set to 0 to run in fire-and-forget mode
 * **Log Pre-Stop Failure as Error**: When enabled, pre-stop failures are logged as errors
@@ -120,7 +120,7 @@ Install-ServyService @installParams
 ### Post-Stop Settings
 
 * **Post-Stop Executable Path**: Full path to the post-stop script or executable
-* **Post-Stop Startup Directory**: Working directory for the post-stop process. Optional. Defaults to the directory of the post-stop executable
+* **Post-Stop Startup Directory**: Working directory for the post-stop process (optional; defaults to the main service's working directory)
 * **Post-Stop Parameters**: Command line arguments for the post-stop executable
 
 **Environment Variables:** This hook inherits the **main service's** `EnvironmentVariables`. There is no separate `Post-Launch / Pre-Stop / Post-Stop / Failure-Program EnvironmentVariables` setting - only `Pre-Launch` supports a per-hook override.
