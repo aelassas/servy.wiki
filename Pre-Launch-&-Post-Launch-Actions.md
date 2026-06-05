@@ -56,7 +56,7 @@ Additionally, Servy supports running an optional script or executable after the 
 ### Pre-Launch Settings
 
 - **Pre-Launch Executable Path** – full path to the pre-launch script or executable  
-- **Pre-Launch Startup Directory** – working directory for the pre-launch process (optional; defaults to main service working directory)  
+- **Pre-Launch Startup Directory** – working directory for the pre-launch process (optional; defaults to the main service's working directory)  
 - **Pre-Launch Parameters** – command-line arguments for the pre-launch executable  
 - **Pre-Launch Environment Variables** – optional environment variables for the pre-launch process (same format as main process)  
 - **Pre-Launch Stdout/Stderr File Paths** – log files for capturing output and errors  
@@ -124,7 +124,7 @@ Install-ServyService @installParams
 ### Post-Launch Settings
 
 - **Post-Launch Executable Path** – full path to the post-launch script or executable  
-- **Post-Launch Startup Directory** – working directory for the post-launch process (optional; defaults to the directory of the post-launch program)  
+- **Post-Launch Startup Directory** – working directory for the post-launch process (optional; defaults to the main service's working directory)  
 - **Post-Launch Parameters** – command-line arguments for the post-launch executable
 
 **Environment Variables:** This hook inherits the **main service's** `EnvironmentVariables`. There is no separate `Post-Launch / Pre-Stop / Post-Stop / Failure-Program EnvironmentVariables` setting - only `Pre-Launch` supports a per-hook override.
