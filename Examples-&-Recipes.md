@@ -844,7 +844,7 @@ servy-cli install `
   --description="Kopia Service" `
   --path="C:\Program Files\KopiaUI\resources\server\kopia.exe" `
   --startupDir="C:\Program Files\KopiaUI\resources\server\" `
-  --params="server start --insecure --address=0.0.0.0:51515 --server-username=admin --server-password=somepwd" `
+  --params="server start --insecure --address=127.0.0.1:51515 --server-username=admin --server-password=somepwd" `
   --startupType="Automatic" `
   --stdout="C:\Program Files\KopiaUI\resources\server\stdout.log" `
   --stderr="C:\Program Files\KopiaUI\resources\server\stderr.log" `
