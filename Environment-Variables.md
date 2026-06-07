@@ -4,9 +4,9 @@
 1. [Introduction](#introduction)
 1. [Environment Variable Expansion](#environment-variable-expansion)
 1. [GUI](#gui)
-1. [CLI Option: `--envVars`](#cli-option---envVars)
+1. [CLI Option: `--envVars`](#cli-option---envvars)
 1. [CLI Example](#cli-example)
-1. [PowerShell Option: `-EnvVars`](#powershell-option--envVars)
+1. [PowerShell Option: `-EnvVars`](#powershell-option--envvars)
 1. [PowerShell Example](#powershell-example)
 1. [Tips](#tips)
 
