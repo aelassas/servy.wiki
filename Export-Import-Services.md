@@ -347,7 +347,7 @@ If valid, the configuration is saved to the database and the service is installe
 * Import service configuration from XML:
   ```powershell
   Import-ServyServiceConfig -ConfigFileType Xml -Path "C:\MyRegisteredService.xml"
-  ````
+  ```
 
 * Import service configuration from JSON:
   ```powershell
