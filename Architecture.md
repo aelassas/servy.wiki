@@ -300,7 +300,7 @@ public virtual async Task<ServiceDto?> GetByNameAsync(
     var cmd = new CommandDefinition(sql, new { Name = name.Trim() }, cancellationToken: cancellationToken);
     var dto = await _dapper.QuerySingleOrDefaultAsync<ServiceDto>(cmd);
 
-    if (decrypt) DecryptDto(dto);
+    if (decrypt) SafeDecrypt(dto);
     return dto;
 }
 ```
