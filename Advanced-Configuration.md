@@ -125,3 +125,8 @@ Determines how often a new log file is created. Available from Servy v7.8+.
   </appSettings>
 </configuration>
 ```
+
+## See Also
+* [Logging & Log Rotation](./Logging-&-Log-Rotation)
+* [Servy Manager](./Servy-Manager)
+* [Installation Guide](./Installation-Guide)
