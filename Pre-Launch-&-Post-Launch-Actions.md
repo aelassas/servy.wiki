@@ -28,7 +28,7 @@ Additionally, Servy supports running an optional script or executable after the 
 - Sending notifications or logging startup events
 - Performing environment-specific configuration
 
-> [!Note]
+> [!NOTE]
 > If the pre-launch (or post-launch) script is a PowerShell script (`.ps1`) or any non-executable file, it **must** be invoked through an executable such as `powershell.exe` or `pwsh.exe`.
 > 
 > For example:
