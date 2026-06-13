@@ -203,6 +203,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 <?xml version="1.0" encoding="utf-8"?>
 <ServiceDto>
   <Name>MyTestService</Name>
+  <DisplayName>My Test Service</DisplayName>
   <Description>Sample service for testing import</Description>
   <ExecutablePath>C:\Program Files\TestService\TestService.exe</ExecutablePath>
   <StartupDirectory>C:\Program Files\TestService</StartupDirectory>
@@ -260,6 +261,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 ```json
 {
   "Name": "MyTestService",
+  "DisplayName": "My Test Service",
   "Description": "Sample service for testing import",
   "ExecutablePath": "C:\\Program Files\\TestService\\TestService.exe",
   "StartupDirectory": "C:\\Program Files\\TestService",
