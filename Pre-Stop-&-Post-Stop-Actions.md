@@ -29,7 +29,7 @@ Servy also supports running an optional script or executable after the service p
 * Notifications or alerts
 * Post-shutdown automation
 
-> [!Note]
+> [!NOTE]
 > If the pre-stop (or post-stop) script is a PowerShell script (`.ps1`) or any non-executable file, it **must** be invoked through an executable such as `powershell.exe` or `pwsh.exe`.
 > 
 > For example:
