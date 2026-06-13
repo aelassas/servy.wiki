@@ -68,7 +68,7 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 *   `LogRotationSizeMB`: (Default: `10`) Max size in MB before a file is archived.
 *   `MaxBackupLogFiles`: (Default: `10`) Number of archived logs to retain. Set to `0` for unlimited.
 *   `EnableEventLog`: (`true`/`false`) Mirrors logs to the Windows Event Log.
-*   `UseLocalTimeForRotation`: (`true`/`false`) Use local system time instead of UTC for log timestamps (Default: `false`/UTC).
+*   `UseLocalTimeForRotation`: (`true`/`false`) Use local system time instead of UTC when determining date-based **log rotation** boundaries (Default: `false`/UTC).
 
 > [!NOTE]
 > The `EnableEventLog` setting is primarily respected by the **Servy Windows Service** wrapper and **Servy Windows Service Restarter** utility. Setting this in the CLI Desktop App or Manager App configuration has no effect.
