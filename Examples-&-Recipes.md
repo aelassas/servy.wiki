@@ -132,7 +132,7 @@ If your application cannot run unattended, requires a desktop session, or expect
 <!--
 ## Note on `--params` Usage
 
-> [!Note]
+> [!NOTE]
 > If the value of `--params` in `install` command includes arguments that start with `--`, use an equals sign (=) to prevent parsing issues. Example: `--params="--mode=production --port=7008"` Without the equals sign, the CLI might interpret `--mode` or `--port` as its own options instead of part of the service parameters.
 -->
 <!--
@@ -388,7 +388,7 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-> [!Note]
+> [!NOTE]
 > Redis for Windows is not officially supported by Redis Labs. For production use, consider running Redis in Docker or WSL.
 
 ### Run a PocketBase Instance as a Service
@@ -678,7 +678,7 @@ servy-cli install `
 
 Running AutoHotkey (AHK) as a service allows scripts to execute before user login.
 
-> [!Warning]
+> [!WARNING]
 > **Desktop Interaction:** Windows services run in Session 0. This means scripts requiring GUI interaction, mouse movements, or keystrokes sent to active windows will not function correctly. Use service mode for background file monitoring or logic-only scripts.
 
 ```powershell
