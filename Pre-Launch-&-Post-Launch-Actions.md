@@ -40,7 +40,7 @@ Additionally, Servy supports running an optional script or executable after the 
 >
 > Directly specifying `--preLaunchPath="C:\Scripts\GenerateConfig.ps1"` **will not work**.
 
-### Startup Hook Lifecycle
+## Startup Hook Lifecycle
 
 | Hook Type | Mode | Trigger | Failure Impact | Orphan Cleanup |
 | :--- | :--- | :--- | :--- | :--- |
