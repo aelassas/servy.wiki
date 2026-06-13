@@ -49,7 +49,7 @@ Servy also supports running an optional script or executable after the service p
 | **Pre-Stop** | **Fire-and-Forget** | Timeout = 0 | Logged, service stops | No |
 | **Post-Stop** | **Fire-and-Forget** | Default | Logged | No |
 
-*For startup-related hooks, see [Pre‐Launch & Post‐Launch Actions](./Pre-Launch-&-Post-Launch-Actions).*
+*For startup-related hooks, see [Pre-Launch & Post-Launch Actions](./Pre-Launch-&-Post-Launch-Actions).*
 
 *Servy tracks processes launched during startup to ensure that if the main service crashes, all setup scripts are also terminated. For Stop hooks, cleanup is disabled because these processes are intended to finish their work as the service environment itself is being torn down.*
 
