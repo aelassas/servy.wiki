@@ -14,11 +14,11 @@
 1. [Service using a domain account does not start after reboot](#service-using-a-domain-account-does-not-start-after-reboot)
 1. [Servy `Check for updates...` not working on Windows 7](#servy-check-for-updates-not-working-on-windows-7)
 
-### Introduction
+## Introduction
 
 This page lists the most common issues people run into when using Servy, along with clear, real-world fixes. If something isn't working the way you expect, start here, as the solution may already be covered below.
 
-### Blank screen on remote management tools
+## Blank screen on remote management tools
 
 If you get a blank screen on remote management tools (like MeshCentral, TeamViewer, or AnyDesk), run the desktop app from an admin command prompt with the following command:
 ```
@@ -30,7 +30,7 @@ And the Manager app with the following command:
 Servy.Manager.exe --force-sr
 ```
 
-### Service won't start
+## Service won't start
 
 This is one of the most common problems when wrapping an app as a Windows service.
 
@@ -51,7 +51,7 @@ Possible causes & fixes:
 
 
 
-### "Access Denied" errors
+## "Access Denied" errors
 
 These issues typically happen when Windows blocks something.
 
@@ -67,7 +67,7 @@ Possible causes & fixes:
 
 
 
-### Logs not appearing
+## Logs not appearing
 
 If your stdout/stderr logs are empty, Servy is running, but your app's output isn't being captured.
 
@@ -85,7 +85,7 @@ Possible causes & fixes:
 
 
 
-### Health checks failing too soon
+## Health checks failing too soon
 
 This happens when Servy thinks the app is unhealthy even though it's simply slow to start or performs heavy initialization.
 
@@ -102,7 +102,7 @@ Possible causes & fixes:
   considered started.
 
 
-### Process starts but exits immediately
+## Process starts but exits immediately
 
 * The app expects user interaction
   GUI apps or apps that open a console window will quit instantly when run headless.
@@ -113,7 +113,7 @@ Possible causes & fixes:
 
 
 
-### Service installed but not visible in Windows Services
+## Service installed but not visible in Windows Services
 
 * You may be running Servy from a different elevation context.
   *Real case:* Installing a service as admin in one user session, then checking Services under a restricted user showed nothing.
@@ -122,7 +122,7 @@ Possible causes & fixes:
 
 
 
-### Service won't uninstall
+## Service won't uninstall
 
 * Another tool (Task Manager, monitoring agent, antivirus) might still be holding a handle to the process.
   Stop the service manually first.
@@ -131,20 +131,20 @@ Possible causes & fixes:
 
 
 
-### High CPU or memory usage
+## High CPU or memory usage
 
 * Your app might behave differently as a background service.
   Example: relative paths may cause it to load or write huge data files.
 * Use the correct working directory to prevent accidental file creation in system folders.
 
-### Changes not applying after updating configuration
+## Changes not applying after updating configuration
 
 * Restarting the Windows service is required for config changes to take effect.
 * Cached configs: Some apps read config only at startup.
 * Ensure there are no trailing commas, broken JSON, or duplicated fields in your config file.
 
 
-### Service using a domain account does not start after reboot
+## Service using a domain account does not start after reboot
 
 If a service configured to run under a domain account starts successfully after installation but fails to start following a server reboot, the most common cause is that the account has lost the "Log on as a service" right.
 
@@ -159,7 +159,7 @@ When this issue occurs, Windows records the failure in Event Viewer (`eventvwr.m
 Also, make sure the domain account has write access to `%ProgramData%\Servy`.
 
 
-### Servy `Check for updates...` not working on Windows 7
+## Servy `Check for updates...` not working on Windows 7
 
 Windows 7 (especially without updates) does not enable TLS 1.2 by default. That's the root cause.
 
