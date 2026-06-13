@@ -74,7 +74,7 @@ In addition, Servy Manager allows you to import service configurations (XML/JSON
 - Import: Import configurations without installation  
 - Configuration editor: Open and edit service configurations  
 - Search: Quickly find a specific service  
-- Monitor: Track real-time CPU and RAM usage for services, aligned with Windows Task Manager standards
+- Monitor: Track real-time CPU and RAM usage for services (CPU reported as a percentage of total machine capacity, consistent with Windows Task Manager; RAM reported as Private Working Set memory, reflecting the dedicated physical memory footprint of the service process)
 - Logs: Quickly search logs by log level, date and keyword
 
 
