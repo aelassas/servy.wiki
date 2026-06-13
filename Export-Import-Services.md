@@ -287,7 +287,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "MaxRestartAttempts": 5,
   "RecoveryOnCleanExit": false,
   "FailureProgramPath": "C:\\Program Files\\nodejs\\node.exe",
-  "FailureProgramStartupDirectory": "C:\\Apps\\Notify\\",
+  "FailureProgramStartupDirectory": "C:\\Apps\\Notify",
   "FailureProgramParameters": "C:\\Apps\\Notify\\index.js",
   "EnvironmentVariables": "APP_ENV=production;APP_CONFIG=C:\\Apps\\App\\config.json",
   "ServiceDependencies": "ServiceA;ServiceB",
