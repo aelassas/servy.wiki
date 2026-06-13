@@ -100,7 +100,7 @@ servy-cli install `
 * `-DateRotationType` (Daily, Weekly, Monthly, None - None disables date-based rotation; use when only size rotation is desired)
 * `-UseLocalTimeForRotation` (switch)
 * `-MaxRotations` (int, 0 = unlimited)
-- `-EnableDebugLogs` - Enable debug logs. Records environment variables and process parameters in `%ProgramData%\Servy\logs\Servy.Service.log`. Not recommended for production.
+* `-EnableDebugLogs` - Enable debug logs. Records environment variables and process parameters in `%ProgramData%\Servy\logs\Servy.Service.log`. Not recommended for production.
 
 
 ## PowerShell Example
