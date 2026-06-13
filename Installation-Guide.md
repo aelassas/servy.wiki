@@ -3,6 +3,7 @@ This guide covers the requirements and various methods for installing Servy on W
 ## Table of Contents
 1. [Introduction](#introduction)
 1. [System Requirements](#system-requirements)
+   1. [Version Comparison](#version-comparison)
 1. [Installation Options](#installation-options)
    1. [Quick Install](#quick-install)
    1. [Manual Installation](#manual-installation)
