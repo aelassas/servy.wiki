@@ -26,7 +26,7 @@ Servy can notify users when a managed service fails by showing interactive Windo
 
 ### For Email notifications (`ServyFailureEmail.ps1`)
 * Windows 7 SP1+ / Windows Server 2008 R2+
-* PowerShell 3.0+ (`Get-WinEvent`)
+* PowerShell 5.1+ (`Get-WinEvent`)
 * SMTP relay reachable from the host
 
 ## Setup Toast Notifications via Task Scheduler
