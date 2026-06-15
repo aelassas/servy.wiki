@@ -23,4 +23,4 @@ Use the sidebar to browse installation guides, configuration options, and more.
 * Redirect stdout and stderr to log files with automatic size-based and date-based rotations.
 * Prevent orphaned and zombie processes with improved lifecycle management and resource cleanup.
 * Monitor and manage services in real time.
-* **Broad Compatibility:** Native support for x64 architectures across modern and legacy Windows environments.
+* **Broad Compatibility:** Native support for **x64 and ARM64** architectures on the modern (.NET 10.0+) build, and x64 on the legacy (.NET Framework 4.8) build.
