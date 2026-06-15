@@ -51,7 +51,7 @@ Servy is available in two versions, each maintained in a separate branch:
 | :--- | :--- | :--- |
 | **Operating System** | Windows 10 (1809+) / 11 / Server 2016+ | Windows 7 SP1 / 8 / 8.1 / Server 2008 R2+ |
 | **Runtime** | .NET 10.0 Desktop Runtime | .NET Framework 4.8 |
-| **Architecture** | x64 | x64 |
+| **Architecture** | x64 / ARM64 | x64 |
 | **Privileges** | Administrator | Administrator |
 
 
