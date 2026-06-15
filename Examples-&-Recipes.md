@@ -34,9 +34,9 @@ This documentation shows how to run almost any application as a native Windows s
 ### [Compiled Languages](#compiled-languages-1)
 1. [Go](#run-a-go-app-as-a-service)
 1. [Rust](#run-a-rust-app-as-a-service)
-1. [C / C++](#run-a-cc-compiled-app-as-a-service)
+1. [C / C++](#run-a-c--c-compiled-app-as-a-service)
 1. [Zig](#run-a-zig-app-as-a-service)
-1. [Pascal / Delphi](#run-a-pascaldelphi-app-as-a-service)
+1. [Pascal / Delphi](#run-a-pascal--delphi-app-as-a-service)
 1. [Fortran](#run-a-fortran-app-as-a-service)
 
 ### [Managed Runtimes](#managed-runtimes-1)
@@ -456,7 +456,7 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-### Run a C/C++ Compiled App as a Service
+### Run a C / C++ Compiled App as a Service
 
 ```powershell
 servy-cli install `
@@ -477,7 +477,7 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-### Run a Pascal/Delphi App as a Service
+### Run a Pascal / Delphi App as a Service
 ```powershell
 servy-cli install `
   --name="MyPascalService" `
