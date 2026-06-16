@@ -296,14 +296,51 @@ public virtual async Task<ServiceDto?> GetByNameAsync(
     CancellationToken cancellationToken = default)
 {
     if (string.IsNullOrWhiteSpace(name)) return null;
-    var sql = "SELECT * FROM Services WHERE LOWER(Name) = LOWER(@Name);";
-    var cmd = new CommandDefinition(sql, new { Name = name.Trim() }, cancellationToken: cancellationToken);
-    var dto = await _dapper.QuerySingleOrDefaultAsync<ServiceDto>(cmd);
+
+    const string sql = "SELECT * FROM Services WHERE Name = @Name COLLATE UNICODE_NOCASE;";
+    var dto = await ResolveByNameAsync<ServiceDto?>(sql, name, cancellationToken: cancellationToken);
 
     if (decrypt) SafeDecrypt(dto);
     return dto;
 }
+
+private Task<T?> ResolveByNameAsync<T>(
+    string sql, 
+    string name, 
+    CancellationToken cancellationToken)
+{
+    return ResolveWithLegacyFallbackAsync(
+        sql: sql,
+        queryExecutor: (executedSql, parameters) => _dapper.QuerySingleOrDefaultAsync<T>(executedSql, parameters, cancellationToken: cancellationToken),
+        name: name,
+        fallbackEvaluationPredicate: result => EqualityComparer<T?>.Default.Equals(result, default),
+        cancellationToken: cancellationToken
+    );
+}
+
+private static async Task<T?> ResolveWithLegacyFallbackAsync<T>(
+    string sql,
+    Func<string, object, Task<T?>> queryExecutor,
+    string name,
+    Func<T?, bool> fallbackEvaluationPredicate,
+    CancellationToken cancellationToken)
+{
+    cancellationToken.ThrowIfCancellationRequested();
+
+    var result = await queryExecutor(sql, new { Name = name.Trim() }).ConfigureAwait(false);
+
+    // Legacy rows (Servy <= 8.3) stored Name with whitespace verbatim.
+    if (fallbackEvaluationPredicate(result) && name != name.Trim())
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        result = await queryExecutor(sql, new { Name = name }).ConfigureAwait(false);
+    }
+
+    return result;
+}
 ```
+*Note:* Name lookups go through a trimmed to verbatim legacy-row fallback.
+
 By keeping all persistence logic in `Servy.Infrastructure`, Servy maintains **separation of concerns**, ensuring that higher layers (Core, CLI, GUI) remain independent of the underlying storage mechanism.
 
 ### Servy.Service (Windows Service)
