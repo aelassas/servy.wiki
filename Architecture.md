@@ -327,13 +327,13 @@ private static async Task<T?> ResolveWithLegacyFallbackAsync<T>(
 {
     cancellationToken.ThrowIfCancellationRequested();
 
-    var result = await queryExecutor(sql, new { Name = name.Trim() }).ConfigureAwait(false);
+    var result = await queryExecutor(sql, new { Name = name.Trim() });
 
     // Legacy rows (Servy <= 8.3) stored Name with whitespace verbatim.
     if (fallbackEvaluationPredicate(result) && name != name.Trim())
     {
         cancellationToken.ThrowIfCancellationRequested();
-        result = await queryExecutor(sql, new { Name = name }).ConfigureAwait(false);
+        result = await queryExecutor(sql, new { Name = name });
     }
 
     return result;
