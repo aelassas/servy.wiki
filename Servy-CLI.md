@@ -184,10 +184,10 @@ Copyright © 2026 Akram El Assas. All rights reserved.
   --failureProgramPath          The failure program path. Configure a script or executable
                                 to run when the wrapped process exits with a non-zero exit
                                 code (recovery disabled) or after all recovery action
-                                retries have failed (recovery enabled). Note: it is not
-                                run when the process fails to start - that path simply
-                                stops the service. Supports environment variable
-                                expansion, example: %JAVA_HOME%\bin\java.exe
+                                retries have failed (recovery enabled). It is not run when
+                                the process fails to start; that path simply stops the
+                                service. Supports environment variable expansion, example:
+                                %JAVA_HOME%\bin\java.exe
 
   --failureProgramStartupDir    Specifies the directory in which the failure program will
                                 start. If not set, defaults to the service working
