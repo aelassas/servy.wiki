@@ -21,8 +21,9 @@ Servy can be integrated with external monitoring and automation tools to streaml
   - Example log entries:  
     ```
     [MyApp] Health monitoring started.
-    [MyApp] Recovery enabled, child process exited. Restart logic expected.
-    [MyApp] Health check failed (1/1). Child process is not running.
+    [MyApp] Health check failed (1/3).
+    [MyApp] Health check failed (2/3).
+    [MyApp] Health check failed (3/3). Initiating recovery.
     [MyApp] Started child process with PID: 17852
     ```
   - You can use these events to visualize uptime, restart counts, and service health in Grafana or other dashboards.
