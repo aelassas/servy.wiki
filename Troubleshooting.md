@@ -36,8 +36,8 @@ This is one of the most common problems when wrapping an app as a Windows servic
 
 Possible causes & fixes:
 
-* If the service runs under an account other than Local System, `NT AUTHORITY\NetworkService`, or `NT AUTHORITY\LocalService`, make sure to grant write access to `%ProgramData%\Servy` for the account running the service.
-* If you installed Servy using Scoop and want to run a service under `NT AUTHORITY\NetworkService` or `NT AUTHORITY\LocalService`, you must grant write access to `%ProgramData%\Servy` for that account. This is necessary because Scoop only unpacks Servy and does not execute the installer, which sets the required permissions automatically for `NT AUTHORITY\NetworkService` and `NT AUTHORITY\LocalService`.
+* If the service runs under an account other than Local System, `NT AUTHORITY\NetworkService`, or `NT AUTHORITY\LocalService`, make sure to grant **Modify** access to `%ProgramData%\Servy` for the account running the service.
+* If you installed Servy using Scoop and want to run a service under `NT AUTHORITY\NetworkService` or `NT AUTHORITY\LocalService`, you must grant **Modify** access to `%ProgramData%\Servy` for that account. This is necessary because Scoop only unpacks Servy and does not execute the installer, which sets the required permissions automatically for `NT AUTHORITY\NetworkService` and `NT AUTHORITY\LocalService`.
 * Missing working directory
   Many apps (Node.js, Python, .NET, Java…) rely on relative paths.
   *Real case:* A user had a Node app that read `./config.json`. It worked manually but failed as a service because Servy launched it from `C:\Program Files\nodejs\`. Setting the working directory fixed it.
@@ -156,7 +156,7 @@ If the server is not joined to a domain, you can configure the setting locally u
 
 When this issue occurs, Windows records the failure in Event Viewer (`eventvwr.msc`) under Windows Logs, System, with the source set to Service Control Manager. The log entry typically states that the service could not log on because the user does not have the requested logon type on the computer. This confirms that the issue is related to Windows security policy rather than Servy itself.
 
-Also, make sure the domain account has write access to `%ProgramData%\Servy`.
+Also, make sure the domain account has **Modify** access to `%ProgramData%\Servy`.
 
 
 ## Servy `Check for updates...` not working on Windows 7
