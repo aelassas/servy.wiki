@@ -169,7 +169,7 @@ Servy operates on a Single Trust Boundary model. All services managed by Servy l
 
 ### What this means for you
 
-  * **Shared Influence:** If you give a specific service account Write access to the Servy folder, it can technically see the configuration of other services in that same folder.
+  * **Shared Influence:** If you give a specific service account Modify access to the Servy folder, it can technically see the configuration of other services in that same folder.
   * **Intended Use:** Servy is designed for dedicated app servers, CI/CD agents, and workstations.
   * **Isolation Tip:** If you need absolute Zero Trust isolation between two services, they should be run on separate Virtual Machines or in Windows Containers.
 
