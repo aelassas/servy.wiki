@@ -87,7 +87,7 @@ You can also run the service under:
 <img alt="logon" src="https://github.com/user-attachments/assets/5681b397-6f38-4a19-9754-c5999e670fd7" />
 
 > [!IMPORTANT]
-> **Permissions:** If the service runs under an account other than `LocalSystem`, `NetworkService`, or `LocalService`, you **must** grant **Write** access to `%ProgramData%\Servy` for that account. See the [Security](https://github.com/aelassas/servy/wiki/Security) page for more information.
+> **Permissions:** If the service runs under an account other than `LocalSystem`, `NetworkService`, or `LocalService`, you **must** grant **Modify** access to `%ProgramData%\Servy` for that account. See the [Security](https://github.com/aelassas/servy/wiki/Security) page for more information.
 > 
 > **Scoop Users:** If you installed via Scoop, permissions are not set automatically. You must manually grant `NetworkService` or `LocalService` access to the `%ProgramData%\Servy` folder.
 
