@@ -28,6 +28,10 @@ Servy is designed for programmatic management, making it ideal for automated env
 ```
 https://github.com/aelassas/servy/releases/download/v<version>/servy-<version>-x64-installer.exe
 ```
+**.NET 10 version (ARM64)**  
+```
+https://github.com/aelassas/servy/releases/download/v<version>/servy-<version>-arm64-installer.exe
+```
 **.NET 4.8 version (x64)**  
 ```
 https://github.com/aelassas/servy/releases/download/v<version>/servy-<version>-net48-x64-installer.exe
@@ -36,6 +40,7 @@ https://github.com/aelassas/servy/releases/download/v<version>/servy-<version>-n
 **Silent installation commands:**  
 ```
 .\servy-<version>-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-
+.\servy-<version>-arm64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-
 .\servy-<version>-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-
 ```
 
