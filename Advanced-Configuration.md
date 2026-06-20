@@ -74,7 +74,7 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 > The `EnableEventLog` setting is primarily respected by the **Servy Windows Service** wrapper and **Servy Windows Service Restarter** utility. Setting this in the CLI Desktop App or Manager App configuration has no effect.
 
 ### Servy Windows Service
-*   `Timing:WaitChunkMs`: (Default: `5000`) The interval in milliseconds at which the launcher checks process health and invokes heartbeats.
+*   `Timing:WaitChunkMs`: (Default: `5000`) The granularity, in milliseconds, of the wait loop used while running synchronous **pre-launch / pre-stop hooks** - it controls how often the wait is sliced to check for cancellation/timeout. It does **not** control the health-check/heartbeat frequency (that is the per-service `HeartbeatInterval`, default 30s).
 *   `Timing:ScmAdditionalTimeMs`: (Default: `15000`) Buffer time in milliseconds added to Service Control Manager (SCM) operations to prevent premature timeouts.
 
 ### Manager App Settings
