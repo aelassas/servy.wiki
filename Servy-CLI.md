@@ -41,9 +41,9 @@ PS> servy-cli help
 Servy.CLI <version>+<commit>
 Copyright © 2026 Akram El Assas. All rights reserved.
 
-  install      Install a service.
+  install      Install a Windows service.
 
-  uninstall    Uninstall a service.
+  uninstall    Uninstall a Windows service.
 
   start        Start a Windows service.
 
