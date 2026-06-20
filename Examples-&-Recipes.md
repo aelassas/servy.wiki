@@ -838,7 +838,7 @@ This way, you can run either scripts or compiled OCaml apps as Windows services 
 ### Run Kopia as a Service
 Setting up Kopia as a Windows service is a smart move. It ensures your backups run in the background without needing a user to be logged in, and using Servy makes the process straightforward. 
 
-To keep your backup server credentials safe from being exposed in command-line histories, logs, or process enumeration tools, pass the startup parameters securely using the `SERVY_PROCESS_PARAMETERS` environment variable:
+To keep your backup server credentials safe from being exposed in command-line histories, logs, or process enumeration tools, pass the startup parameters securely using the `SERVY_PROCESS_PARAMETERS` environment variable (starting from Servy v8.5):
 
 ```powershell
 # Set the sensitive arguments securely inside your current session memory
@@ -862,7 +862,7 @@ $env:SERVY_PROCESS_PARAMETERS = $null
 ```
 
 > [!WARNING]
-> **Production Security Warning:** Passing sensitive fields directly over raw CLI arguments can expose passwords to any system monitoring tool or user with process-listing clearance. Always use the `SERVY_PROCESS_PARAMETERS` (starting from Servy v8.5) marshal pattern shown above when deploying real production passwords. For more details, consult the [Security Guidance](./Security#6-sensitive-command-line-arguments--service-account-credentials).
+> **Production Security Warning:** Passing sensitive fields directly over raw CLI arguments (`--params`) can expose passwords to any system monitoring tool or user with process-listing clearance. Always use the `SERVY_PROCESS_PARAMETERS` marshal pattern shown above when deploying real production passwords. For more details, consult the [Security Guidance](./Security#6-sensitive-command-line-arguments--service-account-credentials).
 
 * `server start`: This keeps Kopia running in the background as a local server.
 * `--insecure`: Since it's only listening on 127.0.0.1 (localhost), this is generally fine for a local setup, but you can configure TLS if preferred.
