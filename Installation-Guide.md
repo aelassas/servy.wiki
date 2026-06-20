@@ -70,8 +70,11 @@ scoop install servy
 You can install Servy silently (without any UI) from an administrator command prompt using the following commands:
 
 ```powershell
-# For .NET 10.0+
+# For .NET 10.0+ (x64)
 .\servy-<version>-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
+
+# For .NET 10.0+ (ARM64)
+.\servy-<version>-arm64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
 
 # For .NET Framework 4.8
 .\servy-<version>-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
@@ -79,8 +82,11 @@ You can install Servy silently (without any UI) from an administrator command pr
 
 Using PowerShell:
 ```powershell
-# For .NET 10.0+
+# For .NET 10.0+ (x64)
 Start-Process -FilePath ".\servy-<version>-x64-installer.exe" -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /CLOSEAPPLICATIONS /NOCANCEL' -Verb RunAs -Wait
+
+# For .NET 10.0+ (ARM64)
+Start-Process -FilePath ".\servy-<version>-arm64-installer.exe" -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /CLOSEAPPLICATIONS /NOCANCEL' -Verb RunAs -Wait
 
 # For .NET Framework 4.8
 Start-Process -FilePath ".\servy-<version>-net48-x64-installer.exe" -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /CLOSEAPPLICATIONS /NOCANCEL' -Verb RunAs -Wait
