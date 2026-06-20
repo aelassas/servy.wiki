@@ -857,8 +857,7 @@ servy-cli install `
   --rotationSize="10"
 
 # Clear the session variable after deployment
-$env:SERVY_PROCESS_PARAMETERS = $null
-
+Remove-Item Env:SERVY_PROCESS_PARAMETERS 
 ```
 
 > [!WARNING]
