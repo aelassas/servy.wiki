@@ -27,7 +27,7 @@ The PowerShell module (`Servy.psm1`) is authored to be compatible with **PowerSh
 > The Task Scheduler hooks shipped under `taskschd/`
 > (`ServyFailureEmail.ps1`, `ServyFailureNotification.ps1`, `Get-ServyLastErrors.ps1`,
 > `Servy-Watermark.psm1`) have stricter requirements:
-> - `Get-WinEvent`-based scripts need **PowerShell 5.1+** (Windows Vista / Server 2008+).
+> - `Get-WinEvent`-based scripts need **PowerShell 5.1+** (Windows 7 SP1 / Server 2008 R2 SP1+).
 > - Toast notifications need **PowerShell 5.1+** (Windows 10 1607+).
 > Only `Servy.psm1` itself is fully PS 2.0 compatible.
 
