@@ -836,24 +836,36 @@ servy-cli install `
 This way, you can run either scripts or compiled OCaml apps as Windows services using Servy.
 
 ### Run Kopia as a Service
-Setting up Kopia as a Windows service is a smart move. It ensures your backups run in the background without needing a user to be logged in, and using Servy makes the process straightforward:
+Setting up Kopia as a Windows service is a smart move. It ensures your backups run in the background without needing a user to be logged in, and using Servy makes the process straightforward. 
+
+To keep your backup server credentials safe from being exposed in command-line histories, logs, or process enumeration tools, pass the startup parameters securely using the `SERVY_PROCESS_PARAMETERS` environment variable:
 
 ```powershell
+# Set the sensitive arguments securely inside your current session memory
+$env:SERVY_PROCESS_PARAMETERS = 'server start --insecure --address=127.0.0.1:51515 --server-username=admin --server-password=somepwd'
+
+# Install the service without passing secrets over the command line
 servy-cli install `
   --name="KopiaService" `
   --description="Kopia Service" `
   --path="C:\Program Files\KopiaUI\resources\server\kopia.exe" `
   --startupDir="C:\Program Files\KopiaUI\resources\server\" `
-  --params="server start --insecure --address=127.0.0.1:51515 --server-username=admin --server-password=somepwd" `
   --startupType="Automatic" `
   --stdout="C:\Program Files\KopiaUI\resources\server\stdout.log" `
   --stderr="C:\Program Files\KopiaUI\resources\server\stderr.log" `
   --enableSizeRotation `
   --rotationSize="10"
+
+# Clear the session variable after deployment
+$env:SERVY_PROCESS_PARAMETERS = $null
+
 ```
 
+> [!WARNING]
+> **Production Security Warning:** Passing sensitive fields directly over raw CLI arguments can expose passwords to any system monitoring tool or user with process-listing clearance. Always use the `SERVY_PROCESS_PARAMETERS` (starting from Servy v8.5) marshal pattern shown above when deploying real production passwords. For more details, consult the [Security Guidance](./Security#6-sensitive-command-line-arguments--service-account-credentials).
+
 * `server start`: This keeps Kopia running in the background as a local server.
-* `--insecure`: Since it's only listening on 127.0.0.1 (localhost), this is generally fine for a home setup, but you can set up TLS if preferred.
+* `--insecure`: Since it's only listening on 127.0.0.1 (localhost), this is generally fine for a local setup, but you can configure TLS if preferred.
 * `--address`: Defines the port where the Kopia UI/API will live.
 
 Adjust Kopia command args as needed. See the [official docs](https://kopia.io/docs/reference/command-line/common/server-start/).
