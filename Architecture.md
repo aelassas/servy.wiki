@@ -357,7 +357,7 @@ Windows Service executable that wraps and manages target processes.
 - Run pre-launch and post-launch hooks
 - Run pre-stop and post-stop hooks
 - Handle service lifecycle operations
-- Prevent orphaned/zombie processes and ensuring resource cleanup
+- Prevent orphaned/zombie processes and ensure resource cleanup
 
 **Service Lifecycle:**
 1. **OnStart** - Load configuration, start target process, register SERVICE_ACCEPT_PRESHUTDOWN with SCM.
