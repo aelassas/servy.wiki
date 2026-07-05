@@ -334,7 +334,7 @@ Metrics details include:
  * **RAM:** Servy reports the process's **committed private memory** (the total unshared memory requested by the service, including memory currently paged to disk).
  * **Process Tree Aggregation:** Servy dynamically aggregates metrics across the entire process tree. This means the reported performance data includes the core wrapped service process as well as all active child and descendant processes spawned by it.
 
-**Note on RAM values:** Operators comparing Servy to Task Manager will notice that Servy's RAM values are generally higher than Task Manager's default "Memory" column. This is intentional. Task Manager defaults to showing the *Private Working Set* (only the memory currently sitting in physical RAM). Because Windows aggressively pages background service memory to disk under pressure, Working Set is an unreliable metric for monitoring background processes. Servy uses the Commit Size to ensure you see the true memory footprint of your service, making it much easier to detect memory leaks and actual resource consumption.
+**Note on RAM values:** Operators comparing Servy to Task Manager will notice that Servy's RAM values are generally higher than Task Manager's default "Memory" column. This is intentional. Task Manager defaults to showing the *Private Working Set* (only the memory currently sitting in physical RAM). Because Windows aggressively pages background service memory to disk under pressure, Working Set is an unreliable metric for monitoring background services. Servy uses the Commit Size to ensure you see the true memory footprint of your service, making it much easier to detect memory leaks and actual resource consumption.
 
 ## Shutdown & Process Handling
 
