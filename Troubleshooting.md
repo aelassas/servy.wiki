@@ -44,10 +44,11 @@ Possible causes & fixes:
   Ensure all DLLs, configs or runtimes exist where your app expects them.
   *Example:* .NET apps missing runtime dependencies will silently fail.
 * **App crashes instantly:**
-  Open Servy Manager: Logs, or check the rotating log files. You'll usually see the exception there.
+  Open Servy Manager: Logs, check the rotating log files, or check `%ProgramData%\Servy\logs\Servy.Service.log`. You'll usually see the exception there.
+* **App crashes with Console/UI handle errors:**
+  Try to enable Console UI mode (`--enableConsoleUI`), If your app tries to visually update the command prompt (like clearing the screen or moving the cursor), it will crash when running as a background service since services don't have visible windows. To fix this without changing your code, simply turn on `--enableConsoleUI` option in the service configuration while installing your service.
 * **Environment variables missing:**
   If your app relies on variables like `PATH`, `NODE_ENV`, `ASPNETCORE_ENVIRONMENT`, etc., define them in the service config.
-
 
 
 ## "Access Denied" errors
