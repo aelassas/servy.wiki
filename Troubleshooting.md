@@ -36,17 +36,16 @@ This is one of the most common problems when wrapping an app as a Windows servic
 
 Possible causes & fixes:
 
-* If the service runs under an account other than Local System, `NT AUTHORITY\NetworkService`, or `NT AUTHORITY\LocalService`, make sure to grant **Modify** access to `%ProgramData%\Servy` for the account running the service.
-* If you installed Servy using Scoop and want to run a service under `NT AUTHORITY\NetworkService` or `NT AUTHORITY\LocalService`, you must grant **Modify** access to `%ProgramData%\Servy` for that account. This is necessary because Scoop only unpacks Servy and does not execute the installer, which sets the required permissions automatically for `NT AUTHORITY\NetworkService` and `NT AUTHORITY\LocalService`.
-* Missing working directory
+* **Access Denied / Permissions Issue:** If the service runs under an account other than Local System, make sure to grant **Modify** access to `%ProgramData%\Servy` for the account running the service.
+* **Missing working directory:**
   Many apps (Node.js, Python, .NET, Java…) rely on relative paths.
   *Real case:* A user had a Node app that read `./config.json`. It worked manually but failed as a service because Servy launched it from `C:\Program Files\nodejs\`. Setting the working directory fixed it.
-* File not found or missing dependencies
+* **File not found or missing dependencies:**
   Ensure all DLLs, configs or runtimes exist where your app expects them.
   *Example:* .NET apps missing runtime dependencies will silently fail.
-* App crashes instantly
+* **App crashes instantly:**
   Open Servy Manager: Logs, or check the rotating log files. You'll usually see the exception there.
-* Environment variables missing
+* **Environment variables missing:**
   If your app relies on variables like `PATH`, `NODE_ENV`, `ASPNETCORE_ENVIRONMENT`, etc., define them in the service config.
 
 
