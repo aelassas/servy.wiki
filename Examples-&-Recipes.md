@@ -900,7 +900,7 @@ If your application can be started from the command line, Servy can run it as a 
 If it cannot, Servy will not hide the problem. It will surface it clearly through logs and exit codes.
 
 * **Environment Variables:** If your application relies on specific environment variables (like `JAVA_HOME`), ensure they are set as System variables, as services run under the SYSTEM account by default.
-* **Logging:** Use the Servy desktop app, CLI or PowerShell module to configure log rotation and capture `stdout`/`stderr` for debugging background services.
+* **Logging:** Use Servy Manager to configure log rotation and capture `stdout`/`stderr` for debugging background services.
 * **Permissions:** Ensure the service account has NTFS **Modify** permissions for the application's startup directory and `%ProgramData%\Servy`.
 
 ## See Also
