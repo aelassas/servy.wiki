@@ -121,7 +121,7 @@ The following parameters are considered sensitive and should be provided via env
 ```powershell
 # Set the secrets in the process-level environment
 $env:SERVY_PASSWORD = 'p@ssw0rd_123!'
-$env:SERVY_ENVIRONMENT_VARIABLES = 'API_KEY=secret_key_123;DB_URL=... '
+$env:SERVY_ENVIRONMENT_VARIABLES = 'API_KEY=secret_key_123;DB_URL=...'
 
 # Install the service (omit sensitive flags)
 servy-cli install --name="MySecureService" --path="C:\App\app.exe" --user="DOMAIN\svc_account"
@@ -186,7 +186,7 @@ Servy operates on a Single Trust Boundary model. All services managed by Servy l
 > The installing user ACE is added by `SecurityHelper.ApplySecurityRules` only when the current process identity is not SYSTEM. If Servy was installed/run strictly under SYSTEM (e.g. unattended deployment), this row does not appear in the ACL.
 
 > [!NOTE]
-> If you run a service under a custom Service Account, you must manually grant that account Modify rights to `%ProgramData%\Servy`. Standard users are blocked by default for your protection.
+> If you run a service under a custom Service Account, you must manually grant that account **Modify** rights to `%ProgramData%\Servy`. Standard users are blocked by default for your protection.
 
 ## File Locations and Recovery
 
@@ -227,4 +227,4 @@ Step 4 is mandatory if your services run under a domain account, MSA, or local a
 
 Servy v7.9+ is designed to be invisible but invincible. By automating the routine parts of Windows security, including Access Control Lists and Registry GUIDs, we ensure your infrastructure stays locked down without needing a degree in cryptography.
 
-Questions? Check our full [Troubleshooting Guide](./Troubleshooting) or join the community discussion.
+Questions? Check our full [Troubleshooting Guide](./Troubleshooting) or open a [GitHub Issue](https://github.com/aelassas/servy/issues) to get help from the community and developers.
