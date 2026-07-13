@@ -23,7 +23,7 @@ This guide explains how to fine-tune the Servy ecosystem, from application refre
 | Component | Modern Build (.NET 10+) | Legacy Build (.NET 4.8) |
 | :--- | :--- | :--- |
 | **Desktop App** | `%ProgramFiles%\Servy\appsettings.json` | `...\Servy.exe.config` |
-| **CLI** | `%ProgramFiles%\Servy\appsettings.cli.json` | `...\Servy.CLI.exe.config` |
+| **CLI** | `%ProgramFiles%\Servy\appsettings.cli.json` | `...\servy-cli.exe.config` |
 | **Manager App** | `%ProgramFiles%\Servy\appsettings.manager.json` | `...\Servy.Manager.exe.config` |
 | **Windows Service** | `%ProgramData%\Servy\appsettings.json` | `...\Servy.Service.Net48.exe.config` |
 | **Restarter** | `%ProgramData%\Servy\appsettings.restarter.json` | `...\Servy.Restarter.Net48.exe.config` |
@@ -67,7 +67,7 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 *   `LogLevel`: (Default: `INFO`) Verbosity of the output.
 *   `LogRotationSizeMB`: (Default: `10`) Max size in MB before a file is archived.
 *   `MaxBackupLogFiles`: (Default: `10`) Number of archived logs to retain. Set to `0` for unlimited.
-*   `EnableEventLog`: (`true`/`false`) Mirrors logs to the Windows Event Log.
+*   `EnableEventLog`: (`true`/`false`, Default: `true`) Mirrors logs to the Windows Event Log.
 *   `UseLocalTimeForRotation`: (`true`/`false`) Use local system time instead of UTC when determining date-based **log rotation** boundaries (Default: `false`/UTC).
 *   `LogRollingInterval`: (Default: `None`) Date-based rotation interval - `Daily`, `Weekly`, `Monthly`, or `None`. See "Log Rolling Interval" above. Available from Servy v7.8+.
 
@@ -78,17 +78,22 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 *   `Timing:WaitChunkMs`: (Default: `5000`) The granularity, in milliseconds, of the wait loop used while running synchronous **pre-launch / pre-stop hooks** - it controls how often the wait is sliced to check for cancellation/timeout. It does **not** control the health-check/heartbeat frequency (that is the per-service `HeartbeatInterval`, default 30s).
 *   `Timing:ScmAdditionalTimeMs`: (Default: `15000`) Buffer time in milliseconds added to Service Control Manager (SCM) operations to prevent premature timeouts.
 
+### Desktop App Settings
+* `ManagerAppPublishPath`: (Default: `.\Servy.Manager.exe`) Path to the Servy desktop app launched from the Manager. Resolved relative to the Manager's base directory if not absolute.
+* General Logging settings (see **General Logging** section)
+
 ### Manager App Settings
 *   `RefreshIntervalInSeconds`: (Default: `4`) Heartbeat interval in seconds for the main service list. Bounded to `[1, 3600]`.
 *   `PerformanceRefreshIntervalInMs`: (Default: `800`) Frequency in milliseconds of CPU/RAM graph updates. Bounded to `[100, 300,000]`.
 *   `ConsoleRefreshIntervalInMs`: (Default: `800`) Polling rate in milliseconds for `stdout`/`stderr` updates in Console tab. Bounded to `[100, 300,000]`.
-* `ConsoleMaxLines`: (Default: `20000`) Maximum number of stdout/stderr lines retained in the Console tab buffer. Bounded to `[100, 2 × default]`.
+* `ConsoleMaxLines`: (Default: `20,000`) Maximum number of stdout/stderr lines retained in the Console tab buffer. Bounded to `[100, 2 × default]`.
 * `DependenciesRefreshIntervalInMs`: (Default: `800`) Polling rate in milliseconds for the Dependencies tab. Bounded to `[100, 300,000]`.
 *   `MaxBulkOperationParallelism`: (Default: `8`) Max concurrent SCM operations during bulk tasks. 
     * *Note:* To prevent SCM contention, the actual parallelism is capped by: `Math.Max(1, Math.Min(Environment.ProcessorCount * 2, MaxBulkOperationParallelism))`.
 * `SearchDebounceDelayMs`: (Default: `300`) Debounce window in milliseconds before the search box re-runs the filter in Console tab. Bounded to `[100, 2,000]`.
 * `LogsWindowDays`: (Default: `3`) Number of days of Windows Event Log history shown in the Logs tab. Bounded to `[1, 30]`.
 * `DesktopAppPublishPath`: (Default: `.\Servy.exe`) Path to the Servy desktop app launched from the Manager. Resolved relative to the Manager's base directory if not absolute.
+* General Logging settings (see **General Logging** section)
 
 ## Build Configuration Examples
 
