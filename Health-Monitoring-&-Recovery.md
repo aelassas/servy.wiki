@@ -34,7 +34,7 @@ If you are just getting started, here are the core behaviors of the Servy health
 - **Heartbeat Interval**: optional, default is 30 seconds. This is the frequency at which Servy checks if the service is responsive. Minimum is 5 seconds. A heartbeat is an internal liveness check (process existence and state), not an application-level health probe.
 - **Max Failed Checks**: optional, default is 3. The number of consecutive failed checks allowed before triggering a recovery action.  
 - **Recovery Action**: optional. Defines what happens when health checks fail. Options:  
-  - `RestartService`: restart the service  
+  - `RestartService` (default): restart the service  
   - `RestartProcess`: restart the process without full service restart  
   - `RestartComputer`: restart the host machine  
   - `None`: take no action  
@@ -44,7 +44,7 @@ If you are just getting started, here are the core behaviors of the Servy health
 - **Failure Startup Directory**: optional failure program startup directory.
 - **Failure Program Parameters**: optional failure program parameters.
 
-If health-monitoring is disabled, the failure program will run when the **child process exits with a non-zero code**. If health-monitoring is enabled, the failure program will only run after all recovery action retries have failed. Note: **start-up failures (e.g. a missing executable path) currently do not trigger the failure program** - check the Windows Event Log under Source `Servy` for those.
+If health-monitoring is disabled, the failure program will run when the **child process exits with a non-zero code**. If health-monitoring is enabled, the failure program will only run after all recovery action retries have failed. Note: **start-up failures (e.g. a missing executable path) currently do not trigger the failure program** - check Logs tab in Servy Manger or the Windows Event Log under Source `Servy` for those.
 
 **Environment Variables:** the failure program inherits the **main service's** `EnvironmentVariables`. There is no separate `Post-Launch / Pre-Stop / Post-Stop / Failure-Program EnvironmentVariables` setting - only `Pre-Launch` supports a per-hook override.
 
@@ -53,7 +53,7 @@ If health-monitoring is disabled, the failure program will run when the **child 
 
 ## GUI
 
-You can set up recovery actions (restart service, restart process, restart computer, or run a failure program) to automatically handle process crashes and failed health checks.
+You can set up recovery actions (restart service, restart process, restart computer, none, or run a failure program) to automatically handle process crashes and failed health checks.
 
 <img alt="servy-config-recovery-8 4" src="https://github.com/user-attachments/assets/9f302be8-827f-41a2-868c-d4ecac616f38" />
 
@@ -161,7 +161,7 @@ This is the most critical layer. It manages the `restartAttempts` file on disk f
 * **Stability Reset:** The persistent counter is only reset to `0` once the service has been running successfully for longer than the **Adaptive Stability Window**. 
 * **Logic:** If the file's "Last Write Time" is older than the calculated threshold, Servy considers the service **stable** and clears the failure history.
 
-**Pro Tip:** To manually reset the failure counter after performing maintenance, you can delete the `restartAttempts` file located in the service's data directory (`%ProgramData%\Servy\recovery\ServiceName_restartAttempts.dat`). This bypasses the Stability Window and allows for a clean start.
+**Pro Tip:** To manually reset the failure counter after performing maintenance, you can delete the `restartAttempts` file located in the service's data directory (`%ProgramData%\Servy\recovery\ServiceName_shortHash_restartAttempts.dat`). This bypasses the Stability Window and allows for a clean start.
 
 #### Reboot Detection (Session Persistence)
 
@@ -195,7 +195,7 @@ Where:
 
 The following table demonstrates how the watchdog adapts to different heartbeat configurations:
 
-| Heartbeat Interval | Max Failed Checks | Detection Window ($D$) | Buffer ($\max(D, 30s)$) | Final Reset Threshold | Strategy Applied |
+| Heartbeat Interval | Max Failed Checks | Detection Window ($D$) | Buffer (max(D, 30s)) | Final Reset Threshold | Strategy Applied |
 | --- | --- | --- | --- | --- | --- |
 | **5 Seconds** | 3 | 15 Seconds | 30 Seconds | **45 Seconds** | **Buffered:** $D$ + 30s minimum safety margin. |
 | **5 Seconds** | 1 | 5 Seconds | 30 Seconds | **35 Seconds** | **Buffered:** $D$ + 30s minimum safety margin. |
