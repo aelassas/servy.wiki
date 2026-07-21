@@ -215,11 +215,14 @@ Where:
 
 ### Heartbeat Ping URL Logic
 
-When `HeartbeatUrl` is configured, Servy transmits asynchronous HTTP GET pings to the configured external monitoring endpoint (`EmitHeartbeatPing`) according to the following rules:
+When `HeartbeatUrl` is configured, Servy transmits asynchronous HTTP GET pings to the configured external monitoring endpoint according to the following rules:
 
-* **Service Lifecycle Start:** Inside the startup sequence, if extended flags are enabled (`EnableHeartbeatUrlFlags`), Servy fires `EmitHeartbeatPing(HeartbeatUrl, "/start", timeout)`.
-* **Health Check Loop Pass:** Whenever an internal health check executes successfully and detects a healthy running process, Servy fires `EmitHeartbeatPing(HeartbeatUrl, "", timeout)`.
-* **Health Check Loop Fail / Process Crash:** Right before triggering configured recovery actions, upon process crash, or when all restart attempt quotas have been exhausted, if extended flags are enabled (`EnableHeartbeatUrlFlags`), Servy fires `EmitHeartbeatPing(HeartbeatUrl, "/fail", timeout)`.
+* **Service Lifecycle Start:** Inside the startup sequence, if extended flags are enabled (`EnableHeartbeatUrlFlags`), Servy appends `/start` to the `HeartbeatUrl` and fires `EmitHeartbeatPing(HeartbeatUrl + "/start", timeout)` (e.g., `https://hc-ping.com/your-uuid/start`).
+* **Health Check Loop Pass:** Whenever an internal health check executes successfully and detects a healthy running process, Servy ping the exact base `HeartbeatUrl` and fires `EmitHeartbeatPing(HeartbeatUrl, timeout)` (e.g., `https://hc-ping.com/your-uuid`).
+* **Health Check Loop Fail / Process Crash:** Right before triggering configured recovery actions, upon process crash, or when all restart attempt quotas have been exhausted, if extended flags are enabled (`EnableHeartbeatUrlFlags`), Servy appends `/fail` to the `HeartbeatUrl` and fires `EmitHeartbeatPing(HeartbeatUrl + "/fail", timeout)` (e.g., `https://hc-ping.com/your-uuid/fail`).
+
+> [!NOTE]
+> Trailing slashes on `HeartbeatUrl` are automatically sanitized internally to guarantee clean endpoint resolution (preventing malformed double slashes like `//start` or `//fail`).
 
 ### Logic Examples & Threshold Scenarios
 
