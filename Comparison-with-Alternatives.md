@@ -22,6 +22,7 @@ Dependencies Preview | ✅ Advanced with statuses | ❌ | ❌
 Process Tree Safety | ✅ Ctrl+C, Graceful Stop, Force Kill | ⚪ Basic | ⚪ Basic
 Zombie Prevention | ✅ Recursive tree cleanup | ❌ | ❌
 Health and Recovery | ✅ Built-in monitoring and auto-restart | ❌ | ⚪ Limited
+Heartbeat Ping URL | ✅ Out-of-band pings with `/start` & `/fail` flags | ❌ | ❌
 Notifications | ✅ Windows OS alerts and Email | ❌ | ❌
 Config Portability | ✅ Export and Import (XML/JSON) | ❌ | ❌
 Actively Maintained | ✅ Yes | ❌ No (Inactive) | ❌ No (Inactive)
