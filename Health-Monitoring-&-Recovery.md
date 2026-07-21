@@ -33,23 +33,21 @@ If you are just getting started, here are the core behaviors of the Servy health
 
 ## Health Monitoring Settings
 
-* **Heartbeat Interval**: optional, default is 30 seconds. This is the frequency at which Servy checks if the service is responsive. Minimum is 5 seconds. A heartbeat is an internal liveness check (process existence and state), not an application-level health probe.
-* **Max Failed Checks**: optional, default is 3. The number of consecutive failed checks allowed before triggering a recovery action.
-* **Recovery Action**: optional. Defines what happens when health checks fail. Options:
-* `RestartService` (default): restart the service
-* `RestartProcess`: restart the process without full service restart
-* `RestartComputer`: restart the host machine
-* `None`: take no action
-
-
-* **Recovery On Clean Exit**: optional (*Available starting from Servy 8.4*). Triggers the defined recovery action even if the child process exits gracefully with a clean exit code (0). By default, a clean exit stops the service intentionally without triggering recovery.
-* **Max Restart Attempts**: optional, default is 3. Minimum is 0; set to 0 for unlimited restart attempts. The maximum number of recovery attempts before giving up.
-* **Heartbeat URL**: optional string. An absolute HTTP/HTTPS URL (e.g., `[https://hc-ping.com/uuid](https://hc-ping.com/uuid)`) used for sending out-of-band diagnostic heartbeat pings to external monitoring services (such as Healthchecks.io or Uptime Kuma).
-* **Heartbeat URL Timeout**: optional integer, default is 10 seconds (range: 2–30 seconds). Maximum request context timeout for external heartbeat URL HTTP GET pings.
-* **Enable Heartbeat URL Flags**: optional switch/boolean. Enables extended operational lifecycle state tracking flags (`/start`, `/fail`) appended to the Heartbeat URL.
-* **Failure Program Path**: optional failure program to run after all recovery attempts have failed (and, when health-monitoring is disabled, when the child process exits with a non-zero code).
-* **Failure Startup Directory**: optional failure program startup directory.
-* **Failure Program Parameters**: optional failure program parameters.
+  * **Heartbeat Interval**: optional, default is 30 seconds. This is the frequency at which Servy checks if the service is responsive. Minimum is 5 seconds. A heartbeat is an internal liveness check (process existence and state), not an application-level health probe.
+  * **Max Failed Checks**: optional, default is 3. The number of consecutive failed checks allowed before triggering a recovery action.
+  * **Recovery Action**: optional. Defines what happens when health checks fail. Options:
+    * `RestartService` (default): restart the service
+    * `RestartProcess`: restart the process without full service restart
+    * `RestartComputer`: restart the host machine
+    * `None`: take no action
+  * **Recovery On Clean Exit**: optional (*Available starting from Servy 8.4*). Triggers the defined recovery action even if the child process exits gracefully with a clean exit code (0). By default, a clean exit stops the service intentionally without triggering recovery.
+  * **Max Restart Attempts**: optional, default is 3. Minimum is 0; set to 0 for unlimited restart attempts. The maximum number of recovery attempts before giving up.
+  * **Heartbeat URL**: optional string. An absolute HTTP/HTTPS URL (e.g., `[https://hc-ping.com/uuid](https://hc-ping.com/uuid)`) used for sending out-of-band diagnostic heartbeat pings to external monitoring services (such as Healthchecks.io or Uptime Kuma).
+  * **Heartbeat URL Timeout**: optional integer, default is 10 seconds (range: 2–30 seconds). Maximum request context timeout for external heartbeat URL HTTP GET pings.
+  * **Enable Heartbeat URL Flags**: optional switch/boolean. Enables extended operational lifecycle state tracking flags (`/start`, `/fail`) appended to the Heartbeat URL.
+  * **Failure Program Path**: optional failure program to run after all recovery attempts have failed (and, when health-monitoring is disabled, when the child process exits with a non-zero code).
+  * **Failure Startup Directory**: optional failure program startup directory.
+  * **Failure Program Parameters**: optional failure program parameters.
 
 If health-monitoring is disabled, the failure program will run when the **child process exits with a non-zero code**. If health-monitoring is enabled, the failure program will only run after all recovery action retries have failed. Note: **start-up failures (e.g. a missing executable path) currently do not trigger the failure program** - check Logs tab in Servy Manager or the Windows Event Log under Source `Servy` for those.
 
@@ -62,7 +60,7 @@ If health-monitoring is disabled, the failure program will run when the **child 
 
 You can set up recovery actions (restart service, restart process, restart computer, none, or run a failure program) as well as external heartbeat ping URLs to automatically handle process crashes and failed health checks.
 
-* **Heartbeat URL**: Optional URL (e.g., `[https://hc-ping.com/uuid](https://hc-ping.com/uuid)`).
+* **Heartbeat URL**: Optional URL (e.g., `https://hc-ping.com/uuid`).
 * **Timeout (s)**: Timeout in seconds for the HTTP GET request (range: 2–30).
 * **Enable extended lifecycle flags (/start, /fail)**: Checkbox to append state flags during startup and failure events.
 
