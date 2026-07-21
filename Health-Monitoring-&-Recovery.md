@@ -44,7 +44,7 @@ If you are just getting started, here are the core behaviors of the Servy health
   * **Max Restart Attempts**: optional, default is 3. Minimum is 0; set to 0 for unlimited restart attempts. The maximum number of recovery attempts before giving up.
   * **Heartbeat URL**: optional string. An absolute HTTP/HTTPS URL (e.g., `https://hc-ping.com/uuid`) used for sending out-of-band diagnostic heartbeat pings to external monitoring services (such as Healthchecks.io or Uptime Kuma).
   * **Heartbeat URL Timeout**: optional integer, default is 10 seconds (range: 2–30 seconds). Maximum request context timeout for external heartbeat URL HTTP GET pings.
-  * **Enable Heartbeat URL Flags**: optional switch/boolean. Enables extended operational lifecycle state tracking flags (`/start`, `/fail`) appended to the Heartbeat URL.
+  * **Heartbeat URL Flags**: optional switch/boolean. Enables extended operational lifecycle state tracking flags (`/start`, `/fail`) appended to the Heartbeat URL.
   * **Failure Program Path**: optional failure program to run after all recovery attempts have failed (and, when health-monitoring is disabled, when the child process exits with a non-zero code).
   * **Failure Startup Directory**: optional failure program startup directory.
   * **Failure Program Parameters**: optional failure program parameters.
@@ -62,7 +62,7 @@ You can set up recovery actions (restart service, restart process, restart compu
 
 * **Heartbeat URL**: Optional URL (e.g., `https://hc-ping.com/uuid`).
 * **Timeout (s)**: Timeout in seconds for the HTTP GET request (range: 2–30).
-* **Enable extended lifecycle flags (/start, /fail)**: Checkbox to append state flags during startup and failure events.
+* **Heartbeat URL Flags (/start, /fail)**: Checkbox to append state flags during startup and failure events.
 
 ## CLI Options
 
