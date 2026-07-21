@@ -42,7 +42,7 @@ If you are just getting started, here are the core behaviors of the Servy health
     * `None`: take no action
   * **Recovery On Clean Exit**: optional (*Available starting from Servy 8.4*). Triggers the defined recovery action even if the child process exits gracefully with a clean exit code (0). By default, a clean exit stops the service intentionally without triggering recovery.
   * **Max Restart Attempts**: optional, default is 3. Minimum is 0; set to 0 for unlimited restart attempts. The maximum number of recovery attempts before giving up.
-  * **Heartbeat URL**: optional string. An absolute HTTP/HTTPS URL (e.g., `[https://hc-ping.com/uuid](https://hc-ping.com/uuid)`) used for sending out-of-band diagnostic heartbeat pings to external monitoring services (such as Healthchecks.io or Uptime Kuma).
+  * **Heartbeat URL**: optional string. An absolute HTTP/HTTPS URL (e.g., `https://hc-ping.com/uuid`) used for sending out-of-band diagnostic heartbeat pings to external monitoring services (such as Healthchecks.io or Uptime Kuma).
   * **Heartbeat URL Timeout**: optional integer, default is 10 seconds (range: 2–30 seconds). Maximum request context timeout for external heartbeat URL HTTP GET pings.
   * **Enable Heartbeat URL Flags**: optional switch/boolean. Enables extended operational lifecycle state tracking flags (`/start`, `/fail`) appended to the Heartbeat URL.
   * **Failure Program Path**: optional failure program to run after all recovery attempts have failed (and, when health-monitoring is disabled, when the child process exits with a non-zero code).
