@@ -102,238 +102,281 @@ PS> servy-cli install --help
 Servy.CLI <version>+<commit>
 Copyright © 2026 Akram El Assas. All rights reserved.
 
-  -n, --name                    Required. Unique service name to install.
+  -n, --name                      Required. Unique service name to install.
 
-  --displayName                 The human-readable name shown in the Windows Services console
-                                (services.msc). If left empty, the service name will be used
-                                instead.
+  --displayName                   The human-readable name shown in the Windows Services
+                                  console (services.msc). If left empty, the service
+                                  name will be used instead.
 
-  -d, --description             Description of the service.
+  -d, --description               Description of the service.
 
-  -p, --path                    Required. Path to the executable process. Supports environment
-                                variable expansion, example: %JAVA_HOME%\bin\java.exe
+  -p, --path                      Required. Path to the executable process. Supports
+                                  environment variable expansion, example:
+                                  %JAVA_HOME%\bin\java.exe
 
-  --startupDir                  Startup directory for the process. Supports environment variable
-                                expansion, example: %PROGRAMDATA%\MyApp
+  --startupDir                    Startup directory for the process. Supports
+                                  environment variable expansion, example:
+                                  %PROGRAMDATA%\MyApp
 
-  --params                      Additional parameters for the process. Supports environment
-                                variable expansion, example: --params="%ProgramData%\MyApp"
-                                --params="%MY_VAR%\bin". SECURITY WARNING: Use the
-                                SERVY_PROCESS_PARAMETERS environment variable instead to avoid
-                                exposing sensitive parameters in OS process listings.
+  --params                        Additional parameters for the process. Supports
+                                  environment variable expansion, example:
+                                  --params="%ProgramData%\MyApp"
+                                  --params="%MY_VAR%\bin". SECURITY WARNING: Use the
+                                  SERVY_PROCESS_PARAMETERS environment variable instead
+                                  to avoid exposing sensitive parameters in OS process
+                                  listings.
 
-  --startupType                 Service startup type. Options: Automatic, AutomaticDelayedStart,
-                                Manual, Disabled.
+  --startupType                   Service startup type. Options: Automatic,
+                                  AutomaticDelayedStart, Manual, Disabled.
 
-  --priority                    Process priority level. Options: Idle, BelowNormal, Normal,
-                                AboveNormal, High, RealTime.
+  --priority                      Process priority level. Options: Idle, BelowNormal,
+                                  Normal, AboveNormal, High, RealTime.
 
-  --enableConsoleUI             Enable console user interface for the service. When enabled,
-                                stdout/stderr redirection is disabled.
+  --enableConsoleUI               Enable console user interface for the service. When
+                                  enabled, stdout/stderr redirection is disabled.
 
-  --stdout                      Path to stdout log file.
+  --stdout                        Path to stdout log file.
 
-  --stderr                      Path to stderr log file.
+  --stderr                        Path to stderr log file.
 
-  --enableRotation              Deprecated. Enable size-based log rotation. This option is kept
-                                only for backward compatibility. Use --enableSizeRotation instead.
+  --enableRotation                Deprecated. Enable size-based log rotation. This
+                                  option is kept only for backward compatibility. Use
+                                  --enableSizeRotation instead.
 
-  --enableSizeRotation          Enable size-based log rotation.
+  --enableSizeRotation            Enable size-based log rotation.
 
-  --rotationSize                Log rotation size in Megabytes (MB). Must be greater than or equal
-                                to 1 MB.
+  --rotationSize                  Log rotation size in Megabytes (MB). Must be greater
+                                  than or equal to 1 MB.
 
-  --enableDateRotation          Enable date-based log rotation based on the date interval specified
-                                by --dateRotationType. When both size-based and date-based rotation
-                                are enabled, size rotation takes precedence.
+  --enableDateRotation            Enable date-based log rotation based on the date
+                                  interval specified by --dateRotationType. When both
+                                  size-based and date-based rotation are enabled, size
+                                  rotation takes precedence.
 
-  --dateRotationType            Date rotation type. Options: Daily, Weekly, Monthly, None (None
-                                disables date-based rotation; use when only size rotation is
-                                desired).
+  --dateRotationType              Date rotation type. Options: Daily, Weekly, Monthly,
+                                  None (None disables date-based rotation; use when
+                                  only size rotation is desired).
 
-  --maxRotations                Maximum rotated log files to keep. Set to 0 or leave empty for
-                                unlimited.
+  --maxRotations                  Maximum rotated log files to keep. Set to 0 or leave
+                                  empty for unlimited.
 
-  --useLocalTimeForRotation     Use local server time for log rotation instead of UTC. Default is
-                                false.
+  --useLocalTimeForRotation       Use local server time for log rotation instead of
+                                  UTC. Default is false.
 
-  --enableHealth                Enable health monitoring.
+  --enableHealth                  Enable health monitoring.
 
-  --heartbeatInterval           Heartbeat interval in seconds.
+  --heartbeatInterval             Heartbeat interval in seconds.
 
-  --maxFailedChecks             Maximum allowed failed health checks.
+  --maxFailedChecks               Maximum allowed failed health checks.
 
-  --recoveryAction              Recovery action on failure. Options: None, RestartService,
-                                RestartProcess, RestartComputer. Restart service and restart
-                                computer actions are not available if the service runs under NT
-                                AUTHORITY\NetworkService, NT AUTHORITY\LocalService, or a user
-                                account without the required privileges. Only the restart process
-                                action will be available for these accounts.
+  --recoveryAction                Recovery action on failure. Options: None,
+                                  RestartService, RestartProcess, RestartComputer.
+                                  Restart service and restart computer actions are not
+                                  available if the service runs under NT
+                                  AUTHORITY\NetworkService, NT AUTHORITY\LocalService,
+                                  or a user account without the required privileges.
+                                  Only the restart process action will be available for
+                                  these accounts.
 
-  --recoveryOnCleanExit         Enable running recovery action even if the process exits
-                                successfully. Default is false.
+  --recoveryOnCleanExit           Enable running recovery action even if the process
+                                  exits successfully. Default is false.
 
-  --maxRestartAttempts          Maximum restart attempts on failure. Set to 0 for unlimited restart
-                                attempts.
+  --maxRestartAttempts            Maximum restart attempts on failure. Set to 0 for
+                                  unlimited restart attempts.
 
-  --failureProgramPath          The failure program path. Configure a script or executable to run
-                                when the wrapped process exits with a non-zero exit code (recovery
-                                disabled) or after all recovery action retries have failed
-                                (recovery enabled). It is not run when the process fails to start;
-                                that path simply stops the service. Supports environment variable
-                                expansion, example: %JAVA_HOME%\bin\java.exe
+  --heartbeatUrl                  Absolute URL for out-of-band diagnostic heartbeat
+                                  pings.
 
-  --failureProgramStartupDir    Specifies the directory in which the failure program will start. If
-                                not set, defaults to the service working directory. Supports
-                                environment variable expansion, example: %PROGRAMDATA%\MyApp
+  --heartbeatUrlTimeoutSeconds    Maximum time context in seconds for external
+                                  heartbeat URL request.
 
-  --failureProgramParams        Additional parameters for the failure program. SECURITY WARNING:
-                                Use the SERVY_FAILURE_PROGRAM_PARAMETERS environment variable
-                                instead to avoid exposing sensitive parameters in OS process
-                                listings.
+  --enableHeartbeatUrlFlags       Enable extended operational lifecycle state tracking
+                                  flags (/start, /fail) for heartbeat URL.
 
-  --envVars                     Environment variables for the process. Enter variables in the
-                                format varName=varValue separated by semicolons (;). Use \= to
-                                escape '=', \" to escape '"', \; to escape ';', \\ to escape '\',
-                                and %% to escape '%' (collapses to a single '%'). Supports
-                                environment variable expansion, example: VAR1=%ProgramData%\MyApp;
-                                VAR2=%VAR1%\bin. SECURITY WARNING: Use the
-                                SERVY_ENVIRONMENT_VARIABLES environment variable instead to avoid
-                                exposing sensitive parameters in OS process listings.
+  --failureProgramPath            The failure program path. Configure a script or
+                                  executable to run when the wrapped process exits with
+                                  a non-zero exit code (recovery disabled) or after all
+                                  recovery action retries have failed (recovery
+                                  enabled). It is not run when the process fails to
+                                  start; that path simply stops the service. Supports
+                                  environment variable expansion, example:
+                                  %JAVA_HOME%\bin\java.exe
 
-  --deps                        Specify one or more Windows service names (not display names) that
-                                this service depends on separated with semicolons (;). Use service
-                                key names without spaces or special characters. Each dependency
-                                service must be installed and running before this service can
-                                start. If a dependency's start type is Automatic, Windows will try
-                                to start it automatically before this service. If a dependency
-                                fails to start or is disabled, this service will not start.
+  --failureProgramStartupDir      Specifies the directory in which the failure program
+                                  will start. If not set, defaults to the service
+                                  working directory. Supports environment variable
+                                  expansion, example: %PROGRAMDATA%\MyApp
 
-  --user                        The service account username (e.g., .\username, DOMAIN\username, or
-                                DOMAIN\gMSA$). If this option is not set, the service runs under
-                                Local System. If the service runs under an account other than Local
-                                System, you must grant Modify access to %ProgramData%\Servy for the
-                                account that runs the service.
+  --failureProgramParams          Additional parameters for the failure program.
+                                  SECURITY WARNING: Use the
+                                  SERVY_FAILURE_PROGRAM_PARAMETERS environment variable
+                                  instead to avoid exposing sensitive parameters in OS
+                                  process listings.
 
-  --password                    The service account password. SECURITY WARNING: Use the
-                                SERVY_PASSWORD environment variable instead to avoid exposing
-                                credentials in OS process listings.
+  --envVars                       Environment variables for the process. Enter
+                                  variables in the format varName=varValue separated by
+                                  semicolons (;). Use \= to escape '=', \" to escape
+                                  '"', \; to escape ';', \\ to escape '\', and %% to
+                                  escape '%' (collapses to a single '%'). Supports
+                                  environment variable expansion, example:
+                                  VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin. SECURITY
+                                  WARNING: Use the SERVY_ENVIRONMENT_VARIABLES
+                                  environment variable instead to avoid exposing
+                                  sensitive parameters in OS process listings.
 
-  --preLaunchPath               The pre-launch executable path. Configure an optional script or
-                                executable to run before the main service starts. This is useful
-                                for preparing configurations, fetching secrets, or other setup
-                                tasks. If the pre-launch script fails, the service will not start
-                                unless you enable --preLaunchIgnoreFailure. Supports environment
-                                variable expansion, example: %JAVA_HOME%\bin\java.exe
+  --deps                          Specify one or more Windows service names (not
+                                  display names) that this service depends on separated
+                                  with semicolons (;). Use service key names without
+                                  spaces or special characters. Each dependency service
+                                  must be installed and running before this service can
+                                  start. If a dependency's start type is Automatic,
+                                  Windows will try to start it automatically before
+                                  this service. If a dependency fails to start or is
+                                  disabled, this service will not start.
 
-  --preLaunchStartupDir         Specifies the directory in which the pre-launch executable will
-                                start. If not set, defaults to the service working directory.
-                                Supports environment variable expansion, example:
-                                %PROGRAMDATA%\MyApp
+  --user                          The service account username (e.g., .\username,
+                                  DOMAIN\username, or DOMAIN\gMSA$). If this option is
+                                  not set, the service runs under Local System. If the
+                                  service runs under an account other than Local
+                                  System, you must grant Modify access to
+                                  %ProgramData%\Servy for the account that runs the
+                                  service.
 
-  --preLaunchParams             Additional parameters for the pre-launch executable. SECURITY
-                                WARNING: Use the SERVY_PRE_LAUNCH_PARAMETERS environment variable
-                                instead to avoid exposing sensitive parameters in OS process
-                                listings.
+  --password                      The service account password. SECURITY WARNING: Use
+                                  the SERVY_PASSWORD environment variable instead to
+                                  avoid exposing credentials in OS process listings.
 
-  --preLaunchEnv                Environment variables for the pre-launch executable. Enter
-                                variables in the format varName=varValue separated by semicolons
-                                (;). Use \= to escape '=', \" to escape '"', \; to escape ';', \\
-                                to escape '\', and %% to escape '%' (collapses to a single '%').
-                                Supports environment variable expansion, example:
-                                VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin. SECURITY WARNING: Use
-                                the SERVY_PRE_LAUNCH_ENVIRONMENT_VARIABLES environment variable
-                                instead to avoid exposing sensitive parameters in OS process
-                                listings.
+  --preLaunchPath                 The pre-launch executable path. Configure an optional
+                                  script or executable to run before the main service
+                                  starts. This is useful for preparing configurations,
+                                  fetching secrets, or other setup tasks. If the
+                                  pre-launch script fails, the service will not start
+                                  unless you enable --preLaunchIgnoreFailure. Supports
+                                  environment variable expansion, example:
+                                  %JAVA_HOME%\bin\java.exe
 
-  --preLaunchStdout             Path to stdout log file of the pre-launch executable.
+  --preLaunchStartupDir           Specifies the directory in which the pre-launch
+                                  executable will start. If not set, defaults to the
+                                  service working directory. Supports environment
+                                  variable expansion, example: %PROGRAMDATA%\MyApp
 
-  --preLaunchStderr             Path to stderr log file of the pre-launch executable.
+  --preLaunchParams               Additional parameters for the pre-launch executable.
+                                  SECURITY WARNING: Use the SERVY_PRE_LAUNCH_PARAMETERS
+                                  environment variable instead to avoid exposing
+                                  sensitive parameters in OS process listings.
 
-  --preLaunchTimeout            Timeout for the pre-launch executable. Set the timeout to 0 to run
-                                the pre-launch hook in fire-and-forget mode. When set to 0, the
-                                hook is started and the service is launched immediately without
-                                waiting for completion. Use this only for tasks that do not affect
-                                the service's ability to start or run correctly. Stdout/Stderr
-                                redirection and retries are not available in fire-and-forget mode.
+  --preLaunchEnv                  Environment variables for the pre-launch executable.
+                                  Enter variables in the format varName=varValue
+                                  separated by semicolons (;). Use \= to escape '=', \"
+                                  to escape '"', \; to escape ';', \\ to escape '\',
+                                  and %% to escape '%' (collapses to a single '%').
+                                  Supports environment variable expansion, example:
+                                  VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin. SECURITY
+                                  WARNING: Use the
+                                  SERVY_PRE_LAUNCH_ENVIRONMENT_VARIABLES environment
+                                  variable instead to avoid exposing sensitive
+                                  parameters in OS process listings.
 
-  --preLaunchRetryAttempts      Number of retry attempts for the pre-launch executable if it fails.
-                                Must be greater or equal to 0.
+  --preLaunchStdout               Path to stdout log file of the pre-launch executable.
 
-  --preLaunchIgnoreFailure      Ignore failure and start service even if pre-launch executable
-                                fails.
+  --preLaunchStderr               Path to stderr log file of the pre-launch executable.
 
-  --postLaunchPath              The post-launch executable path. Configure an optional script or
-                                executable to run after the process starts successfully. Supports
-                                environment variable expansion, example: %JAVA_HOME%\bin\java.exe
+  --preLaunchTimeout              Timeout for the pre-launch executable. Set the
+                                  timeout to 0 to run the pre-launch hook in
+                                  fire-and-forget mode. When set to 0, the hook is
+                                  started and the service is launched immediately
+                                  without waiting for completion. Use this only for
+                                  tasks that do not affect the service's ability to
+                                  start or run correctly. Stdout/Stderr redirection and
+                                  retries are not available in fire-and-forget mode.
 
-  --postLaunchStartupDir        Specifies the directory in which the post-launch executable will
-                                start. If not set, defaults to the service working directory.
-                                Supports environment variable expansion, example:
-                                %PROGRAMDATA%\MyApp
+  --preLaunchRetryAttempts        Number of retry attempts for the pre-launch
+                                  executable if it fails. Must be greater or equal to
+                                  0.
 
-  --postLaunchParams            Additional parameters for the post-launch executable. SECURITY
-                                WARNING: Use the SERVY_POST_LAUNCH_PARAMETERS environment variable
-                                instead to avoid exposing sensitive parameters in OS process
-                                listings.
+  --preLaunchIgnoreFailure        Ignore failure and start service even if pre-launch
+                                  executable fails.
 
-  --debug                       Whether debug logs are enabled. When enabled, environment variables
-                                and process parameters are recorded in the Servy.Service.log file.
-                                Not recommended for production environments, as these logs may
-                                contain sensitive information.
+  --postLaunchPath                The post-launch executable path. Configure an
+                                  optional script or executable to run after the
+                                  process starts successfully. Supports environment
+                                  variable expansion, example: %JAVA_HOME%\bin\java.exe
 
-  --startTimeout                Timeout in seconds to wait for the process to start successfully
-                                before considering the startup as failed. Must be greater than or
-                                equal to 1 second. Defaults to 10 seconds.
+  --postLaunchStartupDir          Specifies the directory in which the post-launch
+                                  executable will start. If not set, defaults to the
+                                  service working directory. Supports environment
+                                  variable expansion, example: %PROGRAMDATA%\MyApp
 
-  --stopTimeout                 Timeout in seconds to wait for the process to exit. Must be greater
-                                than or equal to 1 second. Defaults to 5 seconds.
+  --postLaunchParams              Additional parameters for the post-launch executable.
+                                  SECURITY WARNING: Use the
+                                  SERVY_POST_LAUNCH_PARAMETERS environment variable
+                                  instead to avoid exposing sensitive parameters in OS
+                                  process listings.
 
-  --preStopPath                 The pre-stop executable path. Configure an optional script or
-                                executable to run before the main service stops. This can be used
-                                for graceful shutdown tasks such as notifying external systems or
-                                draining resources. The pre-stop process runs synchronously and
-                                extends the service stop timeout while it is running. Set the
-                                timeout to 0 to run the pre-stop process in fire-and-forget mode.
-                                Supports environment variable expansion, example:
-                                %JAVA_HOME%\bin\java.exe
+  --debug                         Whether debug logs are enabled. When enabled,
+                                  environment variables and process parameters are
+                                  recorded in the Servy.Service.log file. Not
+                                  recommended for production environments, as these
+                                  logs may contain sensitive information.
 
-  --preStopStartupDir           Specifies the directory in which the pre-stop executable will
-                                start. If not set, defaults to the service working directory.
-                                Supports environment variable expansion, example:
-                                %PROGRAMDATA%\MyApp
+  --startTimeout                  Timeout in seconds to wait for the process to start
+                                  successfully before considering the startup as
+                                  failed. Must be greater than or equal to 1 second.
+                                  Defaults to 10 seconds.
 
-  --preStopParams               Additional parameters for the pre-stop executable. SECURITY
-                                WARNING: Use the SERVY_PRE_STOP_PARAMETERS environment variable
-                                instead to avoid exposing sensitive parameters in OS process
-                                listings.
+  --stopTimeout                   Timeout in seconds to wait for the process to exit.
+                                  Must be greater than or equal to 1 second. Defaults
+                                  to 5 seconds.
 
-  --preStopTimeout              Timeout for the pre-stop executable. Set the timeout to 0 to run
-                                the pre-stop process in fire-and-forget mode.
+  --preStopPath                   The pre-stop executable path. Configure an optional
+                                  script or executable to run before the main service
+                                  stops. This can be used for graceful shutdown tasks
+                                  such as notifying external systems or draining
+                                  resources. The pre-stop process runs synchronously
+                                  and extends the service stop timeout while it is
+                                  running. Set the timeout to 0 to run the pre-stop
+                                  process in fire-and-forget mode. Supports environment
+                                  variable expansion, example: %JAVA_HOME%\bin\java.exe
 
-  --preStopLogAsError           Log pre-stop failure as error.
+  --preStopStartupDir             Specifies the directory in which the pre-stop
+                                  executable will start. If not set, defaults to the
+                                  service working directory. Supports environment
+                                  variable expansion, example: %PROGRAMDATA%\MyApp
 
-  --postStopPath                The post-stop executable path. Configure an optional script or
-                                executable to run after the wrapped process and all of its child
-                                processes have exited. The post-stop process is started in
-                                fire-and-forget mode and does not block service shutdown. Supports
-                                environment variable expansion, example: %JAVA_HOME%\bin\java.exe
+  --preStopParams                 Additional parameters for the pre-stop executable.
+                                  SECURITY WARNING: Use the SERVY_PRE_STOP_PARAMETERS
+                                  environment variable instead to avoid exposing
+                                  sensitive parameters in OS process listings.
 
-  --postStopStartupDir          Specifies the directory in which the post-stop executable will
-                                start. If not set, defaults to the service working directory.
-                                Supports environment variable expansion, example:
-                                %PROGRAMDATA%\MyApp
+  --preStopTimeout                Timeout for the pre-stop executable. Set the timeout
+                                  to 0 to run the pre-stop process in fire-and-forget
+                                  mode.
 
-  --postStopParams              Additional parameters for the post-stop executable. SECURITY
-                                WARNING: Use the SERVY_POST_STOP_PARAMETERS environment variable
-                                instead to avoid exposing sensitive parameters in OS process
-                                listings.
+  --preStopLogAsError             Log pre-stop failure as error.
 
-  -q, --quiet                   Suppress spinner and run in non-interactive mode.
+  --postStopPath                  The post-stop executable path. Configure an optional
+                                  script or executable to run after the wrapped process
+                                  and all of its child processes have exited. The
+                                  post-stop process is started in fire-and-forget mode
+                                  and does not block service shutdown. Supports
+                                  environment variable expansion, example:
+                                  %JAVA_HOME%\bin\java.exe
 
-  --help                        Display this help screen.
+  --postStopStartupDir            Specifies the directory in which the post-stop
+                                  executable will start. If not set, defaults to the
+                                  service working directory. Supports environment
+                                  variable expansion, example: %PROGRAMDATA%\MyApp
 
-  --version                     Display version information.
+  --postStopParams                Additional parameters for the post-stop executable.
+                                  SECURITY WARNING: Use the SERVY_POST_STOP_PARAMETERS
+                                  environment variable instead to avoid exposing
+                                  sensitive parameters in OS process listings.
+
+  -q, --quiet                     Suppress spinner and run in non-interactive mode.
+
+  --help                          Display this help screen.
+
+  --version                       Display version information.
 ```
 
 > [!NOTE]
