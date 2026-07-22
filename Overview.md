@@ -65,10 +65,10 @@ Here's a minimal example using the CLI to run a Node.js app as a Windows service
 
 ```powershell
 servy-cli install `
---name="MyService" `
---path="C:\Program Files\nodejs\node.exe" `
---startupDir="C:\MyServer" `
---params="C:\MyServer\server.js"    
+  --name="MyService" `
+  --path="C:\Program Files\nodejs\node.exe" `
+  --startupDir="C:\MyServer" `
+  --params="C:\MyServer\server.js"    
 ```
 
 This creates a service named `MyService` that runs your Node.js server in the background and starts automatically with Windows.
