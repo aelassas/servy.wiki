@@ -1,21 +1,20 @@
 ## Table of Contents
 
 1. [Introduction](#introduction)
-2. [Health Monitoring Settings](#health-monitoring-settings)
-3. [GUI](#gui)
-4. [CLI Options](#cli-options)
-5. [CLI Example](#cli-example)
-6. [PowerShell Options](#powershell-options)
-7. [PowerShell Example](#powershell-example)
-8. [How Health Monitoring Works](#how-health-monitoring-works)
-1. [Transient Detection (Memory-Based)](#transient-detection-memory-based)
-2. [Recovery Orchestration (The Gatekeeper)](#recovery-orchestration-the-gatekeeper)
-3. [Stability Verification (Persistence-Based)](#stability-verification-persistence-based)
-4. [Heartbeat Ping URL Logic](#heartbeat-ping-url-logic)
-5. [Logic Examples & Threshold Scenarios](#logic-examples--threshold-scenarios)
-6. [Health Monitoring Logic Flow](#health-monitoring-logic-flow)
-7. [Reboot Detection Example](#reboot-detection-example)
-8. [Service Restart Detection Example](#service-restart-detection-example)
+1. [Health Monitoring Settings](#health-monitoring-settings)
+1. [CLI Options](#cli-options)
+1. [CLI Example](#cli-example)
+1. [PowerShell Options](#powershell-options)
+1. [PowerShell Example](#powershell-example)
+1. [How Health Monitoring Works](#how-health-monitoring-works)
+   1. [Transient Detection (Memory-Based)](#transient-detection-memory-based)
+   1. [Recovery Orchestration (The Gatekeeper)](#recovery-orchestration-the-gatekeeper)
+   1. [Stability Verification (Persistence-Based)](#stability-verification-persistence-based)
+   1. [Heartbeat Ping URL Logic](#heartbeat-ping-url-logic)
+   1. [Logic Examples & Threshold Scenarios](#logic-examples--threshold-scenarios)
+   1. [Health Monitoring Logic Flow](#health-monitoring-logic-flow)
+   1. [Reboot Detection Example](#reboot-detection-example)
+   1. [Service Restart Detection Example](#service-restart-detection-example)
 
 
 
@@ -32,6 +31,12 @@ If you are just getting started, here are the core behaviors of the Servy health
 * **Safety Stop:** Once the `MaxRestartAttempts` limit is reached, Servy stops trying, runs your optional `FailureProgram`, and leaves the service **Stopped** for manual inspection.
 
 ## Health Monitoring Settings
+
+The "Recovery" tab in the desktop app lets you configure automated health-monitoring and failure-handling behavior. It enables continuous internal liveness checks, optional out-of-band diagnostic pings to external monitoring platforms, and customizable recovery actions to keep your application running reliably without manual intervention.
+
+<img alt="servy-config-recovery" src="https://github.com/user-attachments/assets/84c1efba-096c-4573-88e6-5ca5b4c61a4c" />
+
+Here are the available recovery options:
 
   * **Heartbeat Interval**: optional, default is 30 seconds. This is the frequency at which Servy checks if the service is responsive. Minimum is 5 seconds. A heartbeat is an internal liveness check (process existence and state), not an application-level health probe.
   * **Max Failed Checks**: optional, default is 3. The number of consecutive failed checks allowed before triggering a recovery action.
