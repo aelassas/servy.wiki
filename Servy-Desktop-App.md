@@ -54,7 +54,7 @@ For detailed information about logging, check out the [Logging & Log Rotation](h
 
 ### Recovery
 
-The "Recovery" tab in the desktop app lets you configure automated health-monitoring and failure-handling behavior. It enables continuous internal liveness checks, optional out-of-band diagnostic pings to external monitoring platforms, and customizable recovery actions to keep your application running reliably without manual intervention.
+The "Recovery" tab in the desktop app lets you configure automated health-monitoring and failure-handling behavior. It enables continuous internal liveness checks, optional out-of-band diagnostic pings to external monitoring platforms (e.g. [Healthchecks.io](https://healthchecks.io) or [Uptime Kuma](https://github.com/louislam/uptime-kuma) Push Monitors), and customizable recovery actions to keep your application running reliably without manual intervention.
 
 <img alt="servy-config-recovery" src="https://github.com/user-attachments/assets/84c1efba-096c-4573-88e6-5ca5b4c61a4c" />
 
