@@ -152,7 +152,7 @@ Import-ServyServiceConfig @importJsonParams
 
 ### Start, Stop, Restart, and Check Status
 
-Servy installs a **standard Windows service** that is fully registered with the Service Control Manager (SCM). Once installed, the service can be managed using **any normal Windows service control mechanism** such as `Start-Service`, `sc.exe`, services.msc, or third-party tools.
+Servy installs a **standard Windows service** that is fully registered with the Service Control Manager (SCM). Once installed, the service can be managed using **any normal Windows service control mechanism** such as `Start-Service`, `sc.exe`, `services.msc`, or third-party tools.
 
 The Servy PowerShell cmdlets shown below are provided as **convenience wrappers** for scripting consistency. They are **not required** to start or stop the service.
 
@@ -235,7 +235,7 @@ Uninstall-ServyService @uninstallParams
 1. CLI Executable Not Found
    
    In portable mode, the module expects `servy-cli.exe` to be in the same folder as `Servy.psm1`.
-   * Solution: Verify that the files haven't been separated. If you are using the installed version, ensure `%ProgramFiles%\Servy\` is in your System PATH or that the files exist in that directory.
+   * Solution: Verify that the files haven't been separated. If you are using the installed version, ensure `%ProgramFiles%\Servy\` is in your System **PATH** or that the files exist in that directory.
 1. Issues in Automated Environments (Ansible/CI/CD)
    
    Automated runners often hang if a process attempts to draw an interactive progress bar or spinner.
