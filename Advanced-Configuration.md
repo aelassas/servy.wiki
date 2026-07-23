@@ -26,6 +26,7 @@ This guide explains how to fine-tune the Servy ecosystem, from application refre
 | **CLI** | `%ProgramFiles%\Servy\appsettings.cli.json` | `...\servy-cli.exe.config` |
 | **Manager App** | `%ProgramFiles%\Servy\appsettings.manager.json` | `...\Servy.Manager.exe.config` |
 | **Windows Service** | `%ProgramData%\Servy\appsettings.json` | `...\Servy.Service.Net48.exe.config` |
+| **Windows Service (CLI)** | `%ProgramData%\Servy\appsettings.json` | `...\Servy.Service.CLI.Net48.exe.config` |
 | **Restarter** | `%ProgramData%\Servy\appsettings.restarter.json` | `...\Servy.Restarter.Net48.exe.config` |
 
 
