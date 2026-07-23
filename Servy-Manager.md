@@ -1,6 +1,11 @@
 ## Table of Contents
 
 1. [Overview](#overview)
+   1. [Services Tab](#services-tab)
+   1. [Performance Tab](#performance-tab)
+   1. [Console Tab](#console-tab)
+   1. [Dependencies Tab](#dependencies-tab)
+   1. [Logs Tab](#logs-tab)
 1. [Features](#features)
 1. [Availability](#availability)
 1. [Usage](#usage)
