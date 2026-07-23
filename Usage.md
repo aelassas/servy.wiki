@@ -21,7 +21,7 @@ Servy is a service wrapper that transforms any executable, script, or runtime (N
 ## Quick Start
 
 1. **Launch** `Servy.exe` (Servy GUI).
-2. **Name your service**: Enter a unique ID in the **Service Name** field.
+2. **Name your service**: Enter a unique service name in the **Service Name** field.
 3. **Select your executable**: Provide the full path to your binary in **Process Path**.
 4. **Configure optional settings**: Set **Process Parameters**, **Startup Directory**, or **Description** as needed.
 5. **Install**: Click the **Install** button to register it with the Windows Service Control Manager.
@@ -31,12 +31,10 @@ Servy is a service wrapper that transforms any executable, script, or runtime (N
 ## Service Configuration
 
 > [!IMPORTANT]
-> **Permissions:** If the service runs under an account other than `LocalSystem`, `NetworkService`, or `LocalService`, you **must** grant **Modify** access to `%ProgramData%\Servy` for that account. For more information, check out Servy's [Security Model](./Security).
-> 
-> **Scoop Users:** If you installed via Scoop, permissions are not set automatically. You must manually grant `NetworkService` or `LocalService` access to the `%ProgramData%\Servy` folder.
+> **Permissions:** If the service runs under an account other than `LocalSystem`, you **must** grant **Modify** access to `%ProgramData%\Servy` for that account. For more information, check out Servy's [Security Model](./Security).
 
 ### Primary Settings
-* **Service Name (required)**: The unique internal ID for Windows.
+* **Service Name (required)**: The unique service name for Windows.
 * **Display Name**: The human-readable name shown in `services.msc`.
 * **Description**: A brief summary of the service's purpose.
 * **Process Path (required)**: Full path to the executable (e.g., `C:\Program Files\nodejs\node.exe`). Supports environment variable expansion.
@@ -47,6 +45,7 @@ Servy is a service wrapper that transforms any executable, script, or runtime (N
 * **Timeouts**:
     * **Start Timeout**: Seconds to wait for a successful start (Default: `10s`).
     * **Stop Timeout**: Seconds to wait for the process to exit gracefully before killing it (Default: `5s`).
+* **Enable Console UI**: For interactive console apps; disables stdout/stderr reditection.
 
 
 ## Logging & Log Rotation
@@ -93,7 +92,7 @@ Servy allows you to configure the service identity, supporting:
 * **Domain Accounts**: `DOMAIN\username`
 * **Managed Service Accounts**: `DOMAIN\gMSA$`
 
-**Security Note:** Stored passwords are encrypted using **AES-256**. For technical details on how Servy handles credentials, see the [Security](./Security) page.
+**Security Note:** Stored passwords are encrypted using **AES-256**. For technical details on how Servy handles credentials, see the [Security](./Security) model.
 
 ## Launch & Stop Hooks
 
@@ -108,7 +107,6 @@ Servy provides four distinct hook points to manage your service lifecycle:
 
 * Detailed Startup Guide: [Pre-Launch & Post-Launch Actions](./Pre-Launch-&-Post-Launch-Actions)
 * Detailed Shutdown Guide: [Pre-Stop & Post-Stop Actions](./Pre-Stop-&-Post-Stop-Actions)
-
 
 ## Managing Services
 
