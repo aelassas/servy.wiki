@@ -54,7 +54,7 @@ For detailed information about logging, check out the [Logging & Log Rotation](h
 
 ### Recovery
 
-The "Recovery" tab in the desktop app lets you configure automated health-monitoring and failure-handling behavior. It enables continuous internal liveness checks, optional out-of-band diagnostic pings to external monitoring platforms (e.g. [Healthchecks.io](https://healthchecks.io) or [Uptime Kuma](https://github.com/louislam/uptime-kuma) Push Monitors), and customizable recovery actions to keep your application running reliably without manual intervention.
+The "Recovery" tab in the desktop app lets you configure automated health-monitoring and failure-handling behavior. It enables continuous internal liveness checks, optional out-of-band diagnostic pings to external monitoring platforms (e.g., [healthchecks.io](https://healthchecks.io) or [Uptime Kuma](https://github.com/louislam/uptime-kuma) Push Monitors), and customizable recovery actions to keep your application running reliably without manual intervention.
 
 <img alt="servy-config-recovery" src="https://github.com/user-attachments/assets/84c1efba-096c-4573-88e6-5ca5b4c61a4c" />
 
@@ -87,15 +87,13 @@ You can also run the service under:
 <img alt="logon" src="https://github.com/user-attachments/assets/5681b397-6f38-4a19-9754-c5999e670fd7" />
 
 > [!IMPORTANT]
-> **Permissions:** If the service runs under an account other than `LocalSystem`, `NetworkService`, or `LocalService`, you **must** grant **Modify** access to `%ProgramData%\Servy` for that account. See the [Security](https://github.com/aelassas/servy/wiki/Security) page for more information.
-> 
-> **Scoop Users:** If you installed via Scoop, permissions are not set automatically. You must manually grant `NetworkService` or `LocalService` access to the `%ProgramData%\Servy` folder.
+> **Permissions:** If the service runs under an account other than `LocalSystem`, you **must** grant **Modify** access to `%ProgramData%\Servy` for that account. See the [Security](https://github.com/aelassas/servy/wiki/Security) page for more information.
 
 ### Pre-Launch
 
 Configure an optional pre-launch program that runs before the main service process starts. This can be used to prepare the environment, set up dependencies, or run initialization scripts. By default, the pre-launch hook runs synchronously with a timeout. If it fails, the service won't start unless Ignore Failure is enabled.
 
-Set the timeout to 0 to run the pre-launch hook in fire-and-forget mode. When set to 0, the hook is started and the service is launched immediately without waiting for completion. Use this only for tasks that do not affect the service's ability to start or run correctly. Stdout/Stderr redirection and retries are not available in fire-and-forget mode.
+Set the timeout to 0 to run the pre-launch hook in fire-and-forget mode. When set to 0, the hook is started and the service is launched immediately without waiting for completion. Use this only for tasks that do not affect the service's ability to start or run correctly. `stdout`/`stderr` redirection and retries are not available in fire-and-forget mode.
 
 Orphaned fire-and-forget pre-launch hooks are cleaned up when the service stops.
 
