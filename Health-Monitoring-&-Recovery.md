@@ -110,8 +110,8 @@ The following parameters are the PowerShell equivalents of the CLI health monito
 * `-RecoveryAction`: Recovery action on failure. Valid values: `None`, `RestartService`, `RestartProcess`, `RestartComputer`.
 * `-RecoveryOnCleanExit`: Switch parameter to trigger recovery actions even on a clean process exit (exit code 0). (*Available starting from Servy 8.4*)
 * `-MaxRestartAttempts`: Maximum number of recovery attempts before the service is stopped.
-* `-HeartbeatUrl`: String, optional. Absolute HTTP/HTTPS URL (e.g. `[https://hc-ping.com/uuid](https://hc-ping.com/uuid)`) for heartbeat pings.
-* `-HeartbeatUrlTimeoutSeconds`: Integer, optional (range: 2–30). Maximum request timeout for heartbeat URL GET requests.
+* `-HeartbeatUrl`: String, optional. Absolute HTTP/HTTPS URL (e.g. `https://hc-ping.com/uuid`) for heartbeat pings.
+* `-HeartbeatUrlTimeoutSeconds`: Integer, optional (range: 2–30, default: 10). Maximum request timeout for heartbeat URL GET requests.
 * `-EnableHeartbeatUrlFlags`: Switch parameter, optional. Enables extended operational state flags (`/start`, `/fail`).
 * `-FailureProgramPath`: Path to an optional program to execute after all recovery attempts have failed.
 * `-FailureProgramStartupDir`: Optional working directory for the failure program.
