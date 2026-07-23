@@ -108,7 +108,7 @@ For detailed information about logging, check out the [Logging & Log Rotation](h
 
 ### Recovery
 
-The "Recovery" tab in the desktop app lets you configure automated health-monitoring and failure-handling behavior. It enables continuous internal liveness checks, optional out-of-band diagnostic pings to external monitoring platforms (e.g. [Healthchecks.io](https://healthchecks.io) or [Uptime Kuma](https://github.com/louislam/uptime-kuma) Push Monitors), and customizable recovery actions to keep your application running reliably without manual intervention.
+The "Recovery" tab in the desktop app lets you configure automated health-monitoring and failure-handling behavior. It enables continuous internal liveness checks, optional out-of-band diagnostic pings to external monitoring platforms (e.g., [healthchecks.io](https://healthchecks.io) or [Uptime Kuma](https://github.com/louislam/uptime-kuma) Push Monitors), and customizable recovery actions to keep your application running reliably without manual intervention.
 
 <!--
 <img alt="servy-config-recovery-8 4" src="https://github.com/user-attachments/assets/9f302be8-827f-41a2-868c-d4ecac616f38" />
@@ -145,15 +145,13 @@ You can also run the service under:
 <img alt="logon" src="https://github.com/user-attachments/assets/5681b397-6f38-4a19-9754-c5999e670fd7" />
 
 > [!IMPORTANT]
-> **Permissions:** If the service runs under an account other than `LocalSystem`, `NetworkService`, or `LocalService`, you **must** grant **Modify** access to `%ProgramData%\Servy` for that account. See the [Security](https://github.com/aelassas/servy/wiki/Security) page for more information.
-> 
-> **Scoop Users:** If you installed via Scoop, permissions are not set automatically. You must manually grant `NetworkService` or `LocalService` access to the `%ProgramData%\Servy` folder.
+> **Permissions:** If the service runs under an account other than `LocalSystem`, you **must** grant **Modify** access to `%ProgramData%\Servy` for that account. See the [Security](https://github.com/aelassas/servy/wiki/Security) page for more information.
 
 ### Pre-Launch
 
-Configure an optional pre-launch program that runs before the main service process starts. This can be used to prepare the environment, set up dependencies, or run initialization scripts. By default, pre-launch hook runs synchronously with a timeout. If it fails, the service won't start unless Ignore Failure is enabled.
+Configure an optional pre-launch program that runs before the main service process starts. This can be used to prepare the environment, set up dependencies, or run initialization scripts. By default, pre-launch hook runs synchronously with a timeout. If it fails, the service won't start unless **Ignore Failure** option is enabled.
 
-Set the timeout to 0 to run the pre-launch hook in fire-and-forget mode. When set to 0, the hook is started and the service is launched immediately without waiting for completion. Use this only for tasks that do not affect the service's ability to start or run correctly. Stdout/Stderr redirection and retries are not available in fire-and-forget mode.
+Set the timeout to 0 to run the pre-launch hook in fire-and-forget mode. When set to 0, the hook is started and the service is launched immediately without waiting for completion. Use this only for tasks that do not affect the service's ability to start or run correctly. `stdout`/`stderr` redirection and retries are not available in fire-and-forget mode.
 
 Orphaned fire-and-forget pre-launch hooks are cleaned up when the service stops.
 
@@ -189,7 +187,7 @@ For detailed information about post-stop hook, check out [Pre-Stop & Post-Stop A
 
 ## Manager App
 
-Servy Manager is a utility for Servy that provides a centralized interface to manage all services installed or imported into Servy.
+Servy Manager is a utility for Servy that provides a centralized interface to manage and monitor all services installed or imported into Servy.
 
 ### Services
 
@@ -226,7 +224,7 @@ This view is especially useful for understanding startup and shutdown order, dia
 
 ### Logs
 
-Servy writes logs to the Windows Event Log, and its built-in log viewer lets you inspect them in real time directly from the GUI.
+Servy writes logs to both the Windows Event Log and log files in `%ProgramData%\Servy\logs`, and its built-in log viewer lets you inspect them in real time directly from the GUI.
 
 <img alt="servy-manager-logs" src="https://github.com/user-attachments/assets/f925182b-fc1e-4334-b19d-b368f11713b2" />  
 
@@ -237,7 +235,7 @@ Servy also comes with a [PowerShell module](./Servy-PowerShell-Module) and [CLI 
 
 ### CLI
 
-After installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli.exe` directly from any elevated Command Prompt or PowerShell session.
+After installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli` directly from any elevated Command Prompt or PowerShell session.
 
 [CLI commands](./Servy-CLI)
 
