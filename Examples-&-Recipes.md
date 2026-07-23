@@ -73,13 +73,8 @@ This documentation shows how to run almost any application as a native Windows s
 Servy can turn any app into a native Windows service. This page provides examples for the most popular languages and frameworks, ready to run as background services.
 
 Services can be installed and configured easily through the Servy Desktop App or the PowerShell module, but this page focuses on real-world examples using the Servy CLI for automation, scripting, and CI/CD pipelines.
-<!--
-Once installed, the CLI executable is available at:  
-```
-%ProgramFiles%\Servy\servy-cli.exe
-```
--->
-Once installed, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli.exe` directly from any elevated Command Prompt or PowerShell session.
+
+Once installed, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli` directly from any elevated Command Prompt or PowerShell session.
 <!--
 > [!Important]
 > If you face any issues with the CLI in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `--quiet` or `-q` options to suppress interactive output such as spinners or loading animations.
@@ -107,7 +102,7 @@ If your app runs correctly from a terminal, it will run correctly as a service u
 servy-cli install `
   --name="HelloServer" `
   --path="C:\Program Files\nodejs\node.exe" `
-  --params="C:\apps\hello\server.js" `
+  --params="server.js" `
   --startupDir="C:\apps\hello" `
   --startupType="Automatic"
 ```
@@ -129,42 +124,6 @@ Key characteristics:
 
 If your application cannot run unattended, requires a desktop session, or expects user interaction, it is not suitable to run as a Windows service.
 
-<!--
-## Note on `--params` Usage
-
-> [!NOTE]
-> If the value of `--params` in `install` command includes arguments that start with `--`, use an equals sign (=) to prevent parsing issues. Example: `--params="--mode=production --port=7008"` Without the equals sign, the CLI might interpret `--mode` or `--port` as its own options instead of part of the service parameters.
--->
-<!--
->
-> Common `--params` examples (PowerShell):
-> ```powershell
-> # Flags starting with --
-> --params="--port=8080 --env=prod"
-> 
-> # Paths with spaces
-> --params='"C:\Program Files\My App\app.config"'
-> 
-> # PowerShell scripts
-> --params='-ExecutionPolicy Bypass -File "C:\scripts\job.ps1"'
-> 
-> # Batch files
-> --params='/c "C:\scripts\backup job.bat"'
->```
-> [!Warning]
-> The following **will not work** and will cause parsing errors:
->
-> ```powershell
-> --params "--port 8080 --env prod"
-> ```
->
-> Always use `=` when passing flags that start with `--` like this:
->
-> ```powershell
->--params="--port=8080 --env=prod"
-> ```
--->
-
 ## Service Account & Permissions
 
 By default, services are installed to run under the **LocalSystem** account.
@@ -174,7 +133,7 @@ Keep in mind:
 - Mapped drives are not available
 - Environment variables must be system-wide
 
-If your application needs access to network shares, databases, or restricted folders, configure a **dedicated service account** instead of running under the default LocalSystem account.
+If your application needs access to network shares, databases, or restricted folders, configure a **dedicated service account** instead of running under the default **LocalSystem** account.
 
 Use the `--user` and `--password` options when installing the service, and ensure the account has **Modify** permissions for:
 
@@ -197,7 +156,7 @@ servy-cli install `
 ```
 
 > [!IMPORTANT]
-> **Security:** Avoid `--password` on the command line - it is visible in OS process listings and shell history. See [Servy CLI](./Servy-CLI) for details.
+> **Security:** Avoid `--password` on the command line - it is visible in OS process listings and shell history. See the [Security](./Security#6-sensitive-command-line-arguments--service-account-credentials) page for details.
 
 For more details about service accounts, trust boundaries, and security considerations, see the [Security Model](./Security) documentation.
 
@@ -236,7 +195,7 @@ servy-cli install `
   --name="MyNodeApp" `
   --description="Node.js Express API" `
   --path="C:\Program Files\nodejs\node.exe" `
-  --params="C:\apps\myapp\server.js" `
+  --params="server.js" `
   --startupDir="C:\apps\myapp" `
   --startupType="Automatic"
 ```
@@ -275,7 +234,7 @@ servy-cli install `
   --name="MyDenoService" `
   --description="Deno background script" `
   --path="C:\tools\deno\deno.exe" `
-  --params="run --allow-net C:\apps\deno\worker.ts" `
+  --params="run --allow-net worker.ts" `
   --startupDir="C:\apps\deno" `
   --startupType="Automatic"
 ```
