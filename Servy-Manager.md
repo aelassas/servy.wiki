@@ -11,6 +11,8 @@
 
 ## Overview
 
+Servy Manager is a utility for Servy that provides a centralized interface to manage and monitor all services installed or imported into Servy.
+
 ### Services Tab
 The Manager provides a central place to view all installed services, their status, CPU & RAM usage in real time, and quick actions (start, stop, restart, install, uninstall, remove, edit, copy PID).
 
