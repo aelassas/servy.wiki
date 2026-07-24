@@ -666,6 +666,8 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
+> [!WARNING]
+> **Per-user distributions:** WSL distros are registered per user account. Under the default LocalSystem account, `wsl.exe` finds no distributions and the service exits immediately (`WSL_E_DISTRO_NOT_FOUND`). Install the service with `--user` set to the account that owns the distro (see *Service Account & Permissions*), and note that the WSL VM lifecycle then follows that user's session policies.
 
 ## Data Science & Analytics
 
