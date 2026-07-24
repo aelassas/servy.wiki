@@ -10,8 +10,8 @@
 
 Servy is available in two versions, each maintained in a separate branch:
 
-* .NET 10.0+ version: located on the [`main`](https://github.com/aelassas/servy/tree/main) branch
-* .NET Framework 4.8 version: located on the [`net48`](https://github.com/aelassas/servy/tree/net48) branch
+* **.NET 10.0+ version:** located on the [`main`](https://github.com/aelassas/servy/tree/main) branch
+* **.NET Framework 4.8 version:** located on the [`net48`](https://github.com/aelassas/servy/tree/net48) branch
 
 ## Build Instruction
 
