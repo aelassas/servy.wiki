@@ -31,7 +31,7 @@ Servy can notify users when a managed service fails by showing interactive Windo
 * SMTP relay reachable from the host
 
 ### For Heartbeat Ping URL Notifications
-* Direct or proxy-routed HTTP/HTTPS outbound connectivity to your designated monitoring endpoint (e.g., Healthchecks.io, Uptime Kuma, Pingdom).
+* Direct or proxy-routed HTTP/HTTPS outbound connectivity to your designated monitoring endpoint (e.g., [healthchecks.io](https://healthchecks.io/), Uptime Kuma, Pingdom).
 
 ## Setup Toast Notifications via Task Scheduler
 
@@ -133,7 +133,7 @@ If you cannot use PsExec, change the Scheduled Task to run under a dedicated ser
 
 ## Heartbeat Ping URL Notifications
 
-In addition to local toasts and emails, Servy supports real-time out-of-band notification pings directly to external uptime and health monitoring services (such as [Healthchecks.io](https://www.google.com/search?q=https://healthchecks.io/), Uptime Kuma, or Pingdom).
+In addition to local toasts and emails, Servy supports real-time out-of-band notification pings directly to external uptime and health monitoring services (such as [healthchecks.io](https://healthchecks.io/), Uptime Kuma, or Pingdom).
 
 Servy executes asynchronous HTTP GET calls based on operational lifecycle states:
 
@@ -154,7 +154,7 @@ Servy executes asynchronous HTTP GET calls based on operational lifecycle states
   --enableHeartbeatUrlFlags
 ```
 
-For full details on configuring out-of-band ping intervals and timeout limits, see [Integration with Monitoring Tools](https://www.google.com/search?q=https://github.com/aelassas/servy/wiki/Integration-with-Monitoring-Tools).
+For full details on configuring out-of-band ping intervals and timeout limits, see [Integration with Monitoring Tools](https://github.com/aelassas/servy/wiki/Integration-with-Monitoring-Tools).
 
 ## Limitations
 
@@ -173,4 +173,4 @@ For full details on configuring out-of-band ping intervals and timeout limits, s
 
 * **Symptom:** Emails are never sent, and the fallback log (`ServyFailureEmail.log`) shows `"Key not valid for use in specified state"` or a similar `CryptographicException`.
 * **Cause:** This indicates the `smtp-cred.xml` credential file was encrypted by a different Windows account than the Scheduled Task's Run-As identity.
-* **Fix:** Refer to the [Generating credentials as SYSTEM](https://www.google.com/search?q=%23generating-credentials-as-system) section to regenerate the credential file using the exact user context configured in the task.
+* **Fix:** Refer to the [Generating credentials as SYSTEM](%23generating-credentials-as-system) section to regenerate the credential file using the exact user context configured in the task.
