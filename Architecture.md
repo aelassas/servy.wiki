@@ -19,15 +19,15 @@ Designed as a modern alternative to NSSM and WinSW, Servy is built in C# to ensu
 
 Servy is available in two versions, each maintained in a separate branch:
 
-* .NET 10.0+ version: located on the [`main`](https://github.com/aelassas/servy/tree/main) branch
-* .NET Framework 4.8 version: located on the [`net48`](https://github.com/aelassas/servy/tree/net48) branch
+* **.NET 10.0+ version:** located on the [`main`](https://github.com/aelassas/servy/tree/main) branch
+* **.NET Framework 4.8 version:** located on the [`net48`](https://github.com/aelassas/servy/tree/net48) branch
 
 ## Technology Stack
 
 ### Core Technologies
 * **Modern Build:** .NET 10.0+ (Primary framework for current Windows 10 (1809+) / 11 / Server 2016+).
 * **Legacy Build:** .NET Framework 4.8 (Maintained for compatibility with Windows 7 SP1 / 8 / 8.1 / Server 2008 R2+).
-* **WPF (Windows Presentation Foundation):** Powers the Servy Manager interface.
+* **WPF (Windows Presentation Foundation):** Powers the desktop app and Servy Manager interfaces.
 * **Windows API:** Direct integration for service lifecycle and ACL management.
 
 ### Development & Automation
@@ -58,7 +58,7 @@ The Servy solution consists of 8 main projects:
 | **Servy.UI** | WPF Class Library | Shared components, services and WPF utilities|
 | **Servy.CLI** | Console Application | Main CLI for service configuration and management |
 | **Servy.Core** | Class Library | Shared functionality, utilities, and data models |
-| **Servy.Infrastructure** | Class Library | Data access, persistence, and integration with external systems (e.g., SQLite database, configuration files) |
+| **Servy.Infrastructure** | Class Library | Data access, persistence, and integration with external systems (e.g., SQLite database) |
 | **Servy.Service** | Windows Service | Windows Service executable that wraps target processes |
 | **Servy.Restarter** | Console Application | Service restart utility |
 
@@ -92,9 +92,8 @@ Servy follows  Clean Architecture principles, separating responsibilities into d
 │                                   │
 │     (Servy.Infrastructure)        │
 │ Provides data persistence, access │
-│ to the SQLite database, config    │
-│ management, and external system   │
-│ integration.                      │
+│ to the SQLite database, and       |
+| external system  integration.     │
 │                                   │
 ├───────────────────────────────────┤
 │                                   │
@@ -109,7 +108,7 @@ Servy follows  Clean Architecture principles, separating responsibilities into d
 └───────────────────────────────────┘
 ```
 
-The diagram above represents Servy's layered architecture following Clean Architecture principles. At the center is the Core layer (`Servy.Core`), which contains the domain entities (`Service`), abstractions/interfaces (`IServiceRepository`, `IServiceManager`), XML/JSON serialization, and password encryption. External services and APIs are referenced here, following the dependency inversion principle. This layer is independent of external dependencies, ensuring business logic remains decoupled and testable.
+The diagram above represents Servy's layered architecture following Clean Architecture principles. At the center is the Core layer (`Servy.Core`), which contains the domain entities (`Service`), abstractions/interfaces (`IServiceRepository`, `IServiceManager`), XML/JSON serialization, and data encryption. External services and APIs are referenced here, following the dependency inversion principle. This layer is independent of external dependencies, ensuring business logic remains decoupled and testable.
 
 ```mermaid
 flowchart TB
@@ -209,10 +208,10 @@ The Servy CLI provides a text-based interface for advanced users and automation 
 
 **Key Features:**
 - Full service lifecycle management (install, uninstall, start, stop)  
-- Service configuration (name, description, startup type: automatic/manual/disabled)  
+- Service configuration (name, description, startup type: Automatic/AutomaticDelayedStart/Manual/Disabled)  
 - Process priority adjustment (Idle to Real Time)  
 - Custom working directory and command-line parameters  
-- Stdout/stderr redirection with log rotation options  
+- `stdout`/`stderr` redirection with log rotation options  
 - Health monitoring and automatic service recovery triggers  
 - Environment variables
 - Service dependencies
@@ -256,8 +255,7 @@ Shared library containing common functionality used across all projects.
 
 ### Servy.Infrastructure (Infrastructure layer)
 
-The **Infrastructure Layer** is implemented in the `Servy.Infrastructure` project.  
-It is responsible for all **data persistence and retrieval operations**.  
+The **Infrastructure Layer** is implemented in the `Servy.Infrastructure` project.  It is responsible for all **data persistence and retrieval operations**.  
 
 #### Responsibilities
 
@@ -329,7 +327,7 @@ private static async Task<T?> ResolveWithLegacyFallbackAsync<T>(
     return result;
 }
 ```
-*Note:* `Name` lookups query with the trimmed name first, then fall back to the verbatim name so legacy rows (Servy <= 8.3, stored untrimmed) are still found.
+**Note:** `Name` lookups query with the trimmed name first, then fall back to the verbatim name so legacy rows (Servy <= 8.3, stored untrimmed) are still found.
 
 By keeping all persistence logic in `Servy.Infrastructure`, Servy maintains **separation of concerns**, ensuring that higher layers (Core, CLI, GUI) remain independent of the underlying storage mechanism.
 
@@ -341,7 +339,7 @@ Windows Service executable that wraps and manages target processes.
 - Act as Windows Service host
 - Launch and manage target executables
 - Handle process monitoring and restart logic
-- Redirect stdout/stderr with rotation
+- Redirect `stdout`/`stderr` with rotation
 - Apply process priority and working directory settings
 - Health checks and automatic service recovery
 - Run pre-launch and post-launch hooks
@@ -393,7 +391,7 @@ sequenceDiagram
 
 ## Design Patterns
 
-The Servy architecture makes use of several well-known design patterns.
+The Servy architecture makes use of several design patterns.
 
 Servy uses **MVVM** to separate the UI (View) from the business logic (Model) through ViewModels. This pattern is used heavily in both the Servy UI and the Servy Manager projects, especially for data binding and command handling.
 
@@ -432,10 +430,9 @@ While developing Servy, I ensure the stability and reliability of the solution t
 
 ### Continuous Integration and Coverage
 
-All tests are automatically executed on every commit via the GitHub Actions workflow (`test.yml`). Code coverage is comprehensively collected and reported across the entire solution, including core logic, UI components, and integration suites. This global visibility ensures that every layer of the Servy platform—from low-level process management to high-level user interfaces—meets the project's quality standards.
+Every commit triggers the automated test workflow (`test.yml`) via GitHub Actions. Code coverage is measured across all projects in the solution, covering core libraries, UI components, and integration test suites. This ensures that process management logic, service wrappers, and user interfaces are regularly tested against the project's quality baseline.
 
-The workflow seamlessly integrates with Codecov and Coveralls to provide a historical view of test health and coverage trends as the codebase evolves. This rigorous CI/CD pipeline ensures that every change is verified before being merged, maintaining the professional-grade stability and reliability expected of the platform.
-
+The workflow integrates with Codecov and Coveralls to provide a historical view of test health and coverage trends as the codebase evolves. This CI/CD pipeline ensures that every change is verified before being merged, maintaining the stability and reliability expected of the platform.
 
 ## Contributing
 
