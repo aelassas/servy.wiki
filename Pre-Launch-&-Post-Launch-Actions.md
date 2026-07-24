@@ -60,7 +60,7 @@ Additionally, Servy supports running an optional script or executable after the 
 - **Pre-Launch Parameters** – command-line arguments for the pre-launch executable  
 - **Pre-Launch Environment Variables** – optional environment variables for the pre-launch process (same format as main process)  
 - **Pre-Launch Stdout/Stderr File Paths** – log files for capturing output and errors  
-- **Pre-Launch Timeout (seconds)** – maximum allowed time per attempt, set to **0** for fire-and-forget mode (default: 30 seconds)  
+- **Pre-Launch Timeout (seconds)** – maximum allowed time per attempt, set to **0** to run in fire-and-forget mode (default: 30 seconds)  
 - **Pre-Launch Retry Attempts** – number of retries on failure (default: 0)  
 - **Ignore Failure** – if enabled, service startup proceeds even if pre-launch script fails  
 
