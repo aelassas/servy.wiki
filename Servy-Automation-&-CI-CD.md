@@ -32,7 +32,7 @@ https://github.com/aelassas/servy/releases/download/v<version>/servy-<version>-x
 ```
 https://github.com/aelassas/servy/releases/download/v<version>/servy-<version>-arm64-installer.exe
 ```
-**.NET 4.8 version (x64)**  
+**.NET Framework 4.8 version (x64)**  
 ```
 https://github.com/aelassas/servy/releases/download/v<version>/servy-<version>-net48-x64-installer.exe
 ```
@@ -43,6 +43,15 @@ https://github.com/aelassas/servy/releases/download/v<version>/servy-<version>-n
 .\servy-<version>-arm64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-
 .\servy-<version>-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-
 ```
+
+**Silent installation commands (CLI only):**  
+```
+.\servy-<version>-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /SetupType=custom /Components=install_cli
+.\servy-<version>-arm64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /SetupType=custom /Components=install_cli
+.\servy-<version>-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /SetupType=custom /Components=install_cli
+```
+
+For further details, check out the [Installation Guide](./Installation-Guide).
 
 ### Package Manager Installation
 - **WinGet**:  
@@ -71,7 +80,7 @@ And the PowerShell module is available at:
 %ProgramFiles%\Servy\Servy.psm1
 ```
 
-After installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli.exe` directly from any elevated Command Prompt or PowerShell session.
+After installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli` directly from any elevated Command Prompt or PowerShell session.
 
 ## CLI Usage
 
@@ -95,6 +104,7 @@ servy-cli uninstall --name="MyApp"
 
 **Notes:**  
 - Updates are performed through the `install` command: running install on an existing service automatically updates it.  
+- If you apply any update, a service restart is required to apply changes
 - All commands return exit codes suitable for CI/CD pipeline checks.  
 - Full CLI documentation is available [here](https://github.com/aelassas/servy/wiki/Servy-CLI). 
 - Full PowerShell module documentation is available [here](https://github.com/aelassas/servy/wiki/Servy-PowerShell-Module). 
@@ -181,15 +191,15 @@ servy-cli start --quiet --name="MyApp"
 
 3. Use task result codes to fail pipeline on errors.  
 
-> Note: The CLI executable path is `C:\Program Files\Servy\servy-cli.exe`
-
 ## Automation Best Practices
 
 * **Idempotency:** Always use the `install` command in your scripts. It safely handles both fresh installs and updates to existing services.
+* **Apply Changes**: If you apply any update, a service restart is required to apply changes.
+* **Security Best Practice:** Avoid using sensitive flags (e.g., `--password`, `--params`, `--envVars`, `--preLaunchEnv`) in production or scripts. Passing these values as command-line arguments makes them visible to any user or process with access to the Windows Process List or shell history files. Instead, set the corresponding environment variables (e.g., `SERVY_PASSWORD`, `SERVY_PROCESS_PARAMETERS`, `SERVY_ENVIRONMENT_VARIABLES`) before running the install command. See [Security](./Security#6-sensitive-command-line-arguments--service-account-credentials) page for more information.
 * **Health Checks:** Use `servy-cli status --name="MyApp"` in your pipelines to verify the service reached the "Running" state after a deployment.
 * **Exit Codes:** Servy CLI returns standard exit codes (`0` for success, non-zero for failure). Ensure your CI/CD platform is configured to fail the build on non-zero returns.
 * **Shutdown Handling:** For CI/CD environments that use ephemeral runners or auto-scaling groups, ensure your services are installed with **Servy v6.2+** to take advantage of `SERVICE_CONTROL_PRESHUTDOWN` for graceful teardowns.
-* **Quote Parameters:** In PowerShell, double-quoted strings expand `$variable` and `$(...)` before the CLI receives them. Use single quotes (`'...'`) when you need the CLI to receive the literal `$`/`` ` ``/`"` characters — for example: `--params='Set-Item Env:Foo "$bar"'`. Use double quotes when you actually want PowerShell to substitute, e.g. `--path="$env:ProgramFiles\MyApp\app.exe"`.
+* **Quote Parameters:** In PowerShell, double-quoted strings expand `$variable` and `$(...)` before the CLI receives them. Use single quotes (`'...'`) when you need the CLI to receive the literal `$`/`` ` ``/`"` characters - for example: `--params='Set-Item Env:Foo "$bar"'`. Use double quotes when you actually want PowerShell to substitute, e.g. `--path="$env:ProgramFiles\MyApp\app.exe"`.
 
 ## References
 
