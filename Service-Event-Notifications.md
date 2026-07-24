@@ -150,7 +150,7 @@ Servy executes asynchronous HTTP GET calls based on operational lifecycle states
   --maxFailedChecks="3" `
   --recoveryAction="RestartService" `
   --heartbeatUrl="https://hc-ping.com/your-uuid" `
-  --heartbeatUrlTimeout="10" `
+  --heartbeatUrlTimeoutSeconds="10" `
   --enableHeartbeatUrlFlags
 ```
 
