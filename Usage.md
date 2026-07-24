@@ -45,7 +45,7 @@ Servy is a service wrapper that transforms any executable, script, or runtime (N
 * **Timeouts**:
     * **Start Timeout**: Seconds to wait for a successful start (Default: `10s`).
     * **Stop Timeout**: Seconds to wait for the process to exit gracefully before killing it (Default: `5s`).
-* **Enable Console UI**: For interactive console apps; disables stdout/stderr reditection.
+* **Enable Console UI**: For interactive console apps; disables stdout/stderr redirection.
 
 
 ## Logging & Log Rotation
