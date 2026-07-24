@@ -45,8 +45,8 @@ Copyright © 2026 Akram El Assas. All rights reserved.
   stop         Stop a Windows service.
 
   status       Get the current status of a Windows service. Possible results:
-               Stopped, StartPending, StopPending, Running, ContinuePending,
-               PausePending, Paused.
+               NotInstalled, Stopped, StartPending, StopPending, Running,
+               ContinuePending, PausePending, Paused.
 
   restart      Restart a Windows service.
 
