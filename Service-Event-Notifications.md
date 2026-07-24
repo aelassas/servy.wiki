@@ -75,13 +75,13 @@ For server environments where users may not have an active desktop session, Serv
 
     ```xml
     <?xml version="1.0" encoding="UTF-8"?>
-        <SmtpConfig>
-        <Server>smtp.example.com</Server>
-        <Port>587</Port>
-        <UseSsl>true</UseSsl>
-        <TimeoutMs>30000</TimeoutMs>
-        <From>servy.notifications@example.com</From>
-        <To>admin1@example.com;admin2@example.com</To>
+    <SmtpConfig>
+      <Server>smtp.example.com</Server>
+      <Port>587</Port>
+      <UseSsl>true</UseSsl>
+      <TimeoutMs>30000</TimeoutMs>
+      <From>servy.notifications@example.com</From>
+      <To>admin1@example.com;admin2@example.com</To>
     </SmtpConfig>
     ```
 
