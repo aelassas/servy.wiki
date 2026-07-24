@@ -27,7 +27,7 @@ The database is located at:
 %ProgramData%\Servy\db\Servy.db
 ```
 
-Passwords are securely encrypted using AES with a key and IV protected via Windows DPAPI. You can find more details on the [Security](./Security) page.
+Passwords are securely encrypted using AES with a key protected via Windows DPAPI. You can find more details on the [Security](./Security) page.
 
 > [!IMPORTANT]
 > Passwords are not included in exports, but other sensitive fields like Parameters and EnvironmentVariables may still be present. Always handle exported files securely. Do not share them publicly, commit them to source control, or leave them in unprotected locations. Consider encrypting these files or restricting access to ensure they remain confidential.
@@ -53,7 +53,7 @@ Password and UserAccount fields are not exported (needs to be re-entered for sec
   servy-cli export --name="MyRegisteredService" --config="json" --path="C:\MyRegisteredService.json"
   ```
 
-If the specified service is not found in Servy's database, the CLI will terminate with an `exitCode` of 1.
+If the specified service is not found in Servy's database, the CLI will terminate with an exit code of 1.
 
 ### PowerShell
 * Import Servy PowerShell module:
@@ -82,7 +82,7 @@ If the specified service is not found in Servy's database, the CLI will terminat
   Export-ServyServiceConfig @exportParamsJson
   ```
 
-If the specified service is not found in Servy's database, the PowerShell cmdlet will **throw an error**. You can handle this using `try/catch` to check for failure, similar to how the CLI exits with `exitCode 1`.
+If the specified service is not found in Servy's database, the PowerShell cmdlet will **throw an error**. You can handle this using `try/catch` to check for failure, similar to how the CLI exits with exit code 1.
 
 ## Import
 > [!NOTE]
@@ -123,6 +123,9 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | RecoveryAction | int? | No | Recovery action (integer value from [RecoveryAction](#recoveryaction) table). |
 | RecoveryOnCleanExit | bool? | No | Whether to trigger the recovery action even when the wrapped process exits with a clean (zero) exit code. Default is `false`. (Available since 8.4) |
 | MaxRestartAttempts | int? | No | Maximum number of restart attempts if the service fails. |
+| HeartbeatUrl | string? | No | Absolute URL for out-of-band diagnostic heartbeat pings. |
+| HeartbeatUrlTimeoutSeconds | int? | No | Maximum time context in seconds for external heartbeat URL request. |
+| EnableHeartbeatUrlFlags | bool? | No | Enable extended operational lifecycle state tracking flags (/start, /fail) for heartbeat URL. |
 | FailureProgramPath | string? | No | Optional path to the process to run on failure. |
 | FailureProgramStartupDirectory| string? | No | Optional working directory for the failure program. |
 | FailureProgramParameters| string? | No | Optional command-line parameters for the failure program. |
@@ -156,7 +159,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 -->
 
 > [!IMPORTANT]
-> `UserAccount`, `Password`, and `RunAsLocalSystem` are never exported. On import, any custom identity in the file is **discarded** (the service is reset to a password-less LocalSystem baseline) and a warning is logged; re-enter the account and password manually after import. `Pid`, `PreviousStopTimeout`, `ActiveStdoutPath`, and `ActiveStderrPath` are silently ignored and cannot be set through an import file.
+> `UserAccount`, `Password`, and `RunAsLocalSystem` are never exported. On import, any custom identity in the file is **discarded** (the service is reset to a password-less **LocalSystem** baseline) and a warning is logged; re-enter the account and password manually after import. `Pid`, `PreviousStopTimeout`, `ActiveStdoutPath`, and `ActiveStderrPath` are silently ignored and cannot be set through an import file.
 
 #### StartupType
 
@@ -227,6 +230,9 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <MaxFailedChecks>3</MaxFailedChecks>
   <RecoveryAction>1</RecoveryAction>
   <MaxRestartAttempts>5</MaxRestartAttempts>
+  <HeartbeatUrl>https://hc-ping.com/your-uuid</HeartbeatUrl>
+  <HeartbeatUrlTimeoutSeconds>5</HeartbeatUrlTimeoutSeconds>
+  <EnableHeartbeatUrlFlags>true</EnableHeartbeatUrlFlags>
   <RecoveryOnCleanExit>false</RecoveryOnCleanExit>
   <FailureProgramPath>C:\Program Files\nodejs\node.exe</FailureProgramPath>
   <FailureProgramStartupDirectory>C:\Apps\Notify</FailureProgramStartupDirectory>
@@ -285,6 +291,9 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "MaxFailedChecks": 3,
   "RecoveryAction": 1,
   "MaxRestartAttempts": 5,
+  "HeartbeatUrl": "https://hc-ping.com/your-uuid",
+  "HeartbeatUrlTimeoutSeconds": 5,
+  "EnableHeartbeatUrlFlags": true,
   "RecoveryOnCleanExit": false,
   "FailureProgramPath": "C:\\Program Files\\nodejs\\node.exe",
   "FailureProgramStartupDirectory": "C:\\Apps\\Notify",
