@@ -7,6 +7,7 @@ This guide explains how to fine-tune the Servy ecosystem, from application refre
 1. [Settings Reference](#settings-reference)
     1. [General Logging](#general-logging)
     1. [Servy Windows Service](#servy-windows-service)
+    1. [Desktop App Settings](#desktop-app-settings)
     1. [Manager App Settings](#manager-app-settings)
 1. [Build Configuration Examples](#build-configuration-examples)
 1. [See Also](#see-also)
@@ -84,7 +85,7 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 * General Logging settings (see **General Logging** section)
 
 ### Manager App Settings
-*   `RefreshIntervalInSeconds`: (Default: `4`) Heartbeat interval in seconds for the main service list. Bounded to `[1, 3600]`.
+*   `RefreshIntervalInSeconds`: (Default: `4`) Refresh interval in seconds for the main service list. Bounded to `[1, 3600]`.
 *   `PerformanceRefreshIntervalInMs`: (Default: `800`) Frequency in milliseconds of CPU/RAM graph updates. Bounded to `[100, 300,000]`.
 *   `ConsoleRefreshIntervalInMs`: (Default: `800`) Polling rate in milliseconds for `stdout`/`stderr` updates in Console tab. Bounded to `[100, 300,000]`.
 * `ConsoleMaxLines`: (Default: `20,000`) Maximum number of stdout/stderr lines retained in the Console tab buffer. Bounded to `[100, 2 × default]`.
