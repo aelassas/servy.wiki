@@ -60,13 +60,13 @@ Additionally, Servy supports running an optional script or executable after the 
 - **Pre-Launch Parameters** – command-line arguments for the pre-launch executable  
 - **Pre-Launch Environment Variables** – optional environment variables for the pre-launch process (same format as main process)  
 - **Pre-Launch Stdout/Stderr File Paths** – log files for capturing output and errors  
-- **Pre-Launch Timeout (seconds)** – maximum allowed time per attempt (default: 30 seconds)  
+- **Pre-Launch Timeout (seconds)** – maximum allowed time per attempt, set to **0** for fire-and-forget mode (default: 30 seconds)  
 - **Pre-Launch Retry Attempts** – number of retries on failure (default: 0)  
 - **Ignore Failure** – if enabled, service startup proceeds even if pre-launch script fails  
 
 The pre-launch script is executed **synchronously**. If it fails or times out (and **Ignore Failure** is disabled), the main service will not start.
 
-Setting the timeout to 0 runs the pre-launch hook in fire-and-forget mode. When set to 0, the hook is started and the service is launched immediately without waiting for completion. Use this only for tasks that do not affect the service's ability to start or run correctly. Stdout/Stderr redirection and retries are not available in fire-and-forget mode.
+Setting the timeout to 0 runs the pre-launch hook in fire-and-forget mode. When set to 0, the hook is started and the service is launched immediately without waiting for completion. Use this only for tasks that do not affect the service's ability to start or run correctly. `stdout`/`stderr` redirection and retries are not available in fire-and-forget mode.
 
 Fire-and-forget pre-launch hooks are executed as part of the start sequence and are tracked for orphan cleanup when the service stops.
 
