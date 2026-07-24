@@ -2,11 +2,11 @@
 
 1. [Introduction](#introduction)
 1. [Supported Integrations](#supported-integrations)
-1. [Heartbeat URL & Out-of-Band Pings](#heartbeat-url--out-of-band-pings)
-   - [Configuration Parameters](#configuration-parameters)
-   - [Operational Execution Rules](#operational-execution-rules)
-   - [Integrating with Healthchecks.io](#integrating-with-healthchecksio)
 1. [CLI Example: Integrating with CI/CD Pipeline](#cli-example-integrating-with-cicd-pipeline)
+1. [Heartbeat URL & Out-of-Band Pings](#heartbeat-url--out-of-band-pings)
+   1. [Configuration Parameters](#configuration-parameters)
+   1. [Operational Execution Rules](#operational-execution-rules)
+   1. [Integrating with Healthchecks.io](#integrating-with-healthchecksio)
 
 ## Introduction
 
@@ -43,6 +43,30 @@ Servy can be integrated with external monitoring and automation tools to streaml
 - **Windows Event Viewer / SIEM**  
   - All important service events are logged in Windows Event Viewer.  
   - Integrate with SIEM tools (Splunk, ELK, Graylog) for centralized log aggregation and alerting.
+
+## CLI Example: Integrating with CI/CD Pipeline
+
+```powershell
+.\servy-cli install `
+  --name="MyNodeApp" `
+  --description="Node.js API Service" `
+  --path="C:\Program Files\nodejs\node.exe" `
+  --startupDir="C:\Apps\MyNodeApp" `
+  --params="C:\Apps\MyNodeApp\server.js" `
+  --startupType="Automatic" `
+  --enableHealth `
+  --heartbeatInterval="10" `
+  --maxFailedChecks="3" `
+  --recoveryAction="RestartService" `
+  --stdout="C:\Logs\MyNodeApp_stdout.log" `
+  --stderr="C:\Logs\MyNodeApp_stderr.log" `
+  --enableSizeRotation `
+  --rotationSize="10"
+```
+
+**Tip:** Use Servy CLI in your CI/CD scripts to deploy services reliably, monitor their health, and integrate with enterprise monitoring and alerting tools.
+
+For alerts, see [Service Event Notifications](./Service-Event-Notifications).
 
 ## Heartbeat URL & Out-of-Band Pings
 
