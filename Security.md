@@ -158,7 +158,7 @@ To counter these vectors, the engine pipes all configuration paths through a str
 
 We believe security requires transparency. You should not have to guess if our software is safe.
 
-  * **Digitally Signed:** All executables are signed by SignPath. This proves the code has not been altered since it left our build server.
+  * **Digitally Signed:** All executables and installers are signed by SignPath. This proves the code has not been altered since it left our build server.
   * **SBOM (Software Bill of Materials):** We publish a full list of every ingredient used to build Servy in the CycloneDX format.
   * **Vulnerability Scanning:** We use GitHub Dependabot to monitor for holes in our dependencies 24/7.
   * **Verified Safe:** Servy is regularly reviewed by Microsoft Security Intelligence and passes clean scans on VirusTotal.
@@ -169,7 +169,7 @@ Servy operates on a Single Trust Boundary model. All services managed by Servy l
 
 ### What this means for you
 
-  * **Shared Influence:** If you give a specific service account Modify access to the Servy folder, it can technically see the configuration of other services in that same folder.
+  * **Shared Influence:** If you give a specific service account **Modify** access to the Servy folder, it can technically see the configuration of other services in that same folder.
   * **Intended Use:** Servy is designed for dedicated app servers, CI/CD agents, and workstations.
   * **Isolation Tip:** If you need absolute Zero Trust isolation between two services, they should be run on separate Virtual Machines or in Windows Containers.
 
@@ -206,7 +206,7 @@ To move Servy to a new PC:
 1. Export your services on the old machine (the export is unencrypted; treat it like a physical key - `Parameters`, `EnvironmentVariables`, etc. are written in plaintext).
 1. Move the Export file to the new machine.
 1. Import the services. Because Servy never persists the LogOn account/password into the export, **the imported services will run as LocalSystem by default**.
-1. **Re-enter the service account credentials manually** in Servy Manager (or via `servy-cli install`) for any service that should not run as LocalSystem.
+1. **Re-enter the service account credentials manually** in Servy Manager (or via `servy-cli install`) for any service that should not run as **LocalSystem**.
 
 Step 4 is mandatory if your services run under a domain account, MSA, or local account.
 
