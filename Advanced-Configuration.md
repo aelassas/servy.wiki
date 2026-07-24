@@ -80,7 +80,7 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 *   `Timing:ScmAdditionalTimeMs`: (Default: `15000`) Buffer time in milliseconds added to Service Control Manager (SCM) operations to prevent premature timeouts.
 
 ### Desktop App Settings
-* `ManagerAppPublishPath`: (Default: `.\Servy.Manager.exe`) Path to the Servy desktop app launched from the Manager. Resolved relative to the Manager's base directory if not absolute.
+* `ManagerAppPublishPath`: (Default: `.\Servy.Manager.exe`) Path to the Servy Manager app launched from the Desktop app. Resolved relative to the Desktop app's base directory if not absolute.
 * General Logging settings (see **General Logging** section)
 
 ### Manager App Settings
