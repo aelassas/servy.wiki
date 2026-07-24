@@ -49,7 +49,7 @@ Here are the available recovery options:
   * **Max Restart Attempts**: optional, default is 3. Minimum is 0; set to 0 for unlimited restart attempts. The maximum number of recovery attempts before giving up.
   * **Heartbeat URL**: optional string. An absolute HTTP/HTTPS URL (e.g., `https://hc-ping.com/uuid`) used for sending out-of-band diagnostic heartbeat pings to external monitoring services (such as healthchecks.io or Uptime Kuma).
   * **Heartbeat URL Timeout**:  optional integer, default is 10 seconds (range: 2–30 seconds). Timeout for the heartbeat HTTP GET request.
-  * **Heartbeat URL Flags**: optional switch/boolean. Enables extended operational lifecycle state tracking flags (`/start`, `/fail`) appended to the Heartbeat URL. When enabled, Servy appends `/start` when the service starts up and `/fail` if recovery fails (e.g., transforming `https://hc-ping.com/your-uuid` into `https://hc-ping.com/your-uuid/start` or `https://hc-ping.com/your-uuid/fail`).
+  * **Heartbeat URL Flags**: optional switch/boolean. Appends `/start` when the service starts and `/fail` when recovery fails, to the Heartbeat URL (e.g., transforming `https://hc-ping.com/your-uuid` into `https://hc-ping.com/your-uuid/start` or `https://hc-ping.com/your-uuid/fail`).
   * **Failure Program Path**: optional failure program to run after all recovery attempts have failed (and, when health-monitoring is disabled, when the child process exits with a non-zero code).
   * **Failure Startup Directory**: optional failure program startup directory.
   * **Failure Program Parameters**: optional failure program parameters.
@@ -71,7 +71,7 @@ If health-monitoring is disabled, the failure program will run when the **child 
 * `--maxRestartAttempts`: Maximum restart attempts on failure.
 * `--heartbeatUrl`: Absolute URL for out-of-band diagnostic heartbeat pings.
 * `--heartbeatUrlTimeoutSeconds`: Timeout in seconds for the heartbeat URL request.
-* `--enableHeartbeatUrlFlags`: Enable extended operational lifecycle state tracking flags (`/start`, `/fail`) for heartbeat URL.
+* `--enableHeartbeatUrlFlags`: Appends `/start` when the service starts and `/fail` when recovery fails, to the Heartbeat URL.
 * `--failureProgramPath`: Path to an optional program to execute if all recovery attempts fail.
 * `--failureProgramStartupDir`: Optional working directory for the failure program.
 * `--failureProgramParams`: Optional parameters to pass to the failure program.
@@ -112,7 +112,7 @@ The following parameters are the PowerShell equivalents of the CLI health monito
 * `-MaxRestartAttempts`: Maximum number of recovery attempts before the service is stopped.
 * `-HeartbeatUrl`: String, optional. Absolute HTTP/HTTPS URL (e.g. `https://hc-ping.com/uuid`) for heartbeat pings.
 * `-HeartbeatUrlTimeoutSeconds`: Timeout in seconds for the heartbeat URL request.
-* `-EnableHeartbeatUrlFlags`: Switch parameter, optional. Enables extended operational state flags (`/start`, `/fail`).
+* `-EnableHeartbeatUrlFlags`: Switch parameter, optional. Appends `/start` when the service starts and `/fail` when recovery fails, to the Heartbeat URL.
 * `-FailureProgramPath`: Path to an optional program to execute after all recovery attempts have failed.
 * `-FailureProgramStartupDir`: Optional working directory for the failure program.
 * `-FailureProgramParams`: Optional parameters passed to the failure program.
