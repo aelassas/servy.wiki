@@ -74,7 +74,7 @@ The final environment seen by your process will be:
 
 > [!NOTE]
 > **Variable Ordering and Circular References:**
-> Variables are resolved using a multi-pass fixed-point algorithm, so the **order in which you define them does not matter** — `MY_LOGS=%MY_ROOT%\logs` resolves correctly even if `MY_ROOT` is defined later in the list. The expansion engine runs up to 5 passes; chains deeper than that will leave unresolved `%VAR%` placeholders and Servy logs a warning (\"Environment variable expansion reached maximum pass limit\").
+> Variables are resolved using a multi-pass fixed-point algorithm, so the **order in which you define them does not matter** - `MY_LOGS=%MY_ROOT%\logs` resolves correctly even if `MY_ROOT` is defined later in the list. The expansion engine runs up to 5 passes; chains deeper than that will leave unresolved `%VAR%` placeholders and Servy logs a warning (\"Environment variable expansion reached maximum pass limit\").
 >
 > **Avoid circular references:**
 > - **Self-reference** (`A=%A%`): caught as soon as the expansion engine encounters a value that contains its own `%NAME%` token. Logged as `Direct cycle detected for variable 'A'; leaving literal placeholder.` and the placeholder is left literal (unless the OS already exports a value for `A`, in which case the inherited value is substituted to mimic Windows `PATH`-append semantics).
