@@ -104,5 +104,5 @@ To integrate a Servy-managed Windows service with [healthchecks.io](https://heal
      --maxFailedChecks="3" `
      --recoveryAction="RestartService" `
      --heartbeatUrl="https://hc-ping.com/5f8c8d82-3d2d-4b82-9f0a-123456789abc" `
-     --heartbeatUrlTimeout="10" `
+     --heartbeatUrlTimeoutSeconds="10" `
      --enableHeartbeatUrlFlags
