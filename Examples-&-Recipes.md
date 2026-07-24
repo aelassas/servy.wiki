@@ -1,9 +1,6 @@
 This documentation shows how to run almost any application as a native Windows service using the Servy CLI, with practical examples across languages, runtimes, and infrastructure tools.
 
 ## Table of Contents
-<!--
-1. [Note on `--params` Usage](#note-on---params-usage)
--->
 1. [Introduction](#introduction)
 1. [Quick Start (Any App)](#quick-start-any-app)
 1. [How Servy Runs Your App](#how-servy-runs-your-app)
@@ -75,12 +72,7 @@ Servy can turn any app into a native Windows service. This page provides example
 Services can be installed and configured easily through the Servy Desktop App or the PowerShell module, but this page focuses on real-world examples using the Servy CLI for automation, scripting, and CI/CD pipelines.
 
 Once installed, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli` directly from any elevated Command Prompt or PowerShell session.
-<!--
-> [!Important]
-> If you face any issues with the CLI in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `--quiet` or `-q` options to suppress interactive output such as spinners or loading animations.
->
-> Starting with Servy v6.4+, the CLI automatically detects when no console is attached. You no longer need to pass `--quiet` manually. The CLI automatically suppresses spinners and console animations in non-interactive sessions (like SYSTEM tasks).
--->
+
 ## Quick Start (Any App)
 
 The basic pattern for running any application as a Windows service is:
@@ -649,17 +641,6 @@ servy-cli install `
   --startupDir="C:\scripts" `
   --startupType="Automatic"
 ```
-<!--
-You can find a sample AutoHotkey script [here](https://github.com/aelassas/servy/blob/main/tests/AutoHotkey.ahk).
-
-Running an AutoHotkey script as a service gives you clear advantages, but also some limits, and it really depends on what your script does.
-
-When a script runs as a service, it can start immediately when Windows starts. It does not have to wait for a user to log in, so it is great for scripts that should always be running in the background, even on a machine that stays logged out most of the time. This is helpful for automation tasks that do not depend on the desktop, such as file monitoring, network checks, background cleanup or anything that works quietly without talking to the user.
-
-The main limitation is that Windows services cannot normally interact with the desktop. This means hotkeys, mouse actions, sending keystrokes and interacting with windows on the screen will not work when the script runs as a service. These kinds of features require a user session, so they only work if the script runs after login, for example through the Startup folder or the Task Scheduler with "run at logon".
-
-A service is useful when you want something to run early and silently with no user involved. But if your AutoHotkey script needs to press keys, respond to hotkeys, show windows or control applications on the screen, then running it as a service will not work well. In that case, starting it after login is the right option.
--->
 
 ### Run a WSL Bash Script as a Service
 
