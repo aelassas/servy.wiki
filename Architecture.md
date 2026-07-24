@@ -437,7 +437,7 @@ While developing Servy, I ensure the stability and reliability of the solution t
 | **Servy.Infrastructure.IntegrationTests** | Integration tests for data persistence against a real SQLite database (schema initialization and Dapper execution). |
 | **Servy.Service.IntegrationTests** | Integration tests for the full service lifecycle and process management behaviors. |
 | **Servy.UI.IntegrationTests** | Integration tests for UI workflow orchestration and navigation logic. |
-| Servy.CLI.IntegrationTests | Integration tests for the command-line interface against real CLI process execution. |
+| **Servy.CLI.IntegrationTests** | Integration tests for the command-line interface against real CLI process execution. |
 | **Servy.Testing** | A shared utility project containing common test utilities used by all other test projects. |
 
 ### Continuous Integration and Coverage
