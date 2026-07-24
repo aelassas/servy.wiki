@@ -124,8 +124,8 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | RecoveryOnCleanExit | bool? | No | Whether to trigger the recovery action even when the wrapped process exits with a clean (zero) exit code. Default is `false`. (Available since 8.4) |
 | MaxRestartAttempts | int? | No | Maximum number of restart attempts if the service fails. |
 | HeartbeatUrl | string? | No | Absolute URL for out-of-band diagnostic heartbeat pings. |
-| HeartbeatUrlTimeoutSeconds | int? | No | Maximum time context in seconds for external heartbeat URL request. |
-| EnableHeartbeatUrlFlags | bool? | No | Enable extended operational lifecycle state tracking flags (/start, /fail) for heartbeat URL. |
+| HeartbeatUrlTimeoutSeconds | int? | No | Timeout in seconds for the heartbeat URL request. |
+| EnableHeartbeatUrlFlags | bool? | No | Append /start and /fail lifecycle suffixes to heartbeat URL pings. |
 | FailureProgramPath | string? | No | Optional path to the process to run on failure. |
 | FailureProgramStartupDirectory| string? | No | Optional working directory for the failure program. |
 | FailureProgramParameters| string? | No | Optional command-line parameters for the failure program. |
@@ -151,12 +151,6 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | PostStopExecutablePath | string? | No | Optional path to an executable that runs after the service stops. |
 | PostStopStartupDirectory | string? | No | Optional startup directory for the post-stop executable. |
 | PostStopParameters | string? | No | Optional parameters for the post-stop executable. |
-
-<!--
-| RunAsLocalSystem | bool? | No | Whether to run the service as LocalSystem account. |
-| UserAccount | string? | No | Optional user account name to run the service under. |
-| Password | string? | No | Optional password for the user account (stored encrypted in the database). |
--->
 
 > [!IMPORTANT]
 > `UserAccount`, `Password`, and `RunAsLocalSystem` are never exported. On import, any custom identity in the file is **discarded** (the service is reset to a password-less **LocalSystem** baseline) and a warning is logged; re-enter the account and password manually after import. `Pid`, `PreviousStopTimeout`, `ActiveStdoutPath`, and `ActiveStderrPath` are silently ignored and cannot be set through an import file.
