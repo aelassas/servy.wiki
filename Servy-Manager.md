@@ -52,9 +52,6 @@ Servy writes logs to both the Windows Event Log and log files in `%ProgramData%\
 
 <img alt="servy-gui-logs" src="https://github.com/user-attachments/assets/53eba82a-a879-4aa6-8af8-68928fa5aa5a" />
 
-
-Servy Manager is a utility for Servy that provides a centralized interface to manage all services installed or imported into Servy.  
-
 All services installed by Servy are persisted in a local database. Servy Manager displays these services and allows you to manage them easily:  
 
 - Search installed or imported services  
