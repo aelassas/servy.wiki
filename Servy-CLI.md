@@ -182,11 +182,11 @@ Copyright © 2026 Akram El Assas. All rights reserved.
   --heartbeatUrl                  Absolute URL for out-of-band diagnostic heartbeat
                                   pings.
 
-  --heartbeatUrlTimeoutSeconds    Maximum time context in seconds for external
-                                  heartbeat URL request.
+  --heartbeatUrlTimeoutSeconds    Timeout in seconds for external heartbeat URL 
+                                  requests.
 
-  --enableHeartbeatUrlFlags       Enable extended operational lifecycle state tracking
-                                  flags (/start, /fail) for heartbeat URL.
+  --enableHeartbeatUrlFlags       Append /start and /fail to the heartbeat URL on 
+                                  service start and failure.
 
   --failureProgramPath            The failure program path. Configure a script or
                                   executable to run when the wrapped process exits with
