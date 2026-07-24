@@ -10,16 +10,6 @@
 1. [Tests](#tests)
 1. [Contributing](#contributing)
 
-<!--
-- [Project Details](#project-details)
-  - [Servy (Main Application)](#servy-main-application)
-  - [Servy Manager](#servy-manager)
-  - [Servy.CLI (CLI)](#servy-cli-cli)
-  - [Servy.Core (Core Library)](#servycore-core-library)
-  - [Servy.Infrastructure (Infrastructure layer)](#servyinfrastructure-infrastructure-layer)
-  - [Servy.Service (Windows Service)](#servyservice-windows-service)
-  - [Servy.Restarter (Restart Manager)](#servyrestarter-restart-manager)
--->
 
 ## Overview
 
@@ -339,7 +329,7 @@ private static async Task<T?> ResolveWithLegacyFallbackAsync<T>(
     return result;
 }
 ```
-*Note:* Name lookups go through a trimmed to verbatim legacy-row fallback.
+*Note:* `Name` lookups query with the trimmed name first, then fall back to the verbatim name so legacy rows (Servy <= 8.3, stored untrimmed) are still found.
 
 By keeping all persistence logic in `Servy.Infrastructure`, Servy maintains **separation of concerns**, ensuring that higher layers (Core, CLI, GUI) remain independent of the underlying storage mechanism.
 
