@@ -36,7 +36,7 @@ This is one of the most common problems when wrapping an app as a Windows servic
 
 Possible causes & fixes:
 
-* **Access Denied / Permissions Issue:** If the service runs under an account other than Local System, make sure to grant **Modify** access to `%ProgramData%\Servy` for the account running the service.
+* **Access Denied / Permissions Issue:** If the service runs under an account other than **LocalSystem**, make sure to grant **Modify** access to `%ProgramData%\Servy` for the account running the service.
 * **Missing working directory:**
   Many apps (Node.js, Python, .NET, Java…) rely on relative paths.
   *Real case:* A user had a Node app that read `./config.json`. It worked manually but failed as a service because Servy launched it from `C:\Program Files\nodejs\`. Setting the working directory fixed it.
@@ -69,7 +69,7 @@ Possible causes & fixes:
 
 ## Logs not appearing
 
-If your stdout/stderr logs are empty, Servy is running, but your app's output isn't being captured.
+If your `stdout`/`stderr` logs are empty, Servy is running, but your app's output isn't being captured.
 
 Possible causes & fixes:
 
@@ -78,9 +78,9 @@ Possible causes & fixes:
 * Your application doesn't flush output
   Some apps buffer logs until the process ends.
   Fix: Enable unbuffered output or add explicit flush calls.
-* Your app logs to its own file instead of stdout/stderr
+* Your app logs to its own file instead of `stdout`/`stderr`
   Check your internal logging settings.
-* **Console UI mode is enabled (`--enableConsoleUI`)**: stdout/stderr redirection is intentionally disabled when Console UI is on. 
+* **Console UI mode is enabled (`--enableConsoleUI`)**: `stdout`/`stderr` redirection is intentionally disabled when Console UI is on. 
   Disable `--enableConsoleUI` if you need Servy to capture the app's output to the configured log files.
 
 
@@ -93,8 +93,8 @@ Possible causes & fixes:
 
 * The wrapped process is exiting on startup (most common)
   Servy's heartbeat checks whether the wrapped process is still running, not an HTTP health endpoint. If the heartbeat trips,
-  it almost always means the process crashed or exited. Check stdout/stderr logs for the actual error.
-* Startup time exceeds HeartbeatInterval × MaxFailedChecks
+  it almost always means the process crashed or exited. Check `stdout`/`stderr` logs for the actual error.
+* Startup time exceeds `HeartbeatInterval × MaxFailedChecks`
   Default is `30s × 3 = 90s` before recovery fires. If your app needs longer, increase HeartbeatInterval or MaxFailedChecks.
 * Use a Pre-Launch hook for slow warm-up
   If your app fails to come up within the heartbeat budget because of a heavy initialization step (loading ML models,
