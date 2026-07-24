@@ -5,13 +5,14 @@
 3.  [Setup Toast Notifications via Task Scheduler](#setup-toast-notifications-via-task-scheduler)
 4.  [Manual Notification (Optional)](#manual-notification-optional)
 5.  [Email Notifications](#email-notifications)
-6.  [Limitations](#limitations)
-7.  [Tips](#tips)
-8.  [Troubleshooting](#troubleshooting)
+6.  [Heartbeat Ping URL Notifications](#heartbeat-ping-url-notifications)
+7.  [Limitations](#limitations)
+8.  [Tips](#tips)
+9.  [Troubleshooting](#troubleshooting)
 
 ## Introduction
 
-Servy can notify users when a managed service fails by showing interactive Windows toast notifications or sending an email. This allows administrators to be immediately aware of service crashes or health check failures without constantly monitoring the application interface.
+Servy can notify users when a managed service fails by showing interactive Windows toast notifications, sending an email, or firing out-of-band HTTP heartbeat pings to external monitoring services. This allows administrators to be immediately aware of service crashes or health check failures without constantly monitoring the application interface.
 
 ## Requirements
 
@@ -28,6 +29,9 @@ Servy can notify users when a managed service fails by showing interactive Windo
 * Windows 7 SP1+ / Windows Server 2008 R2+
 * PowerShell 5.1+ (`Get-WinEvent`)
 * SMTP relay reachable from the host
+
+### For Heartbeat Ping URL Notifications
+* Direct or proxy-routed HTTP/HTTPS outbound connectivity to your designated monitoring endpoint (e.g., Healthchecks.io, Uptime Kuma, Pingdom).
 
 ## Setup Toast Notifications via Task Scheduler
 
@@ -90,6 +94,7 @@ For server environments where users may not have an active desktop session, Serv
     $cred | Export-Clixml -Path (Join-Path $targetDir "smtp-cred.xml")
     ```
 
+
 > [!IMPORTANT]
 > **CRITICAL SECURITY NOTE:** Windows encrypts this XML file using the Data Protection API (DPAPI). This means the file can **only be decrypted by the exact user account that created it**. You must run the `Get-Credential` command while logged in as the same user account that will run the Scheduled Task. If the task runs as `SYSTEM`, you must generate the credentials as `SYSTEM`.
 
@@ -122,23 +127,50 @@ If you cannot use PsExec, change the Scheduled Task to run under a dedicated ser
           * Check **"Run with highest privileges"**.
           * Ensure the user specified in the security options matches the user who generated `smtp-cred.xml` in Step 3.
 
+
 > [!IMPORTANT]
 > If you are using the portable version of Servy, you must edit `ServyFailureEmail.xml` and replace `{SERVY_INSTALL_PATH}` with the absolute path to the directory containing your Servy executable.
+
+## Heartbeat Ping URL Notifications
+
+In addition to local toasts and emails, Servy supports real-time out-of-band notification pings directly to external uptime and health monitoring services (such as [Healthchecks.io](https://www.google.com/search?q=https://healthchecks.io/), Uptime Kuma, or Pingdom).
+
+Servy executes asynchronous HTTP GET calls based on operational lifecycle states:
+
+* **Startup Notification (`/start`):** When `--enableHeartbeatUrlFlags` is enabled, Servy issues a ping to `https://hc-ping.com/your-uuid/start` upon service startup to notify your monitoring platform that the process has initialized.
+* **Periodic Health Check Ping:** Every successful health check iteration transmits a ping to `https://hc-ping.com/your-uuid` to refresh the uptime timer.
+* **Failure Alert Ping (`/fail`):** When a child process crashes, health check retries fail, or restart quotas are exceeded, Servy immediately fires a ping to `https://hc-ping.com/your-uuid/fail` (when `--enableHeartbeatUrlFlags` is enabled) to trigger instant alerts across your connected platforms (Slack, PagerDuty, Teams, SMS).
+
+```powershell
+.\servy-cli install `
+  --name="MyWorkerService" `
+  --path="C:\Services\Worker.exe" `
+  --enableHealth `
+  --heartbeatInterval="60" `
+  --maxFailedChecks="3" `
+  --recoveryAction="RestartService" `
+  --heartbeatUrl="https://hc-ping.com/your-uuid" `
+  --heartbeatUrlTimeout="10" `
+  --enableHeartbeatUrlFlags
+```
+
+For full details on configuring out-of-band ping intervals and timeout limits, see [Integration with Monitoring Tools](https://www.google.com/search?q=https://github.com/aelassas/servy/wiki/Integration-with-Monitoring-Tools).
 
 ## Limitations
 
 * **Interactive Session Required:** Toast notifications operate strictly in the user context (Session 1+). They will not appear if the task is run as `SYSTEM` (Session 0) or if the user is completely logged out.
-* **Event Log Dependency:** The Task Scheduler triggers are bound to the Windows Event Log. Notifications will only fire for events logged specifically by the "Servy" source with an Error level.
+* **Event Log Dependency:** Task Scheduler triggers for toast and email scripts are bound to the Windows Event Log. Notifications will only fire for events logged specifically by the "Servy" source with an Error level.
 * **Credential Portability:** The `smtp-cred.xml` file cannot be copied to another machine or used by another user account without being regenerated.
+* **Network Connectivity for Heartbeat Pings:** Heartbeat URL pings require outbound HTTP/HTTPS communication. High-security offline environments without internet or proxy routing will drop out-of-band ping attempts.
 
 ## Tips
 
 * **State Tracking:** The PowerShell scripts maintain a `.dat` timestamp file (e.g., `last-processed-toast.dat`) in the `taskschd` directory to ensure they do not send duplicate alerts for the same error. If you need to test the notification pipeline, delete this file. **Note:** Only the single most recent error will be processed on the next run; older unread errors will be dropped to prevent alert floods. To replay history, set the file's contents to a timestamp older than the events you want to see (in ISO 8601 `o` format, e.g. `2026-01-01T00:00:00.0000000Z`).
 * **Customization:** You can safely edit the `.ps1` scripts to customize the toast notification titles, icons, or email HTML bodies to fit your organization's monitoring standards.
-* **Defense in Depth:** Combine both Toast and Email notifications. Toasts are great for developers working locally, while emails ensure server administrators never miss an alert.
+* **Defense in Depth:** Combine Toasts, Emails, and Heartbeat Ping URLs. Toasts notify developers locally, emails notify sysadmins via inbox, and Heartbeat Ping URLs integrate seamlessly into automated incident response tools (PagerDuty, Slack).
 
 ## Troubleshooting
 
 * **Symptom:** Emails are never sent, and the fallback log (`ServyFailureEmail.log`) shows `"Key not valid for use in specified state"` or a similar `CryptographicException`.
-  * **Cause:** This indicates the `smtp-cred.xml` credential file was encrypted by a different Windows account than the Scheduled Task's Run-As identity. 
-  * **Fix:** Refer to the [Generating credentials as SYSTEM](#generating-credentials-as-system) section to regenerate the credential file using the exact user context configured in the task.
+* **Cause:** This indicates the `smtp-cred.xml` credential file was encrypted by a different Windows account than the Scheduled Task's Run-As identity.
+* **Fix:** Refer to the [Generating credentials as SYSTEM](https://www.google.com/search?q=%23generating-credentials-as-system) section to regenerate the credential file using the exact user context configured in the task.
