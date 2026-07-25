@@ -60,6 +60,8 @@ This FAQ is intended for IT administrators modernizing legacy workloads as well 
 1. [Is there a way to view service logs in real time?](#is-there-a-way-to-view-service-logs-in-real-time)
 1. [Can Servy send notifications or emails on service failures or restarts?](#can-servy-send-notifications-or-emails-on-service-failures-or-restarts)
 1. [Does Servy provide CPU and RAM monitoring?](#does-servy-provide-cpu-and-ram-monitoring)
+1. [How do I monitor my service using a Heartbeat URL?](#how-do-i-monitor-my-service-using-a-heartbeat-url)
+1. [How can I get failure alerts sent to Slack, Microsoft Teams, Phone Call, or WhatsApp?](#how-can-i-get-failure-alerts-sent-to-slack-microsoft-teams-phone-call-or-whatsapp)
 
 ### [Shutdown & Process Handling](#shutdown--process-handling-1)
 
@@ -335,6 +337,39 @@ Metrics details include:
  * **Process Tree Aggregation:** Servy dynamically aggregates metrics across the entire process tree. This means the reported performance data includes the core wrapped service process as well as all active child and descendant processes spawned by it.
 
 **Note on RAM values:** Operators comparing Servy to Task Manager will notice that Servy's RAM values are generally higher than Task Manager's default "Memory" column. This is intentional. Task Manager defaults to showing the *Private Working Set* (only the memory currently sitting in physical RAM). Because Windows aggressively pages background service memory to disk under pressure, Working Set is an unreliable metric for monitoring background services. Servy uses the Commit Size to ensure you see the true memory footprint of your service, making it much easier to detect memory leaks and actual resource consumption.
+
+#### How do I monitor my service using a Heartbeat URL?
+
+Servy includes built-in support for sending HTTP GET heartbeat pings to external monitoring platforms like [healthchecks.io](https://healthchecks.io/) or Uptime Kuma.
+
+Configure these fields in your service settings:
+
+* **Heartbeat URL:** Set your monitoring endpoint (e.g., `https://hc-ping.com/your-uuid`).
+* **Heartbeat URL Timeout:** Set the HTTP request timeout between 2 and 30 seconds (default is 10 seconds).
+* **Heartbeat URL Flags:** Enable this option to append `/start` when the service starts and `/fail` when process recovery fails.
+
+When configured, Servy handles pings automatically:
+* **Startup:** Sends a GET request to `https://hc-ping.com/your-uuid/start` (if flags are enabled).
+* **Healthy Execution:** Sends a GET request to `https://hc-ping.com/your-uuid` on every successful health check loop pass.
+* **Failure or Crash:** Sends a GET request to `https://hc-ping.com/your-uuid/fail` when a crash occurs or recovery attempts are exhausted (if flags are enabled).
+
+
+#### How can I get failure alerts sent to Slack, Microsoft Teams, Phone Call, or WhatsApp?
+
+Servy relies on out-of-band monitoring services to deliver real-time incident alerts. Point Servy's **Heartbeat URL** to a ping provider like [healthchecks.io](https://healthchecks.io/), which natively connects to downstream notification platforms.
+
+1. Create a check in your monitoring service (e.g., healthchecks.io) and copy its unique ping URL.
+2. Enter the URL into Servy's **Heartbeat URL** setting and enable **Heartbeat URL Flags**.
+3. In your monitoring service dashboard, attach your preferred integration channels. 
+
+When Servy sends a `/fail` signal or stops pinging because the host machine went down, the monitoring platform triggers alerts to your configured channels, including:
+
+* **Chat & Collaboration:** Slack, Microsoft Teams, Discord, Telegram, WhatsApp, Signal, Google Chat, Matrix, Mattermost, Rocket.Chat, Zulip.
+* **Incident Management & Webhooks:** PagerDuty, Opsgenie, Splunk On-Call, Spike.sh, PagerTree, custom Webhooks.
+* **Direct Notifications:** Email, SMS, Phone Call, Pushbullet, Pushover, ntfy, Gotify.
+* **Issue & Event Tracking:** GitHub Issues, Trello, Prometheus.
+
+**Tip:** For local or isolated alerting without an external ping service, you can also use Servy's **Failure Program Path** to execute a local script (such as a PowerShell script calling a Slack Webhook) after all recovery attempts fail.
 
 ## Shutdown & Process Handling
 
