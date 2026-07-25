@@ -1,4 +1,4 @@
-Welcome to the Servy **Frequently Asked Questions** guide. Servy is a purpose-built Windows service wrapper designed to run non-service applications, including those written in Node.js, Python, Go, Java, or .NET, as reliable and first-class Windows services.
+Welcome to the Servy Frequently Asked Questions guide. Servy is a purpose-built Windows service wrapper designed to run non-service applications, including those written in Node.js, Python, Go, Java, or .NET, as reliable and first-class Windows services.
 
 Many background applications begin life as simple console processes. In production environments, however, they often require structured lifecycle management such as automatic restarts, graceful shutdowns, and continuous monitoring. Servy bridges the gap between portable application code and the Windows Service Control Manager (SCM) by providing a centralized way to manage logs, environment variables, process health, and recovery behavior without requiring changes to the application itself.
 
