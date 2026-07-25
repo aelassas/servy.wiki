@@ -6,7 +6,7 @@
 1.  [Manual Notification (Optional)](#manual-notification-optional)
 1.  [Email Notifications](#email-notifications)
 1.  [Heartbeat Ping URL Notifications](#heartbeat-ping-url-notifications)
-1.  [External Alerts via Heartbeat URLs (Slack, Teams, WhatsApp, Phone Call, etc.)](#external-alerts-via-heartbeat-urls-slack-teams-whatsapp-phone-call-etc)
+1.  [External Alerts via Heartbeat URLs (Slack, Teams, Phone Call, etc.)](#external-alerts-via-heartbeat-urls-slack-teams-phone-call-etc)
 1.  [Limitations](#limitations)
 1.  [Tips](#tips)
 1. [Troubleshooting](#troubleshooting)
@@ -157,7 +157,7 @@ Servy executes asynchronous HTTP GET calls based on operational lifecycle states
 
 For full details on configuring out-of-band ping intervals and timeout limits, see [Integration with Monitoring Tools](https://github.com/aelassas/servy/wiki/Integration-with-Monitoring-Tools).
 
-## External Alerts via Heartbeat URLs (Slack, Teams, WhatsApp, Phone Call, etc.)
+## External Alerts via Heartbeat URLs (Slack, Teams, Phone Call, etc.)
 
 #### How can I get failure alerts sent to Slack, Microsoft Teams, Phone Call, or WhatsApp?
 
