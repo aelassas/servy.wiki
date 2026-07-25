@@ -1,14 +1,15 @@
 ## Table of Contents
 
 1.  [Introduction](#introduction)
-2.  [Requirements](#requirements)
-3.  [Setup Toast Notifications via Task Scheduler](#setup-toast-notifications-via-task-scheduler)
-4.  [Manual Notification (Optional)](#manual-notification-optional)
-5.  [Email Notifications](#email-notifications)
-6.  [Heartbeat Ping URL Notifications](#heartbeat-ping-url-notifications)
-7.  [Limitations](#limitations)
-8.  [Tips](#tips)
-9.  [Troubleshooting](#troubleshooting)
+1.  [Requirements](#requirements)
+1.  [Setup Toast Notifications via Task Scheduler](#setup-toast-notifications-via-task-scheduler)
+1.  [Manual Notification (Optional)](#manual-notification-optional)
+1.  [Email Notifications](#email-notifications)
+1.  [Heartbeat Ping URL Notifications](#heartbeat-ping-url-notifications)
+1.  [External Alerts via Heartbeat URLs (Slack, Teams, WhatsApp, Phone Call, etc.)](#external-alerts-via-heartbeat-urls-slack-teams-whatsapp-phone-call-etc)
+1.  [Limitations](#limitations)
+1.  [Tips](#tips)
+1. [Troubleshooting](#troubleshooting)
 
 ## Introduction
 
@@ -155,6 +156,25 @@ Servy executes asynchronous HTTP GET calls based on operational lifecycle states
 ```
 
 For full details on configuring out-of-band ping intervals and timeout limits, see [Integration with Monitoring Tools](https://github.com/aelassas/servy/wiki/Integration-with-Monitoring-Tools).
+
+## External Alerts via Heartbeat URLs (Slack, Teams, WhatsApp, Phone Call, etc.)
+
+#### How can I get failure alerts sent to Slack, Microsoft Teams, Phone Call, or WhatsApp?
+
+Servy relies on out-of-band monitoring services to deliver real-time incident alerts. Point Servy's **Heartbeat URL** to a ping provider like [healthchecks.io](https://healthchecks.io/), which natively connects to downstream notification platforms.
+
+1. Create a check in your monitoring service (e.g., `healthchecks.io`) and copy its unique ping URL.
+2. Enter the URL into Servy's **Heartbeat URL** setting and enable **Heartbeat URL Flags**.
+3. In your monitoring service dashboard, attach your preferred integration channels.
+
+When Servy sends a `/fail` signal or stops pinging because the host machine went down, the monitoring platform triggers alerts to your configured channels, including:
+
+* **Chat & Collaboration:** Slack, Microsoft Teams, Discord, Telegram, WhatsApp, Signal, Google Chat, Matrix, Mattermost, Rocket.Chat, Zulip.
+* **Incident Management & Webhooks:** PagerDuty, Opsgenie, Splunk On-Call, Spike.sh, PagerTree, custom Webhooks.
+* **Direct Notifications:** Email, SMS, Phone Call, Pushbullet, Pushover, ntfy, Gotify.
+* **Issue & Event Tracking:** GitHub Issues, Trello, Prometheus.
+
+**Tip:** For local or isolated alerting without an external ping service, you can also use Servy's **Failure Program Path** to execute a local script (such as a PowerShell script calling a Slack Webhook) after all recovery attempts fail.
 
 ## Limitations
 
