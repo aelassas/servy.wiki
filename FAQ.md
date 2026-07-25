@@ -358,7 +358,7 @@ When configured, Servy handles pings automatically:
 
 Servy relies on out-of-band monitoring services to deliver real-time incident alerts. Point Servy's **Heartbeat URL** to a ping provider like [healthchecks.io](https://healthchecks.io/), which natively connects to downstream notification platforms.
 
-1. Create a check in your monitoring service (e.g., healthchecks.io) and copy its unique ping URL.
+1. Create a check in your monitoring service (e.g., `healthchecks.io`) and copy its unique ping URL.
 2. Enter the URL into Servy's **Heartbeat URL** setting and enable **Heartbeat URL Flags**.
 3. In your monitoring service dashboard, attach your preferred integration channels. 
 
