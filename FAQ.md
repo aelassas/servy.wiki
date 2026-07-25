@@ -130,17 +130,15 @@ Servy is not about promoting Windows over other platforms. It is about solving a
 
 ### Is Servy the same as Windows Task Scheduler?
 
-Not exactly. While Task Scheduler can run tasks at boot, it's not as reliable or fully featured as a proper Windows service manager, which starts at boot, continuously supervises the process, and applies restart and recovery behavior.
+No. While it might be possible to recreate a similar setup using Task Scheduler, you would need to combine several different tools and scripts for process supervision, log rotation, and performance monitoring.
 
-Where Servy differs is in intent and ergonomics rather than raw capability. Task Scheduler can be made to behave like a service, but doing so usually requires careful trigger configuration, credential management, recovery logic via additional tasks, and external monitoring. That works, but it’s not its primary design goal.
-
-Servy is purpose-built to manage a single long-running process as a Windows service. It starts at boot, runs under the Service Control Manager, continuously supervises the process, and applies restart, health, logging, and lifecycle rules in one place.
+Servy provides a single, centralized platform to install, configure, manage, and monitor your Windows services in real time. Instead of juggling multiple tools, Servy handles process supervision, automatic restarts, live CPU/RAM usage tracking, stdout/stderr log streaming, and failure alerts out of the box.
 
 ### How does Servy compare to sc.exe?
 
 `sc.exe` doesn't wrap any app as a service; it only manages binaries already specifically written to communicate with the Windows Service API. If you try to force a regular executable through it, the service will usually time out and fail because it doesn't know how to talk to the Service Control Manager (SCM). Servy acts as that necessary bridge, allowing you to run any app as a service without rewriting a single line of code.
 
-Beyond just staying alive, Servy replaces many tools with a single dashboard. Instead of jumping between Task Manager for RAM, Event Viewer for system errors, and raw text files for logs, you get live telemetry and searchable stdout/stderr in one view. It also handles complex lifecycle logic like running cleanup scripts, post-stop hooks, checking dependencies or pre-launch hooks, that sc.exe simply isn't built to handle.
+Beyond just staying alive, Servy replaces many tools with a single dashboard. Instead of jumping between Task Manager for RAM, Event Viewer for system errors, and raw text files for logs, you get live telemetry and searchable stdout/stderr in one view. It also handles complex lifecycle logic like running cleanup scripts, post-stop hooks, checking dependencies or pre-launch hooks, that `sc.exe` simply isn't built to handle.
 
 ### How does Servy compare to NSSM?
 
@@ -160,13 +158,13 @@ For very simple scenarios, SrvAny can be sufficient when the goal is simply to s
 
 ### How does Servy compare to Docker Desktop?
 
-Just as Docker Desktop takes the black box of containers and gives you a visual dashboard for logs, resource usage, and lifecycle management, Servy does the same for the Windows Service Control Manager. It essentially modernizes the management of native background tasks so you don't have to hunt through system tools like Event Viewer or Services.msc just to see if your app is behaving.
+Just as Docker Desktop takes the black box of containers and gives you a visual dashboard for logs, resource usage, and lifecycle management, Servy does the same for the Windows Service Control Manager. It essentially modernizes the management of native background tasks so you don't have to hunt through system tools like Event Viewer or `services.msc` just to see if your app is behaving.
 
 The key difference is that while Docker provides an isolated environment (containers), Servy provides observability and control for native processes. It's perfect for scenarios where you want the Docker-like visibility of live stdout/stderr and resource telemetry, but you need your application to run directly on the host OS with full access to the Windows environment. It brings that modern, container-style management workflow to traditional Windows infrastructure.
 
 ### How does Servy compare to Tanuki's wrapper and is it compatible with Waratek RASP?
 
-Tanuki’s wrapper is tightly focused on the JVM and Java process lifecycle, often injecting native libraries. Servy is language-agnostic and treats the application as an external executable, staying outside the JVM boundary.
+Tanuki's wrapper is tightly focused on the JVM and Java process lifecycle, often injecting native libraries. Servy is language-agnostic and treats the application as an external executable, staying outside the JVM boundary.
 
 Because Servy does not instrument or modify the JVM, it avoids many compatibility issues with tools like Waratek RASP. As long as the JVM is launched with the correct options, Servy manages the service lifecycle without interfering with internal Java operations.
 
@@ -281,7 +279,7 @@ The main risk is race conditions. If your Pre-Stop hook is meant to "drain" traf
 
 Servy does not recreate the Windows service when you change the application path, parameters, or other runtime settings.
 
-Servy acts as a service wrapper. The Windows service that gets registered in the Service Control Manager is Servy.Service.exe itself. The executable path, arguments, working directory, and other settings are stored in Servy's internal configuration. When you modify those settings, Servy updates its own configuration and uses it when launching the target process. The Windows service entry is not deleted and recreated for those changes.
+Servy acts as a service wrapper. The Windows service that gets registered in the Service Control Manager is `Servy.Service.exe` itself. The executable path, arguments, working directory, and other settings are stored in Servy's internal configuration. When you modify those settings, Servy updates its own configuration and uses it when launching the target process. The Windows service entry is not deleted and recreated for those changes.
 
 If you make changes to the configuration, click Install, and then restart the service so that the changes take effect, that does not affect the Service SID or any permissions granted to it, as long as the service is not deleted and recreated.
 
@@ -322,7 +320,7 @@ Yes, Servy Manager includes a log viewer with filtering and search, so you can q
 
 ### Can Servy send notifications or emails on service failures or restarts?
 
-Yes, Servy can generate notifications and send emails when an error occurs, helping you stay informed about service health.
+Yes, Servy can generate notifications and send emails when an error occurs, helping you stay informed about service health. See [Service Event Notifications](./Service-Event-Notifications) for more details.
 
 ### Does Servy provide CPU and RAM monitoring?
 
@@ -338,7 +336,7 @@ Metrics details include:
 
 **Note on RAM values:** Operators comparing Servy to Task Manager will notice that Servy's RAM values are generally higher than Task Manager's default "Memory" column. This is intentional. Task Manager defaults to showing the *Private Working Set* (only the memory currently sitting in physical RAM). Because Windows aggressively pages background service memory to disk under pressure, Working Set is an unreliable metric for monitoring background services. Servy uses the Commit Size to ensure you see the true memory footprint of your service, making it much easier to detect memory leaks and actual resource consumption.
 
-#### How do I monitor my service using a Heartbeat URL?
+### How do I monitor my service using a Heartbeat URL?
 
 Servy includes built-in support for sending HTTP GET heartbeat pings to external monitoring platforms like [healthchecks.io](https://healthchecks.io/) or Uptime Kuma.
 
@@ -354,7 +352,7 @@ When configured, Servy handles pings automatically:
 * **Failure or Crash:** Sends a GET request to `https://hc-ping.com/your-uuid/fail` when a crash occurs or recovery attempts are exhausted (if flags are enabled).
 
 
-#### How can I get failure alerts sent to Slack, Microsoft Teams, Phone Call, or WhatsApp?
+### How can I get failure alerts sent to Slack, Microsoft Teams, Phone Call, or WhatsApp?
 
 Servy relies on out-of-band monitoring services to deliver real-time incident alerts. Point Servy's **Heartbeat URL** to a ping provider like [healthchecks.io](https://healthchecks.io/), which natively connects to downstream notification platforms.
 
@@ -409,7 +407,7 @@ Creating and controlling Windows services requires elevated permissions.
 
 ### Is Servy compatible with older Windows versions?
 
-The modern build supports **Windows 10 (1809+)**, **Windows 11**, and **Windows Server 2016+**. Legacy systems such as Windows 7 SP1 and Server 2008 R2 are also supported via a dedicated **.NET 4.8 build**. See the [Installation Guide](./Installation-Guide#version-comparison) to choose the right version for your OS.
+The modern build supports **Windows 10 (1809+)**, **Windows 11**, and **Windows Server 2016+**. Legacy systems such as Windows 7 SP1 and Server 2008 R2 are also supported via a dedicated **.NET Framework 4.8 build**. See the [Installation Guide](./Installation-Guide#version-comparison) to choose the right version for your OS.
 
 ### Does Servy work on offline servers?
 
@@ -428,15 +426,15 @@ Services installed with Servy remain registered in Windows and working until you
 
 ### Does Servy support environment variables for the wrapped process?
 
-Yes, Servy provides full support for environment variables. You can configure these through the Advanced tab in the Servy Desktop App, the `--envVars` flag in the Servy CLI, or the `-EnvVars` parameter within the PowerShell module. Furthermore, Servy allows for environment variable expansion within process paths, working directories, and parameters, ensuring your configuration remains dynamic and flexible across different environments.
+Yes, Servy provides full support for environment variables. You can configure these through the Advanced tab in the Servy Desktop App, the `--envVars` option in the Servy CLI, or the `-EnvVars` parameter within the PowerShell module. Furthermore, Servy allows for environment variable expansion within process paths, working directories, and parameters, ensuring your configuration remains dynamic and flexible across different environments.
 
 ### Does Servy support service dependencies?
 
-Yes, service dependencies can be managed easily within the ecosystem. You can define these dependencies via the Advanced tab in the Servy Desktop App, the `--deps` flag in the CLI, or the `-Deps` parameter in the PowerShell module. For better oversight, the Servy Manager allows you to visualize these relationships alongside real-time status indicators, where green signifies a running service, red indicates a stopped service, and orange warns of a dependency cycle.
+Yes, service dependencies can be managed easily within the ecosystem. You can define these dependencies via the Advanced tab in the Servy Desktop App, the `--deps` option in the CLI, or the `-Deps` parameter in the PowerShell module. For better oversight, the Servy Manager allows you to visualize these relationships alongside real-time status indicators, where green signifies a running service, red indicates a stopped service, and orange warns of a dependency cycle.
 
 ### Does Servy support gMSA and AD log on?
 
-Yes, Servy provides comprehensive support for Group Managed Service Accounts (gMSA) and Active Directory (AD) logons, alongside standard domain and local accounts. It is also compatible with passwordless accounts and built-in Windows service identities such as NetworkService and LocalService. You can configure these credentials within the Log On tab of the Servy Desktop App, by using the `--user` and `--password` flags in the CLI, or via the `-User` and `-Password` parameters in the PowerShell module. For gMSA and passwordless accounts, the password field should be left blank, allowing Servy to manage the authentication handshake automatically with the domain controller.
+Yes, Servy provides support for Group Managed Service Accounts (gMSA) and Active Directory (AD) logons, alongside standard domain and local accounts. It is also compatible with passwordless accounts and built-in Windows service identities such as NetworkService and LocalService. You can configure these credentials within the Log On tab of the Servy Desktop App, by using the `--user` and `--password` options in the CLI, or via the `-User` and `-Password` parameters in the PowerShell module. For gMSA and passwordless accounts, the password field should be left blank, allowing Servy to manage the authentication handshake automatically with the domain controller.
 
 ### Why does Excel COM automation fail when my application runs as a Windows service?
 
