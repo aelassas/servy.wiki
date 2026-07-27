@@ -45,7 +45,7 @@ You can verify that the "Locked Room" is active by checking the Access Control L
 #### Implementation Context for Auditors
 To reconcile this with the source code, auditors can refer to the following logic gates:
 *   **Inno Setup (`servy.iss`):** The `ShouldAddCurrentUser` check ensures the interactive installer's account is added to the folder ACL.
-*   **Runtime (`SecurityHelper.cs`):** The `ApplySecurityRules` method checks if the current `UserSid` is the `SystemSid`. If they differ, it explicitly adds the `FileSystemRights.FullControl` rule to the directory.
+*   **Runtime (`SecurityHelper.cs`):** The  `ApplySecurityRules` adds an explicit Full Control ACE for the current user **only when that user is neither the LocalSystem account nor a member of the Administrators group** (admins and SYSTEM are already covered by the mandatory Administrators/SYSTEM ACEs). The interactive installer's account ACE is added separately by the Inno Setup `ShouldAddCurrentUser` step and preserved by `ApplySecurityRules`.
 
 #### Subdirectory Inheritance Note
 While the root vault (`%ProgramData%\Servy`) has inheritance explicitly broken, all internal child folders such as `recovery`, `db`, and `security` are created with inheritance enabled relative to the vault root. This ensures the three-principal "Locked Room" security model is maintained consistently throughout the entire data structure without redundant ACL writes.
@@ -183,7 +183,7 @@ Servy operates on a Single Trust Boundary model. All services managed by Servy l
 | Custom Service Accounts | Modify | User (Manual) |
 | Standard Users | None | Servy (Automatic) |
 
-> The installing user ACE is added by `SecurityHelper.ApplySecurityRules` only when the current process identity is not SYSTEM. If Servy was installed/run strictly under SYSTEM (e.g. unattended deployment), this row does not appear in the ACL.
+> The installing user ACE is added by `SecurityHelper.ApplySecurityRules` only when the current process identity is **neither SYSTEM nor an Administrator**; for elevated (admin) installs the account instead appears via the installer-added ACE."
 
 > [!NOTE]
 > If you run a service under a custom Service Account, you must manually grant that account **Modify** rights to `%ProgramData%\Servy`. Standard users are blocked by default for your protection.
