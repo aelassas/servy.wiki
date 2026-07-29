@@ -23,13 +23,15 @@ This guide explains how to fine-tune the Servy ecosystem, from application refre
 
 | Component | Modern Build (.NET 10+) | Legacy Build (.NET 4.8) |
 | :--- | :--- | :--- |
-| **Desktop App** | `%ProgramFiles%\Servy\appsettings.json` | `...\Servy.exe.config` |
+| **Desktop App** | `%ProgramFiles%\Servy\appsettings.desktop.json` | `...\Servy.exe.config` |
 | **CLI** | `%ProgramFiles%\Servy\appsettings.cli.json` | `...\servy-cli.exe.config` |
 | **Manager App** | `%ProgramFiles%\Servy\appsettings.manager.json` | `...\Servy.Manager.exe.config` |
-| **Windows Service** | `%ProgramData%\Servy\appsettings.json` | `...\Servy.Service.Net48.exe.config` |
-| **Windows Service (CLI)** | `%ProgramData%\Servy\appsettings.json` | `...\Servy.Service.CLI.Net48.exe.config` |
+| **Windows Service** | `%ProgramData%\Servy\appsettings.service.json` | `...\Servy.Service.Net48.exe.config` |
+| **Windows Service (CLI)** | `%ProgramData%\Servy\appsettings.service.json` | `...\Servy.Service.CLI.Net48.exe.config` |
 | **Restarter** | `%ProgramData%\Servy\appsettings.restarter.json` | `...\Servy.Restarter.Net48.exe.config` |
 
+> [!NOTE]
+> For Servy v8.7 and below, the settings file for the desktop app and service is named `appsettings.json`. For Servy v8.8+, refer to the table above.
 
 ## Logging Configuration
 
