@@ -89,7 +89,7 @@ This FAQ is intended for IT administrators modernizing legacy workloads as well 
 1. [Can Servy run OneDrive as a Service using Azure Login?](#can-servy-run-onedrive-as-a-service-using-azure-login)
 1. [Does Servy support ClickOnce-like update behavior?](#does-servy-support-clickonce-like-update-behavior)
 1. [Can Servy run Windows Update from a PowerShell script as a service?](#can-servy-run-windows-update-from-a-powershell-script-as-a-service)
-
+1. [How and why should I use CPU affinity with Servy?](#how-and-why-should-i-use-cpu-affinity-with-servy)
 
 ## General Overview
 
@@ -451,3 +451,68 @@ Yes, in a service-safe way. The recommended approach is to use a **pre-launch ho
 ### Can Servy run Windows Update from a PowerShell script as a service?
 
 Yes, it is technically feasible, but you must ensure the script has the required administrative privileges (running under LocalSystem) and handles reboots and idempotency cleanly.
+
+### How and why should I use CPU affinity with Servy?
+
+**Why use CPU affinity?**
+
+By default, the Windows OS scheduler distributes a process across all available logical CPU cores. Setting **CPU Affinity** binds the wrapped process to run on a specific subset of CPU cores. This is particularly useful for:
+
+* **Resource Isolation:** Preventing high-CPU or compute-heavy background services from starving critical system processes or other co-hosted services.
+* **Performance Optimization:** Keeping cache-sensitive or single-threaded workloads pinned to dedicated cores to reduce context switching and L1/L2/L3 cache thrashing.
+* **Licensing Compliance:** Restricting legacy or proprietary software to a fixed number of licensed cores.
+
+**How to set CPU affinity in Servy**
+
+Servy accepts CPU affinity specifications in **core ranges**, **comma-separated lists**, or **hexadecimal bitmasks**:
+
+* **Core List / Ranges:** `"0-3,8"` (Cores 0, 1, 2, 3, and 8) or `"0,2,4"` (Cores 0, 2, and 4).
+* **Hexadecimal Bitmask:** `"0xFF00"` (Pins process to Cores 8 through 15).
+* **Universal CPU 0:** `"0"` or `"0x1"` (Pins process to Core 0 across any machine).
+
+#### Example Configurations
+
+##### 1. Servy Desktop App (GUI)
+When adding or editing a service in the **Servy Desktop App**:
+1. Navigate to the **Main** tab.
+2. Locate the **CPU Affinity** field.
+3. Enter your desired CPU mask or core list (e.g., `0-3,8`, `0,2,4`, or `0xFF00`).
+4. Click **Save** or **Install Service**.
+
+##### 2. CLI Usage
+```cmd
+servy-cli install --name="MyBatchService" --path="C:\Apps\Worker.exe" --cpuAffinity="0-3,8"
+```
+
+##### 3. PowerShell Automation Script
+
+```powershell
+$installParams = @{
+    Name        = "MyBatchService"
+    Path        = "C:\Apps\Worker.exe"
+    CpuAffinity = "0,2,4" # Binds process specifically to Cores 0, 2, and 4
+}
+
+Install-ServyService @installParams
+```
+
+##### 4. Servy.json Config File
+
+```json
+{
+  "Name": "MyBatchService",
+  "ExecutablePath": "C:\\Apps\\Worker.exe",
+  "CpuAffinity": "0xFF00"
+}
+```
+
+##### 5. Servy.xml Config File
+
+```xml
+<ServiceConfig>
+  <Name>MyBatchService</Name>
+  <ExecutablePath>C:\Apps\Worker.exe</ExecutablePath>
+  <CpuAffinity>0-3,8</CpuAffinity>
+</ServiceConfig>
+```
+
