@@ -207,6 +207,8 @@ Uninstall-ServyService @uninstallParams
 | `Get-ServyHelp` | `-Command` (string, optional)<br>`-Quiet` (switch, optional) | **Displays the Servy CLI help manual.**<br>Provides global usage instructions or detailed parameter explanations for a specific command if requested.<br><br>**Examples:**<br>• `Get-ServyHelp`<br>• `Get-ServyHelp -Command "install"` |
 | `Get-ServyVersion` | `-Quiet` (switch, optional) | **Displays the version of the Servy binary.**<br>Outputs the version string of the `servy-cli.exe` file being utilized by the module.<br><br>**Example:**<br>• `Get-ServyVersion -Quiet` |
 
+For more details about CPU affinity, check out this [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy).
+
 ## Troubleshooting
 1. Installation Fails When Passing `$true` or `$false`
 
