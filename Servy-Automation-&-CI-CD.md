@@ -59,8 +59,6 @@ choco install -y servy
 - **Scoop**:  
 ```
 scoop bucket add extras
-scoop install innounp
-scoop update innounp
 scoop install servy
 ```
 
