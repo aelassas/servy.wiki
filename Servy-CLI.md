@@ -518,6 +518,8 @@ Below is an example usage of the `install` command with a pre-launch script:
   --rotationSize="10"
 ```
 
+For more details about CPU affinity, check out this [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy).
+
 ## Additional Commands
 * `uninstall`: Uninstall an existing service by name.
 * `start`: Start a Windows service by name.
