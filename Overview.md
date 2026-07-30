@@ -51,9 +51,7 @@ scoop bucket add extras
 scoop install servy
 ```
 
-<!--
-The following figures illustrate the key parts of the desktop app, Manager app, and CLI/PowerShell integration.
--->
+After installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli` directly from any elevated Command Prompt or PowerShell session.
 
 ## Quick Example
 
