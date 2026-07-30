@@ -39,7 +39,7 @@ The following sections illustrate the key components of the Desktop App, showing
 
 This tab lets you configure the main service properties such as name, description, executable path, startup directory, and startup type.
 
-<img alt="main" src="https://github.com/user-attachments/assets/b9817311-b2f2-42d4-8e47-67d9ef8afab5" />
+<img alt="servy-config-main" src="https://github.com/user-attachments/assets/ada585ff-1f6a-487f-ac37-4779137dd6b4" />
 
 ### Logging
 
