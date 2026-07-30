@@ -93,6 +93,8 @@ This tab lets you configure the main service properties such as name, descriptio
 
 <img alt="servy-config-main" src="https://github.com/user-attachments/assets/ada585ff-1f6a-487f-ac37-4779137dd6b4" />
 
+For more details about CPU affinity, check out this [FAQ](https://github.com/aelassas/servy/wiki/FAQ#how-and-why-should-i-use-cpu-affinity-with-servy).
+
 ### Logging
 
 This tab lets you configure `stdout` and `stderr` logging, including size-based log rotation, date-based log rotation, the maximum number of rotated log files to retain, and additional options such as enabling debug logs.
