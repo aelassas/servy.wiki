@@ -516,3 +516,59 @@ Install-ServyService @installParams
 </ServiceConfig>
 ```
 
+
+#### How the hexadecimal bitmask works
+
+Here is a breakdown of how the hexadecimal bitmask `"0xFF00"` maps to **Cores 8 through 15**, along with the exact step-by-step math behind it.
+
+##### 1. Convert Hexadecimal to Binary
+
+In Windows CPU affinity bitmasks, **each bit position corresponds directly to a CPU core index**:
+
+* **Bit 0** (rightmost bit) $\rightarrow$ Core 0
+* **Bit 1** $\rightarrow$ Core 1
+* ...
+* **Bit $N$** $\rightarrow$ Core $N$
+
+To see which cores are enabled, expand the hexadecimal value `0xFF00` into its 16-bit binary representation (since each hex digit represents 4 bits):
+
+| Hex Digit | `0` | `F` | `F` | `0` | `0` |
+| --- | --- | --- | --- | --- | --- |
+| **Binary** | `0000` | `1111` | `1111` | `0000` | `0000` |
+
+Putting it together as a 16-bit number:
+
+$$\text{Binary: } 1111\ 1111\ 0000\ 0000_2$$
+
+
+##### 2. Map Binary Bits to Processor Cores
+
+Aligning the 16 bits with their zero-based core indices from right to left:
+
+```text
+Bit Position (Core):  15 14 13 12 11 10  9  8 |  7  6  5  4  3  2  1  0
+Binary Bit Value:      1  1  1  1  1  1  1  1 |  0  0  0  0  0  0  0  0
+                      |_____________________|   |_____________________|
+                         Cores 8 to 15 ON           Cores 0 to 7 OFF
+```
+
+* **Bits 0 through 7** are set to `0` $\rightarrow$ Cores 0–7 are **disabled**.
+* **Bits 8 through 15** are set to `1` $\rightarrow$ Cores 8–15 are **enabled**.
+
+Because bits 8 through 15 are all `1`, any process configured with this affinity mask is pinned exclusively to execute across **Cores 8, 9, 10, 11, 12, 13, 14, and 15**.
+
+##### 3. Mathematical Calculation
+
+To calculate the bitmask value programmatically, sum the powers of two ($2^k$) for every enabled core index $k$:
+
+$$\text{AffinityMask} = \sum_{k=8}^{15} 2^k$$
+
+$$\begin{aligned} \text{AffinityMask} &= 2^8 + 2^9 + 2^{10} + 2^{11} + 2^{12} + 2^{13} + 2^{14} + 2^{15} \\ &= 256 + 512 + 1024 + 2048 + 4096 + 8192 + 16384 + 32768 \\ &= 65,280_{10} \end{aligned}$$
+
+Converting decimal $65,280$ to hexadecimal yields `0xFF00`:
+
+* $65,280 / 4096 = \mathbf{15} \rightarrow \mathbf{F}$
+* $(65,280 \pmod{4096}) / 256 = \mathbf{15} \rightarrow \mathbf{F}$
+* Remaining remainder $= 0 \rightarrow \mathbf{00}$
+
+Result: **`0xFF00`**
