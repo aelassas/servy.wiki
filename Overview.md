@@ -100,13 +100,13 @@ This tab lets you configure `stdout` and `stderr` logging, including size-based 
 <img alt="logging" src="https://github.com/user-attachments/assets/b79978ec-1740-464d-b9c7-57b2151cc853" />
 
 > [!NOTE]
-> Enabling the debug option will record sensitive information in the local log file at `%ProgramData%\Servy\logs\Servy.Service.log`. This behavior only occurs when local logging is enabled, which is the default setting. To maintain security, sensitive data is never recorded in the Windows Event Log or displayed within the CLI and PowerShell module.
+> Enabling the debug option will record sensitive information in the local log file at `%ProgramData%\Servy\logs\Servy.Service.log`. This behavior only occurs when internal local logging is enabled in the `Servy.Service` configuration settings file (enabled by default). To maintain security, sensitive data is never recorded in the Windows Event Log or displayed within the CLI and PowerShell module.
 
 For detailed information about logging, check out the [Logging & Log Rotation](https://github.com/aelassas/servy/wiki/Logging-&-Log-Rotation) documentation.
 
 ### Recovery
 
-The "Recovery" tab in the desktop app lets you configure automated health-monitoring and failure-handling behavior. It enables continuous internal liveness checks, optional out-of-band diagnostic pings to external monitoring platforms (e.g., [healthchecks.io](https://healthchecks.io) or [Uptime Kuma](https://github.com/louislam/uptime-kuma) Push Monitors), and customizable recovery actions to keep your application running reliably without manual intervention.
+This tab lets you configure automated health-monitoring and failure-handling behavior. It enables continuous internal liveness checks, optional out-of-band diagnostic pings to external monitoring platforms (e.g., [healthchecks.io](https://healthchecks.io) or [Uptime Kuma](https://github.com/louislam/uptime-kuma) Push Monitors), and customizable recovery actions to keep your application running reliably without manual intervention.
 
 <!--
 <img alt="servy-config-recovery-8 4" src="https://github.com/user-attachments/assets/9f302be8-827f-41a2-868c-d4ecac616f38" />
