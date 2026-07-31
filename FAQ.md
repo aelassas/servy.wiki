@@ -481,7 +481,7 @@ When adding or editing a service in the **Servy Desktop App**:
 
 ##### 2. CLI Usage
 ```cmd
-servy-cli install --name="MyBatchService" --path="C:\Apps\Worker.exe" --cpuAffinity="0-3,8"
+servy-cli install --name="MyService" --path="C:\Apps\Worker.exe" --cpuAffinity="0-3,8"
 ```
 
 ##### 3. PowerShell Automation Script
@@ -490,7 +490,7 @@ servy-cli install --name="MyBatchService" --path="C:\Apps\Worker.exe" --cpuAffin
 Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
 
 $installParams = @{
-    Name        = "MyBatchService"
+    Name        = "MyService"
     Path        = "C:\Apps\Worker.exe"
     CpuAffinity = "0,2,4" # Binds process specifically to Cores 0, 2, and 4
 }
