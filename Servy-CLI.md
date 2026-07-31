@@ -193,7 +193,8 @@ Copyright © 2026 Akram El Assas. All rights reserved.
                                   0 for unlimited restart attempts.
 
   --heartbeatUrl                  Absolute URL for out-of-band diagnostic
-                                  heartbeat pings.
+                                  heartbeat pings. Only used when health 
+                                  monitoring is enabled.
 
   --heartbeatUrlTimeoutSeconds    Timeout in seconds for external heartbeat
                                   URL requests.
