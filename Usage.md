@@ -66,6 +66,7 @@ Servy can monitor your application's health and automatically take action if it 
 
 * **Heartbeat**: Servy checks if the process is still alive at defined intervals.
 * **Recovery Actions**: Choose to **Restart Process**, **Restart Service**, or **Restart Computer** upon failure.
+* **Heartbeat URL**: An absolute HTTP/HTTPS URL (e.g., `https://hc-ping.com/uuid`) used for sending out-of-band diagnostic heartbeat pings to external monitoring services (such as [healthchecks.io](https://healthchecks.io/) or Uptime Kuma).
 * **Failure Program**: Specify an external script or app to run specifically when a failure is detected.
 
 For detailed setup, see [Health Monitoring & Recovery](./Health-Monitoring-&-Recovery).
