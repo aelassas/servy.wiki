@@ -477,7 +477,7 @@ When adding or editing a service in the **Servy Desktop App**:
 1. Navigate to the **Main** tab.
 2. Locate the **CPU Affinity** field.
 3. Enter your desired CPU mask or core list (e.g., `0-3,8`, `0,2,4`, or `0xFF00`).
-4. Click **Save** or **Install Service**.
+4. Click **Install** then **Restart**.
 
 ##### 2. CLI Usage
 ```cmd
@@ -487,6 +487,8 @@ servy-cli install --name="MyBatchService" --path="C:\Apps\Worker.exe" --cpuAffin
 ##### 3. PowerShell Automation Script
 
 ```powershell
+Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
+
 $installParams = @{
     Name        = "MyBatchService"
     Path        = "C:\Apps\Worker.exe"
@@ -496,21 +498,21 @@ $installParams = @{
 Install-ServyService @installParams
 ```
 
-##### 4. Servy.json Config File
+##### 4. MyService.json Config File
 
 ```json
 {
-  "Name": "MyBatchService",
+  "Name": "MyService",
   "ExecutablePath": "C:\\Apps\\Worker.exe",
   "CpuAffinity": "0xFF00"
 }
 ```
 
-##### 5. Servy.xml Config File
+##### 5. MyService.xml Config File
 
 ```xml
 <ServiceConfig>
-  <Name>MyBatchService</Name>
+  <Name>MyService</Name>
   <ExecutablePath>C:\Apps\Worker.exe</ExecutablePath>
   <CpuAffinity>0-3,8</CpuAffinity>
 </ServiceConfig>
