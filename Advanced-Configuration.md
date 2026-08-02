@@ -102,7 +102,7 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 ## Build Configuration Examples
 
 ### Modern Build (.NET 10.0+)
-**File:** `%ProgramData%\Servy\appsettings.json` (Servy Windows Service Wrapper)
+**File:** `%ProgramData%\Servy\appsettings.service.json` (Servy Windows Service Wrapper)
 ```json
 {
   "Timing": {

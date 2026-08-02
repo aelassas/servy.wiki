@@ -1,10 +1,10 @@
 ## Table of Contents
 
 1. [Source Code](#source-code)
-1. [Build Instruction](#build-instruction)
+1. [Build Instructions](#build-instructions)
    1. [Requirements](#requirements)
    1. [Steps](#steps)
-   1. [Running the applications](#running-the-applications)
+   1. [Running the Applications](#running-the-applications)
 
 ## Source Code
 
@@ -13,7 +13,7 @@ Servy is available in two versions, each maintained in a separate branch:
 * **.NET 10.0+ version:** located on the [`main`](https://github.com/aelassas/servy/tree/main) branch
 * **.NET Framework 4.8 version:** located on the [`net48`](https://github.com/aelassas/servy/tree/net48) branch
 
-## Build Instruction
+## Build Instructions
 
 ### Requirements
 To build and run either version locally, you will need:  
@@ -45,7 +45,7 @@ To build and run either version locally, you will need:
 > 
 > On `net48`, x64 is mandatory because `SourceGear.sqlite3` does not provide an Any CPU build.
 
-### Running the applications
+### Running the Applications
 - To run the desktop app: set the startup project to **Servy** and run
 - To run the Manager app: set the startup project to **Servy.Manager** and run
 - To run the CLI app: set the startup project to **Servy.CLI** and run

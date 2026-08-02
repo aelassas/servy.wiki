@@ -367,7 +367,8 @@ When Servy sends a `/fail` signal or stops pinging because the host machine went
 * **Direct Notifications:** Email, SMS, Phone Call, Pushbullet, Pushover, ntfy, Gotify.
 * **Issue & Event Tracking:** GitHub Issues, Trello, Prometheus.
 
-**Tip:** For local or isolated alerting without an external ping service, you can also use Servy's **Failure Program Path** to execute a local script (such as a PowerShell script calling a Slack Webhook) after all recovery attempts fail.
+> [!TIP]
+> For local or isolated alerting without an external ping service, you can also use Servy's **Failure Program Path** to execute a local script (such as a PowerShell script calling a Slack Webhook) after all recovery attempts fail.
 
 ## Shutdown & Process Handling
 
@@ -519,7 +520,7 @@ Install-ServyService @installParams
 ```
 
 
-#### How the hexadecimal bitmask works
+#### How the Hexadecimal Bitmask Works
 
 Here is a breakdown of how the hexadecimal bitmask `"0xFF00"` maps to **Cores 8 through 15**, along with the exact step-by-step math behind it.
 

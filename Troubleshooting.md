@@ -21,12 +21,12 @@ This page lists the most common issues people run into when using Servy, along w
 ## Blank screen on remote management tools
 
 If you get a blank screen on remote management tools (like MeshCentral, TeamViewer, or AnyDesk), run the desktop app from an admin command prompt with the following command:
-```
+```cmd
 Servy.exe --force-sr
 ```
 
 And the Manager app with the following command:
-```
+```cmd
 Servy.Manager.exe --force-sr
 ```
 

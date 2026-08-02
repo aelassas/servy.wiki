@@ -167,7 +167,7 @@ We believe security requires transparency. You should not have to guess if our s
 
 Servy operates on a Single Trust Boundary model. All services managed by Servy live in the same secure room: `%ProgramData%\Servy`.
 
-### What this means for you
+### What This Means for You
 
   * **Shared Influence:** If you give a specific service account **Modify** access to the Servy folder, it can technically see the configuration of other services in that same folder.
   * **Intended Use:** Servy is designed for dedicated app servers, CI/CD agents, and workstations.

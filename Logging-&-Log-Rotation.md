@@ -44,7 +44,8 @@ Servy assigns specific **Event IDs** to distinguish between types of service log
 * 3103 = scheduled-task script error
 * 3104 = scheduled-task script dependency error
 
-**Note:** Event IDs are per event type, not unique per entry.
+> [!NOTE] 
+> Event IDs are per event type, not unique per entry.
 
 ## Logging Settings
 
@@ -133,4 +134,5 @@ Install-ServyService @installParams
 
 See [Advanced Configuration](./Advanced-Configuration).
 
-**Tip:** Combine log rotation with health monitoring and pre-launch scripts to avoid disk space issues.
+> [!TIP] 
+> Combine log rotation with health monitoring and pre-launch scripts to avoid disk space issues.

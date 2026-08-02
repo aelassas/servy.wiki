@@ -10,7 +10,7 @@
 
 > [!IMPORTANT]
 > **Console UI Compatibility**
-> If your app tries to visually update the command prompt (like clearing the screen or moving the cursor), it will crash when running as a background service since services don't have visible windows. To fix this without changing your code, simply turn on `--enableConsoleUI` option in the service configuration while installing your service.
+> If your app tries to visually update the command prompt (like clearing the screen or moving the cursor), it will crash when running as a background service since services don't have visible windows. To fix this without changing your code, enable the `--enableConsoleUI` option in the service configuration while installing your service.
 
 ## Introduction
 

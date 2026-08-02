@@ -20,7 +20,7 @@ Servy is a Windows service wrapper that allows you to transform any executable, 
 
 > [!IMPORTANT]
 > **Console UI Compatibility**
-> If your app tries to visually update the command prompt (like clearing the screen or moving the cursor), it will crash when running as a background service since services don't have visible windows. To fix this without changing your code, simply turn on **Enable Console UI** option in the service configuration while installing your service.
+> If your app tries to visually update the command prompt (like clearing the screen or moving the cursor), it will crash when running as a background service since services don't have visible windows. To fix this without changing your code, enable the **Enable Console UI** option in the service configuration while installing your service.
 
 ## Introduction
 
@@ -41,7 +41,7 @@ This tab lets you configure the main service properties such as name, descriptio
 
 <img alt="servy-config-main" src="https://github.com/user-attachments/assets/ada585ff-1f6a-487f-ac37-4779137dd6b4" />
 
-For more details about CPU affinity, check out this [FAQ](https://github.com/aelassas/servy/wiki/FAQ#how-and-why-should-i-use-cpu-affinity-with-servy).
+For more details about CPU affinity, check out this [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy).
 
 ### Logging
 
@@ -60,7 +60,7 @@ This tab lets you configure automated health-monitoring and failure-handling beh
 
 <img alt="servy-config-recovery" src="https://github.com/user-attachments/assets/84c1efba-096c-4573-88e6-5ca5b4c61a4c" />
 
-For detailed information about health monitoring and recovery, check out the [Health Monitoring & Recovery](https://github.com/aelassas/servy/wiki/Health-Monitoring-&-Recovery) documentation.
+For detailed information about health monitoring and recovery, check out the [Health Monitoring & Recovery](./Health-Monitoring-&-Recovery) documentation.
 
 ### Advanced
 
@@ -68,15 +68,15 @@ The advanced tab provides additional configuration options such as environment v
 
 <img alt="advanced" src="https://github.com/user-attachments/assets/75aaf4e2-8b6d-4d9f-a3e3-5534dd466961" />
 
-For detailed information about environment variables, check out the [Environment Variables](https://github.com/aelassas/servy/wiki/Environment-Variables) documentation.
+For detailed information about environment variables, check out the [Environment Variables](./Environment-Variables) documentation.
 
-For detailed information about service dependencies, check out the [Service Dependencies](https://github.com/aelassas/servy/wiki/Service-Dependencies) documentation.
+For detailed information about service dependencies, check out the [Service Dependencies](./Service-Dependencies) documentation.
 
 ### Log On
 
 This tab allows you to configure the service account, including support for local accounts, domain accounts, and gMSA accounts.
 
-Servy securely encrypts stored passwords using AES. For more details, see the [Security](https://github.com/aelassas/servy/wiki/Security) page.
+Servy securely encrypts stored passwords using AES. For more details, see the [Security](./Security) page.
 
 <img alt="logon" src="https://github.com/user-attachments/assets/e1d8e4cd-dcbb-4126-8928-a0428566a6dc" />
 
@@ -89,7 +89,7 @@ You can also run the service under:
 <img alt="logon" src="https://github.com/user-attachments/assets/5681b397-6f38-4a19-9754-c5999e670fd7" />
 
 > [!IMPORTANT]
-> **Permissions:** If the service runs under an account other than `LocalSystem`, you **must** grant **Modify** access to `%ProgramData%\Servy` for that account. See the [Security](https://github.com/aelassas/servy/wiki/Security) page for more information.
+> **Permissions:** If the service runs under an account other than `LocalSystem`, you **must** grant **Modify** access to `%ProgramData%\Servy` for that account. See the [Security](./Security) page for more information.
 
 ### Pre-Launch
 

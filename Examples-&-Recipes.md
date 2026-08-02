@@ -551,7 +551,7 @@ servy-cli install `
 
 ```
 
-#### Why `--enableConsoleUI` is Required for some Python apps
+#### Why `--enableConsoleUI` Is Required for Some Python Applications
 
 Many Python libraries and orchestration frameworks (e.g., **Prefect**, **Rich**, **Colorama**) attempt to initialize interactive terminal features like colors, progress bars, or advanced logging. When running as a standard Windows service in **Session 0**, these applications typically fail to start because they cannot find a valid terminal handle (stdin/stdout/stderr).
 
