@@ -51,6 +51,10 @@ scoop bucket add extras
 scoop install servy
 ```
 
+**Patch My PC**
+
+Servy is available in the official [Patch My PC catalog](https://patchmypc.com/supported-products/) (`Servy (EXE-x64)`) for enterprise automated deployment and updates via Microsoft Intune and ConfigMgr (SCCM).
+
 After installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli` directly from any elevated Command Prompt or PowerShell session.
 
 ## Quick Example
