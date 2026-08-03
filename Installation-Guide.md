@@ -36,7 +36,7 @@ Servy is provided in two distinct builds to ensure compatibility across modern a
 
 ## Installation Options
 
-You have two options to install Servy. [Download](https://github.com/aelassas/servy/releases/latest) and install manually or use a package manager such as WinGet, Chocolatey, or Scoop.
+You have two options to install Servy. [Download](https://github.com/aelassas/servy/releases/latest) and install manually or install via a package manager:
 
 ### Quick Install
 
