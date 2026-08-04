@@ -67,8 +67,6 @@ All services installed by Servy are persisted in a local database. Servy Manager
 
 In addition, Servy Manager allows you to import service configurations (XML/JSON) into Servy's database without immediately installing them. You can choose to install these imported services later.
 
-
-
 ## Features
 
 - Service listing: View all services installed or imported in Servy  
@@ -93,10 +91,8 @@ Servy Manager is distributed in multiple editions to cover modern and older syst
 - .NET Framework 4.8 (for older systems)  
   - Installer package  
   - Requires .NET Framework 4.8 Runtime  
-
-
-
-## Usage
+  
+  ## Usage
 
 1. Launch Servy Manager (Servy.Manager.exe)
 2. Browse the list of services already installed or imported  
@@ -116,4 +112,3 @@ Servy Manager is distributed in multiple editions to cover modern and older syst
 * [Servy Desktop App](./Servy-Desktop-App)
 * [Servy CLI](./Servy-CLI)
 * [Servy PowerShell Module](./Servy-PowerShell-Module)
-

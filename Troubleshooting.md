@@ -64,10 +64,8 @@ Possible causes & fixes:
   Fix: Use a writable path like `C:\ServyData\logs` or adjust permissions.
 * The wrapped app itself needs admin rights
   Example: Apps that manage firewall rules or interact with drivers.
-
-
-
-## Logs not appearing
+  
+  ## Logs not appearing
 
 If your `stdout`/`stderr` logs are empty, Servy is running, but your app's output isn't being captured.
 
@@ -82,10 +80,8 @@ Possible causes & fixes:
   Check your internal logging settings.
 * **Console UI mode is enabled (`--enableConsoleUI`)**: `stdout`/`stderr` redirection is intentionally disabled when Console UI is on. 
   Disable `--enableConsoleUI` if you need Servy to capture the app's output to the configured log files.
-
-
-
-## Health checks failing too soon
+  
+  ## Health checks failing too soon
 
 This happens when Servy thinks the app is unhealthy even though it's simply slow to start or performs heavy initialization.
 
@@ -110,17 +106,13 @@ Possible causes & fixes:
   Check logs for missing DLLs, config errors, or runtime mismatches.
 * Bad command-line arguments
   Incorrect flags or environment-specific paths can cause instant termination.
-
-
-
-## Service installed but not visible in Windows Services
+  
+  ## Service installed but not visible in Windows Services
 
 * You may be running Servy from a different elevation context.
   *Real case:* Installing a service as admin in one user session, then checking Services under a restricted user showed nothing.
 * Refresh the list or reopen `services.msc`.
 * Ensure the service name doesn't conflict with an existing Windows service.
-
-
 
 ## Service won't uninstall
 
@@ -128,8 +120,6 @@ Possible causes & fixes:
   Stop the service manually first.
 * Run Servy Manager in administrator mode.
 * Check if Windows marked the service for deletion, sometimes you must reboot.
-
-
 
 ## High CPU or memory usage
 

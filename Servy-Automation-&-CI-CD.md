@@ -174,8 +174,6 @@ jobs:
         shell: powershell
 ```
 
-
-
 ## Azure DevOps Integration
 
 1. Add a Windows agent to your pipeline.  

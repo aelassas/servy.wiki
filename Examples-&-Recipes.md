@@ -548,7 +548,6 @@ servy-cli install `
   --params="C:\apps\scripts\job.py" `
   --startupDir="C:\apps\scripts" `
   --startupType="Automatic"
-
 ```
 
 #### Why `--enableConsoleUI` Is Required for Some Python Applications
@@ -560,8 +559,6 @@ Setting the `--enableConsoleUI` option instructs Servy to:
 * **Allocate a real console buffer** for the wrapped process within Session 0.
 * **Provide a valid terminal handle**, satisfying the application's requirement for a console environment.
 * **Ensure stability** for scripts that would otherwise exit immediately with an `Illegal operation on a terminal` or `No such file or directory` error when trying to access the console.
-
-
 
 ### Run a PHP App as a Service
 
@@ -686,10 +683,6 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-
-
-
-
 ### Run an R Script as a Service
 ```powershell
 servy-cli install `
@@ -700,8 +693,6 @@ servy-cli install `
   --startupDir="C:\apps\r" `
   --startupType="Automatic"
 ```
-
-
 
 ## Other Languages & Tools
 
@@ -728,8 +719,6 @@ servy-cli install `
   --startupDir="C:\apps\dart" `
   --startupType="Automatic"
 ```
-
-
 
 ### Run a Lua Script as a Service
 ```powershell

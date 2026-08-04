@@ -189,8 +189,6 @@ $uninstallParams = @{
 Uninstall-ServyService @uninstallParams
 ```
 
-
-
 ## Cmdlets Reference
 
 | Cmdlet | Parameters | Description |

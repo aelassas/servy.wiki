@@ -234,11 +234,7 @@ Acts as the shared UI infrastructure and component library. It provides the "glu
 *   **WPF Services:** Contains shared abstractions for UI-specific interactions that cannot live in the Core library, such as `IFileDialogService` (File/Save dialogs), `IMessageBoxService` (modal prompts), `IHelpService`, `ICursorService`, and `IUiDispatcher` (UI-thread marshalling).
 *   **Value Converters:** Centralizes formatting logic for the UI, including specialized converters for RAM usage, CPU metrics, and service status-to-color mapping.
 *   **Visual Assets & Styles:** Holds shared `ResourceDictionaries`, including standard XAML styles for buttons, text boxes, and custom controls, ensuring a unified UI across different application entries.
-*   **Design-Time Mocking:** Provides design-time data providers that allow XAML designers to visualize complex layouts without requiring a live connection to the Service Control Manager (SCM) or the SQLite database.
-
-
-
-### Servy.Core (Core Library)
+*   **Design-Time Mocking:** Provides design-time data providers that allow XAML designers to visualize complex layouts without requiring a live connection to the Service Control Manager (SCM) or the SQLite database.### Servy.Core (Core Library)
 
 Shared library containing common functionality used across all projects.
 

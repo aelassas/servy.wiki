@@ -15,10 +15,8 @@
    1. [Health Monitoring Logic Flow](#health-monitoring-logic-flow)
    1. [Reboot Detection Example](#reboot-detection-example)
    1. [Service Restart Detection Example](#service-restart-detection-example)
-
-
-
-## Introduction
+   
+   ## Introduction
 
 Servy includes **built-in health monitoring** to ensure that your services are running correctly and recover automatically from failures.
 

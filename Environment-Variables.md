@@ -80,8 +80,6 @@ The final environment seen by your process will be:
 > - **Self-reference** (`A=%A%`): caught as soon as the expansion engine encounters a value that contains its own `%NAME%` token. Logged as `Direct cycle detected for variable 'A'; leaving literal placeholder.` and the placeholder is left literal (unless the OS already exports a value for `A`, in which case the inherited value is substituted to mimic Windows `PATH`-append semantics).
 > - **Multi-variable cycles** (`A=%B%`, `B=%A%`, or longer chains like `A=%B%`, `B=%C%`, `C=%A%`): not detected by a dedicated check. The fixed-point loop is allowed up to 5 passes (`AppConfig.MaxEnvVarExpansionPasses`); if values are still changing when the limit is hit, the loop exits and Servy logs `Environment variable expansion reached maximum pass limit. Indirect circular reference detected (e.g., A=%B%, B=%A%).` Two-variable cycles typically degenerate into a self-reference inside the loop and so also surface as `Direct cycle detected` on a later pass.
 
-
-
 ## GUI
 
 The advanced tab in Servy allows setting environment variables for the service process:
