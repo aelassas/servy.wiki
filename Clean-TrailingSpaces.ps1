@@ -1,0 +1,108 @@
+<#
+.SYNOPSIS
+    Cleans up trailing whitespace in Markdown (.md) files.
+
+.DESCRIPTION
+    Iterates through all *.md files in the current or specified folder.
+    - Removes trailing spaces from empty/blank lines.
+    - Normalizes Unicode non-breaking spaces (U+00A0, U+FEFF, etc.) to ASCII spaces.
+    - Strips trailing spaces on content lines (preserves 2-space hard breaks by default, or strips ALL with -Strict).
+
+.PARAMETER Path
+    Target directory containing .md files. Defaults to current directory.
+
+.PARAMETER Strict
+    If specified, removes ALL trailing spaces from every line, ignoring the 2-space Markdown hard break rule.
+
+.EXAMPLE
+    .\Clean-TrailingSpaces.ps1 -Path . -Strict
+
+.NOTES
+    File Name   : Clean-TrailingSpaces.ps1
+    Language    : PowerShell 5.1 / 7+
+#>
+
+[CmdletBinding()]
+param(
+    [string]$Path,
+    [switch]$Strict
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+# Resolve target directory
+$targetDir = if (-not [string]::IsNullOrWhiteSpace($Path)) {
+    $Path
+} elseif (-not [string]::IsNullOrWhiteSpace($PSScriptRoot)) {
+    $PSScriptRoot
+} else {
+    $PWD.Path
+}
+
+Write-Host "Scanning for .md files in: $targetDir" -ForegroundColor Cyan
+if ($Strict) {
+    Write-Host "Mode: STRICT (Removing ALL trailing spaces)" -ForegroundColor Yellow
+} else {
+    Write-Host "Mode: STANDARD (Preserving 2-space Markdown hard breaks)" -ForegroundColor Gray
+}
+
+$mdFiles = Get-ChildItem -Path $targetDir -Filter "*.md" -File
+
+if ($mdFiles.Count -eq 0) {
+    Write-Host "No .md files found in '$targetDir'." -ForegroundColor Yellow
+    exit 0
+}
+
+$utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+
+foreach ($file in $mdFiles) {
+    $rawContent = [System.IO.File]::ReadAllText($file.FullName, $utf8NoBom)
+    $lines = $rawContent -split "\r?\n"
+    $modified = $false
+    $updatedLines = [System.Collections.Generic.List[string]]::new()
+
+    foreach ($line in $lines) {
+        # 1. Normalize non-breaking spaces (U+00A0, U+FEFF, etc.) to standard ASCII space
+        $cleanLine = [regex]::Replace($line, '[\u00A0\uFEFF\u2000-\u200B]', ' ')
+
+        # 2. If line contains ONLY whitespace, clear it completely
+        if ($cleanLine -match '^\s+$') {
+            $cleanLine = ''
+            $modified = $true
+        }
+        # 3. Handle trailing spaces on lines with content
+        elseif ($cleanLine -match '[ \t]+$') {
+            if ($Strict) {
+                # Strip all trailing spaces unconditionally
+                $cleanLine = $cleanLine.TrimEnd()
+                $modified = $true
+            } else {
+                $match = [regex]::Match($cleanLine, '[ \t]+$')
+                $spaceCount = $match.Length
+
+                # Strip trailing spaces if count is 1 or >= 3
+                if ($spaceCount -eq 1 -or $spaceCount -ge 3) {
+                    $cleanLine = $cleanLine.Substring(0, $cleanLine.Length - $spaceCount)
+                    $modified = $true
+                }
+            }
+        }
+
+        if ($cleanLine -ne $line) {
+            $modified = $true
+        }
+
+        $updatedLines.Add($cleanLine)
+    }
+
+    if ($modified) {
+        $newContent = $updatedLines -join "`r`n"
+        [System.IO.File]::WriteAllText($file.FullName, $newContent, $utf8NoBom)
+        Write-Host "Cleaned: $($file.Name)" -ForegroundColor Green
+    } else {
+        Write-Host "Unchanged: $($file.Name)" -ForegroundColor Gray
+    }
+}
+
+Write-Host "`nProcess complete." -ForegroundColor Cyan

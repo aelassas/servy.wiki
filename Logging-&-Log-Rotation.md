@@ -23,7 +23,7 @@ Servy provides flexible logging to monitor your services in real time, capturing
 
 - Important events are logged in **Windows Event Viewer** and can be browsed from **Servy Manager**.
 - **Logs Tab**: Quickly search logs by log level, date, and keyword for easy monitoring and troubleshooting.
-- **Message Format**: Each log entry starts with `[ServiceName]` followed by the message.  
+- **Message Format**: Each log entry starts with `[ServiceName]` followed by the message.
   - Example: `[MyService] Health monitoring started.`
 
 
@@ -44,7 +44,7 @@ Servy assigns specific **Event IDs** to distinguish between types of service log
 * 3103 = scheduled-task script error
 * 3104 = scheduled-task script dependency error
 
-> [!NOTE] 
+> [!NOTE]
 > Event IDs are per event type, not unique per entry.
 
 ## Logging Settings
@@ -56,19 +56,19 @@ The "Logging" tab in the desktop app lets you configure `stdout` and `stderr` lo
 > [!NOTE]
 > Enabling the debug option will record sensitive information in the local log file at `%ProgramData%\Servy\logs\Servy.Service.log`. This behavior only occurs when local logging is enabled, which is the default setting. To maintain security, sensitive data is never recorded in the Windows Event Log or displayed within the CLI and PowerShell module.
 
-> [!NOTE] 
+> [!NOTE]
 > Enabling **Console UI** (`--enableConsoleUI`) disables stdout/stderr redirection at the OS level - the child process keeps an attached console handle instead of pipes. Servy cannot capture or rotate the output in that mode, so the configured `--stdout` / `--stderr` paths will remain empty. Use one or the other, not both.
 
 ## CLI Options
 
-- `--stdout` - stdout log path  
-- `--stderr` - stderr log path  
-- `--enableSizeRotation`  
-- `--rotationSize` - size in MB  
-- `--enableDateRotation`  
+- `--stdout` - stdout log path
+- `--stderr` - stderr log path
+- `--enableSizeRotation`
+- `--rotationSize` - size in MB
+- `--enableDateRotation`
 - `--dateRotationType` - Daily, Weekly, Monthly, None (None disables date-based rotation; use when only size rotation is desired)
 - `--useLocalTimeForRotation` - use local time instead of UTC (default: false)
-- `--maxRotations` - number of files (0 = unlimited)  
+- `--maxRotations` - number of files (0 = unlimited)
 - `--debug` - Enable debug logs. Records environment variables and process parameters in `%ProgramData%\Servy\logs\Servy.Service.log`. Not recommended for production.
 
 ## CLI Example
@@ -134,5 +134,5 @@ Install-ServyService @installParams
 
 See [Advanced Configuration](./Advanced-Configuration).
 
-> [!TIP] 
+> [!TIP]
 > Combine log rotation with health monitoring and pre-launch scripts to avoid disk space issues.

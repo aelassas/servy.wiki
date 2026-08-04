@@ -92,7 +92,7 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 *   `ConsoleRefreshIntervalInMs`: (Default: `800`) Polling rate in milliseconds for `stdout`/`stderr` updates in Console tab. Bounded to `[100, 300,000]`.
 * `ConsoleMaxLines`: (Default: `20,000`) Maximum number of stdout/stderr lines retained in the Console tab buffer. Bounded to `[100, 2 × default]`.
 * `DependenciesRefreshIntervalInMs`: (Default: `800`) Polling rate in milliseconds for the Dependencies tab. Bounded to `[100, 300,000]`.
-*   `MaxBulkOperationParallelism`: (Default: `8`) Max concurrent SCM operations during bulk tasks. 
+*   `MaxBulkOperationParallelism`: (Default: `8`) Max concurrent SCM operations during bulk tasks.
     * *Note:* To prevent SCM contention, the actual parallelism is capped by: `Math.Max(1, Math.Min(Environment.ProcessorCount * 2, MaxBulkOperationParallelism))`.
 * `SearchDebounceDelayMs`: (Default: `300`) Debounce window in milliseconds before the search box re-runs the filter in Console tab. Bounded to `[100, 2,000]`.
 * `LogsWindowDays`: (Default: `3`) Number of days of Windows Event Log history shown in the Logs tab. Bounded to `[1, 30]`.

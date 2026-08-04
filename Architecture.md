@@ -120,7 +120,7 @@ flowchart TB
         B[IServiceRepository]
         C[Xml/Json Serialization Services]
         D[SecureData Service]
-        E[Service Domain] 
+        E[Service Domain]
         F[IServiceManager]
     end
 
@@ -174,54 +174,54 @@ The main WPF application provides the user interface for creating and managing W
 Servy Manager is the graphical interface for managing Windows services created with Servy. It provides an intuitive and centralized way to install, configure, and control services while persisting all configurations in a local database. Unlike directly working with the Windows Service Control Manager (SCM), Servy Manager adds a layer of convenience, advanced features, and structured service management.
 
 **Key Responsibilities:**
-- Persist service information in a local database to maintain a consistent view of installed and imported services  
-- Provide a user-friendly interface for managing the lifecycle of services (install, edit, start, stop, restart, copy PID, uninstall, remove)  
-- Allow service configurations to be imported into the database without requiring immediate installation  
-- Offer tools for viewing and editing service configurations directly within the application  
-- Integrate with logging to make monitoring and troubleshooting services faster and more efficient  
+- Persist service information in a local database to maintain a consistent view of installed and imported services
+- Provide a user-friendly interface for managing the lifecycle of services (install, edit, start, stop, restart, copy PID, uninstall, remove)
+- Allow service configurations to be imported into the database without requiring immediate installation
+- Offer tools for viewing and editing service configurations directly within the application
+- Integrate with logging to make monitoring and troubleshooting services faster and more efficient
 
 
 **Key Features:**
-- Service listing: View all services installed or imported in Servy  
-- Service control: Start, stop, and restart services from the UI  
-- Service installation: Install services from configuration files, uninstall or remove them when no longer needed  
-- Export: Save service configurations in XML or JSON format  
-- Import: Add service configurations to the database without installing them immediately  
-- Configuration editor: Open and edit service configurations directly from the interface  
-- Search: Quickly locate services by name or properties  
+- Service listing: View all services installed or imported in Servy
+- Service control: Start, stop, and restart services from the UI
+- Service installation: Install services from configuration files, uninstall or remove them when no longer needed
+- Export: Save service configurations in XML or JSON format
+- Import: Add service configurations to the database without installing them immediately
+- Configuration editor: Open and edit service configurations directly from the interface
+- Search: Quickly locate services by name or properties
 - Performance: Monitor CPU and RAM service usage with live performance graphs
 - Console: Preview service stdout and stderr output in real-time
 - Dependencies: Preview Service Dependencies
-- Logs: Browse service logs with advanced filtering by log level, date, and keyword  
+- Logs: Browse service logs with advanced filtering by log level, date, and keyword
 
 ### Servy CLI (CLI)
 
 The Servy CLI provides a text-based interface for advanced users and automation scenarios to create, configure, and manage Windows services. It complements the main WPF application by enabling scripting, CI/CD integration, and headless usage.
 
 **Key Responsibilities:**
-- Configure Windows services via command line parameters and scripts  
-- Install, uninstall, start, stop, and query services without UI  
-- Support all service settings (name, description, startup type, priority, working directory, parameters)  
-- Manage output redirection and log rotation programmatically  
-- Request UAC elevation when required  
-- Return meaningful exit codes for scripting automation and error handling  
+- Configure Windows services via command line parameters and scripts
+- Install, uninstall, start, stop, and query services without UI
+- Support all service settings (name, description, startup type, priority, working directory, parameters)
+- Manage output redirection and log rotation programmatically
+- Request UAC elevation when required
+- Return meaningful exit codes for scripting automation and error handling
 
 **Key Features:**
-- Full service lifecycle management (install, uninstall, start, stop)  
-- Service configuration (name, description, startup type: Automatic/AutomaticDelayedStart/Manual/Disabled)  
-- Process priority adjustment (Idle to Real Time)  
-- Custom working directory and command-line parameters  
-- `stdout`/`stderr` redirection with log rotation options  
-- Health monitoring and automatic service recovery triggers  
+- Full service lifecycle management (install, uninstall, start, stop)
+- Service configuration (name, description, startup type: Automatic/AutomaticDelayedStart/Manual/Disabled)
+- Process priority adjustment (Idle to Real Time)
+- Custom working directory and command-line parameters
+- `stdout`/`stderr` redirection with log rotation options
+- Health monitoring and automatic service recovery triggers
 - Environment variables
 - Service dependencies
 - Pre-launch and post-launch hooks
 - Pre-stop and post-stop hooks
 - Export/Import service configurations
-- Designed for scripting, CI/CD pipelines, and remote management  
-- Admin privilege detection and elevation support  
+- Designed for scripting, CI/CD pipelines, and remote management
+- Admin privilege detection and elevation support
 
-**Note:**  
+**Note:**
 The CLI is designed as a lightweight, script-friendly alternative to the WPF interface, focusing on automation and headless scenarios while sharing core service management logic with the GUI application.
 
 
@@ -251,7 +251,7 @@ Shared library containing common functionality used across all projects.
 
 ### Servy.Infrastructure (Infrastructure layer)
 
-The **Infrastructure Layer** is implemented in the `Servy.Infrastructure` project.  It is responsible for all **data persistence and retrieval operations**.  
+The **Infrastructure Layer** is implemented in the `Servy.Infrastructure` project.  It is responsible for all **data persistence and retrieval operations**.
 
 #### Responsibilities
 
@@ -260,7 +260,7 @@ The **Infrastructure Layer** is implemented in the `Servy.Infrastructure` projec
 
 #### Dapper ORM
 
-Servy.Infrastructure uses [Dapper](https://github.com/DapperLib/Dapper), a lightweight Object–Relational Mapper (ORM) for .NET, to map database rows to strongly-typed C# objects.  
+Servy.Infrastructure uses [Dapper](https://github.com/DapperLib/Dapper), a lightweight Object–Relational Mapper (ORM) for .NET, to map database rows to strongly-typed C# objects.
 
 **Key benefits of using Dapper in Servy:**
 
@@ -270,13 +270,13 @@ Servy.Infrastructure uses [Dapper](https://github.com/DapperLib/Dapper), a light
 
 #### Usage Pattern
 
-1. **Define SQL Queries** – Queries are written explicitly in the repository classes.  
-2. **Execute with Dapper** – `IDbConnection` is used with Dapper's extension methods such as `Query<T>()` and `Execute()`.  
-3. **Return Mapped Objects** – Results are returned as DTOs to the Business Logic Layer (`Servy.Core`).  
+1. **Define SQL Queries** – Queries are written explicitly in the repository classes.
+2. **Execute with Dapper** – `IDbConnection` is used with Dapper's extension methods such as `Query<T>()` and `Execute()`.
+3. **Return Mapped Objects** – Results are returned as DTOs to the Business Logic Layer (`Servy.Core`).
 ```cs
 public virtual async Task<ServiceDto?> GetByNameAsync(
-    string? name, 
-    bool decrypt = true, 
+    string? name,
+    bool decrypt = true,
     CancellationToken cancellationToken = default)
 {
     if (string.IsNullOrWhiteSpace(name)) return null;
@@ -289,8 +289,8 @@ public virtual async Task<ServiceDto?> GetByNameAsync(
 }
 
 private Task<T?> ResolveByNameAsync<T>(
-    string sql, 
-    string name, 
+    string sql,
+    string name,
     CancellationToken cancellationToken)
 {
     return ResolveWithLegacyFallbackAsync(
@@ -395,13 +395,13 @@ The **Factory Method** pattern appears in many parts of the system. It is used t
 
 The **Adapter** pattern is used in multiple places to wrap system classes or internal utilities. For example, `ServiceControllerWrapper` adapts `System.ServiceProcess.ServiceController` to `IServiceControllerWrapper`. `RotatingStreamWriterAdapter` wraps `Servy.Core.IO.RotatingStreamWriter` behind the `IStreamWriter` interface. `TimerAdapter` adapts `System.Timers.Timer` to `ITimer`. The Dapper repositories also act as adapters by mapping raw SQL queries to strongly-typed DTOs.
 
-The **Strategy** pattern is used throughout the `Service` class. It depends on interfaces like `IServyLogger`, `IProcessFactory`, `IStreamWriterFactory`, `ITimerFactory`, and `IPathValidator`, each representing a different strategy for logging, process creation, stream writing, timing, or path validation. These strategies can be swapped at runtime. The Dapper repositories also use different query strategies depending on the data operation being performed. 
+The **Strategy** pattern is used throughout the `Service` class. It depends on interfaces like `IServyLogger`, `IProcessFactory`, `IStreamWriterFactory`, `ITimerFactory`, and `IPathValidator`, each representing a different strategy for logging, process creation, stream writing, timing, or path validation. These strategies can be swapped at runtime. The Dapper repositories also use different query strategies depending on the data operation being performed.
 
 The architecture applies the **Observer** pattern as well. The `IProcessWrapper` interface defines events such as `OutputDataReceived`, `ErrorDataReceived`, and `Exited`, allowing other components to observe and react to changes in process state.
 
 Servy employs **Dependency Injection** across many parts of the codebase. Constructors for classes like `ServiceManager`, `ServiceCommands`, `Service`, and repository classes take interfaces as parameters, promoting loose coupling and making the system easier to test. This approach is used across the `Servy.Core`, `Servy.Service`, `Servy.Infrastructure`, and `Servy` projects.
 
-Finally, the **Repository** pattern provides a clean abstraction over the SQLite database. Dapper queries and commands are wrapped inside repository classes, so the Core and Service layers operate on strongly-typed objects without needing to know any SQL details. 
+Finally, the **Repository** pattern provides a clean abstraction over the SQLite database. Dapper queries and commands are wrapped inside repository classes, so the Core and Service layers operate on strongly-typed objects without needing to know any SQL details.
 
 
 ## Tests

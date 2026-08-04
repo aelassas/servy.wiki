@@ -39,7 +39,7 @@ Servy can notify users when a managed service fails by showing interactive Windo
 1.  Install Servy as usual.
 2.  Ensure the notification script exists at:
     ```text
-    %ProgramFiles%\Servy\taskschd\ServyFailureNotification.ps1 
+    %ProgramFiles%\Servy\taskschd\ServyFailureNotification.ps1
     ```
 3.  Import the Scheduled Task:
       * Open **Task Scheduler**.
@@ -168,13 +168,13 @@ Servy relies on out-of-band monitoring services to deliver real-time incident al
 3. In your monitoring service dashboard, attach your preferred integration channels.
 
 When Servy sends a `/fail` signal or stops pinging because the host machine went down, the monitoring platform triggers alerts to your configured channels, including:
-  
+
 * **Chat & Collaboration:** Slack, Microsoft Teams, Discord, Telegram, WhatsApp, Signal, Google Chat, Matrix, Mattermost, Rocket.Chat, Zulip.
 * **Incident Management & Webhooks:** PagerDuty, Opsgenie, Splunk On-Call, Spike.sh, PagerTree, custom Webhooks.
 * **Direct Notifications:** Email, SMS, Phone Call, Pushbullet, Pushover, ntfy, Gotify.
 * **Issue & Event Tracking:** GitHub Issues, Trello, Prometheus.
 
-> [!TIP] 
+> [!TIP]
 > For local or isolated alerting without an external ping service, you can also use Servy's **Failure Program Path** to execute a local script (such as a PowerShell script calling a Slack Webhook) after all recovery attempts fail.
 
 ## Limitations

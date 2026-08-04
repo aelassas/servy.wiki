@@ -193,7 +193,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | 1     | RestartService   | Restart the service. |
 | 2     | RestartProcess   | Restart the process. |
 | 3     | RestartComputer  | Restart the computer. |
- 
+
 ### XML Sample
 
 ```xml

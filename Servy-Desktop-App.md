@@ -24,7 +24,7 @@ Servy is a Windows service wrapper that allows you to transform any executable, 
 
 ## Introduction
 
-Servy provides an intuitive interface to run any app as a native Windows service with powerful configuration and management options. By using Servy, you can ensure that your applications start automatically when the system boots, restart following unexpected crashes, and maintain detailed logs without modifying a single line of your application code. 
+Servy provides an intuitive interface to run any app as a native Windows service with powerful configuration and management options. By using Servy, you can ensure that your applications start automatically when the system boots, restart following unexpected crashes, and maintain detailed logs without modifying a single line of your application code.
 
 Whether you are hosting a web server, a background worker, or a database, the Servy Desktop App simplifies the process of deployment and maintenance through a clean, tabbed interface.
 
@@ -80,7 +80,7 @@ Servy securely encrypts stored passwords using AES. For more details, see the [S
 
 <img alt="logon" src="https://github.com/user-attachments/assets/e1d8e4cd-dcbb-4126-8928-a0428566a6dc" />
 
-You can also run the service under: 
+You can also run the service under:
 
 * `NT AUTHORITY\NetworkService`
 * `NT AUTHORITY\LocalService`
@@ -141,15 +141,15 @@ For detailed information about the post-stop hook, check out the [Pre-Stop & Pos
 
 ## Availability
 
-Servy Desktop App is distributed in multiple editions to cover modern and older systems: 
+Servy Desktop App is distributed in multiple editions to cover modern and older systems:
 
-- .NET 10.0+ (Recommended) 
-  - Self-contained installer 
+- .NET 10.0+ (Recommended)
+  - Self-contained installer
   - Does not require any .NET runtime to be pre-installed
 
-- .NET Framework 4.8 (For older systems) 
-  - Standard installer package 
-  - Requires .NET Framework 4.8 Runtime 
+- .NET Framework 4.8 (For older systems)
+  - Standard installer package
+  - Requires .NET Framework 4.8 Runtime
 
 ## Usage
 
@@ -160,7 +160,7 @@ Servy Desktop App is distributed in multiple editions to cover modern and older 
 1. **Manage:** Use Servy Manager to monitor the performance of your new service and browse logs.
 
 ## See Also
-* [Overview](./Overview) 
+* [Overview](./Overview)
 * [Usage](./Usage)
 * [Servy Manager](./Servy-Manager)
 * [Servy CLI](./Servy-CLI)

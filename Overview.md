@@ -77,7 +77,7 @@ This creates a service named `MyService` that runs your Node.js server in the ba
 Then start the service:
 
 ```powershell
-servy-cli start --name="MyService"    
+servy-cli start --name="MyService"
 ```
 
 Or from an **elevated** Command Prompt:
@@ -139,7 +139,7 @@ Servy securely encrypts stored passwords using AES. For more details, see the [S
 
 <img alt="logon" src="https://github.com/user-attachments/assets/e1d8e4cd-dcbb-4126-8928-a0428566a6dc" />
 
-You can also run the service under: 
+You can also run the service under:
 
 * `NT AUTHORITY\NetworkService`
 * `NT AUTHORITY\LocalService`
@@ -198,9 +198,6 @@ The Manager provides a central place to view all installed services, their statu
 
 <img alt="servy-gui-services" src="https://github.com/user-attachments/assets/bed472ea-35b5-4b78-9f19-3377f2a73342" />
 
-<!--
-<img alt="servy-manager-services" src="https://github.com/user-attachments/assets/9f4f6e07-e281-4259-90a4-ce9c7ac23293" />  
--->
 ### Performance
 
 Monitor CPU & RAM usage in real time from the Performance tab with live graphs.
@@ -209,7 +206,7 @@ Monitor CPU & RAM usage in real time from the Performance tab with live graphs.
 
 ### Console
 
-Monitor service `stdout` and `stderr` output in real time from a single, unified console.  
+Monitor service `stdout` and `stderr` output in real time from a single, unified console.
 
 The Console view automatically loads recent log history, continues tailing live output, and keeps both streams ordered by timestamp for accurate troubleshooting.
 
@@ -229,7 +226,7 @@ This view is especially useful for understanding startup and shutdown order, dia
 
 Servy writes logs to both the Windows Event Log and log files in `%ProgramData%\Servy\logs`, and its built-in log viewer lets you inspect them in real time directly from the GUI.
 
-<img alt="servy-manager-logs" src="https://github.com/user-attachments/assets/f925182b-fc1e-4334-b19d-b368f11713b2" />  
+<img alt="servy-manager-logs" src="https://github.com/user-attachments/assets/f925182b-fc1e-4334-b19d-b368f11713b2" />
 
 
 ## CLI / PowerShell

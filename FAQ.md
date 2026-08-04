@@ -358,7 +358,7 @@ Servy relies on out-of-band monitoring services to deliver real-time incident al
 
 1. Create a check in your monitoring service (e.g., `healthchecks.io`) and copy its unique ping URL.
 2. Enter the URL into Servy's **Heartbeat URL** setting and enable **Heartbeat URL Flags**.
-3. In your monitoring service dashboard, attach your preferred integration channels. 
+3. In your monitoring service dashboard, attach your preferred integration channels.
 
 When Servy sends a `/fail` signal or stops pinging because the host machine went down, the monitoring platform triggers alerts to your configured channels, including:
 

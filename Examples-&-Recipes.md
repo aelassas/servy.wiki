@@ -523,7 +523,7 @@ servy-cli install `
   --path="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
   --params='-File "C:\scripts\script\my script.ps1"' `
   --startupDir="C:\scripts\script" `
-  --startupType="Automatic" 
+  --startupType="Automatic"
 ```
 
 ### Run a Batch File as a Service
@@ -767,7 +767,7 @@ servy-cli install `
 This way, you can run either scripts or compiled OCaml apps as Windows services using Servy.
 
 ### Run Kopia as a Service
-Setting up Kopia as a Windows service is a smart move. It ensures your backups run in the background without needing a user to be logged in, and using Servy makes the process straightforward. 
+Setting up Kopia as a Windows service is a smart move. It ensures your backups run in the background without needing a user to be logged in, and using Servy makes the process straightforward.
 
 To keep your backup server credentials safe from being exposed in command-line histories, logs, or process enumeration tools, pass the startup parameters securely using the `SERVY_PROCESS_PARAMETERS` environment variable (starting from Servy v8.5):
 
@@ -788,7 +788,7 @@ servy-cli install `
   --rotationSize="10"
 
 # Clear the session variable after deployment
-Remove-Item Env:SERVY_PROCESS_PARAMETERS 
+Remove-Item Env:SERVY_PROCESS_PARAMETERS
 ```
 
 > [!WARNING]

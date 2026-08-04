@@ -18,27 +18,27 @@ Servy is designed for programmatic management, making it ideal for automated env
 ## Installation Options
 
 ### Manual Download & Silent Install
-**.NET 10 version (x64)**  
+**.NET 10 version (x64)**
 ```
 https://github.com/aelassas/servy/releases/download/v<version>/servy-<version>-x64-installer.exe
 ```
-**.NET 10 version (ARM64)**  
+**.NET 10 version (ARM64)**
 ```
 https://github.com/aelassas/servy/releases/download/v<version>/servy-<version>-arm64-installer.exe
 ```
-**.NET Framework 4.8 version (x64)**  
+**.NET Framework 4.8 version (x64)**
 ```
 https://github.com/aelassas/servy/releases/download/v<version>/servy-<version>-net48-x64-installer.exe
 ```
 
-**Silent installation commands:**  
+**Silent installation commands:**
 ```
 .\servy-<version>-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
 .\servy-<version>-arm64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
 .\servy-<version>-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
 ```
 
-**Silent installation commands (CLI only):**  
+**Silent installation commands (CLI only):**
 ```
 .\servy-<version>-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL /SetupType=custom /Components=install_cli
 .\servy-<version>-arm64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL /SetupType=custom /Components=install_cli
@@ -48,15 +48,15 @@ https://github.com/aelassas/servy/releases/download/v<version>/servy-<version>-n
 For further details, check out the [Installation Guide](./Installation-Guide).
 
 ### Package Manager Installation
-- **WinGet**:  
+- **WinGet**:
 ```
 winget install servy
 ```
-- **Chocolatey**:  
+- **Chocolatey**:
 ```
 choco install -y servy
 ```
-- **Scoop**:  
+- **Scoop**:
 ```
 scoop bucket add extras
 scoop install servy
@@ -66,7 +66,7 @@ scoop install servy
 
   Servy is available in the official [Patch My PC catalog](https://patchmypc.com/supported-products/) for enterprise automated deployment and updates via Microsoft Intune and ConfigMgr (SCCM).
 
-Once installed, the CLI executable is available at:  
+Once installed, the CLI executable is available at:
 ```
 %ProgramFiles%\Servy\servy-cli.exe
 ```
@@ -98,16 +98,16 @@ servy-cli stop --name="MyApp"
 servy-cli uninstall --name="MyApp"
 ```
 
-**Notes:**  
-- Updates are performed through the `install` command: running install on an existing service automatically updates it.  
+**Notes:**
+- Updates are performed through the `install` command: running install on an existing service automatically updates it.
 - If you apply any update, a service restart is required to apply changes
-- All commands return exit codes suitable for CI/CD pipeline checks.  
-- Full CLI documentation is available [here](./Servy-CLI). 
-- Full PowerShell module documentation is available [here](./Servy-PowerShell-Module). 
+- All commands return exit codes suitable for CI/CD pipeline checks.
+- Full CLI documentation is available [here](./Servy-CLI).
+- Full PowerShell module documentation is available [here](./Servy-PowerShell-Module).
 
 ## Jenkins Integration
 
-1. Install Servy CLI on your Jenkins Windows agent.  
+1. Install Servy CLI on your Jenkins Windows agent.
 2. Add a build step (Execute Windows batch command or PowerShell):
 ```
 # Install or update service
@@ -117,17 +117,17 @@ servy-cli install --quiet --name="MyApp" --path="C:\MyApp\MyApp.exe" --startupTy
 servy-cli start --quiet --name="MyApp"
 ```
 
-3. Use exit codes to fail the build if Servy commands fail.  
+3. Use exit codes to fail the build if Servy commands fail.
 
 ## TeamCity Integration
 
-1. Install Servy CLI on the TeamCity agent.  
+1. Install Servy CLI on the TeamCity agent.
 2. Add a Command Line build step:
 ```
-servy-cli install --quiet --name="MyApp" --path="C:\TeamCity\Builds\MyApp.exe" --startupType="Automatic"  
+servy-cli install --quiet --name="MyApp" --path="C:\TeamCity\Builds\MyApp.exe" --startupType="Automatic"
 servy-cli start --quiet --name="MyApp"
 ```
-3. Monitor exit codes to verify success.  
+3. Monitor exit codes to verify success.
 
 ## GitHub Actions Integration
 
@@ -150,7 +150,7 @@ jobs:
 
       - name: Verify Servy CLI installed
         run: |
-          & "C:\Program Files\Servy\servy-cli.exe" --version --quiet 
+          & "C:\Program Files\Servy\servy-cli.exe" --version --quiet
         shell: powershell
 
       - name: Install MyApp as a Windows Service
@@ -176,14 +176,14 @@ jobs:
 
 ## Azure DevOps Integration
 
-1. Add a Windows agent to your pipeline.  
+1. Add a Windows agent to your pipeline.
 2. Add a PowerShell task:
 ```
-servy-cli install --quiet --name="MyApp" --path="$(Build.ArtifactStagingDirectory)\MyApp.exe" --startupType="Automatic"  
+servy-cli install --quiet --name="MyApp" --path="$(Build.ArtifactStagingDirectory)\MyApp.exe" --startupType="Automatic"
 servy-cli start --quiet --name="MyApp"
 ```
 
-3. Use task result codes to fail pipeline on errors.  
+3. Use task result codes to fail pipeline on errors.
 
 ## Automation Best Practices
 
@@ -197,6 +197,6 @@ servy-cli start --quiet --name="MyApp"
 
 ## References
 
-- [Servy Releases](https://github.com/aelassas/servy/releases)  
+- [Servy Releases](https://github.com/aelassas/servy/releases)
 - [Servy CLI](./Servy-CLI)
 - [Servy PowerShell Module](./Servy-PowerShell-Module)

@@ -17,9 +17,9 @@
 
 Servy supports running an optional script or executable before the main service starts. This can be used for tasks like:
 
-- Preparing or generating configuration files  
-- Fetching secrets or credentials dynamically  
-- Running any setup or initialization required before the main process  
+- Preparing or generating configuration files
+- Fetching secrets or credentials dynamically
+- Running any setup or initialization required before the main process
 
 Additionally, Servy supports running an optional script or executable after the process starts successfully. This can be used for tasks such as:
 
@@ -55,14 +55,14 @@ Additionally, Servy supports running an optional script or executable after the 
 ## Pre-Launch
 ### Pre-Launch Settings
 
-- **Pre-Launch Executable Path** – full path to the pre-launch script or executable  
-- **Pre-Launch Startup Directory** – working directory for the pre-launch process (optional; defaults to the main service's working directory)  
-- **Pre-Launch Parameters** – command-line arguments for the pre-launch executable  
-- **Pre-Launch Environment Variables** – optional environment variables for the pre-launch process (same format as main process)  
-- **Pre-Launch Stdout/Stderr File Paths** – log files for capturing output and errors  
-- **Pre-Launch Timeout (seconds)** – maximum allowed time per attempt, set to **0** to run in fire-and-forget mode (default: 30 seconds)  
-- **Pre-Launch Retry Attempts** – number of retries on failure (default: 0)  
-- **Ignore Failure** – if enabled, service startup proceeds even if pre-launch script fails  
+- **Pre-Launch Executable Path** – full path to the pre-launch script or executable
+- **Pre-Launch Startup Directory** – working directory for the pre-launch process (optional; defaults to the main service's working directory)
+- **Pre-Launch Parameters** – command-line arguments for the pre-launch executable
+- **Pre-Launch Environment Variables** – optional environment variables for the pre-launch process (same format as main process)
+- **Pre-Launch Stdout/Stderr File Paths** – log files for capturing output and errors
+- **Pre-Launch Timeout (seconds)** – maximum allowed time per attempt, set to **0** to run in fire-and-forget mode (default: 30 seconds)
+- **Pre-Launch Retry Attempts** – number of retries on failure (default: 0)
+- **Ignore Failure** – if enabled, service startup proceeds even if pre-launch script fails
 
 The pre-launch script is executed **synchronously**. If it fails or times out (and **Ignore Failure** is disabled), the main service will not start.
 
@@ -123,8 +123,8 @@ Install-ServyService @installParams
 ## Post-Launch
 ### Post-Launch Settings
 
-- **Post-Launch Executable Path** – full path to the post-launch script or executable  
-- **Post-Launch Startup Directory** – working directory for the post-launch process (optional; defaults to the main service's working directory)  
+- **Post-Launch Executable Path** – full path to the post-launch script or executable
+- **Post-Launch Startup Directory** – working directory for the post-launch process (optional; defaults to the main service's working directory)
 - **Post-Launch Parameters** – command-line arguments for the post-launch executable
 
 **Environment Variables:** This hook inherits the **main service's** `EnvironmentVariables`. There is no separate `Post-Launch / Pre-Stop / Post-Stop / Failure-Program EnvironmentVariables` setting - only `Pre-Launch` supports a per-hook override.

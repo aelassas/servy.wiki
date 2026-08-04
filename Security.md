@@ -81,7 +81,7 @@ We use AES-256-CBC with HMAC-SHA256. This does not just hide your data; it wraps
 
 ### 5. In-Memory Defense (Memory Zeroing)
 
-Security doesn't stop at the hard drive. To protect against advanced memory scraping attacks, Servy securely handles secrets in RAM. Our `SecureData` class implements `IDisposable` and utilizes `CryptographicOperations.ZeroMemory()` to wipe every sensitive buffer as soon as it is no longer needed: 
+Security doesn't stop at the hard drive. To protect against advanced memory scraping attacks, Servy securely handles secrets in RAM. Our `SecureData` class implements `IDisposable` and utilizes `CryptographicOperations.ZeroMemory()` to wipe every sensitive buffer as soon as it is no longer needed:
 
 * **Transient Data:** Plaintext and ciphertext buffers are zeroed immediately after each encryption/decryption call.
 * **Initialization Material:** The master key clone passed during construction is wiped as soon as sub-keys are derived.
@@ -133,7 +133,7 @@ Remove-Item Env:SERVY_ENVIRONMENT_VARIABLES
 
 ## Infiltration Guard: Local Import Enforcement
 
-Importing service configurations from Universal Naming Convention (UNC) paths or through redirected paths (such as symbolic links or junctions) poses severe security risks. These techniques are designed to bypass system trust boundaries and expose the application execution layer to malicious configuration injection. 
+Importing service configurations from Universal Naming Convention (UNC) paths or through redirected paths (such as symbolic links or junctions) poses severe security risks. These techniques are designed to bypass system trust boundaries and expose the application execution layer to malicious configuration injection.
 
 To preserve system integrity, the import pipeline explicitly blocks non-local paths. The primary attack vectors mitigated by this enforcement include:
 

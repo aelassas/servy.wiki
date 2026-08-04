@@ -16,33 +16,33 @@ Servy is available in two versions, each maintained in a separate branch:
 ## Build Instructions
 
 ### Requirements
-To build and run either version locally, you will need:  
+To build and run either version locally, you will need:
 
 * Visual Studio 2026 or later
-* .NET SDK matching the target version:  
-  * [.NET 10.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) for the `main` branch  
+* .NET SDK matching the target version:
+  * [.NET 10.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) for the `main` branch
   * .NET Framework 4.8 Developer Pack (included with Visual Studio) for the `net48` branch
 
 ### Steps
-1. Clone the repository:  
+1. Clone the repository:
     ```bash
     git clone https://github.com/aelassas/servy.git
     ```
-2. Checkout the desired branch:  
+2. Checkout the desired branch:
     ```bash
-    # For .NET 10.0+ version  
-    git checkout main  
+    # For .NET 10.0+ version
+    git checkout main
 
-    # For .NET Framework 4.8 version  
-    git checkout net48  
+    # For .NET Framework 4.8 version
+    git checkout net48
     ```
-3. Open `Servy.sln` file in Visual Studio 2026 
+3. Open `Servy.sln` file in Visual Studio 2026
 4. Restore NuGet packages
 5. Build the solution
 
 > [!IMPORTANT]
-> On `main`, the executable projects (`Servy`, `Servy.CLI`, `Servy.Manager`, `Servy.Restarter`, `Servy.Service`) declare `<RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>`; the shared libraries (`Servy.Core`, `Servy.Infrastructure`, `Servy.UI`) do not pin a RID. Select the desired RID (e.g. `win-x64`) when publishing. 
-> 
+> On `main`, the executable projects (`Servy`, `Servy.CLI`, `Servy.Manager`, `Servy.Restarter`, `Servy.Service`) declare `<RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>`; the shared libraries (`Servy.Core`, `Servy.Infrastructure`, `Servy.UI`) do not pin a RID. Select the desired RID (e.g. `win-x64`) when publishing.
+>
 > On `net48`, x64 is mandatory because `SourceGear.sqlite3` does not provide an Any CPU build.
 
 ### Running the Applications
