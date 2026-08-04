@@ -27,6 +27,7 @@ Notifications | ✅ Windows OS alerts and Email | ❌ | ❌
 Config Portability | ✅ Export and Import (XML/JSON) | ❌ | ❌
 Actively Maintained | ✅ Yes | ❌ No (Inactive) | ❌ No (Inactive)
 
+
 Servy is designed for professionals who need reliable, monitored, and fully configurable Windows services, combining a GUI, CLI, logging, notifications, and advanced lifecycle management. NSSM and WinSW are suitable for lightweight service wrapping, but lack monitoring, alerts, and professional-grade management features.
 
 - NSSM: lightweight, but unmaintained and limited in features.  
