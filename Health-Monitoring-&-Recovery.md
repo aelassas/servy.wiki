@@ -225,14 +225,17 @@ The following table demonstrates how the watchdog adapts to different heartbeat 
 | **10 Seconds** | 3 | 30 Seconds | 30 Seconds | **60 Seconds** | **Proportional:** $D$ + 30s minimum safety margin. |
 | **1 Minute** | 3 | 3 Minutes ($180s$) | 3 Minutes ($180s$) | **6 Minutes** ($360s$) | **Proportional:** Standard $2 \times D$ window. |
 | **15 Minutes** | 3 | 45 Minutes ($2700s$) | 45 Minutes ($2700s$) | **60 Minutes** ($3600s$) | **Capped:** 1-hour limit for operator sanity. |
-| **1 Hour** | 3 | 3 Hours ($10800s$) | 3 Hours ($10800s$) | **3 Hours** ($10800s$) | **Floored:** Detection window exceeds cap; overrides to $D$. |
-| **1 Day** | 3 | 3 Days ($259200s$) | 3 Days ($259200s$) | **3 Days** ($259200s$) | **Floored:** Detection window exceeds cap; overrides to $D$. |
+| **1 Hour** | 3 | 3 Hours ($10800s$) | 3 Hours ($10800s$) | **3 Hours** ($10800s$) | **Floored (not recommended):** Detection window exceeds cap; overrides to $D$. |
+| **1 Day** | 3 | 3 Days ($259200s$) | 3 Days ($259200s$) | **3 Days** ($259200s$) | **Floored (not recommended):** Detection window exceeds cap; overrides to $D$. |
+
+> [!WARNING]
+> **Floored Configurations:** If `HeartbeatInterval × MaxFailedChecks` exceeds 3600 seconds (1 hour), the detection window itself exceeds the reset cap. Servy falls back to using $D$ as the threshold and logs a warning on every stability evaluation. Keep `HeartbeatInterval × MaxFailedChecks` at or below 3600 seconds to stay within the recommended operational range.
 
 **Pre-Launch Considerations:**
 
-If `PreLaunchEnabled` is active, the stability timer does not effectively start until the process has completed its initialization phase.
+If a pre-launch script is configured (`PreLaunchExecutablePath` is set), the stability timer does not effectively start until the process has completed its initialization phase.
 
-For example, if a service has a **1-minute detection window** ($60s$), its base stability requirement is **2 minutes** ($120s$). If it takes **5 minutes** ($300s$) to load its database dependencies (`PreLaunchTimeout`), the final reset threshold will be **7 minutes** ($420s$). This configuration architecture insulates the execution paths, ensuring warm-up latency never penalizes stability tracking.
+For example, if a service has a **1-minute detection window** ($60\text{s}$), its base stability requirement is **2 minutes** ($120\text{s}$). If it takes **5 minutes** ($300\text{s}$) to load its database dependencies (`PreLaunchTimeout`), the final reset threshold will be **7 minutes** ($420\text{s}$). This configuration architecture insulates the execution paths, ensuring warm-up latency never penalizes stability tracking.
 
 ### Health Monitoring Logic Flow
 

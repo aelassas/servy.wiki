@@ -199,7 +199,7 @@ Servy Manager is the graphical interface for managing Windows services created w
 The Servy CLI provides a text-based interface for advanced users and automation scenarios to create, configure, and manage Windows services. It complements the main WPF application by enabling scripting, CI/CD integration, and headless usage.
 
 **Key Responsibilities:**
-* Configure Windows services via command line parameters and scripts
+* Configure Windows services via command-line parameters and scripts
 * Install, uninstall, start, stop, and query services without UI
 * Support all service settings (name, description, startup type, priority, working directory, parameters)
 * Manage output redirection and log rotation programmatically

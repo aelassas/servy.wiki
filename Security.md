@@ -1,7 +1,7 @@
 ## Table of Contents
 
 1. [Security Overview](#security-overview)
-1. [How We Protect Your Data](#how-we-protect-your-data)
+1. [How Servy Protects Your Data](#how-servy-protects-your-data)
       1. [Automatic Directory Hardening (ACLs)](#1-automatic-directory-hardening-acls)
       1. [Machine-Unique Encryption (Dynamic Entropy)](#2-machine-unique-encryption-dynamic-entropy)
       1. [Cryptographic Key Derivation (HKDF)](#3-cryptographic-key-derivation-hkdf)
@@ -18,14 +18,14 @@
 
 ## Security Overview
 
-Servy acts as a secure vault for your Windows service configurations. We encrypt sensitive data, including passwords, environment variables, and all execution arguments (`Parameters`, `Password`, `EnvironmentVariables`, `FailureProgramParameters`, `PreLaunchParameters`, `PreLaunchEnvironmentVariables`, `PostLaunchParameters`, `PreStopParameters`, and `PostStopParameters`), using industry-standard AES-256 encryption. If the database is compromised, your actual secrets remain unreadable text.
+Servy acts as a secure vault for your Windows service configurations. Servy encrypts sensitive data, including passwords, environment variables, and all execution arguments (`Parameters`, `Password`, `EnvironmentVariables`, `FailureProgramParameters`, `PreLaunchParameters`, `PreLaunchEnvironmentVariables`, `PostLaunchParameters`, `PreStopParameters`, and `PostStopParameters`), using industry-standard AES-256 encryption. If the database is compromised, your actual secrets remain unreadable text.
 
 ### The Double-Lock System
 
-Starting in version 7.9, we use a two-layer defense strategy to keep your secrets safe:
+Starting in version 7.9, Servy uses a two-layer defense strategy to keep your secrets safe:
 
-  * **The Locked Room (ACLs):** We automatically restrict who can even view the Servy folders on your hard drive.
-  * **The Machine-Unique Key (Dynamic Entropy):** We tie your encryption key to the unique fingerprint of your specific computer. If the files are stolen and moved to another PC, they cannot be opened.
+  * **The Locked Room (ACLs):** Servy automatically restricts who can even view the Servy folders on your hard drive.
+  * **The Machine-Unique Key (Dynamic Entropy):** Servy ties your encryption key to the unique machine identity of your specific computer. If the files are moved to another PC, they cannot be decrypted without the machine-specific entropy stored in the originating system's registry.
 
 You can verify that the "Locked Room" is active by checking the Access Control List (ACL) of the data directory. Run the following command in an elevated PowerShell window:
 
@@ -49,34 +49,34 @@ To reconcile this with the source code, auditors can refer to the following logi
 #### Subdirectory Inheritance Note
 While the root vault (`%ProgramData%\Servy`) has inheritance explicitly broken, all internal child folders such as `recovery`, `db`, and `security` are created with inheritance enabled relative to the vault root. This ensures the three-principal "Locked Room" security model is maintained consistently throughout the entire data structure without redundant ACL writes.
 
-## How We Protect Your Data
+## How Servy Protects Your Data
 
-We have overhauled our security model to be proactive rather than reactive.
+Servy has overhauled its security model to be proactive rather than reactive.
 
 ### 1. Automatic Directory Hardening (ACLs)
 
-In previous versions, we relied on Windows defaults for the `%ProgramData%\Servy` folder. In v7.9+, Servy takes control. Upon installation or startup, the application automatically performs the following actions:
+In previous versions, Servy relied on Windows defaults for the `%ProgramData%\Servy` folder. In v7.9+, Servy takes control. Upon installation or startup, the application automatically performs the following actions:
 
-* **Breaks Inheritance:** We disconnect the folder from the open permissions of the parent drive.
-* **Explicit Purge:** We surgically remove access for the Users, Authenticated Users, and Everyone groups.
+* **Breaks Inheritance:** Servy disconnects the folder from the open permissions of the parent drive.
+* **Explicit Purge:** Servy surgically removes access for the Users, Authenticated Users, and Everyone groups.
 * **Restricted Entry:** Only SYSTEM and Administrators are allowed in. This prevents Local Privilege Escalation: the risk of a standard user tampering with a service to gain Admin rights.
 * **Downward Inheritance:** All subfolders and files within `%ProgramData%\Servy` automatically inherit these strict parent ACLs, ensuring new service directories, configurations, and logs remain locked down by default.
 * **Custom Permissions Preserved (with caveat):** Explicit `Allow` ACEs you have added for *named identities* are retained. Any **`Allow`** rule targeting the broad groups `Users`, `Authenticated Users`, or `Everyone` is surgically purged on every run. **`Deny`** rules for those broad groups are **left in place** (only `Deny` rules targeting `Administrators`, `LocalSystem`, or the installing user are removed, as an anti-squatting measure).
 
 ### 2. Machine-Unique Encryption (Dynamic Entropy)
 
-We use the Windows Data Protection API (DPAPI) with an added security layer. To prevent binary analysis (where someone reads our code to find a secret), we derive our encryption entropy from your computer's unique `MachineGuid`.
+Servy uses the Windows Data Protection API (DPAPI) with an added security layer. To prevent binary analysis (where someone reads our code to find a secret), Servy derives its encryption entropy from your computer's unique `MachineGuid`.
 
-  * **Why it is safe:** The combination to the vault is not written in our code; it is hidden in your Windows Registry.
+  * **Why it is safe:** Encryption entropy is derived at runtime from your Windows Registry rather than hardcoded in the application binary.
   * **Non-Portable:** Because every computer has a different ID, your `aes_key.dat` file is useless if copied to another machine.
 
 ### 3. Cryptographic Key Derivation (HKDF)
 
-To adhere to strict cryptographic best practices, we use **HKDF (RFC 5869)** to derive independent sub-keys from your master key. By combining a cryptographic salt with distinct context strings (`V2_AES_ENCRYPTION` and `V2_HMAC_AUTHENTICATION`), we guarantee absolute key separation between our encryption operations and our authentication layers.
+To adhere to strict cryptographic best practices, Servy uses **HKDF (RFC 5869)** to derive independent sub-keys from your master key. Distinct `info` context strings (`V2_AES_ENCRYPTION` and `V2_HMAC_AUTHENTICATION`) give the encryption and authentication sub-keys domain separation, ensuring neither can be derived from or substitute for the other.
 
 ### 4. Authenticated Encryption (v6.5+)
 
-We use AES-256-CBC with HMAC-SHA256. This does not just hide your data; it wraps it in a digital seal. If an attacker tries to modify even a single bit of the encrypted data, Servy will detect the tampering and refuse to decrypt it, preventing bit-flipping attacks.
+Servy protects sensitive data using DPAPI-derived keying material combined with machine-specific registry entropy. Authenticated encryption (HMAC-SHA256 + AES-256-CBC) ensures both confidentiality and tamper detection, preventing bit-flipping attacks by refusing to decrypt any modified payload.
 
 ### 5. In-Memory Defense (Memory Zeroing)
 
@@ -151,14 +151,14 @@ To counter these vectors, the engine pipes all configuration paths through a str
 4. **File-Level Symlink Evaluation:** Directly inspects filesystem attributes to confirm the target file is a physical, non-symbolic entity.
 5. **Reserved Device Blocks:** Prevents spoofing attempts using legacy system device designations (e.g., `CON`, `PRN`, `AUX`).
 6. **Protected System Directory Fencing:** Prevents configuration loading out of primary administrative operating system paths.
-7. **Win32 Kernel Handle Finalization:** Opens a temporary restricted read handle to execute a low-level volume query via `GetFinalPathNameByHandle`. This extracts the ultimate canonical storage path, stripping away any complex virtual loop devices or custom environment mappings to expose and block hidden UNC targets.
+7. **Win32 Kernel Handle Finalization:** Opens a temporary restricted read handle to execute a low-level volume query via `GetFinalPathNameByHandle`. Resolves the final canonical path via `GetFinalPathNameByHandle`, ensuring junctions, subst mappings, and virtual devices cannot conceal a UNC target.
 
 ## Supply Chain and Trust
 
-We believe security requires transparency. You should not have to guess if our software is safe.
+Security requires transparency. You should not have to guess if Servy is safe.
 
   * **Digitally Signed:** All executables and installers are signed by SignPath. This proves the code has not been altered since it left our build server.
-  * **SBOM (Software Bill of Materials):** We publish a full list of every ingredient used to build Servy in the CycloneDX format.
+  * **SBOM (Software Bill of Materials):** Servy releases include a full inventory of every component and dependency in the CycloneDX format.
   * **Vulnerability Scanning:** GitHub Dependabot raises an alert whenever a published advisory matches one of our dependencies.
   * **Scanned Releases:** Release binaries are scanned on VirusTotal, and false-positive reports are submitted to Microsoft Security Intelligence.
 

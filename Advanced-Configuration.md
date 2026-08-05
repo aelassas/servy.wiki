@@ -7,8 +7,10 @@ This guide explains how to fine-tune the Servy ecosystem, from application refre
 1. [Settings Reference](#settings-reference)
     1. [General Logging](#general-logging)
     1. [Servy Windows Service](#servy-windows-service)
+    1. [Restarter Settings](#restarter-settings)
     1. [Desktop App Settings](#desktop-app-settings)
     1. [Manager App Settings](#manager-app-settings)
+    1. [CLI Settings](#cli-settings)
 1. [Build Configuration Examples](#build-configuration-examples)
 1. [See Also](#see-also)
 
@@ -23,12 +25,12 @@ This guide explains how to fine-tune the Servy ecosystem, from application refre
 
 | Component | Modern Build (.NET 10+) | Legacy Build (.NET 4.8) |
 | :--- | :--- | :--- |
-| **Desktop App** | `%ProgramFiles%\Servy\appsettings.desktop.json` | `...\Servy.exe.config` |
-| **CLI** | `%ProgramFiles%\Servy\appsettings.cli.json` | `...\servy-cli.exe.config` |
-| **Manager App** | `%ProgramFiles%\Servy\appsettings.manager.json` | `...\Servy.Manager.exe.config` |
 | **Windows Service** | `%ProgramData%\Servy\appsettings.service.json` | `...\Servy.Service.Net48.exe.config` |
 | **Windows Service (CLI)** | `%ProgramData%\Servy\appsettings.service.json` | `...\Servy.Service.CLI.Net48.exe.config` |
 | **Restarter** | `%ProgramData%\Servy\appsettings.restarter.json` | `...\Servy.Restarter.Net48.exe.config` |
+| **Desktop App** | `%ProgramFiles%\Servy\appsettings.desktop.json` | `...\Servy.exe.config` |
+| **Manager App** | `%ProgramFiles%\Servy\appsettings.manager.json` | `...\Servy.Manager.exe.config` |
+| **CLI** | `%ProgramFiles%\Servy\appsettings.cli.json` | `...\servy-cli.exe.config` |
 
 > [!NOTE]
 > For Servy v8.7 and below, the settings file for the desktop app and service is named `appsettings.json`. For Servy v8.8+, refer to the table above.
@@ -82,6 +84,10 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 * `Timing:WaitChunkMs`: (Default: `5000`) The granularity, in milliseconds, of the wait loop used while running synchronous **pre-launch / pre-stop hooks** - it controls how often the wait is sliced to check for cancellation/timeout. It does **not** control the health-check/heartbeat frequency (that is the per-service `HeartbeatInterval`, default 30s).
 * `Timing:ScmAdditionalTimeMs`: (Default: `15000`) Buffer time in milliseconds added to Service Control Manager (SCM) operations to prevent premature timeouts.
 
+### Restarter Settings
+*   `RestartTimeoutSeconds`: (Default: `120`) Maximum time in seconds the Restarter waits for the service to stop and start again before giving up. Bounded to `[1, 86400]`.
+*   General Logging settings (see **General Logging** section)
+
 ### Desktop App Settings
 * `ManagerAppPublishPath`: (Default: `.\Servy.Manager.exe`) Path to the Servy Manager app launched from the Desktop app. Resolved relative to the Desktop app's base directory if not absolute.
 * General Logging settings (see **General Logging** section)
@@ -98,6 +104,9 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 * `LogsWindowDays`: (Default: `3`) Number of days of Windows Event Log history shown in the Logs tab. Bounded to `[1, 30]`.
 * `DesktopAppPublishPath`: (Default: `.\Servy.exe`) Path to the Servy desktop app launched from the Manager. Resolved relative to the Manager's base directory if not absolute.
 * General Logging settings (see **General Logging** section)
+
+### CLI Settings
+*   General Logging settings (see **General Logging** section)
 
 ## Build Configuration Examples
 
