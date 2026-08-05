@@ -105,6 +105,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | Parameters | string? | No | Optional parameters to pass to the service executable. |
 | StartupType | int? | No | Startup type of the service (integer value from [StartupType](#startuptype) table). |
 | Priority | int? | No | Process priority of the service (integer value from [Priority](#priority) table). |
+| CpuAffinity | string? | No | Logical CPUs the process may run on, as a core list/range or hex mask (e.g. `0-3,8` or `0xFF00`). |
 | StdoutPath | string? | No | Optional path for the standard output log. |
 | StderrPath | string? | No | Optional path for the standard error log. |
 | StartTimeout | int? | No | The timeout in seconds to wait for the process to start successfully before considering the startup as failed. |
@@ -207,6 +208,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <Parameters>-arg1 -arg2</Parameters>
   <StartupType>2</StartupType>
   <Priority>1</Priority>
+  <CpuAffinity>0-3,8</CpuAffinity>
   <StdoutPath>C:\Logs\TestService_out.log</StdoutPath>
   <StderrPath>C:\Logs\TestService_err.log</StderrPath>
   <StartTimeout>10</StartTimeout>
@@ -268,6 +270,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "Parameters": "-arg1 -arg2",
   "StartupType": 2,
   "Priority": 1,
+  "CpuAffinity": "0-3,8",
   "StdoutPath": "C:\\Logs\\TestService_out.log",
   "StderrPath": "C:\\Logs\\TestService_err.log",
   "StartTimeout": 10,

@@ -493,11 +493,11 @@ Install-ServyService @installParams
 ##### 5. MyService.xml Config File
 
 ```xml
-<ServiceConfig>
+<ServiceDto>
   <Name>MyService</Name>
   <ExecutablePath>C:\Apps\Worker.exe</ExecutablePath>
   <CpuAffinity>0-3,8</CpuAffinity>
-</ServiceConfig>
+</ServiceDto>
 ```
 
 
@@ -516,9 +516,9 @@ In Windows CPU affinity bitmasks, **each bit position corresponds directly to a 
 
 To see which cores are enabled, expand the hexadecimal value `0xFF00` into its 16-bit binary representation (since each hex digit represents 4 bits):
 
-| Hex Digit | `0` | `F` | `F` | `0` | `0` |
-| --- | --- | --- | --- | --- | --- |
-| **Binary** | `0000` | `1111` | `1111` | `0000` | `0000` |
+| Hex Digit | `F` | `F` | `0` | `0` |
+| --- | --- | --- | --- | --- |
+| **Binary** | `1111` | `1111` | `0000` | `0000` |
 
 Putting it together as a 16-bit number:
 
