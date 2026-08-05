@@ -160,7 +160,7 @@ For very simple scenarios, SrvAny can be sufficient when the goal is simply to s
 
 Just as Docker Desktop takes the black box of containers and gives you a visual dashboard for logs, resource usage, and lifecycle management, Servy does the same for the Windows Service Control Manager. It essentially modernizes the management of native background tasks so you don't have to hunt through system tools like Event Viewer or `services.msc` just to see if your app is behaving.
 
-The key difference is that while Docker provides an isolated environment (containers), Servy provides observability and control for native processes. It's perfect for scenarios where you want the Docker-like visibility of live stdout/stderr and resource telemetry, but you need your application to run directly on the host OS with full access to the Windows environment. It brings that modern, container-style management workflow to traditional Windows infrastructure.
+The key difference is that while Docker provides an isolated environment (containers), Servy provides observability and control for native processes. It's a good fit for scenarios where you want the Docker-like visibility of live stdout/stderr and resource telemetry, but you need your application to run directly on the host OS with full access to the Windows environment. It brings that modern, container-style management workflow to traditional Windows infrastructure.
 
 ### How does Servy compare to Tanuki's wrapper and is it compatible with Waratek RASP?
 
@@ -224,7 +224,7 @@ Yes, it includes health checks and configurable automatic recovery and restart p
 
 ### What happens if the monitored process crashes?
 
-Servy executes the configured recovery action (restart service, restart process, restart computer, run failure program, or none).
+Servy executes the configured recovery action (restart service, restart process, restart computer, or none). Independently, an optional failure program can be configured to run after all recovery attempts have failed.
 
 ### Does Servy support running a script on service failure?
 
@@ -277,36 +277,17 @@ The main risk is race conditions. If your Pre-Stop hook is meant to "drain" traf
 
 ### Is the service recreated after config change?
 
-Servy does not recreate the Windows service when you change the application path, parameters, or other runtime settings.
+No. Servy acts as a service wrapper, where the registered Windows service executable is `Servy.Service.exe`. Servy stores your application path, parameters, working directory, and runtime options in its internal configuration and updates them in place when changed.
 
-Servy acts as a service wrapper. The Windows service that gets registered in the Service Control Manager is `Servy.Service.exe` itself. The executable path, arguments, working directory, and other settings are stored in Servy's internal configuration. When you modify those settings, Servy updates its own configuration and uses it when launching the target process. The Windows service entry is not deleted and recreated for those changes.
-
-If you make changes to the configuration, click Install, and then restart the service so that the changes take effect, that does not affect the Service SID or any permissions granted to it, as long as the service is not deleted and recreated.
-
-When Install updates the existing service in place, the Service Control Manager entry remains the same. The service name does not change, and Windows does not generate a new Service SID. Since the Service SID is derived from the service name, it remains stable across configuration updates.
-
-As a result, any permissions granted to `NT SERVICE\YourService` on folders, files, or other resources continue to apply.
-
-Windows generates the Service SID based on the service name. As long as the service is not deleted and recreated, and the service name does not change, the Service SID remains the same.
-
-If you configure a Servy service to run as Local Service and grant modify permissions to `NT SERVICE\YourService` on a folder, those permissions remain valid after changes to:
-
-* Application path
-* Command line parameters
-* Working directory
-* Other internal Servy wrapper settings
-
-These changes do not affect the service identity or its SID.
+Because the Service Control Manager entry is modified in place rather than recreated, the service name remains unchanged. Windows derives the Service SID directly from the service name, so any permissions granted to `NT SERVICE\YourService` on files, folders, or system resources remain completely stable across updates.
 
 The Service SID will only change if you:
 
 * Delete and reinstall (uninstall then install) the service
-* Recreate it under a different name
+* Recreate the service under a different name
 * Explicitly change the service name
 
-In those cases, Windows generates a new SID and any permissions granted to the old SID will not carry over.
-
-In short, configuration changes inside Servy do not impact the service SID or permissions. Only removing and recreating the Windows service itself would do that.
+In these cases, Windows generates a new SID, and permissions assigned to the old SID will not carry over.
 
 ## Logging & Monitoring
 
@@ -412,7 +393,7 @@ The modern build supports **Windows 10 (1809+)**, **Windows 11**, and **Windows 
 
 ### Does Servy work on offline servers?
 
-Yes. Servy works perfectly on offline servers. Installation does not require internet access, and there are no external dependencies to download.
+Yes. Servy works fully offline: installation does not require internet access, and there are no external dependencies to download.
 
 ### Can Servy be used as part of an installer without requiring extra dependencies?
 

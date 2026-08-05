@@ -1,4 +1,3 @@
-
 ## Table of Contents
 
 1. [Security Overview](#security-overview)

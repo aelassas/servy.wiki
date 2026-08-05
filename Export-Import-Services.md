@@ -34,7 +34,7 @@ Passwords are securely encrypted using AES with a key protected via Windows DPAP
 
 ## Export
 
-Password and UserAccount fields are not exported (needs to be re-entered for security reasons).
+Password and UserAccount fields are not exported; re-enter them after import for security reasons.
 
 ### GUI
 * Open Servy
@@ -370,4 +370,3 @@ If valid, the configuration is saved to the database and the service is installe
   ```
 
 If the configuration is valid, it is saved to the Servy database and the service is installed if the `-Install` switch is provided.
-
