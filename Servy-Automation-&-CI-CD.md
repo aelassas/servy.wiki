@@ -159,7 +159,7 @@ jobs:
             --name="MyApp" `
             --path="C:\MyApp\MyApp.exe" `
             --startupType="Automatic" `
-            --startupDir="C:\MyApp\"
+            --startupDir="C:\MyApp"
         shell: powershell
 
       - name: Start MyApp service

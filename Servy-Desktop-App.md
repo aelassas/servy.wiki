@@ -52,7 +52,7 @@ This tab lets you configure `stdout` and `stderr` logging, including size-based 
 > [!NOTE]
 > Enabling the debug option will record sensitive information in the local log file at `%ProgramData%\Servy\logs\Servy.Service.log`. This behavior only occurs when local logging is enabled, which is the default setting. To maintain security, sensitive data is never recorded in the Windows Event Log or displayed within the CLI and PowerShell module.
 
-For more details about CPU affinity, check out this [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy).
+For detailed information about logging, check out the [Logging & Log Rotation](./Logging-&-Log-Rotation) documentation.
 
 ### Recovery
 

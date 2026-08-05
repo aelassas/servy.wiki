@@ -182,7 +182,7 @@ Servy operates on a Single Trust Boundary model. All services managed by Servy l
 | Custom Service Accounts | Modify | User (Manual) |
 | Standard Users | None | Servy (Automatic) |
 
-> The installing user ACE is added by `SecurityHelper.ApplySecurityRules` only when the current process identity is **neither SYSTEM nor an Administrator**; for elevated (admin) installs the account instead appears via the installer-added ACE."
+> The installing user ACE is added by `SecurityHelper.ApplySecurityRules` only when the current process identity is **neither SYSTEM nor an Administrator**; for elevated (admin) installs the account instead appears via the installer-added ACE.
 
 > [!NOTE]
 > If you run a service under a custom Service Account, you must manually grant that account **Modify** rights to `%ProgramData%\Servy`. Standard users are blocked by default for your protection.
