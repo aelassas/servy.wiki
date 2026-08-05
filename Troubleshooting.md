@@ -152,7 +152,7 @@ Windows 7 (especially without updates) does not enable TLS 1.2 by default. That'
 
 To fix this, create a file named `enable-tls12-win7.reg` and run it as Administrator:
 
-```
+```text
 Windows Registry Editor Version 5.00
 
 ; WinHTTP TLS 1.2

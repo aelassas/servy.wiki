@@ -51,7 +51,7 @@ choco install -y servy
 ```
 
 **Scoop**
-```
+```powershell
 scoop bucket add extras
 scoop install servy
 ```
@@ -104,34 +104,34 @@ $env:Path = (((
 You need to wait a little while for Servy to finish installing.
 
 If you face any issues, enable logging by adding the following option:
-```powershell
+```text
 /LOG="servy-install.log"
 ```
 
 #### Custom Silent Install
 
 To install the CLI only, use these options:
-```
+```text
 /SetupType=custom /Components=install_cli
 ```
 
 To install the desktop app only, use these options:
-```
+```text
 /SetupType=custom /Components=install_main_app
 ```
 
 To install the manager app only, use these options:
-```
+```text
 /SetupType=custom /Components=install_manager
 ```
 
 To install the desktop app and CLI only, use these options:
-```
+```text
 /SetupType=custom /Components=install_main_app,install_cli
 ```
 
 To install the manager app and CLI only, use these options:
-```
+```text
 /SetupType=custom /Components=install_manager,install_cli
 ```
 
@@ -150,7 +150,7 @@ You can uninstall Servy silently (without any UI) from an administrator command 
 | `/VERYSILENT` | Installs completely silently with no wizard or progress windows. |
 | `/NORESTART` | Prevents automatic system restart after installation. |
 | `/SUPPRESSMSGBOXES` | Suppresses all message boxes, including errors, during installation. |
-| `/SP-` | Disables the “This will install...” startup prompt. |
+| `/SP-` | Disables the "This will install..." startup prompt. |
 | `/CLOSEAPPLICATIONS` | Asks running apps to close if they block files. |
 | `/NOCANCEL` | Prevents the user from canceling the installation. |
 
@@ -159,10 +159,9 @@ You can uninstall Servy silently (without any UI) from an administrator command 
 Servy is digitally signed and has been reviewed by Microsoft Security Intelligence, confirming that it is safe. It performs only standard installation tasks and does not contain malware, adware, or unwanted software. Servy passes VirusTotal scans and is published in the Windows Package Manager (WinGet), Chocolatey, and Scoop. You can safely install Servy from GitHub, WinGet, Chocolatey, or Scoop.
 
 To ensure smooth operation of the Servy Windows services, it is recommended to add the following folders to your Microsoft Defender or third-party antivirus exclusion list:
-```
+```text
 %ProgramData%\Servy
 %ProgramFiles%\Servy
 ```
 
 This prevents antivirus software from interfering with the execution of service binaries managed by Servy.
-

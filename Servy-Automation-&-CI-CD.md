@@ -19,27 +19,27 @@ Servy is designed for programmatic management, making it ideal for automated env
 
 ### Manual Download & Silent Install
 **.NET 10 version (x64)**
-```
+```text
 https://github.com/aelassas/servy/releases/download/v<version>/servy-<version>-x64-installer.exe
 ```
 **.NET 10 version (ARM64)**
-```
+```text
 https://github.com/aelassas/servy/releases/download/v<version>/servy-<version>-arm64-installer.exe
 ```
 **.NET Framework 4.8 version (x64)**
-```
+```text
 https://github.com/aelassas/servy/releases/download/v<version>/servy-<version>-net48-x64-installer.exe
 ```
 
 **Silent installation commands:**
-```
+```cmd
 .\servy-<version>-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
 .\servy-<version>-arm64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
 .\servy-<version>-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
 ```
 
 **Silent installation commands (CLI only):**
-```
+```cmd
 .\servy-<version>-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL /SetupType=custom /Components=install_cli
 .\servy-<version>-arm64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL /SetupType=custom /Components=install_cli
 .\servy-<version>-net48-x64-installer.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL /SetupType=custom /Components=install_cli
@@ -49,15 +49,15 @@ For further details, check out the [Installation Guide](./Installation-Guide).
 
 ### Package Manager Installation
 * **WinGet**:
-```
+```powershell
 winget install servy
 ```
 * **Chocolatey**:
-```
+```powershell
 choco install -y servy
 ```
 * **Scoop**:
-```
+```powershell
 scoop bucket add extras
 scoop install servy
 ```
@@ -67,12 +67,12 @@ scoop install servy
   Servy is available in the official [Patch My PC catalog](https://patchmypc.com/supported-products/) for enterprise automated deployment and updates via Microsoft Intune and ConfigMgr (SCCM).
 
 Once installed, the CLI executable is available at:
-```
+```text
 %ProgramFiles%\Servy\servy-cli.exe
 ```
 
 And the PowerShell module is available at:
-```
+```text
 %ProgramFiles%\Servy\Servy.psm1
 ```
 
@@ -81,7 +81,7 @@ After installation, the Servy directory is automatically added to the system **P
 ## CLI Usage
 
 Servy CLI can manage services programmatically. Typical commands:
-```
+```powershell
 # Install or update a service
 servy-cli install --name="MyApp" --path="C:\MyApp\MyApp.exe" --startupType="Automatic"
 
@@ -108,7 +108,7 @@ servy-cli uninstall --name="MyApp"
 
 1. Install Servy CLI on your Jenkins Windows agent.
 2. Add a build step (Execute Windows batch command or PowerShell):
-```
+```powershell
 # Install or update service
 servy-cli install --quiet --name="MyApp" --path="C:\MyApp\MyApp.exe" --startupType="Automatic"
 
@@ -122,7 +122,7 @@ servy-cli start --quiet --name="MyApp"
 
 1. Install Servy CLI on the TeamCity agent.
 2. Add a Command Line build step:
-```
+```powershell
 servy-cli install --quiet --name="MyApp" --path="C:\TeamCity\Builds\MyApp.exe" --startupType="Automatic"
 servy-cli start --quiet --name="MyApp"
 ```
@@ -177,7 +177,7 @@ jobs:
 
 1. Add a Windows agent to your pipeline.
 2. Add a PowerShell task:
-```
+```powershell
 servy-cli install --quiet --name="MyApp" --path="$(Build.ArtifactStagingDirectory)\MyApp.exe" --startupType="Automatic"
 servy-cli start --quiet --name="MyApp"
 ```

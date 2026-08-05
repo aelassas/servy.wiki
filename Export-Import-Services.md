@@ -23,7 +23,7 @@ The GUI can export both registered and non-registered services.
 The CLI and PowerShell module can export only services already registered in the Servy database.
 
 The database is located at:
-```
+```text
 %ProgramData%\Servy\db\Servy.db
 ```
 
@@ -45,11 +45,11 @@ Password and UserAccount fields are not exported; re-enter them after import for
 
 ### CLI
 * Run the following command to export in XML format:
-  ```
+  ```cmd
   servy-cli export --name="MyRegisteredService" --config="xml" --path="C:\MyRegisteredService.xml"
   ```
 * Run the following command to export in JSON format:
-  ```
+  ```cmd
   servy-cli export --name="MyRegisteredService" --config="json" --path="C:\MyRegisteredService.json"
   ```
 
@@ -327,19 +327,19 @@ If valid, the configuration is  displayed in the UI. If the service is installed
 
 ### CLI
 * Run the following command to import in XML format:
-  ```
+  ```cmd
   servy-cli import --config="xml" --path="C:\MyRegisteredService.xml"
   ```
 * Run the following command to import in JSON format:
-  ```
+  ```cmd
   servy-cli import --config="json" --path="C:\MyRegisteredService.json"
   ```
 * Run the following command to import an XML and install:
-  ```
+  ```cmd
   servy-cli import --config="xml" --path="C:\MyRegisteredService.xml" --install
   ```
 * Run the following command to import a JSON and install:
-  ```
+  ```cmd
   servy-cli import --config="json" --path="C:\MyRegisteredService.json" --install
   ```
 If valid, the configuration is saved to the database and the service is installed if `--install` option is supplied.

@@ -318,7 +318,7 @@ servy-cli install `
 ```
 
 Where `start-nginx.cmd` is as follows:
-```bat
+```cmd
 @echo off
 chcp 65001 >nul
 cd /d C:\nginx

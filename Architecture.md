@@ -67,7 +67,7 @@ The Servy solution consists of 8 main projects:
 
 Servy follows  Clean Architecture principles, separating responsibilities into distinct tiers for clarity, maintainability, and testability:
 
-```
+```text
 ┌───────────────────────────────────┐
 │                                   │
 │        Presentation Layer         │

@@ -25,7 +25,7 @@ After installation, the Servy directory is automatically added to the system **P
 
 ## Basic Usage
 To get started, open an elevated Command Prompt or PowerShell window and run:
-```
+```text
 PS> servy-cli help
 Servy.CLI <version>+<commit>
 Copyright © 2026 Akram El Assas. All rights reserved.
@@ -57,7 +57,7 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
 ## Command Help
 For detailed help on any command, append `--help` after the command name. For example, to get help for the `start` command:
-```
+```text
 PS> servy-cli start --help
 Servy.CLI <version>+<commit>
 Copyright © 2026 Akram El Assas. All rights reserved.
@@ -78,15 +78,15 @@ The main command for installing a Windows service is `install`.
 
 The following command installs `MyApp.exe` as a Windows service named `MyService`:
 
-```
-PS> servy-cli install --name="MyService" --path="C:\path\to\MyApp.exe"
+```cmd
+servy-cli install --name="MyService" --path="C:\path\to\MyApp.exe"
 ```
 
 **Detailed Usage**
 
 Here is its detailed usage:
 
-```
+```text
 PS> servy-cli install --help
 Servy.CLI <version>+<commit>
 Copyright © 2026 Akram El Assas. All rights reserved.
@@ -426,7 +426,7 @@ Remove-Item Env:SERVY_ENVIRONMENT_VARIABLES
 ```
 
 Below is an example usage of the `install` command:
-````powershell
+```powershell
 servy-cli install `
   --name="My NodeJS Service" `
   --description="My NodeJS Server" `
@@ -446,7 +446,7 @@ servy-cli install `
   --maxRestartAttempts=5 `
   --envVars="ENV_VAR1=VAL1; ENV_VAR2=VAL2;" `
   --deps="MongoDB; MySQL80"
-````
+```
 
 Below is an example usage of the `install` command with a pre-launch script:
 ```powershell
