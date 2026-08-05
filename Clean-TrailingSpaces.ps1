@@ -1,11 +1,13 @@
 <#
 .SYNOPSIS
-    Cleans up trailing whitespace in Markdown (.md) files.
+    Cleans up trailing whitespace in Markdown (.md) files while preserving line endings and removing zero-width characters.
 
 .DESCRIPTION
     Iterates through all *.md files in the current or specified folder.
+    - Preserves each file's original line ending (CRLF vs LF, defaulting to LF).
+    - Removes zero-width characters (U+200B, U+FEFF) entirely rather than converting them to spaces.
+    - Normalizes space-width Unicode spaces (U+00A0, U+2000-U+200A) to standard ASCII spaces.
     - Removes trailing spaces from empty/blank lines.
-    - Normalizes Unicode non-breaking spaces (U+00A0, U+FEFF, etc.) to ASCII spaces.
     - Strips trailing spaces on content lines (preserves 2-space hard breaks by default, or strips ALL with -Strict).
 
 .PARAMETER Path
@@ -58,20 +60,27 @@ $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 
 foreach ($file in $mdFiles) {
     $rawContent = [System.IO.File]::ReadAllText($file.FullName, $utf8NoBom)
+    
+    # Preserve original line ending style (default to LF if CRLF is not present)
+    $eol = if ($rawContent -match "`r`n") { "`r`n" } else { "`n" }
+
     $lines = $rawContent -split "\r?\n"
     $modified = $false
     $updatedLines = [System.Collections.Generic.List[string]]::new()
 
     foreach ($line in $lines) {
-        # 1. Normalize non-breaking spaces (U+00A0, U+FEFF, etc.) to standard ASCII space
-        $cleanLine = [regex]::Replace($line, '[\u00A0\uFEFF\u2000-\u200B]', ' ')
+        # 1. Strip zero-width characters entirely (U+200B Zero-Width Space, U+FEFF Zero-Width No-Break Space / BOM)
+        $cleanLine = [regex]::Replace($line, '[\u200B\uFEFF]', '')
 
-        # 2. If line contains ONLY whitespace, clear it completely
+        # 2. Normalize space-width Unicode spaces (U+00A0 Non-Breaking Space, U+2000-U+200A Em/En/Thin spaces) to standard ASCII space
+        $cleanLine = [regex]::Replace($cleanLine, '[\u00A0\u2000-\u200A]', ' ')
+
+        # 3. If line contains ONLY whitespace, clear it completely
         if ($cleanLine -match '^\s+$') {
             $cleanLine = ''
             $modified = $true
         }
-        # 3. Handle trailing spaces on lines with content
+        # 4. Handle trailing spaces on lines with content
         elseif ($cleanLine -match '[ \t]+$') {
             if ($Strict) {
                 # Strip all trailing spaces unconditionally
@@ -97,7 +106,7 @@ foreach ($file in $mdFiles) {
     }
 
     if ($modified) {
-        $newContent = $updatedLines -join "`r`n"
+        $newContent = $updatedLines -join $eol
         [System.IO.File]::WriteAllText($file.FullName, $newContent, $utf8NoBom)
         Write-Host "Cleaned: $($file.Name)" -ForegroundColor Green
     } else {

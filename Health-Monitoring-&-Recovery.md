@@ -192,10 +192,10 @@ To prevent "Flapping" (where a process crashes shortly after starting), the pers
 
 The watchdog calculates the required stable uptime before the persistent restart counter is reset to zero. This formula balances high-frequency "flapping" protection with long-term operational sanity.
 
-$$Threshold = 
-\begin{cases} 
+$$Threshold =
+\begin{cases}
 D + PreLaunchTimeout & \text{if } D > 3600 \\
-\max(\min(D + \max(D, 30), 3600), D) + PreLaunchTimeout & \text{if } D \le 3600 
+\max(\min(D + \max(D, 30), 3600), D) + PreLaunchTimeout & \text{if } D \le 3600
 \end{cases}$$
 
 Where:
