@@ -47,7 +47,7 @@ Possible causes & fixes:
 * **App crashes instantly:**
   Open Servy Manager: Logs, check the rotating log files, or check `%ProgramData%\Servy\logs\Servy.Service.log`. You'll usually see the exception there.
 * **App crashes with Console/UI handle errors:**
-  Try to enable Console UI mode (`--enableConsoleUI`). If your app tries to visually update the command prompt (like clearing the screen or moving the cursor), it will crash when running as a background service since services don't have visible windows. To fix this without changing your code, simply turn on `--enableConsoleUI` option in the service configuration while installing your service.
+  Try to enable Console UI mode (`--enableConsoleUI`). If your app tries to visually update the command prompt (like clearing the screen or moving the cursor), it will crash when running as a background service since services don't have visible windows. To fix this without changing your code, turn on `--enableConsoleUI` option in the service configuration while installing your service.
 * **Environment variables missing:**
   If your app relies on variables like `PATH`, `NODE_ENV`, `ASPNETCORE_ENVIRONMENT`, etc., define them in the service config.
 
@@ -83,7 +83,7 @@ Possible causes & fixes:
 
 ## Health Checks Failing Too Soon
 
-This happens when Servy thinks the app is unhealthy even though it's simply slow to start or performs heavy initialization.
+This happens when Servy thinks the app is unhealthy even though it's slow to start or performs heavy initialization.
 
 Possible causes & fixes:
 

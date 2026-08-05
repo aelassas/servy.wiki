@@ -1,4 +1,4 @@
-Servy is a Windows service wrapper that allows you to transform any executable, script, or batch file into a robust background service. It bridges the gap between simple console applications and the enterprise-grade management expected from native Windows services.
+Servy is a Windows service wrapper that allows you to transform any executable, script, or batch file into a background service. It bridges the gap between simple console applications and the enterprise-grade management expected from native Windows services.
 
 ## Table of Contents
 
@@ -24,7 +24,7 @@ Servy is a Windows service wrapper that allows you to transform any executable, 
 
 ## Introduction
 
-Servy provides an intuitive interface to run any app as a native Windows service with powerful configuration and management options. By using Servy, you can ensure that your applications start automatically when the system boots, restart following unexpected crashes, and maintain detailed logs without modifying a single line of your application code.
+Servy provides an intuitive interface to run any app as a native Windows service with configuration and management options. By using Servy, you can ensure that your applications start automatically when the system boots, restart following unexpected crashes, and maintain detailed logs without modifying a single line of your application code.
 
 Whether you are hosting a web server, a background worker, or a database, the Servy Desktop App simplifies the process of deployment and maintenance through a clean, tabbed interface.
 

@@ -55,7 +55,7 @@ Get-ServyHelp
 ## Usage Examples
 
 **Pro Tip:** In PowerShell, switch parameters (like `-Quiet`, `-Install`, or `-EnableHealth`) are toggle flags.
-When calling a command **inline**, do not pass values like `$true` or `$false`; simply including the flag enables it, and omitting it leaves it disabled. When using **parameter splatting**, it is correct and idiomatic to set switch parameters to `$true` in the splat hashtable.
+When calling a command **inline**, do not pass values like `$true` or `$false`; including the flag enables it, and omitting it leaves it disabled. When using **parameter splatting**, it is correct and idiomatic to set switch parameters to `$true` in the splat hashtable.
 
 ### Why use parameter splatting?
 
@@ -212,7 +212,7 @@ For more details about CPU affinity, check out this [FAQ](./FAQ#how-and-why-shou
 
     A common mistake in PowerShell is attempting to pass a boolean value to a switch parameter (e.g., `-Quiet $true`).
     * The Symptom: The command fails with a "Parameter cannot be found" error or, more commonly, PowerShell interprets `$true` as the next positional argument. In `Install-ServyService`, this often results in `$true` being mistakenly assigned to the `-Path` or `-Name` parameters, causing the underlying CLI call to fail.
-    * The Fix: Remove the `$true` or `$false` reference. Use `-Quiet` to turn it on, and simply omit it to keep it off.
+    * The Fix: Remove the `$true` or `$false` reference. Use `-Quiet` to turn it on, and omit it to keep it off.
 1. "Access Denied" Errors
 
    Most Servy operations (install, uninstall, start, stop) interact directly with the Windows Service Control Manager.

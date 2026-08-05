@@ -147,7 +147,7 @@ This separation allows for flexible testing, easier maintenance, and adaptabilit
 
 ### Servy (Desktop App)
 
-The main WPF application provides the user interface for creating and managing Windows services. The application is built using the MVVM (Model-View-ViewModel) design pattern to ensure clean separation of concerns and maintainable code architecture.
+The main WPF application provides you interface for creating and managing Windows services. The application is built using the MVVM (Model-View-ViewModel) design pattern to ensure clean separation of concerns and maintainable code architecture.
 
 **Key Responsibilities:**
 * Provide user-friendly WPF interface for service configuration
@@ -230,7 +230,7 @@ Acts as the shared UI infrastructure and component library. It provides the "glu
 
 **Key Responsibilities:**
 * **AppBootstrapper:** Orchestrates the application lifecycle, manages the `CancellationTokenSource` for application shutdown, and handles dependency injection (DI) registration for UI-specific services.
-* **MVVM Infrastructure:** Provides the foundational implementations for the Model-View-ViewModel pattern, including `ViewModelBase`, `RelayCommand`, and the robust `AsyncCommand` with `IsBusy` signaling.
+* **MVVM Infrastructure:** Provides the foundational implementations for the Model-View-ViewModel pattern, including `ViewModelBase`, `RelayCommand`, and the `AsyncCommand` with `IsBusy` signaling.
 * **WPF Services:** Contains shared abstractions for UI-specific interactions that cannot live in the Core library, such as `IFileDialogService` (File/Save dialogs), `IMessageBoxService` (modal prompts), `IHelpService`, `ICursorService`, and `IUiDispatcher` (UI-thread marshalling).
 * **Value Converters:** Centralizes formatting logic for the UI, including specialized converters for RAM usage, CPU metrics, and service status-to-color mapping.
 * **Visual Assets & Styles:** Holds shared `ResourceDictionaries`, including standard XAML styles for buttons, text boxes, and custom controls, ensuring a unified UI across different application entries.

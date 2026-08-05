@@ -20,7 +20,7 @@
 
 Servy includes **built-in health monitoring** to ensure that your services are running correctly and recover automatically from failures.
 
-If you are just getting started, here are the core behaviors of the Servy health monitor:
+If you are getting started, here are the core behaviors of the Servy health monitor:
 
 * **Heartbeats are Liveness Checks:** Servy checks if your process is running and responding every **30 seconds** (default).
 * **Consecutive Failures Only:** Recovery is only triggered if the service fails $N$ times **in a row**. A single successful heartbeat resets the transient failure counter to zero.

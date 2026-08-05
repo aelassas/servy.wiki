@@ -69,7 +69,7 @@ This documentation shows how to run almost any application as a native Windows s
 
 Servy can turn any app into a native Windows service. This page provides examples for the most popular languages and frameworks, ready to run as background services.
 
-Services can be installed and configured easily through the Servy Desktop App or the PowerShell module, but this page focuses on real-world examples using the Servy CLI for automation, scripting, and CI/CD pipelines.
+Services can be installed and configured through the Servy Desktop App or the PowerShell module, but this page focuses on real-world examples using the Servy CLI for automation, scripting, and CI/CD pipelines.
 
 Once installed, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli` directly from any elevated Command Prompt or PowerShell session.
 
@@ -233,7 +233,7 @@ servy-cli install `
 
 **Notes:**
 
-* The `--allow-net` flag is just an example; add other permissions (`--allow-read`, `--allow-write`, etc.) as needed.
+* The `--allow-net` flag is an example; add other permissions (`--allow-read`, `--allow-write`, etc.) as needed.
 * Works for both scripts and Deno HTTP servers.
 
 ### Run a Bun App as a Service

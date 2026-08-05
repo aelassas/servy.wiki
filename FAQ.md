@@ -10,7 +10,7 @@ This FAQ covers topics ranging from initial setup and configuration to advanced 
 
 1. [What's the use case for Servy?](#whats-the-use-case-for-servy)
 1. [Should I run an app as a service or a tray app?](#should-i-run-an-app-as-a-service-or-a-tray-app)
-1. [Things that should be a service should just already be a service?](#things-that-should-be-a-service-should-just-already-be-a-service)
+1. [Things that should be a service should already be a service?](#things-that-should-be-a-service-should-just-already-be-a-service)
 1. [Why choose a Windows service instead of building outside the Windows ecosystem?](#why-choose-a-windows-service-instead-of-building-outside-the-windows-ecosystem)
 
 ### [Comparisons](#comparisons-1)
@@ -111,7 +111,7 @@ Services also integrate with SCM (Service Control Manager), which provides predi
 
 Security is another important factor. Services can run under dedicated accounts with limited permissions, which is not always practical for user-session applications. In practice, tray apps make sense for user-facing tools that require interaction, while services are better suited for infrastructure-style workloads that need to operate consistently regardless of who is logged in.
 
-### Things that should be a service should just already be a service?
+### Things that should be a service should already be a service?
 
 Ideally, anything that is intended to run long term on a server should be implemented as a proper Windows service from the start.
 
@@ -121,7 +121,7 @@ This is not limited to any one language. Node.js, Python, Java, Go, and some leg
 
 ### Why choose a Windows service instead of building outside the Windows ecosystem?
 
-Windows services are still relevant in enterprise, regulated, and on-prem setups where Windows remains the standard. A lot of production workloads are not cloud native and cannot easily be moved to containers or Linux.
+Windows services are still relevant in enterprise, regulated, and on-prem setups where Windows remains the standard. A lot of production workloads are not cloud native and cannot be moved to containers or Linux.
 
 Servy is not about promoting Windows over other platforms. It is about solving a real, recurring problem for teams that already run on Windows and need reliable background processes with proper lifecycle management, logging, and recovery. For those environments, a Windows service is still the correct and supported solution.
 
@@ -138,7 +138,7 @@ Servy provides a single, centralized platform to install, configure, manage, and
 
 `sc.exe` doesn't wrap any app as a service; it only manages binaries already specifically written to communicate with the Windows Service API. If you try to force a regular executable through it, the service will usually time out and fail because it doesn't know how to talk to the Service Control Manager (SCM). Servy acts as that necessary bridge, allowing you to run any app as a service without rewriting a single line of code.
 
-Beyond just staying alive, Servy replaces many tools with a single dashboard. Instead of jumping between Task Manager for RAM, Event Viewer for system errors, and raw text files for logs, you get live telemetry and searchable stdout/stderr in one view. It also handles complex lifecycle logic like running cleanup scripts, post-stop hooks, checking dependencies or pre-launch hooks, that `sc.exe` simply isn't built to handle.
+Beyond staying alive, Servy replaces many tools with a single dashboard. Instead of jumping between Task Manager for RAM, Event Viewer for system errors, and raw text files for logs, you get live telemetry and searchable stdout/stderr in one view. It also handles complex lifecycle logic like running cleanup scripts, post-stop hooks, checking dependencies or pre-launch hooks, that `sc.exe` isn't built to handle.
 
 ### How does Servy compare to NSSM?
 
@@ -154,11 +154,11 @@ WinSW is a solid tool but lacks some flexibility. It doesn't have a graphical us
 
 ### How does Servy compare to SrvAny?
 
-For very simple scenarios, SrvAny can be sufficient when the goal is simply to start a process as a service. The trade-offs tend to appear around the service lifecycle and day-to-day operations. Once clean startup and shutdown behavior, recovery actions, and consistent logging become important, the limitations of SrvAny show. Servy provides the operational control and visibility that SrvAny lacks.
+For very simple scenarios, SrvAny can be sufficient when the goal is to start a process as a service. The trade-offs tend to appear around the service lifecycle and day-to-day operations. Once clean startup and shutdown behavior, recovery actions, and consistent logging become important, the limitations of SrvAny show. Servy provides the operational control and visibility that SrvAny lacks.
 
 ### How does Servy compare to Docker Desktop?
 
-Just as Docker Desktop takes the black box of containers and gives you a visual dashboard for logs, resource usage, and lifecycle management, Servy does the same for the Windows Service Control Manager. It essentially modernizes the management of native background tasks so you don't have to hunt through system tools like Event Viewer or `services.msc` just to see if your app is behaving.
+Just as Docker Desktop takes the black box of containers and gives you a visual dashboard for logs, resource usage, and lifecycle management, Servy does the same for the Windows Service Control Manager. It essentially modernizes the management of native background tasks so you don't have to hunt through system tools like Event Viewer or `services.msc` to see if your app is behaving.
 
 The key difference is that while Docker provides an isolated environment (containers), Servy provides observability and control for native processes. It's a good fit for scenarios where you want the Docker-like visibility of live stdout/stderr and resource telemetry, but you need your application to run directly on the host OS with full access to the Windows environment. It brings that modern, container-style management workflow to traditional Windows infrastructure.
 
@@ -412,7 +412,7 @@ Yes, Servy provides full support for environment variables. You can configure th
 
 ### Does Servy support service dependencies?
 
-Yes, service dependencies can be managed easily within the ecosystem. You can define these dependencies via the Advanced tab in the Servy Desktop App, the `--deps` option in the CLI, or the `-Deps` parameter in the PowerShell module. For better oversight, the Servy Manager allows you to visualize these relationships alongside real-time status indicators, where green signifies a running service, red indicates a stopped service, and orange warns of a dependency cycle.
+Yes, service dependencies can be managed within the ecosystem. You can define these dependencies via the Advanced tab in the Servy Desktop App, the `--deps` option in the CLI, or the `-Deps` parameter in the PowerShell module. For better oversight, the Servy Manager allows you to visualize these relationships alongside real-time status indicators, where green signifies a running service, red indicates a stopped service, and orange warns of a dependency cycle.
 
 ### Does Servy support gMSA and AD log on?
 

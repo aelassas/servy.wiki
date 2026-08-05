@@ -199,7 +199,7 @@ The `aes_iv.dat` file holds the static IV used by the legacy v1 cipher format (S
 
 ## Critical Warning: Machine Migration
 
-Because our encryption is tied to your specific Windows installation, you cannot simply copy the `.dat` files to a new server.
+Because our encryption is tied to your specific Windows installation, you cannot copy the `.dat` files to a new server.
 
 To move Servy to a new PC:
 1. Export your services on the old machine (the export is unencrypted; treat it like a physical key - `Parameters`, `EnvironmentVariables`, etc. are written in plaintext).
