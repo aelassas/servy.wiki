@@ -125,7 +125,7 @@ Install-ServyService @installParams
 
 **Environment Variables:** This hook inherits the **main service's** `EnvironmentVariables`. There is no separate `Post-Launch / Pre-Stop / Post-Stop / Failure-Program EnvironmentVariables` setting - only `Pre-Launch` supports a per-hook override.
 
-The post-stop script is executed after the service process has fully stopped in fire-and-forget mode.
+The post-stop script is executed in fire-and-forget mode after the service process has fully stopped.
 
 Post-stop hooks run after the service has stopped and are not tracked for orphan cleanup.
 
@@ -153,7 +153,6 @@ servy-cli install `
 Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
 
 $installParams = @{
-    Quiet                   = $true
     Name                    = "MyService"
     Description             = "Runs app with dynamic config"
     Path                    = "C:\Apps\App\App.exe"

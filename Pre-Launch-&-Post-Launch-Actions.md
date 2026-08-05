@@ -157,7 +157,6 @@ servy-cli install `
 Import-Module "C:\Program Files\Servy\Servy.psm1" -Force
 
 $installParams = @{
-    Quiet                  = $true
     Name                   = "MyService"
     Description            = "Runs app with dynamic config"
     Path                   = "C:\Apps\App\App.exe"

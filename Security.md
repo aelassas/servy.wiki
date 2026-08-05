@@ -1,7 +1,7 @@
 
 ## Table of Contents
 
-1. [Security Overview](#overview)
+1. [Security Overview](#security-overview)
 1. [How We Protect Your Data](#how-we-protect-your-data)
       1. [Automatic Directory Hardening (ACLs)](#1-automatic-directory-hardening-acls)
       1. [Machine-Unique Encryption (Dynamic Entropy)](#2-machine-unique-encryption-dynamic-entropy)
@@ -17,7 +17,7 @@
 1. [Best Practices](#best-practices)
 1. [Troubleshooting](#troubleshooting)
 
-## Overview
+## Security Overview
 
 Servy acts as a secure vault for your Windows service configurations. We encrypt sensitive data, including passwords, environment variables, and all execution arguments (`Parameters`, `Password`, `EnvironmentVariables`, `FailureProgramParameters`, `PreLaunchParameters`, `PreLaunchEnvironmentVariables`, `PostLaunchParameters`, `PreStopParameters`, and `PostStopParameters`), using industry-standard AES-256 encryption. If the database is compromised, your actual secrets remain unreadable text.
 
@@ -45,7 +45,7 @@ You can verify that the "Locked Room" is active by checking the Access Control L
 #### Implementation Context for Auditors
 To reconcile this with the source code, auditors can refer to the following logic gates:
 *   **Inno Setup (`servy.iss`):** The `ShouldAddCurrentUser` check ensures the interactive installer's account is added to the folder ACL.
-*   **Runtime (`SecurityHelper.cs`):** The  `ApplySecurityRules` adds an explicit Full Control ACE for the current user **only when that user is neither the LocalSystem account nor a member of the Administrators group** (admins and SYSTEM are already covered by the mandatory Administrators/SYSTEM ACEs). The interactive installer's account ACE is added separately by the Inno Setup `ShouldAddCurrentUser` step and preserved by `ApplySecurityRules`.
+*   **Runtime (`SecurityHelper.cs`):** The `ApplySecurityRules` method adds an explicit Full Control ACE for the current user **only when that user is neither the LocalSystem account nor a member of the Administrators group** (admins and SYSTEM are already covered by the mandatory Administrators/SYSTEM ACEs). The interactive installer's account ACE is added separately by the Inno Setup `ShouldAddCurrentUser` step and preserved by `ApplySecurityRules`.
 
 #### Subdirectory Inheritance Note
 While the root vault (`%ProgramData%\Servy`) has inheritance explicitly broken, all internal child folders such as `recovery`, `db`, and `security` are created with inheritance enabled relative to the vault root. This ensures the three-principal "Locked Room" security model is maintained consistently throughout the entire data structure without redundant ACL writes.
@@ -160,8 +160,8 @@ We believe security requires transparency. You should not have to guess if our s
 
   * **Digitally Signed:** All executables and installers are signed by SignPath. This proves the code has not been altered since it left our build server.
   * **SBOM (Software Bill of Materials):** We publish a full list of every ingredient used to build Servy in the CycloneDX format.
-  * **Vulnerability Scanning:** We use GitHub Dependabot to monitor for holes in our dependencies 24/7.
-  * **Verified Safe:** Servy is regularly reviewed by Microsoft Security Intelligence and passes clean scans on VirusTotal.
+  * **Vulnerability Scanning:** GitHub Dependabot raises an alert whenever a published advisory matches one of our dependencies.
+  * **Scanned Releases:** Release binaries are scanned on VirusTotal, and false-positive reports are submitted to Microsoft Security Intelligence.
 
 ## The Servy Trust Boundary
 
@@ -225,6 +225,6 @@ Step 4 is mandatory if your services run under a domain account, MSA, or local a
   * **Access Denied on Startup:** This usually means the account running the service does not have permissions to the `%ProgramData%\Servy` folder. Refer to the Permissions Table above.
   * **Decryption Error:** This happens if the `.dat` files were moved from another computer or if the Windows `MachineGuid` was altered. You will need to re-enter every encrypted field - `Password`, `Parameters`, `EnvironmentVariables`, `PreLaunchEnvironmentVariables`, and the corresponding hook `Parameters` (`PreLaunchParameters`, `PostLaunchParameters`, `PreStopParameters`, `PostStopParameters`, `FailureProgramParameters`) - because all of them are stored under the same machine-bound AES key. If you have an Export from the original machine, import it now (per *Critical Warning: Machine Migration*) instead of reconfiguring each service by hand.
 
-Servy v7.9+ is designed to be invisible but invincible. By automating the routine parts of Windows security, including Access Control Lists and Registry GUIDs, we ensure your infrastructure stays locked down without needing a degree in cryptography.
+Servy v7.9+ automates the routine parts of Windows security - Access Control Lists and machine-bound key derivation - so a locked-down setup is the default rather than a manual checklist.
 
 Questions? Check our full [Troubleshooting Guide](./Troubleshooting) or open a [GitHub Issue](https://github.com/aelassas/servy/issues) to get help from the community and developers.
