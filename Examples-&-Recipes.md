@@ -109,10 +109,10 @@ Your application does **not** need to implement Windows Service APIs or be servi
 
 Key characteristics:
 
-- Your application runs in **Session 0**, like all Windows services.
-- Standard input/output is **not interactive**.
-- Environment variables, working directory, and arguments are explicitly defined at install time.
-- The service lifecycle (start, stop, restart) is fully managed by the SCM.
+* Your application runs in **Session 0**, like all Windows services.
+* Standard input/output is **not interactive**.
+* Environment variables, working directory, and arguments are explicitly defined at install time.
+* The service lifecycle (start, stop, restart) is fully managed by the SCM.
 
 If your application cannot run unattended, requires a desktop session, or expects user interaction, it is not suitable to run as a Windows service.
 
@@ -121,17 +121,17 @@ If your application cannot run unattended, requires a desktop session, or expect
 By default, services are installed to run under the **LocalSystem** account.
 
 Keep in mind:
-- Network access may differ from your user account
-- Mapped drives are not available
-- Environment variables must be system-wide
+* Network access may differ from your user account
+* Mapped drives are not available
+* Environment variables must be system-wide
 
 If your application needs access to network shares, databases, or restricted folders, configure a **dedicated service account** instead of running under the default **LocalSystem** account.
 
 Use the `--user` and `--password` options when installing the service, and ensure the account has **Modify** permissions for:
 
-- `%ProgramData%\Servy`
-- The application's startup directory
-- Any additional files, folders, or network resources the app depends on
+* `%ProgramData%\Servy`
+* The application's startup directory
+* Any additional files, folders, or network resources the app depends on
 
 ### Example: Install using a dedicated service account
 
@@ -805,22 +805,22 @@ Once Kopia is running as a service (server mode), use Kopia's internal Policy sy
 ## Common Problems & Fixes
 
 ### Service starts then stops immediately
-- The executable exits immediately
-- Missing arguments in `--params`
-- Incorrect working directory
+* The executable exits immediately
+* Missing arguments in `--params`
+* Incorrect working directory
 
 **Fix:** Run the same command manually from a terminal.
 
 ### Works in terminal but not as a service
-- App relies on user-specific environment variables
-- Uses mapped network drives
-- Insufficient NTFS permissions
+* App relies on user-specific environment variables
+* Uses mapped network drives
+* Insufficient NTFS permissions
 
 **Fix:** Use a dedicated service account and system-wide environment variables.
 
 ### No logs are produced
-- App logs to relative paths
-- Startup directory is incorrect
+* App logs to relative paths
+* Startup directory is incorrect
 
 **Fix:** Set `--startupDir` explicitly and verify log paths.
 

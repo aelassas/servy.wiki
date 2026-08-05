@@ -14,16 +14,16 @@ Servy can be integrated with external monitoring and automation tools to streaml
 
 ## Supported Integrations
 
-- **Healthchecks.io & Uptime Monitoring Services (Uptime Kuma, Pingdom, Better Stack)**
+* **Healthchecks.io & Uptime Monitoring Services (Uptime Kuma, Pingdom, Better Stack)**
   - Transmit asynchronous HTTP GET pings over out-of-band channels directly to your monitoring endpoint.
   - Automatically report service startup, healthy periodic checks, and failure/recovery signals using extended lifecycle flags (`/start`, `/fail`).
 
-- **Jenkins, TeamCity, Azure DevOps, GitHub Actions**
+* **Jenkins, TeamCity, Azure DevOps, GitHub Actions**
   - Use the **Servy CLI** to install, start, stop, or uninstall services as part of your CI/CD pipelines.
   - Automate deployment of services with pre-launch scripts, environment variables, and dependencies.
   - See the full guide: [Servy Automation & CI/CD](./Servy-Automation-&-CI-CD)
 
-- **Prometheus & Grafana**
+* **Prometheus & Grafana**
   - Health check events are written in **Windows Event Viewer**, which can be scraped or exported for monitoring.
   - Example log entries:
     ```
@@ -35,12 +35,12 @@ Servy can be integrated with external monitoring and automation tools to streaml
     ```
   - You can use these events to visualize uptime, restart counts, and service health in Grafana or other dashboards.
 
-- **Alerting Tools**
+* **Alerting Tools**
   - Servy supports [Service Event Notifications](./Service-Event-Notifications) for Windows toast notifications and email alerts when a service fails.
   - This ensures users or administrators are immediately notified without constantly monitoring the service.
   - For custom alerting, you can trigger scripts that integrate with Slack, Teams, or other messaging platforms.
 
-- **Windows Event Viewer / SIEM**
+* **Windows Event Viewer / SIEM**
   - All important service events are logged in Windows Event Viewer.
   - Integrate with SIEM tools (Splunk, ELK, Graylog) for centralized log aggregation and alerting.
 

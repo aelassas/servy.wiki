@@ -46,8 +46,8 @@ To build and run either version locally, you will need:
 > On `net48`, x64 is mandatory because `SourceGear.sqlite3` does not provide an Any CPU build.
 
 ### Running the Applications
-- To run the desktop app: set the startup project to **Servy** and run
-- To run the Manager app: set the startup project to **Servy.Manager** and run
-- To run the CLI app: set the startup project to **Servy.CLI** and run
+* To run the desktop app: set the startup project to **Servy** and run
+* To run the Manager app: set the startup project to **Servy.Manager** and run
+* To run the CLI app: set the startup project to **Servy.CLI** and run
 
 **Note:** You will need to run Visual Studio as **Administrator** to be able to manage Windows Services.

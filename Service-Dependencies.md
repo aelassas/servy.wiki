@@ -25,10 +25,10 @@ The advanced tab provides additional configuration options such as service depen
 ## CLI Option: `--deps`
 
 The `--deps` command-line option lets you specify one or more Windows service dependencies when installing a service via the CLI.
-- **Syntax:** `--deps="Service1; Service2; Service3"`
-- Windows starts the listed services first (Automatic-start dependencies are started on demand); if any dependency fails to start or is disabled, the service will not start.
-- Multiple dependencies can be separated with **semicolons**.
-- This is especially useful for applications that rely on databases, message brokers, or other background services.
+* **Syntax:** `--deps="Service1; Service2; Service3"`
+* Windows starts the listed services first (Automatic-start dependencies are started on demand); if any dependency fails to start or is disabled, the service will not start.
+* Multiple dependencies can be separated with **semicolons**.
+* This is especially useful for applications that rely on databases, message brokers, or other background services.
 
 ## CLI Example
 ```powershell
@@ -45,10 +45,10 @@ servy-cli install `
 ## PowerShell Option: `-Deps`
 
 The `-Deps` parameter lets you specify one or more Windows service dependencies when installing a service via PowerShell.
-- **Type:** `string` (semicolon-separated list, optional)
-- Windows starts the listed services first (Automatic-start dependencies are started on demand); if any dependency fails to start or is disabled, the service will not start.
-- Multiple dependencies can be separated with **semicolons**.
-- Useful for services that rely on databases, message brokers, or other background services.
+* **Type:** `string` (semicolon-separated list, optional)
+* Windows starts the listed services first (Automatic-start dependencies are started on demand); if any dependency fails to start or is disabled, the service will not start.
+* Multiple dependencies can be separated with **semicolons**.
+* Useful for services that rely on databases, message brokers, or other background services.
 
 ## PowerShell Example
 

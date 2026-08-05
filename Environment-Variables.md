@@ -15,10 +15,10 @@ Servy allows you to define **environment variables** for the service process, en
 
 **Environment variable expansion** is supported in multiple areas of Servy configuration:
 
-- Service **binary paths** (`--path` / `-Path`)
-- **Startup directories** (`--startupDir` / `-StartupDir`)
-- **Process parameters** (`--params` / `-Params`)
-- **Environment variables** (`--envVars` / `-EnvVars`)
+* Service **binary paths** (`--path` / `-Path`)
+* **Startup directories** (`--startupDir` / `-StartupDir`)
+* **Process parameters** (`--params` / `-Params`)
+* **Environment variables** (`--envVars` / `-EnvVars`)
 
 This makes it possible to reference existing system variables, user-defined variables, or paths dynamically in your configuration.
 
@@ -88,16 +88,16 @@ The advanced tab in Servy allows setting environment variables for the service p
 ## CLI Option: `--envVars`
 
 The `--envVars` command-line option lets you specify environment variables for the service process.
-- **Syntax:** `--envVars="VAR1=value1; VAR2=value2"`
-- Separate multiple variables with **semicolons (;)** - Special characters can be escaped:
+* **Syntax:** `--envVars="VAR1=value1; VAR2=value2"`
+* Separate multiple variables with **semicolons (;)** - Special characters can be escaped:
   - `\=` to escape `=`
   - `\"` to escape `"`
   - `\;` to escape `;`
   - `\\` to escape `\`
   - `%%` to escape `%` (collapses to a single `%`, matching `cmd.exe` behaviors) (starting from v8.5+)
-- Supports environment variable expansion. Example:
+* Supports environment variable expansion. Example:
   `--envVars="VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin; CHANCE=100%%"`
-- Useful for setting runtime context without changing system-wide environment variables.
+* Useful for setting runtime context without changing system-wide environment variables.
 
 ## CLI Example
 

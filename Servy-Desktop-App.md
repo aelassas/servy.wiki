@@ -143,11 +143,11 @@ For detailed information about the post-stop hook, check out the [Pre-Stop & Pos
 
 Servy Desktop App is distributed in multiple editions to cover modern and older systems:
 
-- .NET 10.0+ (Recommended)
+* .NET 10.0+ (Recommended)
   - Self-contained installer
   - Does not require any .NET runtime to be pre-installed
 
-- .NET Framework 4.8 (For older systems)
+* .NET Framework 4.8 (For older systems)
   - Standard installer package
   - Requires .NET Framework 4.8 Runtime
 

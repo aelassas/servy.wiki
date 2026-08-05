@@ -150,76 +150,76 @@ This separation allows for flexible testing, easier maintenance, and adaptabilit
 The main WPF application provides the user interface for creating and managing Windows services. The application is built using the MVVM (Model-View-ViewModel) design pattern to ensure clean separation of concerns and maintainable code architecture.
 
 **Key Responsibilities:**
-- Provide user-friendly WPF interface for service configuration
-- Handle user input validation
-- Communicate with Windows Service Control Manager
-- Manage service installation, uninstallation, and configuration
-- Handle UAC elevation requests
+* Provide user-friendly WPF interface for service configuration
+* Handle user input validation
+* Communicate with Windows Service Control Manager
+* Manage service installation, uninstallation, and configuration
+* Handle UAC elevation requests
 
 **Key Features:**
-- Service name & description configuration
-- Startup type selection (Automatic, AutomaticDelayedStart, Manual, Disabled)
-- Process priority settings (Idle to Real Time)
-- Custom working directory and parameters
-- Output redirection with log rotation
-- Health checks and automatic service recovery
-- Environment variables
-- Service dependencies
-- Pre-launch and post-launch hooks
-- Pre-stop and post-stop hooks
-- Admin privilege management
+* Service name & description configuration
+* Startup type selection (Automatic, AutomaticDelayedStart, Manual, Disabled)
+* Process priority settings (Idle to Real Time)
+* Custom working directory and parameters
+* Output redirection with log rotation
+* Health checks and automatic service recovery
+* Environment variables
+* Service dependencies
+* Pre-launch and post-launch hooks
+* Pre-stop and post-stop hooks
+* Admin privilege management
 
 ### Servy Manager
 
 Servy Manager is the graphical interface for managing Windows services created with Servy. It provides an intuitive and centralized way to install, configure, and control services while persisting all configurations in a local database. Unlike directly working with the Windows Service Control Manager (SCM), Servy Manager adds a layer of convenience, advanced features, and structured service management.
 
 **Key Responsibilities:**
-- Persist service information in a local database to maintain a consistent view of installed and imported services
-- Provide a user-friendly interface for managing the lifecycle of services (install, edit, start, stop, restart, copy PID, uninstall, remove)
-- Allow service configurations to be imported into the database without requiring immediate installation
-- Offer tools for viewing and editing service configurations directly within the application
-- Integrate with logging to make monitoring and troubleshooting services faster and more efficient
+* Persist service information in a local database to maintain a consistent view of installed and imported services
+* Provide a user-friendly interface for managing the lifecycle of services (install, edit, start, stop, restart, copy PID, uninstall, remove)
+* Allow service configurations to be imported into the database without requiring immediate installation
+* Offer tools for viewing and editing service configurations directly within the application
+* Integrate with logging to make monitoring and troubleshooting services faster and more efficient
 
 
 **Key Features:**
-- Service listing: View all services installed or imported in Servy
-- Service control: Start, stop, and restart services from the UI
-- Service installation: Install services from configuration files, uninstall or remove them when no longer needed
-- Export: Save service configurations in XML or JSON format
-- Import: Add service configurations to the database without installing them immediately
-- Configuration editor: Open and edit service configurations directly from the interface
-- Search: Quickly locate services by name or properties
-- Performance: Monitor CPU and RAM service usage with live performance graphs
-- Console: Preview service stdout and stderr output in real-time
-- Dependencies: Preview Service Dependencies
-- Logs: Browse service logs with advanced filtering by log level, date, and keyword
+* Service listing: View all services installed or imported in Servy
+* Service control: Start, stop, and restart services from the UI
+* Service installation: Install services from configuration files, uninstall or remove them when no longer needed
+* Export: Save service configurations in XML or JSON format
+* Import: Add service configurations to the database without installing them immediately
+* Configuration editor: Open and edit service configurations directly from the interface
+* Search: Quickly locate services by name or properties
+* Performance: Monitor CPU and RAM service usage with live performance graphs
+* Console: Preview service stdout and stderr output in real-time
+* Dependencies: Preview Service Dependencies
+* Logs: Browse service logs with advanced filtering by log level, date, and keyword
 
 ### Servy CLI (CLI)
 
 The Servy CLI provides a text-based interface for advanced users and automation scenarios to create, configure, and manage Windows services. It complements the main WPF application by enabling scripting, CI/CD integration, and headless usage.
 
 **Key Responsibilities:**
-- Configure Windows services via command line parameters and scripts
-- Install, uninstall, start, stop, and query services without UI
-- Support all service settings (name, description, startup type, priority, working directory, parameters)
-- Manage output redirection and log rotation programmatically
-- Request UAC elevation when required
-- Return meaningful exit codes for scripting automation and error handling
+* Configure Windows services via command line parameters and scripts
+* Install, uninstall, start, stop, and query services without UI
+* Support all service settings (name, description, startup type, priority, working directory, parameters)
+* Manage output redirection and log rotation programmatically
+* Request UAC elevation when required
+* Return meaningful exit codes for scripting automation and error handling
 
 **Key Features:**
-- Full service lifecycle management (install, uninstall, start, stop)
-- Service configuration (name, description, startup type: Automatic/AutomaticDelayedStart/Manual/Disabled)
-- Process priority adjustment (Idle to Real Time)
-- Custom working directory and command-line parameters
-- `stdout`/`stderr` redirection with log rotation options
-- Health monitoring and automatic service recovery triggers
-- Environment variables
-- Service dependencies
-- Pre-launch and post-launch hooks
-- Pre-stop and post-stop hooks
-- Export/Import service configurations
-- Designed for scripting, CI/CD pipelines, and remote management
-- Admin privilege detection and elevation support
+* Full service lifecycle management (install, uninstall, start, stop)
+* Service configuration (name, description, startup type: Automatic/AutomaticDelayedStart/Manual/Disabled)
+* Process priority adjustment (Idle to Real Time)
+* Custom working directory and command-line parameters
+* `stdout`/`stderr` redirection with log rotation options
+* Health monitoring and automatic service recovery triggers
+* Environment variables
+* Service dependencies
+* Pre-launch and post-launch hooks
+* Pre-stop and post-stop hooks
+* Export/Import service configurations
+* Designed for scripting, CI/CD pipelines, and remote management
+* Admin privilege detection and elevation support
 
 **Note:**
 The CLI is designed as a lightweight, script-friendly alternative to the WPF interface, focusing on automation and headless scenarios while sharing core service management logic with the GUI application.
@@ -241,15 +241,15 @@ Acts as the shared UI infrastructure and component library. It provides the "glu
 Shared library containing common functionality used across all projects.
 
 **Key Responsibilities:**
-- Implement common utilities and helper classes
-- Define interfaces and contracts
+* Implement common utilities and helper classes
+* Define interfaces and contracts
 
 **Core Components:**
-- `ServiceManager` - Provides methods to install, uninstall, start, stop, restart, and update Windows services.
-- `ServiceControllerWrapper` - Defines an abstraction for controlling and monitoring the status of a Windows service.
-- `WindowsServiceApi` - Provides an abstraction for invoking native Windows Service API functions.
-- `Win32ErrorProvider` - Provides access to the last Win32 error code.
-- `RotatingStreamWriter` - Writes text to a file with automatic log rotation based on file size or date.
+* `ServiceManager` - Provides methods to install, uninstall, start, stop, restart, and update Windows services.
+* `ServiceControllerWrapper` - Defines an abstraction for controlling and monitoring the status of a Windows service.
+* `WindowsServiceApi` - Provides an abstraction for invoking native Windows Service API functions.
+* `Win32ErrorProvider` - Provides access to the last Win32 error code.
+* `RotatingStreamWriter` - Writes text to a file with automatic log rotation based on file size or date.
 
 ### Servy.Infrastructure (Infrastructure layer)
 
@@ -257,8 +257,8 @@ The **Infrastructure Layer** is implemented in the `Servy.Infrastructure` projec
 
 #### Responsibilities
 
-- **Database Access** – Interacts with Servy's SQLite database (`Servy.db` by default in `%ProgramData%\Servy\db\`).
-- **Data Persistence** – Reads and writes service configurations, logs, and related metadata.
+* **Database Access** – Interacts with Servy's SQLite database (`Servy.db` by default in `%ProgramData%\Servy\db\`).
+* **Data Persistence** – Reads and writes service configurations, logs, and related metadata.
 
 #### Dapper ORM
 
@@ -266,9 +266,9 @@ Servy.Infrastructure uses [Dapper](https://github.com/DapperLib/Dapper), a light
 
 **Key benefits of using Dapper in Servy:**
 
-- **Performance** – Minimal overhead compared to raw ADO.NET, making it suitable for high-frequency queries.
-- **Simplicity** – Allows writing SQL directly for clarity and control.
-- **Type Safety** – Automatically maps query results to Servy's DTOs and entity classes.
+* **Performance** – Minimal overhead compared to raw ADO.NET, making it suitable for high-frequency queries.
+* **Simplicity** – Allows writing SQL directly for clarity and control.
+* **Type Safety** – Automatically maps query results to Servy's DTOs and entity classes.
 
 #### Usage Pattern
 
@@ -334,16 +334,16 @@ By keeping all persistence logic in `Servy.Infrastructure`, Servy maintains **se
 Windows Service executable that wraps and manages target processes.
 
 **Key Responsibilities:**
-- Act as Windows Service host
-- Launch and manage target executables
-- Handle process monitoring and restart logic
-- Redirect `stdout`/`stderr` with rotation
-- Apply process priority and working directory settings
-- Health checks and automatic service recovery
-- Run pre-launch and post-launch hooks
-- Run pre-stop and post-stop hooks
-- Handle service lifecycle operations
-- Prevent orphaned/zombie processes and ensure resource cleanup
+* Act as Windows Service host
+* Launch and manage target executables
+* Handle process monitoring and restart logic
+* Redirect `stdout`/`stderr` with rotation
+* Apply process priority and working directory settings
+* Health checks and automatic service recovery
+* Run pre-launch and post-launch hooks
+* Run pre-stop and post-stop hooks
+* Handle service lifecycle operations
+* Prevent orphaned/zombie processes and ensure resource cleanup
 
 **Service Lifecycle:**
 1. **OnStart** - Load configuration, start target process, register SERVICE_ACCEPT_PRESHUTDOWN with SCM.

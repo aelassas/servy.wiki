@@ -270,11 +270,11 @@ For every heartbeat cycle, Servy follows this decision-making process:
 
 Consider a service configured with:
 
-- **Heartbeat Interval**: 10 seconds
-- **Max Failed Checks**: 3
-- **Max Restart Attempts**: 3
-- **Recovery Action**: `RestartComputer`
-- **Failure Program**: `C:\Apps\FailureHandler.exe`
+* **Heartbeat Interval**: 10 seconds
+* **Max Failed Checks**: 3
+* **Max Restart Attempts**: 3
+* **Recovery Action**: `RestartComputer`
+* **Failure Program**: `C:\Apps\FailureHandler.exe`
 
 #### Timeline
 
@@ -318,20 +318,20 @@ Consider a service configured with:
 
 #### Key Points
 
-- `restartAttempts` persists across reboots. Each reboot increments it only once per recovery action
-- `MaxRestartAttempts` limit prevents endless reboot loops
-- After reaching the limit, Servy runs the failure program if configured and stops the service
-- Operators can manually intervene after the fourth crash
+* `restartAttempts` persists across reboots. Each reboot increments it only once per recovery action
+* `MaxRestartAttempts` limit prevents endless reboot loops
+* After reaching the limit, Servy runs the failure program if configured and stops the service
+* Operators can manually intervene after the fourth crash
 
 ### Service Restart Detection Example
 
 Consider a service configured with:
 
-- **Heartbeat Interval**: 10 seconds
-- **Max Failed Checks**: 3
-- **Max Restart Attempts**: 3
-- **Recovery Action**: `RestartService`
-- **Failure Program**: `C:\Apps\FailureHandler.exe`
+* **Heartbeat Interval**: 10 seconds
+* **Max Failed Checks**: 3
+* **Max Restart Attempts**: 3
+* **Recovery Action**: `RestartService`
+* **Failure Program**: `C:\Apps\FailureHandler.exe`
 
 #### Timeline
 

@@ -20,9 +20,9 @@ Servy provides flexible logging to monitor your services in real time, capturing
 
 <img alt="servy-gui-logs" src="https://github.com/user-attachments/assets/53eba82a-a879-4aa6-8af8-68928fa5aa5a" />
 
-- Important events are logged in **Windows Event Viewer** and can be browsed from **Servy Manager**.
-- **Logs Tab**: Quickly search logs by log level, date, and keyword for easy monitoring and troubleshooting.
-- **Message Format**: Each log entry starts with `[ServiceName]` followed by the message.
+* Important events are logged in **Windows Event Viewer** and can be browsed from **Servy Manager**.
+* **Logs Tab**: Quickly search logs by log level, date, and keyword for easy monitoring and troubleshooting.
+* **Message Format**: Each log entry starts with `[ServiceName]` followed by the message.
   - Example: `[MyService] Health monitoring started.`
 
 
@@ -60,15 +60,15 @@ The "Logging" tab in the desktop app lets you configure `stdout` and `stderr` lo
 
 ## CLI Options
 
-- `--stdout` - stdout log path
-- `--stderr` - stderr log path
-- `--enableSizeRotation`
-- `--rotationSize` - size in MB
-- `--enableDateRotation`
-- `--dateRotationType` - Daily, Weekly, Monthly, None (None disables date-based rotation; use when only size rotation is desired)
-- `--useLocalTimeForRotation` - use local time instead of UTC (default: false)
-- `--maxRotations` - number of files (0 = unlimited)
-- `--debug` - Enable debug logs. Records environment variables and process parameters in `%ProgramData%\Servy\logs\Servy.Service.log`. Not recommended for production.
+* `--stdout` - stdout log path
+* `--stderr` - stderr log path
+* `--enableSizeRotation`
+* `--rotationSize` - size in MB
+* `--enableDateRotation`
+* `--dateRotationType` - Daily, Weekly, Monthly, None (None disables date-based rotation; use when only size rotation is desired)
+* `--useLocalTimeForRotation` - use local time instead of UTC (default: false)
+* `--maxRotations` - number of files (0 = unlimited)
+* `--debug` - Enable debug logs. Records environment variables and process parameters in `%ProgramData%\Servy\logs\Servy.Service.log`. Not recommended for production.
 
 ## CLI Example
 

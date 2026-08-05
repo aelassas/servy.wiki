@@ -48,21 +48,21 @@ https://github.com/aelassas/servy/releases/download/v<version>/servy-<version>-n
 For further details, check out the [Installation Guide](./Installation-Guide).
 
 ### Package Manager Installation
-- **WinGet**:
+* **WinGet**:
 ```
 winget install servy
 ```
-- **Chocolatey**:
+* **Chocolatey**:
 ```
 choco install -y servy
 ```
-- **Scoop**:
+* **Scoop**:
 ```
 scoop bucket add extras
 scoop install servy
 ```
 
-- **Patch My PC**:
+* **Patch My PC**:
 
   Servy is available in the official [Patch My PC catalog](https://patchmypc.com/supported-products/) for enterprise automated deployment and updates via Microsoft Intune and ConfigMgr (SCCM).
 
@@ -99,10 +99,10 @@ servy-cli uninstall --name="MyApp"
 ```
 
 **Notes:**
-- All commands return exit codes suitable for CI/CD pipeline checks.
-- See [Automation Best Practices](#automation-best-practices) for idempotency, restart rules, and security guidelines.
-- Full CLI documentation is available [here](./Servy-CLI).
-- Full PowerShell module documentation is available [here](./Servy-PowerShell-Module).
+* All commands return exit codes suitable for CI/CD pipeline checks.
+* See [Automation Best Practices](#automation-best-practices) for idempotency, restart rules, and security guidelines.
+* Full CLI documentation is available [here](./Servy-CLI).
+* Full PowerShell module documentation is available [here](./Servy-PowerShell-Module).
 
 ## Jenkins Integration
 
@@ -196,6 +196,6 @@ servy-cli start --quiet --name="MyApp"
 
 ## References
 
-- [Servy Releases](https://github.com/aelassas/servy/releases)
-- [Servy CLI](./Servy-CLI)
-- [Servy PowerShell Module](./Servy-PowerShell-Module)
+* [Servy Releases](https://github.com/aelassas/servy/releases)
+* [Servy CLI](./Servy-CLI)
+* [Servy PowerShell Module](./Servy-PowerShell-Module)
