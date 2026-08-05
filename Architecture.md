@@ -229,12 +229,14 @@ The CLI is designed as a lightweight, script-friendly alternative to the WPF int
 Acts as the shared UI infrastructure and component library. It provides the "glue" that allows `Servy` (Desktop App) and `Servy.Manager` (Manager App) to share a consistent architecture, behavior, and visual style.
 
 **Key Responsibilities:**
-*   **AppBootstrapper:** Orchestrates the application lifecycle, manages the `CancellationTokenSource` for application shutdown, and handles dependency injection (DI) registration for UI-specific services.
-*   **MVVM Infrastructure:** Provides the foundational implementations for the Model-View-ViewModel pattern, including `ViewModelBase`, `RelayCommand`, and the robust `AsyncCommand` with `IsBusy` signaling.
-*   **WPF Services:** Contains shared abstractions for UI-specific interactions that cannot live in the Core library, such as `IFileDialogService` (File/Save dialogs), `IMessageBoxService` (modal prompts), `IHelpService`, `ICursorService`, and `IUiDispatcher` (UI-thread marshalling).
-*   **Value Converters:** Centralizes formatting logic for the UI, including specialized converters for RAM usage, CPU metrics, and service status-to-color mapping.
-*   **Visual Assets & Styles:** Holds shared `ResourceDictionaries`, including standard XAML styles for buttons, text boxes, and custom controls, ensuring a unified UI across different application entries.
-*   **Design-Time Mocking:** Provides design-time data providers that allow XAML designers to visualize complex layouts without requiring a live connection to the Service Control Manager (SCM) or the SQLite database.### Servy.Core (Core Library)
+* **AppBootstrapper:** Orchestrates the application lifecycle, manages the `CancellationTokenSource` for application shutdown, and handles dependency injection (DI) registration for UI-specific services.
+* **MVVM Infrastructure:** Provides the foundational implementations for the Model-View-ViewModel pattern, including `ViewModelBase`, `RelayCommand`, and the robust `AsyncCommand` with `IsBusy` signaling.
+* **WPF Services:** Contains shared abstractions for UI-specific interactions that cannot live in the Core library, such as `IFileDialogService` (File/Save dialogs), `IMessageBoxService` (modal prompts), `IHelpService`, `ICursorService`, and `IUiDispatcher` (UI-thread marshalling).
+* **Value Converters:** Centralizes formatting logic for the UI, including specialized converters for RAM usage, CPU metrics, and service status-to-color mapping.
+* **Visual Assets & Styles:** Holds shared `ResourceDictionaries`, including standard XAML styles for buttons, text boxes, and custom controls, ensuring a unified UI across different application entries.
+* **Design-Time Mocking:** Provides design-time data providers that allow XAML designers to visualize complex layouts without requiring a live connection to the Service Control Manager (SCM) or the SQLite database.
+
+### Servy.Core (Core Library)
 
 Shared library containing common functionality used across all projects.
 

@@ -152,7 +152,7 @@ You can also run the service under:
 
 ### Pre-Launch
 
-Configure an optional pre-launch program that runs before the main service process starts. This can be used to prepare the environment, set up dependencies, or run initialization scripts. By default, pre-launch hook runs synchronously with a timeout. If it fails, the service won't start unless **Ignore Failure** option is enabled.
+Configure an optional pre-launch program that runs before the main service process starts. This can be used to prepare the environment, set up dependencies, or run initialization scripts. By default, the pre-launch hook runs synchronously with a timeout. If the pre-launch script exits with a non-zero exit code or times out, the service will fail to start unless the **Ignore Failure** option is enabled.
 
 Set the timeout to 0 to run the pre-launch hook in fire-and-forget mode. When set to 0, the hook is started and the service is launched immediately without waiting for completion. Use this only for tasks that do not affect the service's ability to start or run correctly. `stdout`/`stderr` redirection and retries are not available in fire-and-forget mode.
 
@@ -160,7 +160,7 @@ Orphaned fire-and-forget pre-launch hooks are cleaned up when the service stops.
 
 <img alt="servy-config-pre-launch" src="https://github.com/user-attachments/assets/74dc7d88-60cf-453d-b070-9bf270a42e77" />
 
-For detailed information about pre-launch hook, check out [Pre-Launch & Post-Launch Actions](./Pre-Launch-&-Post-Launch-Actions) documentation.
+For detailed information about the pre-launch hook, check out the [Pre-Launch & Post-Launch Actions](./Pre-Launch-&-Post-Launch-Actions) documentation.
 
 ### Post-Launch
 
@@ -170,7 +170,7 @@ Configure an optional post-launch program that runs after the process starts suc
 
 Orphaned post-launch hooks are cleaned up when the service stops.
 
-For detailed information about post-launch hook, check out [Pre-Launch & Post-Launch Actions](./Pre-Launch-&-Post-Launch-Actions) documentation.
+For detailed information about the post-launch hook, check out the [Pre-Launch & Post-Launch Actions](./Pre-Launch-&-Post-Launch-Actions) documentation.
 
 ### Pre-Stop
 
@@ -178,7 +178,7 @@ Configure an optional script or executable to run before the main service stops.
 
 <img alt="servy-config-pre-stop" src="https://github.com/user-attachments/assets/8b69bf5b-1e74-4d5d-b64f-55635e3cb798" />
 
-For detailed information about pre-stop hook, check out [Pre-Stop & Post-Stop Actions](./Pre-Stop-&-Post-Stop-Actions) documentation.
+For detailed information about pre-stop hook, check out the [Pre-Stop & Post-Stop Actions](./Pre-Stop-&-Post-Stop-Actions) documentation.
 
 ### Post-Stop
 
@@ -186,7 +186,7 @@ Configure an optional script or executable to run after the wrapped process and 
 
 <img alt="servy-config-post-stop" src="https://github.com/user-attachments/assets/43eb220c-f38a-41f7-ba36-cba9661a064c" />
 
-For detailed information about post-stop hook, check out [Pre-Stop & Post-Stop Actions](./Pre-Stop-&-Post-Stop-Actions) documentation.
+For detailed information about post-stop hook, check out the [Pre-Stop & Post-Stop Actions](./Pre-Stop-&-Post-Stop-Actions) documentation.
 
 ## Manager App
 

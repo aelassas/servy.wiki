@@ -16,8 +16,8 @@ This guide explains how to fine-tune the Servy ecosystem, from application refre
 ## File Locations & Prerequisites
 
 ### Prerequisites
-*   **Administrator Privileges**: You must run your text editor (e.g.,  VS Code, Notepad++) as an **Administrator** to save changes to `%ProgramFiles%` or `%ProgramData%`.
-*   **Restart Required**: Changes to configuration files do not take effect dynamically. You must restart the associated application (Desktop/Manager) or the Windows Service (via SCM or CLI) for changes to apply.
+* **Administrator Privileges**: You must run your text editor (e.g.,  VS Code, Notepad++) as an **Administrator** to save changes to `%ProgramFiles%` or `%ProgramData%`.
+* **Restart Required**: Changes to configuration files do not take effect dynamically. You must restart the associated application (Desktop/Manager) or the Windows Service (via SCM or CLI) for changes to apply.
 
 ### Where to Find Settings
 
@@ -56,43 +56,43 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 > [!IMPORTANT]
 > **Size Rotation Precedence**: The `LogRotationSizeMB` limit always takes precedence. If a log reaches the size limit (e.g., 10MB) before the time interval (e.g., `Monthly`), it will rotate immediately to prevent disk overflow.
 
-*   `Daily`: Rotates at the start of each new calendar day. **Defaults to UTC**; set
+* `Daily`: Rotates at the start of each new calendar day. **Defaults to UTC**; set
     `UseLocalTimeForRotation: true` to rotate at midnight in the server's local time.
-*   `Weekly`: Rotates once per calendar week (ISO 8601, FirstFourDayWeek, Monday as the
+* `Weekly`: Rotates once per calendar week (ISO 8601, FirstFourDayWeek, Monday as the
     first day). **Defaults to UTC**; set `UseLocalTimeForRotation: true` to use local time.
-*   `Monthly`: Rotates on the first day of every calendar month. **Defaults to UTC**;
+* `Monthly`: Rotates on the first day of every calendar month. **Defaults to UTC**;
     set `UseLocalTimeForRotation: true` to use local time.
-*   `None`: **(Default)** Files only rotate when they hit the size limit.
+* `None`: **(Default)** Files only rotate when they hit the size limit.
 
 
 ## Settings Reference
 
 ### General Logging
-*   `LogLevel`: (Default: `INFO`) Verbosity of the output.
-*   `LogRotationSizeMB`: (Default: `10`) Max size in MB before a file is archived.
-*   `MaxBackupLogFiles`: (Default: `10`) Number of archived logs to retain. Set to `0` for unlimited.
-*   `EnableEventLog`: (`true`/`false`, Default: `true`) Mirrors logs to the Windows Event Log.
-*   `UseLocalTimeForRotation`: (`true`/`false`) Use local system time instead of UTC when determining date-based **log rotation** boundaries (Default: `false`/UTC).
-*   `LogRollingInterval`: (Default: `None`) Date-based rotation interval - `Daily`, `Weekly`, `Monthly`, or `None`. See "Log Rolling Interval" above. Available from Servy v7.8+.
+* `LogLevel`: (Default: `INFO`) Verbosity of the output.
+* `LogRotationSizeMB`: (Default: `10`) Max size in MB before a file is archived.
+* `MaxBackupLogFiles`: (Default: `10`) Number of archived logs to retain. Set to `0` for unlimited.
+* `EnableEventLog`: (`true`/`false`, Default: `true`) Mirrors logs to the Windows Event Log.
+* `UseLocalTimeForRotation`: (`true`/`false`) Use local system time instead of UTC when determining date-based **log rotation** boundaries (Default: `false`/UTC).
+* `LogRollingInterval`: (Default: `None`) Date-based rotation interval - `Daily`, `Weekly`, `Monthly`, or `None`. See "Log Rolling Interval" above. Available from Servy v7.8+.
 
 > [!NOTE]
 > The `EnableEventLog` setting is primarily respected by the **Servy Windows Service** wrapper and **Servy Windows Service Restarter** utility. Setting this in the **CLI**, **Desktop App**, or **Manager App** configuration has no effect.
 
 ### Servy Windows Service
-*   `Timing:WaitChunkMs`: (Default: `5000`) The granularity, in milliseconds, of the wait loop used while running synchronous **pre-launch / pre-stop hooks** - it controls how often the wait is sliced to check for cancellation/timeout. It does **not** control the health-check/heartbeat frequency (that is the per-service `HeartbeatInterval`, default 30s).
-*   `Timing:ScmAdditionalTimeMs`: (Default: `15000`) Buffer time in milliseconds added to Service Control Manager (SCM) operations to prevent premature timeouts.
+* `Timing:WaitChunkMs`: (Default: `5000`) The granularity, in milliseconds, of the wait loop used while running synchronous **pre-launch / pre-stop hooks** - it controls how often the wait is sliced to check for cancellation/timeout. It does **not** control the health-check/heartbeat frequency (that is the per-service `HeartbeatInterval`, default 30s).
+* `Timing:ScmAdditionalTimeMs`: (Default: `15000`) Buffer time in milliseconds added to Service Control Manager (SCM) operations to prevent premature timeouts.
 
 ### Desktop App Settings
 * `ManagerAppPublishPath`: (Default: `.\Servy.Manager.exe`) Path to the Servy Manager app launched from the Desktop app. Resolved relative to the Desktop app's base directory if not absolute.
 * General Logging settings (see **General Logging** section)
 
 ### Manager App Settings
-*   `RefreshIntervalInSeconds`: (Default: `4`) Refresh interval in seconds for the main service list. Bounded to `[1, 3600]`.
-*   `PerformanceRefreshIntervalInMs`: (Default: `800`) Frequency in milliseconds of CPU/RAM graph updates. Bounded to `[100, 300,000]`.
-*   `ConsoleRefreshIntervalInMs`: (Default: `800`) Polling rate in milliseconds for `stdout`/`stderr` updates in Console tab. Bounded to `[100, 300,000]`.
+* `RefreshIntervalInSeconds`: (Default: `4`) Refresh interval in seconds for the main service list. Bounded to `[1, 3600]`.
+* `PerformanceRefreshIntervalInMs`: (Default: `800`) Frequency in milliseconds of CPU/RAM graph updates. Bounded to `[100, 300,000]`.
+* `ConsoleRefreshIntervalInMs`: (Default: `800`) Polling rate in milliseconds for `stdout`/`stderr` updates in Console tab. Bounded to `[100, 300,000]`.
 * `ConsoleMaxLines`: (Default: `20,000`) Maximum number of stdout/stderr lines retained in the Console tab buffer. Bounded to `[100, 2 × default]`.
 * `DependenciesRefreshIntervalInMs`: (Default: `800`) Polling rate in milliseconds for the Dependencies tab. Bounded to `[100, 300,000]`.
-*   `MaxBulkOperationParallelism`: (Default: `8`) Max concurrent SCM operations during bulk tasks.
+* `MaxBulkOperationParallelism`: (Default: `8`) Max concurrent SCM operations during bulk tasks. Bounded to `[1, 64]`.
     * *Note:* To prevent SCM contention, the actual parallelism is capped by: `Math.Max(1, Math.Min(Environment.ProcessorCount * 2, MaxBulkOperationParallelism))`.
 * `SearchDebounceDelayMs`: (Default: `300`) Debounce window in milliseconds before the search box re-runs the filter in Console tab. Bounded to `[100, 2,000]`.
 * `LogsWindowDays`: (Default: `3`) Number of days of Windows Event Log history shown in the Logs tab. Bounded to `[1, 30]`.

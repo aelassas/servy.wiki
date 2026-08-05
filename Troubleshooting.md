@@ -1,24 +1,24 @@
 ## Table of Contents
 
 1. [Introduction](#introduction)
-1. [Blank screen on remote management tools](#blank-screen-on-remote-management-tools)
-1. [Service won't start](#service-wont-start)
-1. ["Access Denied" errors](#access-denied-errors)
-1. [Logs not appearing](#logs-not-appearing)
-1. [Health checks failing too soon](#health-checks-failing-too-soon)
-1. [Process starts but exits immediately](#process-starts-but-exits-immediately)
-1. [Service installed but not visible in Windows Services](#service-installed-but-not-visible-in-windows-services)
-1. [Service won't uninstall](#service-wont-uninstall)
-1. [High CPU or memory usage](#high-cpu-or-memory-usage)
-1. [Changes not applying after updating configuration](#changes-not-applying-after-updating-configuration)
-1. [Service using a domain account does not start after reboot](#service-using-a-domain-account-does-not-start-after-reboot)
-1. [Servy `Check for updates...` not working on Windows 7](#servy-check-for-updates-not-working-on-windows-7)
+1. [Blank Screen on Remote Management Tools](#blank-screen-on-remote-management-tools)
+1. [Service Won't Start](#service-wont-start)
+1. ["Access Denied" Errors](#access-denied-errors)
+1. [Logs Not Appearing](#logs-not-appearing)
+1. [Health Checks Failing Too Soon](#health-checks-failing-too-soon)
+1. [Process Starts but Exits Immediately](#process-starts-but-exits-immediately)
+1. [Service Installed but Not Visible in Windows Services](#service-installed-but-not-visible-in-windows-services)
+1. [Service Won't Uninstall](#service-wont-uninstall)
+1. [High CPU or Memory Usage](#high-cpu-or-memory-usage)
+1. [Changes Not Applying After Updating Configuration](#changes-not-applying-after-updating-configuration)
+1. [Service Using a Domain Account Does Not Start After Reboot](#service-using-a-domain-account-does-not-start-after-reboot)
+1. [Servy "Check for Updates..." Not Working on Windows 7](#servy-check-for-updates-not-working-on-windows-7)
 
 ## Introduction
 
 This page lists the most common issues people run into when using Servy, along with clear, real-world fixes. If something isn't working the way you expect, start here, as the solution may already be covered below.
 
-## Blank screen on remote management tools
+## Blank Screen on Remote Management Tools
 
 If you get a blank screen on remote management tools (like MeshCentral, TeamViewer, or AnyDesk), run the desktop app from an admin command prompt with the following command:
 ```cmd
@@ -26,11 +26,12 @@ Servy.exe --force-sr
 ```
 
 And the Manager app with the following command:
+
 ```cmd
 Servy.Manager.exe --force-sr
 ```
 
-## Service won't start
+## Service Won't Start
 
 This is one of the most common problems when wrapping an app as a Windows service.
 
@@ -50,8 +51,7 @@ Possible causes & fixes:
 * **Environment variables missing:**
   If your app relies on variables like `PATH`, `NODE_ENV`, `ASPNETCORE_ENVIRONMENT`, etc., define them in the service config.
 
-
-## "Access Denied" errors
+## "Access Denied" Errors
 
 These issues typically happen when Windows blocks something.
 
@@ -65,7 +65,7 @@ Possible causes & fixes:
 * The wrapped app itself needs admin rights
   Example: Apps that manage firewall rules or interact with drivers.
 
-  ## Logs not appearing
+## Logs Not Appearing
 
 If your `stdout`/`stderr` logs are empty, Servy is running, but your app's output isn't being captured.
 
@@ -81,7 +81,7 @@ Possible causes & fixes:
 * **Console UI mode is enabled (`--enableConsoleUI`)**: `stdout`/`stderr` redirection is intentionally disabled when Console UI is on.
   Disable `--enableConsoleUI` if you need Servy to capture the app's output to the configured log files.
 
-  ## Health checks failing too soon
+## Health Checks Failing Too Soon
 
 This happens when Servy thinks the app is unhealthy even though it's simply slow to start or performs heavy initialization.
 
@@ -97,8 +97,7 @@ Possible causes & fixes:
   opening a SQL connection pool, etc.), move that step to a Pre-Launch hook so it completes BEFORE the main process is
   considered started.
 
-
-## Process starts but exits immediately
+## Process Starts but Exits Immediately
 
 * The app expects user interaction
   GUI apps or apps that open a console window will quit instantly when run headless.
@@ -107,34 +106,33 @@ Possible causes & fixes:
 * Bad command-line arguments
   Incorrect flags or environment-specific paths can cause instant termination.
 
-  ## Service installed but not visible in Windows Services
+## Service Installed but Not Visible in Windows Services
 
 * You may be running Servy from a different elevation context.
   *Real case:* Installing a service as admin in one user session, then checking Services under a restricted user showed nothing.
 * Refresh the list or reopen `services.msc`.
 * Ensure the service name doesn't conflict with an existing Windows service.
 
-## Service won't uninstall
+## Service Won't Uninstall
 
 * Another tool (Task Manager, monitoring agent, antivirus) might still be holding a handle to the process.
   Stop the service manually first.
 * Run Servy Manager in administrator mode.
 * Check if Windows marked the service for deletion - if so, a reboot is required before it can be reinstalled.
 
-## High CPU or memory usage
+## High CPU or Memory Usage
 
 * Your app might behave differently as a background service.
   Example: relative paths may cause it to load or write huge data files.
 * Use the correct working directory to prevent accidental file creation in system folders.
 
-## Changes not applying after updating configuration
+## Changes Not Applying After Updating Configuration
 
 * Restarting the Windows service is required for config changes to take effect.
 * Cached configs: Some apps read config only at startup.
 * Ensure there are no trailing commas, broken JSON, or duplicated fields in your config file.
 
-
-## Service using a domain account does not start after reboot
+## Service Using a Domain Account Does Not Start After Reboot
 
 If a service configured to run under a domain account starts successfully after installation but fails to start following a server reboot, the most common cause is that the account has lost the "Log on as a service" right.
 
@@ -148,12 +146,12 @@ When this issue occurs, Windows records the failure in Event Viewer (`eventvwr.m
 
 Also, make sure the domain account has **Modify** access to `%ProgramData%\Servy`.
 
-
-## Servy `Check for updates...` not working on Windows 7
+## Servy "Check for Updates..." Not Working on Windows 7
 
 Windows 7 (especially without updates) does not enable TLS 1.2 by default. That's the root cause.
 
 To fix this, create a file named `enable-tls12-win7.reg` and run it as Administrator:
+
 ```
 Windows Registry Editor Version 5.00
 

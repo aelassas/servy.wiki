@@ -64,7 +64,7 @@ Additionally, Servy supports running an optional script or executable after the 
 - **Pre-Launch Retry Attempts** – number of retries on failure (default: 0)
 - **Ignore Failure** – if enabled, service startup proceeds even if pre-launch script fails
 
-The pre-launch script is executed **synchronously**. If it fails or times out (and **Ignore Failure** is disabled), the main service will not start.
+By default, the pre-launch hook runs synchronously with a timeout. If the pre-launch script exits with a non-zero exit code or times out, the service will fail to start unless the **Ignore Failure** option is enabled.
 
 Setting the timeout to 0 runs the pre-launch hook in fire-and-forget mode. When set to 0, the hook is started and the service is launched immediately without waiting for completion. Use this only for tasks that do not affect the service's ability to start or run correctly. `stdout`/`stderr` redirection and retries are not available in fire-and-forget mode.
 
