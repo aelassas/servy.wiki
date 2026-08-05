@@ -281,7 +281,7 @@ servy-cli install `
   --name="MyDockerComposeService" `
   --description="Docker Compose stack service" `
   --path="C:\Program Files\Docker\Docker\resources\bin\docker-compose.exe" `
-  --params="-f C:\apps\mycompose\docker-compose.yml up --detach" `
+  --params="-f C:\apps\mycompose\docker-compose.yml up" `
   --startupDir="C:\apps\mycompose" `
   --startupType="Automatic"
 ```
@@ -289,7 +289,7 @@ servy-cli install `
 **Notes:**
 
 * This runs the entire `docker-compose.yml` stack as a background service.
-* Without `--detach`, the service will remain tied to the foreground process, and stopping the service will immediately stop all containers.
+* Do not add `--detach`: it makes `docker-compose` exit immediately after starting the containers, so the service would stop right away (see *Service starts then stops immediately* below) and stopping the service would no longer stop the stack. In foreground mode the service status tracks the stack and a service stop shuts the containers down cleanly.
 
 ### Run an Nginx Web Server as a Service
 

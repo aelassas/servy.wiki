@@ -99,9 +99,8 @@ servy-cli uninstall --name="MyApp"
 ```
 
 **Notes:**
-- Updates are performed through the `install` command: running install on an existing service automatically updates it.
-- If you apply any update, a service restart is required to apply changes
 - All commands return exit codes suitable for CI/CD pipeline checks.
+- See [Automation Best Practices](#automation-best-practices) for idempotency, restart rules, and security guidelines.
 - Full CLI documentation is available [here](./Servy-CLI).
 - Full PowerShell module documentation is available [here](./Servy-PowerShell-Module).
 
@@ -165,7 +164,7 @@ jobs:
 
       - name: Start MyApp service
         run: |
-          & "C:\Program Files\Servy\servy-cli.exe" start --quiet --name "MyApp"
+          & "C:\Program Files\Servy\servy-cli.exe" start --quiet --name="MyApp"
         shell: powershell
 
       - name: Verify service status

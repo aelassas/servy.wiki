@@ -16,7 +16,7 @@
 
 ## Overview
 
-Servy Manager is a utility for Servy that provides a centralized interface to manage and monitor all services installed or imported into Servy.
+Servy Manager is a utility for Servy that provides a centralized interface to manage and monitor all services installed or imported into Servy. All services installed by Servy are persisted in a local database, allowing Servy Manager to track and manage them cleanly.
 
 ### Services Tab
 The Manager provides a central place to view all installed services, their status, CPU & RAM usage in real time, and quick actions (start, stop, restart, install, uninstall, remove, edit, copy PID).
@@ -52,28 +52,13 @@ Servy writes logs to both the Windows Event Log and log files in `%ProgramData%\
 
 <img alt="servy-gui-logs" src="https://github.com/user-attachments/assets/53eba82a-a879-4aa6-8af8-68928fa5aa5a" />
 
-All services installed by Servy are persisted in a local database. Servy Manager displays these services and allows you to manage them easily:
-
-- Search installed or imported services
-- Install / Uninstall services
-- Start / Stop / Restart services
-- Remove services
-- Export configurations in XML / JSON
-- Open and edit service configuration directly
-- Track CPU and RAM usage of services in real time from Performance tab
-- Monitor service `stdout` and `stderr` in real time from Console tab
-- Preview service dependency tree with statuses
-- Service Logs with search by log level, date and keyword from Logs tab
-
-In addition, Servy Manager allows you to import service configurations (XML/JSON) into Servy's database without immediately installing them. You can choose to install these imported services later.
-
 ## Features
 
 - Service listing: View all services installed or imported in Servy
 - Service control: Start, stop, and restart services
 - Service installation: Install services from configuration files, uninstall/remove services
 - Export: Save service configuration in XML or JSON
-- Import: Import configurations without installation
+- Import: Import configurations into Servy's database without immediate installation - install them later from the UI
 - Configuration editor: Open and edit service configurations
 - Search: Quickly find a specific service
 - Monitor: Track real-time CPU and RAM usage for services
@@ -92,7 +77,7 @@ Servy Manager is distributed in multiple editions to cover modern and older syst
   - Installer package
   - Requires .NET Framework 4.8 Runtime
 
-  ## Usage
+## Usage
 
 1. Launch Servy Manager (Servy.Manager.exe)
 2. Browse the list of services already installed or imported

@@ -23,12 +23,6 @@ After installation, the Servy directory is automatically added to the system **P
 > [!NOTE]
 > In servy-cli, the equals sign (`=`) is not supported when using single-character shortcuts (like `-c` or `-p`).
 
-<!--
-> [!Important]
-> If you face any issues with the CLI in automated or non-interactive environments (e.g., CI/CD, Ansible, WinRM), use `--quiet` or `-q` options to suppress interactive output such as spinners or loading animations.
->
-> Starting with Servy v6.4+, the CLI automatically detects when no console is attached. You no longer need to pass `--quiet` manually. The CLI automatically suppresses spinners and console animations in non-interactive sessions (like SYSTEM tasks).
--->
 ## Basic Usage
 To get started, open an elevated Command Prompt or PowerShell window and run:
 ```
