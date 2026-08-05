@@ -326,7 +326,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 * Choose your import format (XML or JSON)
 * Choose the file to import
 
-If valid, the configuration is  displayed in the UI. If the service is installed, the configuration is persisted in the database.
+If valid, the configuration is displayed in the UI. If the service is installed, the configuration is persisted in the database.
 
 ### CLI
 * Run the following command to import in XML format:

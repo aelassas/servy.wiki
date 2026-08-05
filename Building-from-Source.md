@@ -36,7 +36,7 @@ To build and run either version locally, you will need:
     # For .NET Framework 4.8 version
     git checkout net48
     ```
-3. Open `Servy.sln` file in Visual Studio 2026
+3. Open the `Servy.sln` file in Visual Studio 2026
 4. Restore NuGet packages
 5. Build the solution
 

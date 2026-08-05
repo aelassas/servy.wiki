@@ -65,7 +65,7 @@ The Servy solution consists of 8 main projects:
 
 ## Architecture Layers
 
-Servy follows  Clean Architecture principles, separating responsibilities into distinct tiers for clarity, maintainability, and testability:
+Servy follows Clean Architecture principles, separating responsibilities into distinct tiers for clarity, maintainability, and testability:
 
 ```text
 ┌───────────────────────────────────┐
@@ -92,8 +92,8 @@ Servy follows  Clean Architecture principles, separating responsibilities into d
 │                                   │
 │     (Servy.Infrastructure)        │
 │ Provides data persistence, access │
-│ to the SQLite database, and       |
-| external system  integration.     │
+| to the SQLite database, and       |
+| external system integration.      |
 │                                   │
 ├───────────────────────────────────┤
 │                                   │

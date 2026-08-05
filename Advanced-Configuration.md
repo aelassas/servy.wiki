@@ -16,7 +16,7 @@ This guide explains how to fine-tune the Servy ecosystem, from application refre
 ## File Locations & Prerequisites
 
 ### Prerequisites
-* **Administrator Privileges**: You must run your text editor (e.g.,  VS Code, Notepad++) as an **Administrator** to save changes to `%ProgramFiles%` or `%ProgramData%`.
+* **Administrator Privileges**: You must run your text editor (e.g., VS Code, Notepad++) as an **Administrator** to save changes to `%ProgramFiles%` or `%ProgramData%`.
 * **Restart Required**: Changes to configuration files do not take effect dynamically. You must restart the associated application (Desktop/Manager) or the Windows Service (via SCM or CLI) for changes to apply.
 
 ### Where to Find Settings

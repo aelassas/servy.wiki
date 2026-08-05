@@ -509,10 +509,10 @@ Here is a breakdown of how the hexadecimal bitmask `"0xFF00"` maps to **Cores 8 
 
 In Windows CPU affinity bitmasks, **each bit position corresponds directly to a CPU core index**:
 
-* **Bit 0** (rightmost bit) $\rightarrow$ Core 0
-* **Bit 1** $\rightarrow$ Core 1
+* **Bit 0** (rightmost bit) → Core 0
+* **Bit 1** → Core 1
 * ...
-* **Bit $N$** $\rightarrow$ Core $N$
+* **Bit** *N* → Core $N$
 
 To see which cores are enabled, expand the hexadecimal value `0xFF00` into its 16-bit binary representation (since each hex digit represents 4 bits):
 

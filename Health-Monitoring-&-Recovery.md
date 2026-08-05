@@ -200,10 +200,10 @@ D + PreLaunchTimeout & \text{if } D > 3600 \\
 
 Where:
 
-* **$D$ (Detection Window):** `HeartbeatInterval` × `MaxFailedChecks`. The minimum time required to detect a service failure.
+* **Detection Window** ($D$): `HeartbeatInterval` × `MaxFailedChecks`. The minimum time required to detect a service failure.
 * **Buffer:** $\max(D, 30s)$. An additional safety margin to ensure the service has stabilized past its detection horizon.
 * **$3600$ (Operator Sanity Cap):** A 1-hour limit (3600 seconds) to ensure administrators do not have to wait indefinitely for a counter reset on slow-pulse services.
-* **Safety Floor ($D$):** Ensures that the final reset threshold is never shorter than the detection window itself, guaranteeing the service survives at least one full health cycle before clearing its fault history.
+* **Safety Floor** ($D$): Ensures that the final reset threshold is never shorter than the detection window itself, guaranteeing the service survives at least one full health cycle before clearing its fault history.
 * **Pre-Launch Timeout:** If pre-launch is enabled, the threshold is extended by `PreLaunchTimeoutInSeconds` to prevent slow initialization cycles from consuming the stability evaluation budget.
 
 ### Heartbeat Ping URL Logic

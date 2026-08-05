@@ -780,7 +780,7 @@ servy-cli install `
   --name="KopiaService" `
   --description="Kopia Service" `
   --path="C:\Program Files\KopiaUI\resources\server\kopia.exe" `
-  --startupDir="C:\Program Files\KopiaUI\resources\server\" `
+  --startupDir="C:\Program Files\KopiaUI\resources\server" `
   --startupType="Automatic" `
   --stdout="C:\Program Files\KopiaUI\resources\server\stdout.log" `
   --stderr="C:\Program Files\KopiaUI\resources\server\stderr.log" `
