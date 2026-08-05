@@ -119,7 +119,7 @@ Possible causes & fixes:
 * Another tool (Task Manager, monitoring agent, antivirus) might still be holding a handle to the process.
   Stop the service manually first.
 * Run Servy Manager in administrator mode.
-* Check if Windows marked the service for deletion, sometimes you must reboot.
+* Check if Windows marked the service for deletion - if so, a reboot is required before it can be reinstalled.
 
 ## High CPU or memory usage
 

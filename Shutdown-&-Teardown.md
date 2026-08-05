@@ -35,7 +35,7 @@ When a system shutdown or reboot is detected, Servy executes a specialized teard
 
 ## Extending the Shutdown Window
 
-By default, Windows provides a limited grace period for services to stop during system shutdown. If your service and all configured shutdown hooks complete within approximately **20 to 30 seconds**, additional configuration is likely unnecessary.
+By default, a Servy service (v6.2+, which registers for pre-shutdown notifications) gets the `PreshutdownTimeout` window - 180 seconds on current Windows versions. If your service and all configured shutdown hooks complete well within that, additional configuration is unnecessary. Note that `WaitToKillServiceTimeout`, which governs the later stop phase, defaults to only **5 seconds** on current Windows versions.
 
 However, if your service requires more time (for example, to drain long running connections or flush large buffers), you must increase the global operating system timeouts. The Service Control Manager reads these values only during system startup, so a full reboot is required after applying changes.
 

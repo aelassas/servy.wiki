@@ -9,7 +9,7 @@
 1.  [External Alerts via Heartbeat URLs (Slack, Teams, Phone Call, etc.)](#external-alerts-via-heartbeat-urls-slack-teams-phone-call-etc)
 1.  [Limitations](#limitations)
 1.  [Tips](#tips)
-1. [Troubleshooting](#troubleshooting)
+1.  [Troubleshooting](#troubleshooting)
 
 ## Introduction
 
@@ -101,7 +101,7 @@ For server environments where users may not have an active desktop session, Serv
 
 ### Generating credentials as SYSTEM
 
-If your Scheduled Task runs as `NT AUTHORITY\SYSTEM` (the default for "Run whether user is logged on or not" + "Run with highest privileges"), you must generate `smtp-cred.xml` from a SYSTEM-context PowerShell session. The recommended approach is via [PsExec](https://learn.microsoft.com/sysinternals/downloads/psexec):
+If you have explicitly changed the Scheduled Task to run as `NT AUTHORITY\SYSTEM` (via "Change User or Group..." - the imported task defaults to the account that imported it), you must generate `smtp-cred.xml` from a SYSTEM-context PowerShell session. The recommended approach is via [PsExec](https://learn.microsoft.com/sysinternals/downloads/psexec):
 
 ```powershell
 # From an elevated admin prompt, after downloading PsExec:
@@ -159,7 +159,7 @@ For full details on configuring out-of-band ping intervals and timeout limits, s
 
 ## External Alerts via Heartbeat URLs (Slack, Teams, Phone Call, etc.)
 
-#### How can I get failure alerts sent to Slack, Microsoft Teams, Phone Call, or WhatsApp?
+### How can I get failure alerts sent to Slack, Microsoft Teams, Phone Call, or WhatsApp?
 
 Servy relies on out-of-band monitoring services to deliver real-time incident alerts. Point Servy's **Heartbeat URL** to a ping provider like [healthchecks.io](https://healthchecks.io/), which natively connects to downstream notification platforms.
 
