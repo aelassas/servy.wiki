@@ -165,3 +165,7 @@ To ensure smooth operation of the Servy Windows services, it is recommended to a
 ```
 
 This prevents antivirus software from interfering with the execution of service binaries managed by Servy.
+
+Starting with v9.1, Servy uses a hybrid single-file execution approach. Managed C# assemblies (like `Servy.CLI.dll`, `Servy.dll`, `Servy.Manager.dll`, `Servy.Service.dll`, and `Servy.Restarter.dll`) are **no longer extracted** to `%TEMP%\.net`. Instead, they are loaded directly into memory from the main executables (`servy-cli.exe`, `Servy.Manager.exe`, etc.), **which are all fully Authenticode signed**.
+
+Servy **only** extracts unmanaged native C/C++ binaries to `%TEMP%` (which Windows `LoadLibrary` requires). This prevents security software from intercepting and flagging dynamically extracted DLLs.
