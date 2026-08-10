@@ -24,7 +24,7 @@ Servy is a service wrapper that transforms any executable, script, or runtime (N
 2. **Name your service**: Enter a unique service name in the **Service Name** field.
 3. **Select your executable**: Provide the full path to your binary in **Process Path**.
 4. **Configure optional settings**: Set **Process Parameters**, **Startup Directory**, or **Description** as needed.
-5. **Install**: Click the **Install** button to register it with the Windows Service Control Manager.
+5. **Install**: Click the **Install** button to register it with the Windows Service Control Manager (SCM).
 6. **Start**: Click **Start** to bring your service online immediately.
 
 
@@ -40,7 +40,7 @@ Servy is a service wrapper that transforms any executable, script, or runtime (N
 * **Process Path (required)**: Full path to the executable (e.g., `C:\Program Files\nodejs\node.exe`). Supports environment variable expansion.
 * **Startup Directory**: The working directory for the process. Defaults to the executable's folder.
 * **Parameters**: Command-line arguments passed to the executable.
-* **Startup Type**: Choose between `Automatic (Default)`, `Automatic (Delayed)`, `Manual`, or `Disabled`.
+* **Startup Type**: Choose between `Automatic (Default)`, `Automatic (Delayed start)`, `Manual`, or `Disabled`.
 * **Process Priority**: Choose between `Idle`, `Below Normal`, `Normal (Default)`, `Above Normal`, `High` or `Real Time (Use with caution)`.
 * **Cpu Affinity**: Logical CPUs the process may run on (e.g., `0-3,8` or `0xFF00`). See this [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy) for further details.
 * **Timeouts**:
