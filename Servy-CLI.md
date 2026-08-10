@@ -72,7 +72,7 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 ```
 
 ## Install Command
-The main command for installing a Windows service is `install`.
+The main command for installing or updating a Windows service is `install`.
 
 **Quick Example**
 
@@ -384,8 +384,8 @@ Below is the **recommended** way to install a service using the secure environme
 
 ```powershell
 # 1. Set sensitive values in the current process environment
-$env:SERVY_PASSWORD = "your_secret_password"
-$env:SERVY_PROCESS_PARAMETERS = "C:\Apps\App\index.js"
+$env:SERVY_PASSWORD              = "your_secret_password"
+$env:SERVY_PROCESS_PARAMETERS    = "C:\Apps\App\index.js"
 $env:SERVY_ENVIRONMENT_VARIABLES = "ENV_VAR1=VAL1; ENV_VAR2=VAL2;"
 
 # 2. Run the install command without sensitive CLI flags
