@@ -20,7 +20,7 @@ The Servy PowerShell Module provides a lightweight, scriptable interface for man
 
 The PowerShell module (`Servy.psm1`) is authored to be compatible with **PowerShell 2.0 and later**. However, its ability to run on older operating systems depends on which version of the Servy CLI is present:
 
-* **For Windows 10 / 11 / Server 2016+**: Use the **Modern CLI (.NET 10)**. This version offers the best performance and utilizes the latest Windows security features.
+* **For Windows 10 / 11 / Server 2016+**: Use the **Modern CLI (.NET 10.0+)**. This version offers the best performance and utilizes the latest Windows security features.
 * **For Windows 7 SP1 / 8 / Server 2008 R2**: Use the **Legacy CLI (.NET Framework 4.8)**. When paired with this build, the PowerShell module is fully functional on older distributions.
 
 > [!NOTE]
@@ -48,9 +48,14 @@ Get-ServyVersion
 Display help:
 
 ```powershell
+# View general module help and available commands
 Get-ServyHelp
-```
 
+# Get help for other supported commands
+Get-ServyHelp -Command "install"
+Get-ServyHelp -Command "start"
+Get-ServyHelp -Command "stop"
+```
 
 ## Usage Examples
 
