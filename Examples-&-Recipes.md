@@ -67,7 +67,7 @@ This documentation shows how to run almost any application as a native Windows s
 
 ## Introduction
 
-Servy can turn any app into a native Windows service. This page provides examples for the most popular languages and frameworks, ready to run as background services.
+Servy can run any app into a native Windows service. This page provides examples for the most popular languages and frameworks, ready to run as background services.
 
 Services can be installed and configured through the Servy Desktop App or the PowerShell module, but this page focuses on real-world examples using the Servy CLI for automation, scripting, and CI/CD pipelines.
 
@@ -145,6 +145,9 @@ servy-cli install `
   --startupDir="C:\apps\secure" `
   --user="DOMAIN\svc-myapp" `
   --startupType="Automatic"
+
+# Clear sensitive variables from memory immediately after use
+Remove-Item Env:SERVY_PASSWORD  
 ```
 
 > [!IMPORTANT]
