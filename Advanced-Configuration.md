@@ -23,7 +23,7 @@ This guide explains how to fine-tune the Servy ecosystem, from application refre
 
 ### Where to Find Settings
 
-| Component | Modern Build (.NET 10+) | Legacy Build (.NET 4.8) |
+| Component | Modern Build (.NET 10.0+) | Legacy Build (.NET 4.8) |
 | :--- | :--- | :--- |
 | **Windows Service** | `%ProgramData%\Servy\appsettings.service.json` | `...\Servy.Service.Net48.exe.config` |
 | **Windows Service (CLI)** | `%ProgramData%\Servy\appsettings.service.json` | `...\Servy.Service.CLI.Net48.exe.config` |
