@@ -119,7 +119,7 @@ The following parameters are the PowerShell equivalents of the CLI health monito
 * `-FailureProgramParams`: Optional parameters passed to the failure program.
 
 > [!NOTE]
-> Health monitoring (`-EnableHealth`) must be enabled to use `-HeartbeatUrl` or recovery options. Setting recovery parameters without `--enableHealth` has no effect.
+> Health monitoring (`-EnableHealth`) must be enabled to use `-HeartbeatUrl` or recovery options. Setting recovery parameters without `-EnableHealth` has no effect.
 
 ## PowerShell Example
 
