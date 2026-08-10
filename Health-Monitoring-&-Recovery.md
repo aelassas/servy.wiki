@@ -37,7 +37,7 @@ The "Recovery" tab in the desktop app lets you configure automated health-monito
 Here are the available recovery options:
 
   * **Heartbeat Interval**: optional, default is 30 seconds. This is the frequency at which Servy checks if the service is responsive. Minimum is 5 seconds. A heartbeat is an internal liveness check (process existence and state), not an application-level health probe.
-  * **Max Failed Checks**: optional, default is 3. The number of consecutive failed checks allowed before triggering a recovery action.
+  * **Max Failed Checks**: optional, default is 3. The number of consecutive failed checks allowed before triggering a recovery action. Minimum is 1.
   * **Recovery Action**: optional. Defines what happens when health checks fail. Options:
     * `RestartService` (default): restart the service
     * `RestartProcess`: restart the process without full service restart
@@ -73,6 +73,9 @@ If health-monitoring is disabled, the failure program will run when the **child 
 * `--failureProgramPath`: Path to an optional program to execute if all recovery attempts fail.
 * `--failureProgramStartupDir`: Optional working directory for the failure program.
 * `--failureProgramParams`: Optional parameters to pass to the failure program.
+
+> [!NOTE]
+> Health monitoring (`--enableHealth`) must be enabled to use `--heartbeatUrl` or recovery options. Setting recovery parameters without `--enableHealth` has no effect.
 
 ## CLI Example
 
@@ -114,6 +117,9 @@ The following parameters are the PowerShell equivalents of the CLI health monito
 * `-FailureProgramPath`: Path to an optional program to execute after all recovery attempts have failed.
 * `-FailureProgramStartupDir`: Optional working directory for the failure program.
 * `-FailureProgramParams`: Optional parameters passed to the failure program.
+
+> [!NOTE]
+> Health monitoring (`-EnableHealth`) must be enabled to use `-HeartbeatUrl` or recovery options. Setting recovery parameters without `--enableHealth` has no effect.
 
 ## PowerShell Example
 
