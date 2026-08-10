@@ -7,6 +7,8 @@
     - Preserves each file's original line ending (CRLF vs LF, defaulting to LF).
     - Removes zero-width characters (U+200B, U+FEFF) entirely rather than converting them to spaces.
     - Normalizes space-width Unicode spaces (U+00A0, U+2000-U+200A) to standard ASCII spaces.
+    - Normalizes blockquote lines starting with '>' and only 2 or more spaces to '> '.
+    - Preserves exact '> ' blockquote lines.
     - Removes trailing spaces from empty/blank lines.
     - Strips trailing spaces on content lines (preserves 2-space hard breaks by default, or strips ALL with -Strict).
 
@@ -75,13 +77,18 @@ foreach ($file in $mdFiles) {
         # 2. Normalize space-width Unicode spaces (U+00A0 Non-Breaking Space, U+2000-U+200A Em/En/Thin spaces) to standard ASCII space
         $cleanLine = [regex]::Replace($cleanLine, '[\u00A0\u2000-\u200A]', ' ')
 
-        # 3. If line contains ONLY whitespace, clear it completely
-        if ($cleanLine -match '^\s+$') {
+        # 3. Normalize lines starting with '>' followed ONLY by 2 or more spaces to '> '
+        if ($cleanLine -match '^>\s{2,}$') {
+            $cleanLine = '> '
+            $modified = $true
+        }
+        # 4. If line contains ONLY whitespace, clear it completely
+        elseif ($cleanLine -match '^\s+$') {
             $cleanLine = ''
             $modified = $true
         }
-        # 4. Handle trailing spaces on lines with content
-        elseif ($cleanLine -match '[ \t]+$') {
+        # 5. Handle trailing spaces on lines with content, ignoring exact '> ' lines
+        elseif ($cleanLine -match '[ \t]+$' -and -not ($cleanLine -match '^> $')) {
             if ($Strict) {
                 # Strip all trailing spaces unconditionally
                 $cleanLine = $cleanLine.TrimEnd()
