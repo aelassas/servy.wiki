@@ -62,6 +62,8 @@ Servy writes logs to both the Windows Event Log and log files in `%ProgramData%\
 * Configuration editor: Open and edit service configurations
 * Search: Quickly find a specific service
 * Monitor: Track real-time CPU and RAM usage for services
+* Live log tailing: Stream standard output (`stdout`) and standard error (`stderr`) logs in real time
+* Dependency tree: Preview and inspect service dependencies
 * Logs: Quickly search logs by log level, date and keyword
 
 
@@ -80,15 +82,19 @@ Servy Manager is distributed in multiple editions to cover modern and older syst
 ## Usage
 
 1. Launch Servy Manager (Servy.Manager.exe)
-2. Browse the list of services already installed or imported
-3. Use the context menu to:
+1. Browse the list of services already installed or imported
+1. Use the context menu to:
    - Start/stop/restart a service
    - Open/edit a configuration
    - Export a configuration to XML/JSON
    - Import a configuration into the database
    - Copy PID
-4. To install a new service, import its configuration and then install it via the UI, or use Servy Desktop App for interactive setup
-
+1. To install a new service, import its configuration and then install it via the UI, or use Servy Desktop App for interactive setup
+1. Select a service to inspect its detailed management tabs:
+   - **Performance:** View real-time CPU and RAM usage graphs.
+   - **Console:** Stream live `stdout` and `stderr` logs in real time.
+   - **Dependencies:** Inspect service dependency trees and relationships.
+   - **Logs:** Search and filter Servy event log entries and diagnostic history.
 
 ## See Also
 
