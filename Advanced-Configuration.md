@@ -82,6 +82,7 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 
 > [!WARNING]
 > **Side Effect of `EnableEventLog: false` on Service Failure Diagnostics**
+> 
 > Setting `EnableEventLog` to `false` disables both Servy's event logger and the framework's automatic service state logging (`AutoLog = false`). 
 > 
 > When set to `false`, startup or shutdown failures (such as `SR.StartFailed`, `SR.StopFailed`, or `SR.ShutdownFailed`) will **not** generate entry logs in the Windows Event Viewer. In this state, critical diagnostic entries will only be captured in the local file logs under `%ProgramData%\Servy\logs\`.
