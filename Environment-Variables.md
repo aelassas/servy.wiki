@@ -22,6 +22,9 @@ Servy allows you to define **environment variables** for the service process, en
 
 This makes it possible to reference existing system variables, user-defined variables, or paths dynamically in your configuration.
 
+> [!NOTE]
+> All hooks inherit the **main service's** `EnvironmentVariables` except `Pre-Launch` hook. There is no separate `Post-Launch / Pre-Stop / Post-Stop / Failure-Program EnvironmentVariables` setting - only `Pre-Launch` supports a per-hook override.
+
 ## Environment Variable Expansion
 
 Servy uses a sophisticated expansion engine that allows variables to reference each other. The resolution follows this specific order:
