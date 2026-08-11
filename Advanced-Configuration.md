@@ -73,12 +73,18 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 * `LogLevel`: (Default: `INFO`) Verbosity of the output.
 * `LogRotationSizeMB`: (Default: `10`) Max size in MB before a file is archived.
 * `MaxBackupLogFiles`: (Default: `10`) Number of archived logs to retain. Set to `0` for unlimited.
-* `EnableEventLog`: (`true`/`false`, Default: `true`) Mirrors logs to the Windows Event Log.
+* `EnableEventLog`: (`true`/`false`, Default: `true`) Controls whether Servy and the underlying Windows Service infrastructure write logs to the Windows Event Log.
 * `UseLocalTimeForRotation`: (`true`/`false`) Use local system time instead of UTC when determining date-based **log rotation** boundaries (Default: `false`/UTC).
 * `LogRollingInterval`: (Default: `None`) Date-based rotation interval - `Daily`, `Weekly`, `Monthly`, or `None`. See "Log Rolling Interval" above. Available from Servy v7.8+.
 
 > [!NOTE]
 > The `EnableEventLog` setting is primarily respected by the **Servy Windows Service** wrapper and **Servy Windows Service Restarter** utility. Setting this in the **CLI**, **Desktop App**, or **Manager App** configuration has no effect.
+
+> [!WARNING]
+> **Side Effect of `EnableEventLog: false` on Service Failure Diagnostics**
+> Setting `EnableEventLog` to `false` disables both Servy's event logger and the framework's automatic service state logging (`AutoLog = false`). 
+> 
+> When set to `false`, startup or shutdown failures (such as `SR.StartFailed`, `SR.StopFailed`, or `SR.ShutdownFailed`) will **not** generate entry logs in the Windows Event Viewer. In this state, critical diagnostic entries will only be captured in the local file logs under `%ProgramData%\Servy\logs\`.
 
 ### Servy Windows Service
 * `Timing:WaitChunkMs`: (Default: `5000`) The granularity, in milliseconds, of the wait loop used while running synchronous **pre-launch / pre-stop hooks** - it controls how often the wait is sliced to check for cancellation/timeout. It does **not** control the health-check/heartbeat frequency (that is the per-service `HeartbeatInterval`, default 30s).
