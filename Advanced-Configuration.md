@@ -134,6 +134,14 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 }
 ```
 
+> [!TIP]
+> If you only want to disable logging to the Windows Event Log while keeping local file logging for all Servy services, create a `%ProgramData%\Servy\appsettings.service.json` file with this content:
+> ```json
+> {
+>   "EnableEventLog": false
+> }
+> ```
+
 ### Legacy Build (.NET Framework 4.8)
 **File:** `%ProgramData%\Servy\Servy.Service.Net48.exe.config` (Servy Windows Service Wrapper)
 ```xml
