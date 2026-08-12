@@ -71,7 +71,8 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 
 ### General Logging
 * `LogLevel`: (Default: `INFO`) Verbosity of the output.
-* `LogRotationSizeMB`: (Default: `10`) Max size in MB before a file is archived.
+* `EnableSizeRotation`: (`true`/`false`, Default: `true`) Controls whether size-based log rotation is performed for internal log files. When disabled, the `LogRotationSizeMB` option has no effect (available starting from v9.4+).
+* `LogRotationSizeMB`: (Integer, Default: `10`) Specifies the maximum log file size in megabytes (MB) before a log file is archived. Requires `EnableSizeRotation` to be `true`.
 * `MaxBackupLogFiles`: (Default: `10`) Number of archived logs to retain. Set to `0` for unlimited.
 * `EnableEventLog`: (`true`/`false`, Default: `true`) Controls whether Servy and the underlying Windows Service infrastructure write logs to the Windows Event Log.
 * `UseLocalTimeForRotation`: (`true`/`false`) Use local system time instead of UTC when determining date-based **log rotation** boundaries (Default: `false`/UTC).
