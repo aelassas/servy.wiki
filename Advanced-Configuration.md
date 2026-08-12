@@ -127,11 +127,12 @@ Determines how often a new log file is created. Available from Servy v7.8+.
     "ScmAdditionalTimeMs": 15000
   },
   "LogLevel": "INFO",
-  "EnableEventLog": true,
+  "EnableSizeRotation": true,
   "LogRotationSizeMB": 10,
   "LogRollingInterval": "Daily",
   "MaxBackupLogFiles": 10,
-  "UseLocalTimeForRotation": true
+  "UseLocalTimeForRotation": true,
+  "EnableEventLog": true
 }
 ```
 
@@ -152,6 +153,7 @@ Determines how often a new log file is created. Available from Servy v7.8+.
     <add key="Timing:WaitChunkMs" value="5000" />
     <add key="Timing:ScmAdditionalTimeMs" value="15000" />
     <add key="LogLevel" value="INFO" />
+    <add key="EnableSizeRotation" value="true" />
     <add key="EnableEventLog" value="true" />
     <add key="LogRotationSizeMB" value="10" />
     <add key="LogRollingInterval" value="Daily" />
