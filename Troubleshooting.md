@@ -16,7 +16,9 @@
 
 ## Introduction
 
-This page lists the most common issues people run into when using Servy, along with clear, real-world fixes. If something isn't working the way you expect, start here, as the solution may already be covered below.
+This page lists the most common issues people run into when using Servy, along with practical fixes. Start here when something is not working as expected; the solution may already be covered below.
+
+Most problems fall into a few categories: permissions, startup configuration, health checks, log capture, or Windows policy settings. Use the sections below to narrow the issue quickly before making changes.
 
 ## Blank Screen on Remote Management Tools
 

@@ -58,10 +58,11 @@ Servy has overhauled its security model to be proactive rather than reactive.
 In previous versions, Servy relied on Windows defaults for the `%ProgramData%\Servy` folder. In v7.9+, Servy takes control. Upon installation or startup, the application automatically performs the following actions:
 
 * **Breaks Inheritance:** Servy disconnects the folder from the open permissions of the parent drive.
-* **Explicit Purge:** Servy surgically removes access for the Users, Authenticated Users, and Everyone groups.
-* **Restricted Entry:** Only SYSTEM and Administrators are allowed in. This prevents Local Privilege Escalation: the risk of a standard user tampering with a service to gain Admin rights.
+* **Explicit Purge:** Servy removes access for the `Users`, `Authenticated Users`, and `Everyone` groups.
+* **Restricted Entry:** Only `SYSTEM` and `Administrators` are allowed in. This prevents Local Privilege Escalation: the risk of a standard user tampering with a service to gain Admin rights.
+
 * **Downward Inheritance:** All subfolders and files within `%ProgramData%\Servy` automatically inherit these strict parent ACLs, ensuring new service directories, configurations, and logs remain locked down by default.
-* **Custom Permissions Preserved (with caveat):** Explicit `Allow` ACEs you have added for *named identities* are retained. Any **`Allow`** rule targeting the broad groups `Users`, `Authenticated Users`, or `Everyone` is surgically purged on every run. **`Deny`** rules for those broad groups are **left in place** (only `Deny` rules targeting `Administrators`, `LocalSystem`, or the installing user are removed, as an anti-squatting measure).
+* **Custom Permissions Preserved (with caveat):** Explicit `Allow` ACEs you have added for *named identities* are retained. Any **`Allow`** rule targeting the broad groups `Users`, `Authenticated Users`, or `Everyone` is removed on every run. **`Deny`** rules for those broad groups are left in place; only `Deny` rules targeting `Administrators`, `LocalSystem`, or the installing user are removed as an anti-squatting measure.
 
 ### 2. Machine-Unique Encryption (Dynamic Entropy)
 
@@ -202,9 +203,9 @@ The `aes_iv.dat` file holds the static IV used by the legacy v1 cipher format (S
 Because our encryption is tied to your specific Windows installation, you cannot copy the `.dat` files to a new server.
 
 To move Servy to a new PC:
-1. Export your services on the old machine (the export is unencrypted; treat it like a physical key - `Parameters`, `EnvironmentVariables`, etc. are written in plaintext).
-1. Move the Export file to the new machine.
-1. Import the services. Because Servy never persists the LogOn account/password into the export, **the imported services will run as LocalSystem by default**.
+1. Export your services on the old machine. The export is unencrypted, so treat it like a physical key: `Parameters`, `EnvironmentVariables`, etc. may be written in plaintext.
+1. Move the export file to the new machine.
+1. Import the services. Because Servy never persists the LogOn account or password into the export, **the imported services will run as LocalSystem by default**.
 1. **Re-enter the service account credentials manually** in Servy Manager (or via `servy-cli install`) for any service that should not run as **LocalSystem**.
 
 Step 4 is mandatory if your services run under a domain account, MSA, or local account.

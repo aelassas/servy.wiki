@@ -14,9 +14,9 @@
    1. [PowerShell](#powershell-1)
 
 ## Introduction
-Servy supports exporting and importing service configurations through the GUI, the CLI and the PowerShell module.
+Servy supports exporting and importing service configurations through the GUI, the CLI, and the PowerShell module.
 
-All services created via Servy, whether through the GUI, CLI or PowerShell, are stored in a dedicated SQLite database.
+All services created via Servy, whether through the GUI, CLI, or PowerShell, are stored in a dedicated SQLite database.
 
 The GUI can export both registered and non-registered services.
 

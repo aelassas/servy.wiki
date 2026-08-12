@@ -33,6 +33,11 @@ Servy lets you run any application as a native Windows service with full control
 
 You can manage services using the desktop app (GUI), the CLI (`servy-cli`), or PowerShell.
 
+> [!NOTE]
+> **Before You Begin**
+> 
+> Servy requires administrator rights to install and manage Windows services. If you are using a modern Windows workstation or server, choose the .NET 10.0+ build. If you need support for older platforms such as Windows 7 SP1 or Windows Server 2008 R2, use the .NET Framework 4.8 build instead.
+
 To get started, download the latest release from [GitHub](https://github.com/aelassas/servy/releases/latest) or install via a package manager:
 
 **WinGet**

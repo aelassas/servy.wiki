@@ -69,14 +69,19 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 
 ## Settings Reference
 
+The settings below apply to the Windows service wrapper, restarter, desktop app, manager app, and CLI. Use them when you need to fine-tune logging, refresh behavior, or operational limits for a specific component.
+
 ### General Logging
-* `LogLevel`: (Default: `INFO`) Verbosity of the output.
-* `EnableSizeRotation`: (`true`/`false`, Default: `true`) Controls whether size-based log rotation is performed for internal log files. When disabled, the `LogRotationSizeMB` option has no effect (available starting from v9.4+).
-* `LogRotationSizeMB`: (Integer, Default: `10`) Specifies the maximum log file size in megabytes (MB) before a log file is archived. Requires `EnableSizeRotation` to be `true`.
-* `MaxBackupLogFiles`: (Default: `10`) Number of archived logs to retain. Set to `0` for unlimited.
-* `EnableEventLog`: (`true`/`false`, Default: `true`) Controls whether Servy and the underlying Windows Service infrastructure write logs to the Windows Event Log.
-* `UseLocalTimeForRotation`: (`true`/`false`) Use local system time instead of UTC when determining date-based **log rotation** boundaries (Default: `false`/UTC).
-* `LogRollingInterval`: (Default: `None`) Date-based rotation interval - `Daily`, `Weekly`, `Monthly`, or `None`. See "Log Rolling Interval" above. Available from Servy v7.8+.
+
+| Setting | Default | Description |
+| :--- | :--- | :--- |
+| `LogLevel` | `INFO` | Verbosity of the output. |
+| `EnableSizeRotation` | `true` | Enables size-based log rotation for internal log files. When disabled, `LogRotationSizeMB` has no effect (available from v9.4+). |
+| `LogRotationSizeMB` | `10` | Maximum log file size in MB before a file is archived. Requires `EnableSizeRotation` to be `true`. |
+| `MaxBackupLogFiles` | `10` | Number of archived logs retained. Set to `0` for unlimited. |
+| `EnableEventLog` | `true` | Controls whether Servy and the Windows Service infrastructure write to the Windows Event Log. |
+| `UseLocalTimeForRotation` | `false` | Uses local system time instead of UTC when determining date-based log rotation boundaries. |
+| `LogRollingInterval` | `None` | Date-based rotation interval: `Daily`, `Weekly`, `Monthly`, or `None`. See the Log Rolling Interval section above. Available from Servy v7.8+. |
 
 > [!NOTE]
 > The `EnableEventLog` setting is primarily respected by the **Servy Windows Service** wrapper and **Servy Windows Service Restarter** utility. Setting this in the **CLI**, **Desktop App**, or **Manager App** configuration has no effect.
@@ -89,32 +94,49 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 > When set to `false`, startup or shutdown failures (such as `SR.StartFailed`, `SR.StopFailed`, or `SR.ShutdownFailed`) will **not** generate entry logs in the Windows Event Viewer. In this state, critical diagnostic entries will only be captured in the local file logs under `%ProgramData%\Servy\logs\`.
 
 ### Servy Windows Service
-* `Timing:WaitChunkMs`: (Default: `5000`) The granularity, in milliseconds, of the wait loop used while running synchronous **pre-launch / pre-stop hooks** - it controls how often the wait is sliced to check for cancellation/timeout. It does **not** control the health-check/heartbeat frequency (that is the per-service `HeartbeatInterval`, default 30s).
-* `Timing:ScmAdditionalTimeMs`: (Default: `15000`) Buffer time in milliseconds added to Service Control Manager (SCM) operations to prevent premature timeouts.
+
+| Setting | Default | Description |
+| :--- | :--- | :--- |
+| `Timing:WaitChunkMs` | `5000` | Granularity, in milliseconds, of the wait loop used while running synchronous **pre-launch / pre-stop hooks**. It controls how often the wait is sliced to check for cancellation or timeout, and does not control health-check frequency. |
+| `Timing:ScmAdditionalTimeMs` | `15000` | Additional buffer time, in milliseconds, added to Service Control Manager (SCM) operations to prevent premature timeouts. |
 
 ### Restarter Settings
-*   `RestartTimeoutSeconds`: (Default: `120`) Maximum time in seconds the Restarter waits for the service to stop and start again before giving up. Bounded to `[1, 86400]`.
-*   General Logging settings (see **General Logging** section)
+
+| Setting | Default | Description |
+| :--- | :--- | :--- |
+| `RestartTimeoutSeconds` | `120` | Maximum time, in seconds, that the Restarter waits for the service to stop and start again before giving up. Bounded to `[1, 86400]`. |
+| `General Logging` | — | Uses the settings from the **General Logging** section above. |
 
 ### Desktop App Settings
-* `ManagerAppPublishPath`: (Default: `.\Servy.Manager.exe`) Path to the Servy Manager app launched from the Desktop app. Resolved relative to the Desktop app's base directory if not absolute.
-* General Logging settings (see **General Logging** section)
+
+| Setting | Default | Description |
+| :--- | :--- | :--- |
+| `ManagerAppPublishPath` | `.\Servy.Manager.exe` | Path to the Servy Manager app launched from the Desktop app. Resolved relative to the Desktop app's base directory if not absolute. |
+| `General Logging` | — | Uses the settings from the **General Logging** section above. |
 
 ### Manager App Settings
-* `RefreshIntervalInSeconds`: (Default: `4`) Refresh interval in seconds for the main service list. Bounded to `[1, 3600]`.
-* `PerformanceRefreshIntervalInMs`: (Default: `800`) Frequency in milliseconds of CPU/RAM graph updates. Bounded to `[100, 300,000]`.
-* `ConsoleRefreshIntervalInMs`: (Default: `800`) Polling rate in milliseconds for `stdout`/`stderr` updates in Console tab. Bounded to `[100, 300,000]`.
-* `ConsoleMaxLines`: (Default: `20,000`) Maximum number of stdout/stderr lines retained in the Console tab buffer. Bounded to `[100, 2 × default]`.
-* `DependenciesRefreshIntervalInMs`: (Default: `800`) Polling rate in milliseconds for the Dependencies tab. Bounded to `[100, 300,000]`.
-* `MaxBulkOperationParallelism`: (Default: `8`) Max concurrent SCM operations during bulk tasks. Bounded to `[1, 64]`.
-    * *Note:* To prevent SCM contention, the actual parallelism is capped by: `Math.Max(1, Math.Min(Environment.ProcessorCount * 2, MaxBulkOperationParallelism))`.
-* `SearchDebounceDelayMs`: (Default: `300`) Debounce window in milliseconds before the search box re-runs the filter in Console tab. Bounded to `[100, 2,000]`.
-* `LogsWindowDays`: (Default: `3`) Number of days of Windows Event Log history shown in the Logs tab. Bounded to `[1, 30]`.
-* `DesktopAppPublishPath`: (Default: `.\Servy.exe`) Path to the Servy desktop app launched from the Manager. Resolved relative to the Manager's base directory if not absolute.
-* General Logging settings (see **General Logging** section)
+
+| Setting | Default | Description |
+| :--- | :--- | :--- |
+| `RefreshIntervalInSeconds` | `4` | Refresh interval, in seconds, for the main service list. Bounded to `[1, 3600]`. |
+| `PerformanceRefreshIntervalInMs` | `800` | Frequency, in milliseconds, of CPU/RAM graph updates. Bounded to `[100, 300000]`. |
+| `ConsoleRefreshIntervalInMs` | `800` | Polling rate, in milliseconds, for `stdout`/`stderr` updates in the Console tab. Bounded to `[100, 300000]`. |
+| `ConsoleMaxLines` | `20000` | Maximum number of `stdout`/`stderr` lines retained in the Console tab buffer. Bounded to `[100, 2 × default]`. |
+| `DependenciesRefreshIntervalInMs` | `800` | Polling rate, in milliseconds, for the Dependencies tab. Bounded to `[100, 300000]`. |
+| `MaxBulkOperationParallelism` | `8` | Maximum concurrent SCM operations during bulk tasks. Bounded to `[1, 64]`. |
+| `SearchDebounceDelayMs` | `300` | Debounce window, in milliseconds, before the search box re-runs the filter in the Console tab. Bounded to `[100, 2000]`. |
+| `LogsWindowDays` | `3` | Number of days of Windows Event Log history shown in the Logs tab. Bounded to `[1, 30]`. |
+| `DesktopAppPublishPath` | `.\Servy.exe` | Path to the Servy desktop app launched from the Manager. Resolved relative to the Manager's base directory if not absolute. |
+| `General Logging` | — | Uses the settings from the **General Logging** section above. |
+
+> [!NOTE]
+> To prevent SCM contention, the actual bulk-operation parallelism is capped by: `Math.Max(1, Math.Min(Environment.ProcessorCount * 2, MaxBulkOperationParallelism))`.
 
 ### CLI Settings
-*   General Logging settings (see **General Logging** section)
+
+| Setting | Default | Description |
+| :--- | :--- | :--- |
+| `General Logging` | — | Uses the settings from the **General Logging** section above. |
 
 ## Build Configuration Examples
 

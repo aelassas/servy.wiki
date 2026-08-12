@@ -47,7 +47,7 @@ Servy is available in two versions, each maintained in a separate branch:
 
 ## Project Structure
 
-The Servy solution consists of 8 main projects:
+The Servy solution consists of eight main projects:
 
 <img alt="servy solution" src="https://github.com/user-attachments/assets/d0f9e4f0-c092-430d-a002-5c6c3f7e2fb7" />
 
@@ -147,7 +147,7 @@ This separation allows for flexible testing, easier maintenance, and adaptabilit
 
 ### Servy (Desktop App)
 
-The main WPF application provides you interface for creating and managing Windows services. The application is built using the MVVM (Model-View-ViewModel) design pattern to ensure clean separation of concerns and maintainable code architecture.
+The main WPF application provides a user interface for creating and managing Windows services. The application is built using the MVVM (Model-View-ViewModel) design pattern to ensure clean separation of concerns and maintainable code architecture.
 
 **Key Responsibilities:**
 * Provide user-friendly WPF interface for service configuration

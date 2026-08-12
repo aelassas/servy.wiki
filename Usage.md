@@ -20,6 +20,9 @@ Servy is a service wrapper that transforms any executable, script, or runtime (N
 
 ## Quick Start
 
+> [!IMPORTANT]
+> Before installing a service, make sure you are running with administrator rights and that the target account has the required access to `%ProgramData%\Servy` and any application folders it needs to use.
+
 1. **Launch** `Servy.exe` (Servy GUI).
 2. **Name your service**: Enter a unique service name in the **Service Name** field.
 3. **Select your executable**: Provide the full path to your binary in **Process Path**.

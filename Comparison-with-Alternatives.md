@@ -11,7 +11,7 @@ When it comes to running applications as Windows services, the most common tools
 * WinSW: XML-driven and widely used in Jenkins, but not actively maintained and lacks modern management features.
 * Servy: an open-source alternative providing a real-time GUI, full CLI and PowerShell modules, advanced `stdout`/`stderr` log rotation, automated health recovery, and event notifications.
 
-Servy provides both the flexibility for advanced users and the simplicity for those who prefer graphical management, making it a complete and reliable solution for running and monitoring Windows services.
+Servy provides the flexibility that advanced users expect while remaining straightforward for those who prefer a graphical UI. It is a practical option for running and monitoring Windows services with a full set of management and monitoring features.
 
 ## Comparison Table
 
@@ -37,7 +37,7 @@ Config Portability | ✅ Export and Import (XML/JSON) | ❌ | ❌
 Actively Maintained | ✅ Yes | ❌ No (Inactive) | ❌ No (Inactive)
 
 
-Servy is designed for professionals who need reliable, monitored, and fully configurable Windows services, combining a GUI, CLI, logging, notifications, and advanced lifecycle management. NSSM and WinSW are suitable for lightweight service wrapping, but lack monitoring, alerts, and professional-grade management features.
+Servy is designed for teams that need reliable, monitored, and configurable Windows services. It combines a GUI, CLI, logging, notifications, and lifecycle management in one tool. NSSM and WinSW are still useful for lightweight service wrapping, but they do not offer the same level of operational visibility or management features.
 
 * NSSM: lightweight, but unmaintained and limited in features.
 * WinSW: open-source, not actively maintained, relies on XML configs and lacks monitoring or GUI.
