@@ -69,4 +69,4 @@ Write-Host "A system reboot is required for these changes to take effect."
 
 * **PreshutdownTimeout:** Controls the global fallback timeout (in milliseconds) Windows grants to pre-shutdown handling services (`SERVICE_CONTROL_PRESHUTDOWN`) before transitioning to the standard service stop phase.
 * **WaitToKillServiceTimeout:** Controls the global fallback timeout (in milliseconds) Windows grants to standard services (`SERVICE_CONTROL_STOP`) before forcibly terminating non-responsive processes.
-* **Configuration Tip:** Set `$timeoutValue` to exceed the maximum expected duration of your longest-running managed process and its associated shutdown hooks to guarantee a clean exit.
+* **Configuration Tip:** Set `$timeoutValue` to exceed the maximum expected duration of your longest-running managed process and its associated shutdown hooks so Windows doesn't force-terminate it prematurely - this reduces the risk of an unclean exit but cannot guarantee one for a process that hangs or ignores its stop signal.
