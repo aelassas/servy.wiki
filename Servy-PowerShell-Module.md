@@ -197,20 +197,101 @@ Uninstall-ServyService @uninstallParams
 ## Cmdlets Reference
 
 | Cmdlet | Parameters | Description |
-| :--- | :--- | :--- |
-| `Set-ServyConfig` | `-TimeoutSeconds` (int, optional, Default: 600)<br>`-MaxBufferChars` (int, optional, Default: 1048576) | **Configures module-level execution settings for the Servy CLI.**<br>Updates internal module variables such as the execution timeout and the output buffer limit. This is useful for tuning the module for resource-constrained environments or exceptionally long-running operations.<br><br>**Example:**<br>• `Set-ServyConfig -TimeoutSeconds 1200 -MaxBufferChars 2097152` |
-| `Install-ServyService` | `-Name` (string, **required**)<br>`-Path` (string, **required**)<br>`-DisplayName` (string, optional)<br>`-Description` (string, optional)<br>`-StartupDir` (string, optional)<br>`-Params` (string, optional)<br>`-StartupType` (string, optional: `Automatic`, `AutomaticDelayedStart`, `Manual`, `Disabled`)<br>`-Priority` (string, optional: `Idle`, `BelowNormal`, `Normal`, `AboveNormal`, `High`, `RealTime`)<br>`-CpuAffinity` (string, optional)<br>`-Stdout` (string, optional)<br>`-Stderr` (string, optional)<br>`-StartTimeout` (int, optional, range: `1`–`86400` seconds)<br>`-StopTimeout` (int, optional, range: `1`–`86400` seconds)<br>`-EnableConsoleUI` (switch, optional)<br>`-EnableRotation` (switch, optional, deprecated, use `-EnableSizeRotation`)<br>`-EnableSizeRotation` (switch, optional)<br>`-RotationSize` (int, optional, range: `1`–`10240` MB)<br>`-EnableDateRotation` (switch, optional)<br>`-DateRotationType` (string, optional: `Daily`, `Weekly`, `Monthly`, `None`)<br>`-MaxRotations` (int, optional, range: `0`–`10000`; `0` = unlimited)<br>`-UseLocalTimeForRotation` (switch, optional)<br>`-EnableHealth` (switch, optional)<br>`-HeartbeatInterval` (int, optional, range: `5`–`86400` seconds)<br>`-MaxFailedChecks` (int, optional, range: `1`–`100000`)<br>`-RecoveryAction` (string, optional: `None`, `RestartService`, `RestartProcess`, `RestartComputer`)<br>`-RecoveryOnCleanExit` (switch, optional)<br>`-MaxRestartAttempts` (int, optional, range: `0`–`100000`)<br>`-HeartbeatUrl` (string, optional)<br>`-HeartbeatUrlTimeoutSeconds` (int, optional, range: `2`–`30`)<br>`-EnableHeartbeatUrlFlags` (switch, optional)<br>`-FailureProgramPath` (string, optional)<br>`-FailureProgramStartupDir` (string, optional)<br>`-FailureProgramParams` (string, optional)<br>`-EnvVars` (string, optional)<br>`-Deps` (string, optional)<br>`-User` (string, optional)<br>`-Password` (SecureString, optional)<br>`-PreLaunchPath` (string, optional)<br>`-PreLaunchStartupDir` (string, optional)<br>`-PreLaunchParams` (string, optional)<br>`-PreLaunchEnv` (string, optional)<br>`-PreLaunchStdout` (string, optional)<br>`-PreLaunchStderr` (string, optional)<br>`-PreLaunchTimeout` (int, optional, range: `0`–`86400` seconds; `0` = fire-and-forget mode - stdout/stderr redirection and retries are disabled)<br>`-PreLaunchRetryAttempts` (int, optional, range: `0`–`100000`)<br>`-PreLaunchIgnoreFailure` (switch, optional)<br>`-PostLaunchPath` (string, optional)<br>`-PostLaunchStartupDir` (string, optional)<br>`-PostLaunchParams` (string, optional)<br>`-EnableDebugLogs` (switch, optional)<br>`-Quiet` (switch, optional)<br>`-PreStopPath` (string, optional)<br>`-PreStopStartupDir` (string, optional)<br>`-PreStopParams` (string, optional)<br>`-PreStopTimeout` (int, optional, range: `0`–`86400` seconds; `0` = fire-and-forget mode)<br>`-PreStopLogAsError` (switch, optional)<br>`-PostStopPath` (string, optional)<br>`-PostStopStartupDir` (string, optional)<br>`-PostStopParams` (string, optional) | **Installs a new Windows service with advanced configuration.**<br><br>Wraps the Servy CLI `install` command to turn any executable into a managed Windows service. It supports complex lifecycle management, logging, and self-healing features.<br><br>**Key Features:**<br>• **Logging:** Redirect output to files with rotation by size or date.<br>• **Health:** Automated recovery actions (e.g., `RestartService`) based on failed heartbeats.<br>• **Lifecycle:** Execute tasks *before* (`PreLaunch`) or *after* (`PostLaunch`) startup.<br><br>**Examples:**<br>• `Install-ServyService -Name "MyApp" -Path "C:\App\app.exe"`<br>• `Install-ServyService -Name "MyApp" -DisplayName "My App" -Path "C:\App\app.exe"`<br>• `Install-ServyService -Name "LogApp" -Path "C:\App\app.exe" -Stdout "C:\App\stdout.log" -EnableSizeRotation -RotationSize 10`<br>• `Install-ServyService -Name "SecureApp" -Path "C:\App\app.exe" -EnvVars "API_KEY=12345;DB_PORT=5432"` |
-| `Uninstall-ServyService` | `-Name` (string, **required**)<br>`-Quiet` (switch, optional) | **Uninstalls a Windows service by name.**<br>Completely removes the service entry from the Windows Service Control Manager (SCM) and the Servy internal database.<br><br>**Example:**<br>• `Uninstall-ServyService -Name "MyApp" -Quiet` |
-| `Start-ServyService` | `-Name` (string, **required**)<br>`-Quiet` (switch, optional) | **Starts a Windows service.**<br>Triggers the service start signal. If any `PreLaunch` settings were defined during installation, the pre-launch process will be executed and must succeed before the main service starts (unless `PreLaunchIgnoreFailure` was used).<br><br>**Example:**<br>• `Start-ServyService -Name "MyApp"` |
-| `Stop-ServyService` | `-Name` (string, **required**)<br>`-Quiet` (switch, optional) | **Stops a Windows service.**<br>Sends a termination signal to the service process. It respects the `StopTimeout` value set during installation, allowing the application to shut down gracefully before forcing termination.<br><br>**Example:**<br>• `Stop-ServyService -Name "MyApp" -Quiet` |
-| `Restart-ServyService` | `-Name` (string, **required**)<br>`-Quiet` (switch, optional) | **Restarts a Windows service.**<br>Performs a full stop operation followed by a start operation. This is the recommended way to apply configuration changes after an import.<br><br>**Example:**<br>• `Restart-ServyService -Name "MyApp"` |
-| `Get-ServyServiceStatus` | `-Name` (string, **required**)<br>`-Quiet` (switch, optional) | **Retrieves the current status of the service.**<br>Queries the SCM for the real-time state of the process.<br><br>**Possible Results:** `NotInstalled`, `Stopped`, `StartPending`, `StopPending`, `Running`,  `ContinuePending`, `PausePending`, `Paused`.<br><br>**Example:**<br>• `Get-ServyServiceStatus -Name "MyApp"` |
-| `Export-ServyServiceConfig` | `-Name` (string, **required**)<br>`-ConfigFileType` (string, **required**: `xml`, `json`)<br>`-Path` (string, **required**)<br>`-Quiet` (switch, optional) | **Exports the service configuration to a file.**<br>Saves all metadata (paths, timeouts, health checks, etc.) to an external file for backup or template creation.<br><br>**Examples:**<br>• `Export-ServyServiceConfig -Name "MyApp" -ConfigFileType "json" -Path "C:\Backups\MyApp.json"`<br>• `Export-ServyServiceConfig -Name "MyApp" -ConfigFileType "xml" -Path "C:\Backups\MyApp.xml"` |
-| `Import-ServyServiceConfig` | `-ConfigFileType` (string, **required**: `xml`, `json`)<br>`-Path` (string, **required**)<br>`-Install` (switch, optional)<br>`-Quiet` (switch, optional) | **Imports a configuration from a file.**<br>Loads settings from a previously exported file into the Servy database. Use the `-Install` switch to register the service with Windows immediately after import.<br><br>**Examples:**<br>• `Import-ServyServiceConfig -ConfigFileType "json" -Path "C:\Configs\NewApp.json" -Install`<br>• `Import-ServyServiceConfig -ConfigFileType "xml" -Path "C:\Configs\NewApp.xml"` |
-| `Get-ServyHelp` | `-Command` (string, optional)<br>`-Quiet` (switch, optional) | **Displays the Servy CLI help manual.**<br>Provides global usage instructions or detailed parameter explanations for a specific command if requested.<br><br>**Examples:**<br>• `Get-ServyHelp`<br>• `Get-ServyHelp -Command "install"` |
-| `Get-ServyVersion` | `-Quiet` (switch, optional) | **Displays the version of the Servy binary.**<br>Outputs the version string of the `servy-cli.exe` file being utilized by the module.<br><br>**Example:**<br>• `Get-ServyVersion -Quiet` |
+| --- | --- | --- |
+| `Set-ServyConfig` | `-TimeoutSeconds` (int, optional, Default: 600)<br>`-MaxBufferChars` (int, optional, Default: 1048576) | **Configures module-level execution settings for the Servy CLI.**<br>Updates internal module variables such as the execution timeout and the output buffer limit. This is useful for tuning the module for resource-constrained environments or exceptionally long-running operations.<br><br>**Example:**<br>- `Set-ServyConfig -TimeoutSeconds 1200 -MaxBufferChars 2097152` |
+| `Install-ServyService` | `-Name` (string, **required**)<br>`-Path` (string, **required**)<br>*(See [Install-ServyService Parameters](#install-servyservice-parameter-reference) for the complete parameter list)* | **Installs a new Windows service with advanced configuration.**<br><br>Wraps the Servy CLI `install` command to turn any executable into a managed Windows service. It supports complex lifecycle management, logging, and self-healing features.<br><br>**Key Features:**<br>- **Logging:** Redirect output to files with rotation by size or date.<br>- **Health:** Automated recovery actions (e.g., `RestartService`) based on failed heartbeats.<br>- **Lifecycle:** Execute tasks *before* (`PreLaunch`) or *after* (`PostLaunch`) startup.<br><br>**Examples:**<br>- `Install-ServyService -Name "MyApp" -Path "C:\App\app.exe"`<br>- `Install-ServyService -Name "MyApp" -DisplayName "My App" -Path "C:\App\app.exe"`<br>- `Install-ServyService -Name "LogApp" -Path "C:\App\app.exe" -Stdout "C:\App\stdout.log" -EnableSizeRotation -RotationSize 10`<br>- `Install-ServyService -Name "SecureApp" -Path "C:\App\app.exe" -EnvVars "API_KEY=12345;DB_PORT=5432"` |
+| `Uninstall-ServyService` | `-Name` (string, **required**)<br>`-Quiet` (switch, optional) | **Uninstalls a Windows service by name.**<br>Completely removes the service entry from the Windows Service Control Manager (SCM) and the Servy internal database.<br><br>**Example:**<br>- `Uninstall-ServyService -Name "MyApp" -Quiet` |
+| `Start-ServyService` | `-Name` (string, **required**)<br>`-Quiet` (switch, optional) | **Starts a Windows service.**<br>Triggers the service start signal. If any `PreLaunch` settings were defined during installation, the pre-launch process will be executed and must succeed before the main service starts (unless `PreLaunchIgnoreFailure` was used).<br><br>**Example:**<br>- `Start-ServyService -Name "MyApp"` |
+| `Stop-ServyService` | `-Name` (string, **required**)<br>`-Quiet` (switch, optional) | **Stops a Windows service.**<br>Sends a termination signal to the service process. It respects the `StopTimeout` value set during installation, allowing the application to shut down gracefully before forcing termination.<br><br>**Example:**<br>- `Stop-ServyService -Name "MyApp" -Quiet` |
+| `Restart-ServyService` | `-Name` (string, **required**)<br>`-Quiet` (switch, optional) | **Restarts a Windows service.**<br>Performs a full stop operation followed by a start operation. This is the recommended way to apply configuration changes after an import.<br><br>**Example:**<br>- `Restart-ServyService -Name "MyApp"` |
+| `Get-ServyServiceStatus` | `-Name` (string, **required**)<br>`-Quiet` (switch, optional) | **Retrieves the current status of the service.**<br>Queries the SCM for the real-time state of the process.<br><br>**Possible Results:** `NotInstalled`, `Stopped`, `StartPending`, `StopPending`, `Running`, `ContinuePending`, `PausePending`, `Paused`.<br><br>**Example:**<br>- `Get-ServyServiceStatus -Name "MyApp"` |
+| `Export-ServyServiceConfig` | `-Name` (string, **required**)<br>`-ConfigFileType` (string, **required**: `xml`, `json`)<br>`-Path` (string, **required**)<br>`-Quiet` (switch, optional) | **Exports the service configuration to a file.**<br>Saves all metadata (paths, timeouts, health checks, etc.) to an external file for backup or template creation.<br><br>**Examples:**<br>- `Export-ServyServiceConfig -Name "MyApp" -ConfigFileType "json" -Path "C:\Backups\MyApp.json"`<br>- `Export-ServyServiceConfig -Name "MyApp" -ConfigFileType "xml" -Path "C:\Backups\MyApp.xml"` |
+| `Import-ServyServiceConfig` | `-ConfigFileType` (string, **required**: `xml`, `json`)<br>`-Path` (string, **required**)<br>`-Install` (switch, optional)<br>`-Quiet` (switch, optional) | **Imports a configuration from a file.**<br>Loads settings from a previously exported file into the Servy database. Use the `-Install` switch to register the service with Windows immediately after import.<br><br>**Examples:**<br>- `Import-ServyServiceConfig -ConfigFileType "json" -Path "C:\Configs\NewApp.json" -Install`<br>- `Import-ServyServiceConfig -ConfigFileType "xml" -Path "C:\Configs\NewApp.xml"` |
+| `Get-ServyHelp` | `-Command` (string, optional)<br>`-Quiet` (switch, optional) | **Displays the Servy CLI help manual.**<br>Provides global usage instructions or detailed parameter explanations for a specific command if requested.<br><br>**Examples:**<br>- `Get-ServyHelp`<br>- `Get-ServyHelp -Command "install"` |
+| `Get-ServyVersion` | `-Quiet` (switch, optional) | **Displays the version of the Servy binary.**<br>Outputs the version string of the `servy-cli.exe` file being utilized by the module.<br><br>**Example:**<br>- `Get-ServyVersion -Quiet` |
 
-For more details about CPU affinity, check out this [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy).
+### Install-ServyService Parameter Reference
+
+#### Core Configuration
+
+| Parameter | Type | Required | Details / Range / Values |
+| --- | --- | --- | --- |
+| `-Name` | string | **Yes** | Service unique identifier name |
+| `-Path` | string | **Yes** | Path to the executable process |
+| `-DisplayName` | string | No | Display name in Windows Services (`services.msc`) |
+| `-Description` | string | No | Descriptive text about the service |
+| `-StartupDir` | string | No | Working directory for the service process |
+| `-Params` | string | No | Additional parameters passed to the executable |
+| `-StartupType` | string | No | Options: `Automatic`, `AutomaticDelayedStart`, `Manual`, `Disabled` |
+| `-Priority` | string | No | Options: `Idle`, `BelowNormal`, `Normal`, `AboveNormal`, `High`, `RealTime` |
+| `-CpuAffinity` | string | No | Logical CPUs allowed (e.g., `'0-3,8'` or `'0xFF00'`) |
+| `-User` | string | No | Service account username (`.\username` or `DOMAIN\username`) |
+| `-Password` | SecureString | No | Password for the service account |
+| `-EnvVars` | string | No | Environment variables (`Name=Value;Name=Value`) |
+| `-Deps` | string | No | Windows service dependencies (by service name) |
+| `-StartTimeout` | int | No | Timeout to wait for successful start (range: `1`–`86400` seconds) |
+| `-StopTimeout` | int | No | Timeout to wait for process exit (range: `1`–`86400` seconds) |
+| `-EnableConsoleUI` | switch | Optional | Enable console UI (disables stdout/stderr redirection) |
+| `-Quiet` | switch | No | Suppress spinner and run non-interactively |
+
+#### Logging
+
+| Parameter | Type | Status | Values / Range / Notes |
+| --- | --- | --- | --- |
+| `-Stdout` | string | Optional | Log file path for capturing stdout |
+| `-Stderr` | string | Optional | Log file path for capturing stderr |
+| `-EnableRotation` | switch | Optional | *Deprecated*: use `-EnableSizeRotation` |
+| `-EnableSizeRotation` | switch | Optional | Enable size-based log rotation |
+| `-RotationSize` | int | Optional | Max log file size before rotation (range: `1`–`10240` MB) |
+| `-EnableDateRotation` | switch | Optional | Enable date-based log rotation |
+| `-DateRotationType` | string | Optional | Options: `Daily`, `Weekly`, `Monthly`, `None` |
+| `-MaxRotations` | int | Optional | Rotated logs to keep (range: `0`–`10000`; `0` = unlimited) |
+| `-UseLocalTimeForRotation` | switch | Optional | Calculate rotation using local server time instead of UTC |
+| `-EnableDebugLogs` | switch | Optional | Enable debug logging to `Servy.Service.log` |
+
+#### Health Monitoring & Self-Healing
+
+| Parameter | Type | Status | Values / Range / Notes |
+| --- | --- | --- | --- |
+| `-EnableHealth` | switch | Optional | Enable automated health monitoring |
+| `-HeartbeatInterval` | int | Optional | Heartbeat interval in seconds (range: `5`–`86400` seconds) |
+| `-MaxFailedChecks` | int | Optional | Failed checks before triggering recovery (range: `1`–`100000`) |
+| `-RecoveryAction` | string | Optional | Options: `None`, `RestartService`, `RestartProcess`, `RestartComputer` |
+| `-RecoveryOnCleanExit` | switch | Optional | Run recovery action even if process exits with code 0 |
+| `-MaxRestartAttempts` | int | Optional | Max restart attempts (range: `0`–`100000`; `0` = unlimited) |
+| `-HeartbeatUrl` | string | Optional | Out-of-band diagnostic ping URL (e.g., healthchecks.io) |
+| `-HeartbeatUrlTimeoutSeconds` | int | Optional | Ping response timeout (range: `2`–`30` seconds) |
+| `-EnableHeartbeatUrlFlags` | switch | Optional | Include heartbeat URL flags (`/start`, `/fail`) |
+| `-FailureProgramPath` | string | Optional | Path to program/script run upon service failure |
+| `-FailureProgramStartupDir` | string | Optional | Working directory for failure program |
+| `-FailureProgramParams` | string | Optional | Parameters for failure program |
+
+#### Lifecycle Hooks (Pre/Post Launch & Stop)
+
+| Parameter | Type | Status | Values / Range / Notes |
+| --- | --- | --- | --- |
+| `-PreLaunchPath` | string | Optional | Executable/script run before service launch |
+| `-PreLaunchStartupDir` | string | Optional | Working directory for PreLaunch script |
+| `-PreLaunchParams` | string | Optional | Additional parameters for PreLaunch executable |
+| `-PreLaunchEnv` | string | Optional | Environment variables for PreLaunch executable |
+| `-PreLaunchStdout` | string | Optional | File path for PreLaunch stdout log |
+| `-PreLaunchStderr` | string | Optional | File path for PreLaunch stderr log |
+| `-PreLaunchTimeout` | int | Optional | PreLaunch timeout (range: `0`–`86400`s; `0` = fire-and-forget) |
+| `-PreLaunchRetryAttempts` | int | Optional | Retry attempts for PreLaunch executable (range: `0`–`100000`) |
+| `-PreLaunchIgnoreFailure` | switch | Optional | Proceed with service start even if PreLaunch fails |
+| `-PostLaunchPath` | string | Optional | Executable/script run after service launch (fire-and-forget) |
+| `-PostLaunchStartupDir` | string | Optional | Working directory for PostLaunch script |
+| `-PostLaunchParams` | string | Optional | Additional parameters for PostLaunch executable |
+| `-PreStopPath` | string | Optional | Executable/script run before service stops |
+| `-PreStopStartupDir` | string | Optional | Working directory for PreStop script |
+| `-PreStopParams` | string | Optional | Additional parameters for PreStop executable |
+| `-PreStopTimeout` | int | Optional | PreStop timeout (range: `0`–`86400`s; `0` = fire-and-forget) |
+| `-PreStopLogAsError` | switch | Optional | Treat PreStop failures as errors |
+| `-PostStopPath` | string | Optional | Executable/script run after service stops |
+| `-PostStopStartupDir` | string | Optional | Working directory for PostStop script |
+| `-PostStopParams` | string | Optional | Additional parameters for PostStop executable |
+
+For more details on CPU affinity, see the [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy).
 
 ## Troubleshooting
 1. Installation Fails When Passing `$true` or `$false`

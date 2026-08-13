@@ -21,7 +21,7 @@ The CLI offers a lightweight, script-friendly alternative to the desktop app, fo
 After installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli` directly from any elevated Command Prompt or PowerShell session.
 
 > [!NOTE]
-> In servy-cli, the equals sign (`=`) is not supported when using single-character shortcuts (like `-c` or `-p`).
+> In servy-cli, the equals sign (`=`) is not supported when using single-character shortcuts (like `-n` or `-p`).
 
 ## Basic Usage
 To get started, open an elevated Command Prompt or PowerShell window and run:
@@ -465,7 +465,7 @@ Below is an example usage of the `install` command with a pre-launch script:
   --rotationSize="10"
 ```
 
-For more details about CPU affinity, check out this [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy).
+For more details on CPU affinity, see the [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy).
 
 ## Additional Commands
 * `uninstall`: Uninstall an existing service by name.

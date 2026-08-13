@@ -10,12 +10,13 @@
    1. [Transient Detection (Memory-Based)](#transient-detection-memory-based)
    1. [Recovery Orchestration (The Gatekeeper)](#recovery-orchestration-the-gatekeeper)
    1. [Stability Verification (Persistence-Based)](#stability-verification-persistence-based)
+      1. [Reboot Detection (Session Persistence)](#reboot-detection-session-persistence)
+      1. [The Adaptive Stability Window](#the-adaptive-stability-window)
    1. [Heartbeat Ping URL Logic](#heartbeat-ping-url-logic)
    1. [Logic Examples & Threshold Scenarios](#logic-examples--threshold-scenarios)
    1. [Health Monitoring Logic Flow](#health-monitoring-logic-flow)
    1. [Reboot Detection Example](#reboot-detection-example)
    1. [Service Restart Detection Example](#service-restart-detection-example)
-
 ## Introduction
 
 Servy includes **built-in health monitoring** to ensure that your services are running correctly and recover automatically from failures.

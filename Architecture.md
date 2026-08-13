@@ -70,7 +70,7 @@ Servy follows Clean Architecture principles, separating responsibilities into di
 ```text
 ┌───────────────────────────────────┐
 │                                   │
-│        Presentation Layer         │
+│         Presentation Layer        │
 │                                   │
 │    (Servy Apps - GUI & CLI)       │
 │ Handles user interaction, input,  │
@@ -88,16 +88,16 @@ Servy follows Clean Architecture principles, separating responsibilities into di
 │                                   │
 ├───────────────────────────────────┤
 │                                   │
-│      Infrastructure Layer         │
+│       Infrastructure Layer        │
 │                                   │
 │     (Servy.Infrastructure)        │
 │ Provides data persistence, access │
-| to the SQLite database, and       |
-| external system integration.      |
+│ to the SQLite database, and       │
+│ external system integration.      │
 │                                   │
 ├───────────────────────────────────┤
 │                                   │
-│          Service Layer            │
+│           Service Layer           │
 │                                   │
 │          (Servy.Service)          │
 │ A Windows Service host that runs  │
@@ -407,7 +407,7 @@ Finally, the **Repository** pattern provides a clean abstraction over the SQLite
 
 
 ## Tests
-While developing Servy, I ensure the stability and reliability of the solution through a comprehensive suite of unit and integration tests. These projects help prevent regressions and provide the confidence needed to introduce new features or refactor existing logic.
+Servy's stability and reliability are ensured through a comprehensive suite of unit and integration tests. These test projects prevent regressions and provide the confidence needed to introduce new features or refactor existing logic.
 
 | Project | Description |
 | --- | --- |

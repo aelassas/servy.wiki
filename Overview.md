@@ -101,7 +101,7 @@ This tab lets you configure the main service properties such as name, descriptio
 
 <img alt="servy-config-main" src="https://github.com/user-attachments/assets/ada585ff-1f6a-487f-ac37-4779137dd6b4" />
 
-For more details about CPU affinity, check out this [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy).
+For more details on CPU affinity, see the [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy).
 
 ### Logging
 

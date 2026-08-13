@@ -213,7 +213,7 @@ Step 4 is mandatory if your services run under a domain account, MSA, or local a
 ## Best Practices
 
   * **Backup the Whole Servy Data Folder:** Before doing a Windows Reset or Refresh, back up the entire `%ProgramData%\Servy\` tree. The keys (`security\*.dat`) and the encrypted configuration database (`db\Servy.db`) must be restored together - keys alone cannot decrypt anything, and the database alone cannot be decrypted without the matching keys.
-  * **Use Managed Accounts:** When possible, run services under Managed Service Accounts (MSA) for the best balance of security and ease of use.
+  * **Use Managed Accounts:** When possible, run services under Group Managed Service Accounts (gMSA) for the best balance of security and ease of use.
   * **Audit Access:** Periodically check the Security tab of the `%ProgramData%\Servy` folder to ensure no unauthorized users have been added manually.
 
 ## Troubleshooting

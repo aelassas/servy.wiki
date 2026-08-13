@@ -187,7 +187,7 @@ servy-cli start --quiet --name="MyApp"
 ## Automation Best Practices
 
 * **Idempotency:** Always use the `install` command in your scripts. It safely handles both fresh installs and updates to existing services.
-* **Apply Changes**: If you apply any update, a service restart is required to apply changes.
+* **Restart Required:** A service restart is necessary for configuration updates to take effect.
 * **Security Best Practice:** Avoid using sensitive flags (e.g., `--password`, `--params`, `--envVars`, `--preLaunchEnv`) in production or scripts. Passing these values as command-line arguments makes them visible to any user or process with access to the Windows Process List or shell history files. Instead, set the corresponding environment variables (e.g., `SERVY_PASSWORD`, `SERVY_PROCESS_PARAMETERS`, `SERVY_ENVIRONMENT_VARIABLES`) before running the install command. See [Security](./Security#6-sensitive-command-line-arguments--service-account-credentials) page for more information.
 * **Health Checks:** Use `servy-cli status --name="MyApp"` in your pipelines to verify the service reached the "Running" state after a deployment.
 * **Exit Codes:** Servy CLI returns standard exit codes (`0` for success, non-zero for failure). Ensure your CI/CD platform is configured to fail the build on non-zero returns.
