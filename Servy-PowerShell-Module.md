@@ -231,7 +231,7 @@ Uninstall-ServyService @uninstallParams
 | `-Deps` | string | No | Windows service dependencies (by service name) |
 | `-StartTimeout` | int | No | Timeout to wait for successful start (range: `1`–`86400` seconds) |
 | `-StopTimeout` | int | No | Timeout to wait for process exit (range: `1`–`86400` seconds) |
-| `-EnableConsoleUI` | switch | Optional | Enable console UI (disables stdout/stderr redirection) |
+| `-EnableConsoleUI` | switch | No | Enable console UI (disables stdout/stderr redirection) |
 | `-Quiet` | switch | No | Suppress spinner and run non-interactively |
 
 #### Logging
