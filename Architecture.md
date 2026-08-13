@@ -283,7 +283,7 @@ public virtual async Task<ServiceDto?> GetByNameAsync(
 {
     if (string.IsNullOrWhiteSpace(name)) return null;
 
-    const string sql = "SELECT * FROM Services WHERE Name = @Name COLLATE UNICODE_NOCASE;";
+    string sql = $"SELECT * FROM {SqlConstants.ServicesTableName} WHERE Name = @Name COLLATE UNICODE_NOCASE;";
     var dto = await ResolveByNameAsync<ServiceDto?>(sql, name, cancellationToken: cancellationToken);
 
     if (decrypt) SafeDecrypt(dto);
