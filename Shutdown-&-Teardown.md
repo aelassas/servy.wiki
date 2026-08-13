@@ -35,9 +35,11 @@ When a system shutdown or reboot is detected, Servy executes a specialized teard
 
 ## Extending the Shutdown Window
 
-By default, a Servy service (v6.2+, which registers for pre-shutdown notifications) gets the `PreshutdownTimeout` window - 180 seconds on current Windows versions. If your service and all configured shutdown hooks complete well within that, additional configuration is unnecessary. Note that `WaitToKillServiceTimeout`, which governs the later stop phase, defaults to only **5 seconds** on current Windows versions.
+By default, a Servy service (v6.2+, which registers for pre-shutdown notifications) receives the global `PreshutdownTimeout` window - 180 seconds on standard Windows configurations, before the SCM proceeds. Servy dynamically sends wait hints and checkpoints to report shutdown progress, preventing the OS from prematurely killing the wrapper during active cleanup.
 
-However, if your service requires more time (for example, to drain long-running connections or flush large buffers), you must increase the global operating system timeouts. The Service Control Manager reads these values only during system startup, so a full reboot is required after applying changes.
+If your service and shutdown hooks complete within 180 seconds (or complete steadily while sending progress updates), no extra configuration is required. However, if your service needs an even higher hard ceiling before the OS enforces a timeout, you can increase the global system timeouts. Note that standard services receiving `SERVICE_CONTROL_STOP` in the subsequent shutdown phase are governed by `WaitToKillServiceTimeout`, which defaults to only **5 seconds** on current Windows versions.
+
+Because the Service Control Manager reads these global control registry keys during system startup, a full reboot is required after applying changes.
 
 The following PowerShell script extends the shutdown timeouts. Run it as **Administrator**, set the desired timeout in milliseconds, and then reboot the system.
 
@@ -65,6 +67,6 @@ Write-Host "A system reboot is required for these changes to take effect."
 
 ## Notes
 
-* **PreshutdownTimeout:** This defines how long Windows waits for services that specifically handle pre-shutdown notifications before moving to the next shutdown phase.
-* **WaitToKillServiceTimeout:** This defines the global time Windows waits for all services to stop before forcing termination of the remaining processes.
-* **Configuration Tip:** Set `$timeoutValue` to the maximum time required for your longest running service and its associated shutdown hooks to complete cleanly.
+* **PreshutdownTimeout:** Controls the global fallback timeout (in milliseconds) Windows grants to pre-shutdown handling services (`SERVICE_CONTROL_PRESHUTDOWN`) before transitioning to the standard service stop phase.
+* **WaitToKillServiceTimeout:** Controls the global fallback timeout (in milliseconds) Windows grants to standard services (`SERVICE_CONTROL_STOP`) before forcibly terminating non-responsive processes.
+* **Configuration Tip:** Set `$timeoutValue` to exceed the maximum expected duration of your longest-running managed process and its associated shutdown hooks to guarantee a clean exit.
