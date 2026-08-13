@@ -30,9 +30,9 @@ Additionally, Servy supports running an optional script or executable after the 
 
 > [!NOTE]
 > If the pre-launch (or post-launch) script is a PowerShell script (`.ps1`) or any non-executable file, it **must** be invoked through an executable such as `powershell.exe` or `pwsh.exe`.
-> 
+>
 > For example:
-> 
+>
 > ```powershell
 > --preLaunchPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
 > --preLaunchParams="-File C:\Scripts\GenerateConfig.ps1 -VaultUrl https://vault.example.com"
