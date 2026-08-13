@@ -54,28 +54,28 @@ Servy writes logs to both the Windows Event Log and log files in `%ProgramData%\
 
 ## Features
 
-* Service listing: View all services installed or imported in Servy
-* Service control: Start, stop, and restart services
-* Service installation: Install services from configuration files, uninstall/remove services
-* Export: Save service configuration in XML or JSON
-* Import: Import configurations into Servy's database without immediate installation - install them later from the UI
-* Configuration editor: Open and edit service configurations
-* Search: Quickly find a specific service
-* Monitor: Track real-time CPU and RAM usage for services
-* Live log tailing: Stream standard output (`stdout`) and standard error (`stderr`) logs in real time
-* Dependency tree: Preview and inspect service dependencies
-* Logs: Quickly search logs by log level, date and keyword
+- Service listing: View all services installed or imported in Servy
+- Service control: Start, stop, and restart services
+- Service installation: Install services from configuration files, uninstall/remove services
+- Export: Save service configuration in XML or JSON
+- Import: Import configurations into Servy's database without immediate installation - install them later from the UI
+- Configuration editor: Open and edit service configurations
+- Search: Quickly find a specific service
+- Monitor: Track real-time CPU and RAM usage for services
+- Live log tailing: Stream standard output (`stdout`) and standard error (`stderr`) logs in real time
+- Dependency tree: Preview and inspect service dependencies
+- Logs: Quickly search logs by log level, date and keyword
 
 
 ## Availability
 
 Servy Manager is distributed in multiple editions to cover modern and older systems:
 
-* .NET 10.0+ (recommended)
+- .NET 10.0+ (recommended)
   - Self-contained installer
   - Does not require any .NET runtime
 
-* .NET Framework 4.8 (for older systems)
+- .NET Framework 4.8 (for older systems)
   - Installer package
   - Requires .NET Framework 4.8 Runtime
 
@@ -98,8 +98,8 @@ Servy Manager is distributed in multiple editions to cover modern and older syst
 
 ## See Also
 
-* [Overview](./Overview)
-* [Usage](./Usage)
-* [Servy Desktop App](./Servy-Desktop-App)
-* [Servy CLI](./Servy-CLI)
-* [Servy PowerShell Module](./Servy-PowerShell-Module)
+- [Overview](./Overview)
+- [Usage](./Usage)
+- [Servy Desktop App](./Servy-Desktop-App)
+- [Servy CLI](./Servy-CLI)
+- [Servy PowerShell Module](./Servy-PowerShell-Module)

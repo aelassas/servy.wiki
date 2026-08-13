@@ -147,7 +147,7 @@ servy-cli install `
   --startupType="Automatic"
 
 # Clear sensitive variables from memory immediately after use
-Remove-Item Env:SERVY_PASSWORD  
+Remove-Item Env:SERVY_PASSWORD
 ```
 
 > [!IMPORTANT]

@@ -82,9 +82,9 @@ Servy securely encrypts stored passwords using AES. For more details, see the [S
 
 You can also run the service under:
 
-* `NT AUTHORITY\NetworkService`
-* `NT AUTHORITY\LocalService`
-* Passwordless accounts
+- `NT AUTHORITY\NetworkService`
+- `NT AUTHORITY\LocalService`
+- Passwordless accounts
 
 <img alt="logon" src="https://github.com/user-attachments/assets/5681b397-6f38-4a19-9754-c5999e670fd7" />
 
@@ -131,23 +131,23 @@ For detailed information about the post-stop hook, check out the [Pre-Stop & Pos
 
 ## Features
 
-* **Run Anything:** Wrap executables, scripts, or batch files as native Windows services.
-* **Smart Recovery:** Automatically restart services or the entire host machine based on custom health monitoring rules.
-* **Flexible Lifecycle Hooks:** Execute custom code at every stage (pre-launch, post-launch, pre-stop, and post-stop).
-* **Enterprise Logging:** Robust log rotation by size or date with real-time tailing in the Manager console.
-* **Secure Credentials:** Encrypted storage of service account passwords using industry-standard AES.
-* **Real-time Monitoring:** Integrated CPU and RAM performance tracking.
-* **Dependency Mapping:** Visual dependency trees to troubleshoot startup sequences.
+- **Run Anything:** Wrap executables, scripts, or batch files as native Windows services.
+- **Smart Recovery:** Automatically restart services or the entire host machine based on custom health monitoring rules.
+- **Flexible Lifecycle Hooks:** Execute custom code at every stage (pre-launch, post-launch, pre-stop, and post-stop).
+- **Enterprise Logging:** Robust log rotation by size or date with real-time tailing in the Manager console.
+- **Secure Credentials:** Encrypted storage of service account passwords using industry-standard AES.
+- **Real-time Monitoring:** Integrated CPU and RAM performance tracking.
+- **Dependency Mapping:** Visual dependency trees to troubleshoot startup sequences.
 
 ## Availability
 
 Servy Desktop App is distributed in multiple editions to cover modern and older systems:
 
-* .NET 10.0+ (Recommended)
+- .NET 10.0+ (Recommended)
   - Self-contained installer
   - Does not require any .NET runtime to be pre-installed
 
-* .NET Framework 4.8 (For older systems)
+- .NET Framework 4.8 (For older systems)
   - Standard installer package
   - Requires .NET Framework 4.8 Runtime
 
@@ -160,8 +160,8 @@ Servy Desktop App is distributed in multiple editions to cover modern and older 
 1. **Manage:** Use Servy Manager to monitor the performance of your new service and browse logs.
 
 ## See Also
-* [Overview](./Overview)
-* [Usage](./Usage)
-* [Servy Manager](./Servy-Manager)
-* [Servy CLI](./Servy-CLI)
-* [Servy PowerShell Module](./Servy-PowerShell-Module)
+- [Overview](./Overview)
+- [Usage](./Usage)
+- [Servy Manager](./Servy-Manager)
+- [Servy CLI](./Servy-CLI)
+- [Servy PowerShell Module](./Servy-PowerShell-Module)

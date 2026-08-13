@@ -15,10 +15,10 @@ Servy allows you to define **environment variables** for the service process, en
 
 **Environment variable expansion** is supported in multiple areas of Servy configuration:
 
-* Service **binary paths** (`--path` / `-Path`)
-* **Startup directories** (`--startupDir` / `-StartupDir`)
-* **Process parameters** (`--params` / `-Params`)
-* **Environment variables** (`--envVars` / `-EnvVars`)
+- Service **binary paths** (`--path` / `-Path`)
+- **Startup directories** (`--startupDir` / `-StartupDir`)
+- **Process parameters** (`--params` / `-Params`)
+- **Environment variables** (`--envVars` / `-EnvVars`)
 
 This makes it possible to reference existing system variables, user-defined variables, or paths dynamically in your configuration.
 
@@ -64,15 +64,15 @@ If you need to extend `PATH` for the service process, modify the *system* `PATH`
 ### Example of Expansion Logic
 If your system has `TEMP=C:\Windows\Temp` and you define:
 
-* `MY_ROOT=C:\ServyApp`
-* `MY_LOGS=%MY_ROOT%\logs`
-* `APP_TEMP=%TEMP%`
+- `MY_ROOT=C:\ServyApp`
+- `MY_LOGS=%MY_ROOT%\logs`
+- `APP_TEMP=%TEMP%`
 
 The final environment seen by your process will be:
 
-* `MY_ROOT`: `C:\ServyApp`
-* `MY_LOGS`: `C:\ServyApp\logs`
-* `APP_TEMP`: `C:\Windows\Temp`
+- `MY_ROOT`: `C:\ServyApp`
+- `MY_LOGS`: `C:\ServyApp\logs`
+- `APP_TEMP`: `C:\Windows\Temp`
 
 > [!NOTE]
 > **Variable Ordering and Circular References:**
@@ -91,16 +91,16 @@ The advanced tab in Servy allows setting environment variables for the service p
 ## CLI Option: `--envVars`
 
 The `--envVars` command-line option lets you specify environment variables for the service process.
-* **Syntax:** `--envVars="VAR1=value1; VAR2=value2"`
-* Separate multiple variables with **semicolons (;)** - Special characters can be escaped:
+- **Syntax:** `--envVars="VAR1=value1; VAR2=value2"`
+- Separate multiple variables with **semicolons (;)** - Special characters can be escaped:
   - `\=` to escape `=`
   - `\"` to escape `"`
   - `\;` to escape `;`
   - `\\` to escape `\`
   - `%%` to escape `%` (collapses to a single `%`, matching `cmd.exe` behaviors) (starting from v8.5+)
-* Supports environment variable expansion. Example:
+- Supports environment variable expansion. Example:
   `--envVars="VAR1=%ProgramData%\MyApp; VAR2=%VAR1%\bin; CHANCE=100%%"`
-* Useful for setting runtime context without changing system-wide environment variables.
+- Useful for setting runtime context without changing system-wide environment variables.
 
 ## CLI Example
 
@@ -119,10 +119,10 @@ servy-cli install `
 
 The `-EnvVars` parameter lets you define environment variables when installing a service via PowerShell.
 
-* **Type:** `string` (semicolon-separated list, optional)
-* Apply the same escaping rules as the CLI.
-* Multiple variables are separated with **semicolons (;)**
-* Variables are applied **only to the service process**, not system-wide.
+- **Type:** `string` (semicolon-separated list, optional)
+- Apply the same escaping rules as the CLI.
+- Multiple variables are separated with **semicolons (;)**
+- Variables are applied **only to the service process**, not system-wide.
 
 ## PowerShell Example
 
@@ -145,10 +145,10 @@ Install-ServyService @installParams
 
 ## Tips
 
-* **Case Insensitivity:** Environment variable names are case-insensitive. Defining `node_env` will correctly override an existing `NODE_ENV`.
-* **Expansion Order:** You can reference both existing system variables (like `%ProgramData%`) and other custom variables defined in the same list.
-* **Safe Percent Escaping:** To pass a literal percent character into your environment safely and prevent it from being processed as an expansion block, use a double percent sign (`%%`). For example, defining `ALERT_MSG=Battery at 100%%` will expand correctly to `Battery at 100%` inside the service process.
-* **Verification:** To troubleshoot, if you aren't sure if your variables are applying correctly, run this to dump the environment to a file (PowerShell Admin):
+- **Case Insensitivity:** Environment variable names are case-insensitive. Defining `node_env` will correctly override an existing `NODE_ENV`.
+- **Expansion Order:** You can reference both existing system variables (like `%ProgramData%`) and other custom variables defined in the same list.
+- **Safe Percent Escaping:** To pass a literal percent character into your environment safely and prevent it from being processed as an expansion block, use a double percent sign (`%%`). For example, defining `ALERT_MSG=Battery at 100%%` will expand correctly to `Battery at 100%` inside the service process.
+- **Verification:** To troubleshoot, if you aren't sure if your variables are applying correctly, run this to dump the environment to a file (PowerShell Admin):
 ```powershell
 servy-cli install --name="EnvTest" --path="C:\Windows\System32\cmd.exe" --params="/c set > C:\servy_env.txt && timeout /t 3600 /nobreak > nul" --envVars="MY_ROOT=C:\ServyApp; MY_LOGS=%MY_ROOT%\logs"
 servy-cli restart --name="EnvTest"

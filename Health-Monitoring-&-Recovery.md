@@ -23,11 +23,11 @@ Servy includes **built-in health monitoring** to ensure that your services are r
 
 If you are getting started, here are the core behaviors of the Servy health monitor:
 
-* **Heartbeats are Liveness Checks:** Servy checks if your process is running and responding every **30 seconds** (default).
-* **Consecutive Failures Only:** Recovery is only triggered if the service fails $N$ times **in a row**. A single successful heartbeat resets the transient failure counter to zero.
-* **The "Flapping" Protection:** Servy doesn't forget failures immediately. The persistent restart counter only resets to zero after the service has been stable (running without issue) for a specific **Probationary Period**.
-* **Reboot Persistence:** If Servy restarts the computer to fix a service, it **remembers** how many times it has tried to fix it across reboots. This prevents your machine from entering an infinite reboot loop.
-* **Safety Stop:** Once the `MaxRestartAttempts` limit is reached, Servy stops trying, runs your optional `FailureProgram`, and leaves the service **Stopped** for manual inspection.
+- **Heartbeats are Liveness Checks:** Servy checks if your process is running and responding every **30 seconds** (default).
+- **Consecutive Failures Only:** Recovery is only triggered if the service fails $N$ times **in a row**. A single successful heartbeat resets the transient failure counter to zero.
+- **The "Flapping" Protection:** Servy doesn't forget failures immediately. The persistent restart counter only resets to zero after the service has been stable (running without issue) for a specific **Probationary Period**.
+- **Reboot Persistence:** If Servy restarts the computer to fix a service, it **remembers** how many times it has tried to fix it across reboots. This prevents your machine from entering an infinite reboot loop.
+- **Safety Stop:** Once the `MaxRestartAttempts` limit is reached, Servy stops trying, runs your optional `FailureProgram`, and leaves the service **Stopped** for manual inspection.
 
 ## Health Monitoring Settings
 
@@ -37,21 +37,21 @@ The "Recovery" tab in the desktop app lets you configure automated health-monito
 
 Here are the available recovery options:
 
-  * **Heartbeat Interval**: optional, default is 30 seconds. This is the frequency at which Servy checks if the service is responsive. Minimum is 5 seconds. A heartbeat is an internal liveness check (process existence and state), not an application-level health probe.
-  * **Max Failed Checks**: optional, default is 3. The number of consecutive failed checks allowed before triggering a recovery action. Minimum is 1.
-  * **Recovery Action**: optional. Defines what happens when health checks fail. Options:
-    * `RestartService` (default): restart the service
-    * `RestartProcess`: restart the process without full service restart
-    * `RestartComputer`: restart the host machine
-    * `None`: take no action
-  * **Recovery On Clean Exit**: optional. Triggers the defined recovery action even if the child process exits gracefully with a clean exit code (0). By default, a clean exit stops the service intentionally without triggering recovery.
-  * **Max Restart Attempts**: optional, default is 3. Minimum is 0; set to 0 for unlimited restart attempts. The maximum number of recovery attempts before giving up.
-  * **Heartbeat URL**: optional string. An absolute HTTP/HTTPS URL (e.g., `https://hc-ping.com/uuid`) used for sending out-of-band diagnostic heartbeat pings to external monitoring services (such as healthchecks.io or Uptime Kuma).
-  * **Heartbeat URL Timeout**:  optional integer, default is 10 seconds (range: 2–30 seconds). Timeout for the heartbeat HTTP GET request.
-  * **Heartbeat URL Flags**: optional switch/boolean. Appends `/start` when the service starts and `/fail` when recovery fails, to the Heartbeat URL (e.g., transforming `https://hc-ping.com/your-uuid` into `https://hc-ping.com/your-uuid/start` or `https://hc-ping.com/your-uuid/fail`).
-  * **Failure Program Path**: optional failure program to run after all recovery attempts have failed (and, when health-monitoring is disabled, when the child process exits with a non-zero code).
-  * **Failure Startup Directory**: optional failure program startup directory.
-  * **Failure Program Parameters**: optional failure program parameters.
+  - **Heartbeat Interval**: optional, default is 30 seconds. This is the frequency at which Servy checks if the service is responsive. Minimum is 5 seconds. A heartbeat is an internal liveness check (process existence and state), not an application-level health probe.
+  - **Max Failed Checks**: optional, default is 3. The number of consecutive failed checks allowed before triggering a recovery action. Minimum is 1.
+  - **Recovery Action**: optional. Defines what happens when health checks fail. Options:
+    - `RestartService` (default): restart the service
+    - `RestartProcess`: restart the process without full service restart
+    - `RestartComputer`: restart the host machine
+    - `None`: take no action
+  - **Recovery On Clean Exit**: optional. Triggers the defined recovery action even if the child process exits gracefully with a clean exit code (0). By default, a clean exit stops the service intentionally without triggering recovery.
+  - **Max Restart Attempts**: optional, default is 3. Minimum is 0; set to 0 for unlimited restart attempts. The maximum number of recovery attempts before giving up.
+  - **Heartbeat URL**: optional string. An absolute HTTP/HTTPS URL (e.g., `https://hc-ping.com/uuid`) used for sending out-of-band diagnostic heartbeat pings to external monitoring services (such as healthchecks.io or Uptime Kuma).
+  - **Heartbeat URL Timeout**:  optional integer, default is 10 seconds (range: 2–30 seconds). Timeout for the heartbeat HTTP GET request.
+  - **Heartbeat URL Flags**: optional switch/boolean. Appends `/start` when the service starts and `/fail` when recovery fails, to the Heartbeat URL (e.g., transforming `https://hc-ping.com/your-uuid` into `https://hc-ping.com/your-uuid/start` or `https://hc-ping.com/your-uuid/fail`).
+  - **Failure Program Path**: optional failure program to run after all recovery attempts have failed (and, when health-monitoring is disabled, when the child process exits with a non-zero code).
+  - **Failure Startup Directory**: optional failure program startup directory.
+  - **Failure Program Parameters**: optional failure program parameters.
 
 If health-monitoring is disabled, the failure program will run when the **child process exits with a non-zero code**. If health-monitoring is enabled, the failure program will only run after all recovery action retries have failed. Note: **start-up failures (e.g. a missing executable path) currently do not trigger the failure program** - check Logs tab in Servy Manager or the Windows Event Log under Source `Servy` for those.
 
@@ -62,18 +62,18 @@ If health-monitoring is disabled, the failure program will run when the **child 
 
 ## CLI Options
 
-* `--enableHealth`: Enable health monitoring.
-* `--heartbeatInterval`: Heartbeat interval in seconds.
-* `--maxFailedChecks`: Maximum allowed failed health checks.
-* `--recoveryAction`: Recovery action on failure. Options: `None`, `RestartService`, `RestartProcess`, `RestartComputer`.
-* `--recoveryOnCleanExit`: Enable recovery actions even if the process exits with a clean exit code (0). (*Available starting from Servy 8.4*)
-* `--maxRestartAttempts`: Maximum restart attempts on failure.
-* `--heartbeatUrl`: Absolute URL for out-of-band diagnostic heartbeat pings.
-* `--heartbeatUrlTimeoutSeconds`: Timeout in seconds for the heartbeat URL request.
-* `--enableHeartbeatUrlFlags`: Appends `/start` when the service starts and `/fail` when recovery fails, to the Heartbeat URL.
-* `--failureProgramPath`: Path to an optional program to execute if all recovery attempts fail.
-* `--failureProgramStartupDir`: Optional working directory for the failure program.
-* `--failureProgramParams`: Optional parameters to pass to the failure program.
+- `--enableHealth`: Enable health monitoring.
+- `--heartbeatInterval`: Heartbeat interval in seconds.
+- `--maxFailedChecks`: Maximum allowed failed health checks.
+- `--recoveryAction`: Recovery action on failure. Options: `None`, `RestartService`, `RestartProcess`, `RestartComputer`.
+- `--recoveryOnCleanExit`: Enable recovery actions even if the process exits with a clean exit code (0). (*Available starting from Servy 8.4*)
+- `--maxRestartAttempts`: Maximum restart attempts on failure.
+- `--heartbeatUrl`: Absolute URL for out-of-band diagnostic heartbeat pings.
+- `--heartbeatUrlTimeoutSeconds`: Timeout in seconds for the heartbeat URL request.
+- `--enableHeartbeatUrlFlags`: Appends `/start` when the service starts and `/fail` when recovery fails, to the Heartbeat URL.
+- `--failureProgramPath`: Path to an optional program to execute if all recovery attempts fail.
+- `--failureProgramStartupDir`: Optional working directory for the failure program.
+- `--failureProgramParams`: Optional parameters to pass to the failure program.
 
 > [!NOTE]
 > Health monitoring (`--enableHealth`) must be enabled to use `--heartbeatUrl` or recovery options. Setting recovery parameters without `--enableHealth` has no effect.
@@ -106,18 +106,18 @@ servy-cli install `
 
 The following parameters are the PowerShell equivalents of the CLI health monitoring options when using `Install-ServyService` with splatting.
 
-* `-EnableHealth`: Enables health monitoring for the service. This is a switch parameter.
-* `-HeartbeatInterval`: Heartbeat interval in seconds.
-* `-MaxFailedChecks`: Maximum number of consecutive failed health checks allowed before triggering recovery.
-* `-RecoveryAction`: Recovery action on failure. Valid values: `None`, `RestartService`, `RestartProcess`, `RestartComputer`.
-* `-RecoveryOnCleanExit`: Switch parameter to trigger recovery actions even on a clean process exit (exit code 0). (*Available starting from Servy 8.4*)
-* `-MaxRestartAttempts`: Maximum number of recovery attempts before the service is stopped.
-* `-HeartbeatUrl`: String, optional. Absolute HTTP/HTTPS URL (e.g. `https://hc-ping.com/uuid`) for heartbeat pings.
-* `-HeartbeatUrlTimeoutSeconds`: Timeout in seconds for the heartbeat URL request.
-* `-EnableHeartbeatUrlFlags`: Switch parameter, optional. Appends `/start` when the service starts and `/fail` when recovery fails, to the Heartbeat URL.
-* `-FailureProgramPath`: Path to an optional program to execute after all recovery attempts have failed.
-* `-FailureProgramStartupDir`: Optional working directory for the failure program.
-* `-FailureProgramParams`: Optional parameters passed to the failure program.
+- `-EnableHealth`: Enables health monitoring for the service. This is a switch parameter.
+- `-HeartbeatInterval`: Heartbeat interval in seconds.
+- `-MaxFailedChecks`: Maximum number of consecutive failed health checks allowed before triggering recovery.
+- `-RecoveryAction`: Recovery action on failure. Valid values: `None`, `RestartService`, `RestartProcess`, `RestartComputer`.
+- `-RecoveryOnCleanExit`: Switch parameter to trigger recovery actions even on a clean process exit (exit code 0). (*Available starting from Servy 8.4*)
+- `-MaxRestartAttempts`: Maximum number of recovery attempts before the service is stopped.
+- `-HeartbeatUrl`: String, optional. Absolute HTTP/HTTPS URL (e.g. `https://hc-ping.com/uuid`) for heartbeat pings.
+- `-HeartbeatUrlTimeoutSeconds`: Timeout in seconds for the heartbeat URL request.
+- `-EnableHeartbeatUrlFlags`: Switch parameter, optional. Appends `/start` when the service starts and `/fail` when recovery fails, to the Heartbeat URL.
+- `-FailureProgramPath`: Path to an optional program to execute after all recovery attempts have failed.
+- `-FailureProgramStartupDir`: Optional working directory for the failure program.
+- `-FailureProgramParams`: Optional parameters passed to the failure program.
 
 > [!NOTE]
 > Health monitoring (`-EnableHealth`) must be enabled to use `-HeartbeatUrl` or recovery options. Setting recovery parameters without `-EnableHealth` has no effect.
@@ -162,18 +162,18 @@ Servy implements a **Tiered Recovery Architecture** designed to maximize uptime 
 
 The service monitors the child process using a periodic heartbeat timer to filter out **noise** and transient glitches.
 
-* **Failed Checks:** If the process is missing, has crashed, or exited cleanly while `RecoveryOnCleanExit` is enabled, a memory-based counter (`_failedChecks`) increments. (By default, a clean exit code of 0 stops the service intentionally).
-* **Transient Reset:** If the process returns to a healthy state and the current failure count is greater than 0, the memory counter is immediately reset to `0`. This ensures that occasional missed heartbeats do not accumulate over long periods; recovery is only triggered by **consecutive** failures.
-* **Persistence Sync:** When the process is healthy, the `restartAttempts` file is reset to `0` only if it is determined to be **expired**. A counter is considered expired if its last modification (the last recorded failure) occurred longer ago than the calculated **Adaptive Stability Window**. This ensures that the failure history is only cleared after a proven period of consistent uptime, rather than being wiped by a single "lucky" heartbeat from a "flapping" service.
-* **Threshold:** Recovery is only triggered after the number of consecutive failures reaches `MaxFailedChecks`. This prevents unnecessary restarts due to momentary OS hiccups or slow process responses.
-* **Purpose:** This dual-reset strategy ensures the watchdog is sensitive to immediate crashes but forgiving of intermittent, non-critical hiccups.
+- **Failed Checks:** If the process is missing, has crashed, or exited cleanly while `RecoveryOnCleanExit` is enabled, a memory-based counter (`_failedChecks`) increments. (By default, a clean exit code of 0 stops the service intentionally).
+- **Transient Reset:** If the process returns to a healthy state and the current failure count is greater than 0, the memory counter is immediately reset to `0`. This ensures that occasional missed heartbeats do not accumulate over long periods; recovery is only triggered by **consecutive** failures.
+- **Persistence Sync:** When the process is healthy, the `restartAttempts` file is reset to `0` only if it is determined to be **expired**. A counter is considered expired if its last modification (the last recorded failure) occurred longer ago than the calculated **Adaptive Stability Window**. This ensures that the failure history is only cleared after a proven period of consistent uptime, rather than being wiped by a single "lucky" heartbeat from a "flapping" service.
+- **Threshold:** Recovery is only triggered after the number of consecutive failures reaches `MaxFailedChecks`. This prevents unnecessary restarts due to momentary OS hiccups or slow process responses.
+- **Purpose:** This dual-reset strategy ensures the watchdog is sensitive to immediate crashes but forgiving of intermittent, non-critical hiccups.
 
 ### Recovery Orchestration (The Gatekeeper)
 
 When the failure threshold is reached, the system enters a managed **Recovery State**.
 
-* **The Gatekeeper Pattern:** A thread-safe flag (`_isRecovering`) blocks any further health checks until the recovery action (Restart Process, Service, or Computer) has completely finished.
-* **Quota Management:** Before executing recovery, the service checks a persistent file-based counter. If `MaxRestartAttempts` is reached, the service executes the `FailureProgram` and stops the service to allow for manual intervention.
+- **The Gatekeeper Pattern:** A thread-safe flag (`_isRecovering`) blocks any further health checks until the recovery action (Restart Process, Service, or Computer) has completely finished.
+- **Quota Management:** Before executing recovery, the service checks a persistent file-based counter. If `MaxRestartAttempts` is reached, the service executes the `FailureProgram` and stops the service to allow for manual intervention.
 
 The failure program is executed only after the persistent restart counter reaches `MaxRestartAttempts`, never during intermediate recovery attempts.
 
@@ -181,8 +181,8 @@ The failure program is executed only after the persistent restart counter reache
 
 This is the most critical layer. It manages the `restartAttempts` file on disk for each service. Unlike the transient counter, this is **not** reset immediately upon a successful heartbeat.
 
-* **Stability Reset:** The persistent counter is only reset to `0` once the service has been running successfully for longer than the **Adaptive Stability Window**.
-* **Logic:** If the file's "Last Write Time" is older than the calculated threshold, Servy considers the service **stable** and clears the failure history.
+- **Stability Reset:** The persistent counter is only reset to `0` once the service has been running successfully for longer than the **Adaptive Stability Window**.
+- **Logic:** If the file's "Last Write Time" is older than the calculated threshold, Servy considers the service **stable** and clears the failure history.
 
 **Pro Tip:** To manually reset the failure counter after performing maintenance, you can delete the `restartAttempts` file located in the service's data directory (`%ProgramData%\Servy\recovery\ServiceName_shortHash_restartAttempts.dat`). This bypasses the Stability Window and allows for a clean start.
 
@@ -190,8 +190,8 @@ This is the most critical layer. It manages the `restartAttempts` file on disk f
 
 The watchdog compares the timestamp of the last restart attempt against the **System Boot Time**.
 
-* **Logic:** If the file was modified before the current OS session, the stability reset logic is ignored for this boot session and the counter is maintained, even if the service starts cleanly after boot.
-* **Purpose:** This ensures that if the service triggered a `RestartComputer` action, it "remembers" that attempt when the machine boots back up. This prevents a reboot from being used to bypass recovery quotas.
+- **Logic:** If the file was modified before the current OS session, the stability reset logic is ignored for this boot session and the counter is maintained, even if the service starts cleanly after boot.
+- **Purpose:** This ensures that if the service triggered a `RestartComputer` action, it "remembers" that attempt when the machine boots back up. This prevents a reboot from being used to bypass recovery quotas.
 
 #### The Adaptive Stability Window
 
@@ -207,19 +207,19 @@ D + PreLaunchTimeout & \text{if } D > 3600 \\
 
 Where:
 
-* **Detection Window** ($D$): `HeartbeatInterval` × `MaxFailedChecks`. The minimum time required to detect a service failure.
-* **Buffer:** $\max(D, 30s)$. An additional safety margin to ensure the service has stabilized past its detection horizon.
-* **$3600$ (Operator Sanity Cap):** A 1-hour limit (3600 seconds) to ensure administrators do not have to wait indefinitely for a counter reset on slow-pulse services.
-* **Safety Floor** ($D$): Ensures that the final reset threshold is never shorter than the detection window itself, guaranteeing the service survives at least one full health cycle before clearing its fault history.
-* **Pre-Launch Timeout:** If pre-launch is enabled, the threshold is extended by `PreLaunchTimeoutInSeconds` to prevent slow initialization cycles from consuming the stability evaluation budget.
+- **Detection Window** ($D$): `HeartbeatInterval` × `MaxFailedChecks`. The minimum time required to detect a service failure.
+- **Buffer:** $\max(D, 30s)$. An additional safety margin to ensure the service has stabilized past its detection horizon.
+- **$3600$ (Operator Sanity Cap):** A 1-hour limit (3600 seconds) to ensure administrators do not have to wait indefinitely for a counter reset on slow-pulse services.
+- **Safety Floor** ($D$): Ensures that the final reset threshold is never shorter than the detection window itself, guaranteeing the service survives at least one full health cycle before clearing its fault history.
+- **Pre-Launch Timeout:** If pre-launch is enabled, the threshold is extended by `PreLaunchTimeoutInSeconds` to prevent slow initialization cycles from consuming the stability evaluation budget.
 
 ### Heartbeat Ping URL Logic
 
 When `HeartbeatUrl` is configured and health monitoring is enabled, Servy transmits asynchronous HTTP GET pings to the configured external monitoring endpoint according to the following rules:
 
-* **Service Lifecycle Start:** Inside the startup sequence, if extended flags are enabled (`EnableHeartbeatUrlFlags`), Servy appends `/start` to the `HeartbeatUrl` and fires `EmitHeartbeatPing(HeartbeatUrl + "/start", timeout)` (e.g., `https://hc-ping.com/your-uuid/start`).
-* **Health Check Loop Pass:** Whenever an internal health check executes successfully and detects a healthy running process, Servy pings the exact base `HeartbeatUrl` and fires `EmitHeartbeatPing(HeartbeatUrl, timeout)` (e.g., `https://hc-ping.com/your-uuid`).
-* **Health Check Loop Fail / Process Crash:** Right before triggering configured recovery actions, upon process crash, or when all restart attempt quotas have been exhausted, if extended flags are enabled (`EnableHeartbeatUrlFlags`), Servy appends `/fail` to the `HeartbeatUrl` and fires `EmitHeartbeatPing(HeartbeatUrl + "/fail", timeout)` (e.g., `https://hc-ping.com/your-uuid/fail`).
+- **Service Lifecycle Start:** Inside the startup sequence, if extended flags are enabled (`EnableHeartbeatUrlFlags`), Servy appends `/start` to the `HeartbeatUrl` and fires `EmitHeartbeatPing(HeartbeatUrl + "/start", timeout)` (e.g., `https://hc-ping.com/your-uuid/start`).
+- **Health Check Loop Pass:** Whenever an internal health check executes successfully and detects a healthy running process, Servy pings the exact base `HeartbeatUrl` and fires `EmitHeartbeatPing(HeartbeatUrl, timeout)` (e.g., `https://hc-ping.com/your-uuid`).
+- **Health Check Loop Fail / Process Crash:** Right before triggering configured recovery actions, upon process crash, or when all restart attempt quotas have been exhausted, if extended flags are enabled (`EnableHeartbeatUrlFlags`), Servy appends `/fail` to the `HeartbeatUrl` and fires `EmitHeartbeatPing(HeartbeatUrl + "/fail", timeout)` (e.g., `https://hc-ping.com/your-uuid/fail`).
 
 ### Logic Examples & Threshold Scenarios
 
@@ -249,42 +249,42 @@ For example, if a service has a **1-minute detection window** ($60\text{s}$), it
 For every heartbeat cycle, Servy follows this decision-making process:
 
 1. **The Heartbeat Check**
-   * Servy checks the liveness of the child process (process existence and responsiveness).
+   - Servy checks the liveness of the child process (process existence and responsiveness).
 
 
 2. **IF HEALTHY:**
-   * **Transient Reset:** The memory-based `_failedChecks` counter is immediately reset to `0`.
-   * **Ping URL:** Servy sends a standard HTTP GET ping to `HeartbeatUrl` (if configured).
-   * **Stability Check:** Servy compares the current time against the `restartAttempts` file's "Last Write Time."
-   * **Persistence Reset:** If the duration exceeds the **Adaptive Stability Window**, the file-based `restartAttempts` is reset to `0`.
+   - **Transient Reset:** The memory-based `_failedChecks` counter is immediately reset to `0`.
+   - **Ping URL:** Servy sends a standard HTTP GET ping to `HeartbeatUrl` (if configured).
+   - **Stability Check:** Servy compares the current time against the `restartAttempts` file's "Last Write Time."
+   - **Persistence Reset:** If the duration exceeds the **Adaptive Stability Window**, the file-based `restartAttempts` is reset to `0`.
 
 
 3. **IF UNHEALTHY:**
-   * **Transient Increment:** The memory-based `_failedChecks` counter increments.
-   * **Threshold Check:** If `_failedChecks < MaxFailedChecks`, the cycle ends (waiting for the next heartbeat).
-   * **Gatekeeper Check:** If the threshold is met, Servy checks if a recovery is already in progress (`_isRecovering`). If true, the cycle ends to prevent overlapping recovery actions.
+   - **Transient Increment:** The memory-based `_failedChecks` counter increments.
+   - **Threshold Check:** If `_failedChecks < MaxFailedChecks`, the cycle ends (waiting for the next heartbeat).
+   - **Gatekeeper Check:** If the threshold is met, Servy checks if a recovery is already in progress (`_isRecovering`). If true, the cycle ends to prevent overlapping recovery actions.
 
 
 4. **RECOVERY ORCHESTRATION:**
-   * **Failure Signal:** If `EnableHeartbeatUrlFlags` is enabled, Servy sends a `/fail` HTTP GET ping to `HeartbeatUrl`.
-   * **Quota Check:** Servy reads the persistent `restartAttempts` from disk.
-   * **Failure State:** If `restartAttempts >= MaxRestartAttempts`, the recovery limit is reached. Servy executes the `FailureProgram` (if configured) and **stops the service** to allow for manual intervention.
-   * **Action State:** If the limit is not reached:
-     * Increment the persistent `restartAttempts` and update the file's Last Write Time.
-     * Set `_isRecovering = true`.
-     * Execute the configured `RecoveryAction` (Restart Process, Service, or Computer).
-   * **Reboot Persistence:** If the action was `RestartComputer`, the persistent timestamp remains on disk. Upon system reboot, the "Stability Check" (Step 2) will see the recent timestamp and preserve the failure count, preventing a reboot loop.
+   - **Failure Signal:** If `EnableHeartbeatUrlFlags` is enabled, Servy sends a `/fail` HTTP GET ping to `HeartbeatUrl`.
+   - **Quota Check:** Servy reads the persistent `restartAttempts` from disk.
+   - **Failure State:** If `restartAttempts >= MaxRestartAttempts`, the recovery limit is reached. Servy executes the `FailureProgram` (if configured) and **stops the service** to allow for manual intervention.
+   - **Action State:** If the limit is not reached:
+     - Increment the persistent `restartAttempts` and update the file's Last Write Time.
+     - Set `_isRecovering = true`.
+     - Execute the configured `RecoveryAction` (Restart Process, Service, or Computer).
+   - **Reboot Persistence:** If the action was `RestartComputer`, the persistent timestamp remains on disk. Upon system reboot, the "Stability Check" (Step 2) will see the recent timestamp and preserve the failure count, preventing a reboot loop.
 
 
 ### Reboot Detection Example
 
 Consider a service configured with:
 
-* **Heartbeat Interval**: 10 seconds
-* **Max Failed Checks**: 3
-* **Max Restart Attempts**: 3
-* **Recovery Action**: `RestartComputer`
-* **Failure Program**: `C:\Apps\FailureHandler.exe`
+- **Heartbeat Interval**: 10 seconds
+- **Max Failed Checks**: 3
+- **Max Restart Attempts**: 3
+- **Recovery Action**: `RestartComputer`
+- **Failure Program**: `C:\Apps\FailureHandler.exe`
 
 #### Timeline
 
@@ -328,20 +328,20 @@ Consider a service configured with:
 
 #### Key Points
 
-* `restartAttempts` persists across reboots. Each reboot increments it only once per recovery action
-* `MaxRestartAttempts` limit prevents endless reboot loops
-* After reaching the limit, Servy runs the failure program if configured and stops the service
-* Operators can manually intervene after the fourth crash
+- `restartAttempts` persists across reboots. Each reboot increments it only once per recovery action
+- `MaxRestartAttempts` limit prevents endless reboot loops
+- After reaching the limit, Servy runs the failure program if configured and stops the service
+- Operators can manually intervene after the fourth crash
 
 ### Service Restart Detection Example
 
 Consider a service configured with:
 
-* **Heartbeat Interval**: 10 seconds
-* **Max Failed Checks**: 3
-* **Max Restart Attempts**: 3
-* **Recovery Action**: `RestartService`
-* **Failure Program**: `C:\Apps\FailureHandler.exe`
+- **Heartbeat Interval**: 10 seconds
+- **Max Failed Checks**: 3
+- **Max Restart Attempts**: 3
+- **Recovery Action**: `RestartService`
+- **Failure Program**: `C:\Apps\FailureHandler.exe`
 
 #### Timeline
 
