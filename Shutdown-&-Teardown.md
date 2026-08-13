@@ -35,7 +35,7 @@ When a system shutdown or reboot is detected, Servy executes a specialized teard
 
 ## Extending the Shutdown Window
 
-By default, a Servy service (v6.2+, which registers for pre-shutdown notifications) receives the global `PreshutdownTimeout` window - 180 seconds on standard Windows configurations, before the SCM proceeds. Servy dynamically sends wait hints and checkpoints to report shutdown progress, preventing the OS from prematurely killing the wrapper during active cleanup.
+By default, a Servy service (v6.2+, which registers for pre-shutdown notifications) receives the global `PreshutdownTimeout` window (180 seconds on standard Windows configurations) before the SCM proceeds. Servy dynamically sends wait hints and checkpoints to report shutdown progress, preventing the OS from prematurely killing the wrapper during active cleanup.
 
 If your service and shutdown hooks complete within 180 seconds (or complete steadily while sending progress updates), no extra configuration is required. However, if your service needs an even higher hard ceiling before the OS enforces a timeout, you can increase the global system timeouts. Note that standard services receiving `SERVICE_CONTROL_STOP` in the subsequent shutdown phase are governed by `WaitToKillServiceTimeout`, which defaults to only **5 seconds** on current Windows versions.
 
