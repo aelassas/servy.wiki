@@ -24,7 +24,7 @@ Servy can be integrated with external monitoring and automation tools to streaml
   - See the full guide: [Servy Automation & CI/CD](./Servy-Automation-&-CI-CD)
 
 - **Prometheus, Grafana & Log Shippers**
-  - Health check events, process lifecycle transitions, and diagnostic entries are written to both the **Windows Event Viewer** and Servy's central log file:
+  - Health check events, process lifecycle transitions, and diagnostic entries are written to both the **Windows Event Viewer** (under the **Servy** event log) and Servy's central log file:
     ```text
     %ProgramData%\Servy\logs\Servy.Service.log
     ```
@@ -38,7 +38,7 @@ Servy can be integrated with external monitoring and automation tools to streaml
     ```
   - **Monitoring & Automated Triggers:**
     - **Log Shipping:** Tools like **Promtail**, **Vector**, or **Logstash** can tail `Servy.Service.log` to stream metrics, trigger alerts, and build Grafana dashboards (tracking uptime, restart counts, and failure rates).
-    - **Event Viewer Scraping:** Native Windows log forwarders or the Prometheus `windows_exporter` can scrape Event Log entries directly.
+    - **Event Viewer Scraping:** Native Windows log forwarders or the Prometheus `windows_exporter` can scrape Event Log entries directly from the **Servy** log.
     - **Failure Actions:** On repeated health check failures, Servy can automatically trigger a recovery action - **Restart Service** (default), **Restart Process**, **Restart Computer**, or **None** - execute an external script (`FailureProgramPath`), or ping a webhook (`HeartbeatUrl`), which appends `/fail` when `EnableHeartbeatUrlFlags` is enabled.
 
 - **Alerting Tools**
