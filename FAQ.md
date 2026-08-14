@@ -536,8 +536,8 @@ Binary Bit Value:      1  1  1  1  1  1  1  1 |  0  0  0  0  0  0  0  0
                          Cores 8 to 15 ON           Cores 0 to 7 OFF
 ```
 
-* **Bits 0 through 7** are set to `0` $\rightarrow$ Cores 0–7 are **disabled**.
-* **Bits 8 through 15** are set to `1` $\rightarrow$ Cores 8–15 are **enabled**.
+* **Bits 0 through 7** are set to `0` $\rightarrow$ Cores 0-7 are **disabled**.
+* **Bits 8 through 15** are set to `1` $\rightarrow$ Cores 8-15 are **enabled**.
 
 Because bits 8 through 15 are all `1`, any process configured with this affinity mask is pinned exclusively to execute across **Cores 8, 9, 10, 11, 12, 13, 14, and 15**.
 

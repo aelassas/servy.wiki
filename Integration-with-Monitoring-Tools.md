@@ -23,8 +23,11 @@ Servy can be integrated with external monitoring and automation tools to streaml
   - Automate deployment of services with pre-launch scripts, environment variables, and dependencies.
   - See the full guide: [Servy Automation & CI/CD](./Servy-Automation-&-CI-CD)
 
-- **Prometheus & Grafana**
-  - Health check events are written in **Windows Event Viewer**, which can be scraped or exported for monitoring.
+- **Prometheus, Grafana & Log Shippers**
+  - Health check events, process lifecycle transitions, and diagnostic entries are written to both the **Windows Event Viewer** and Servy's central log file:
+    ```text
+    %ProgramData%\Servy\logs\Servy.Service.log
+    ```
   - Example log entries:
     ```
     [MyApp] Health monitoring started.
@@ -33,7 +36,10 @@ Servy can be integrated with external monitoring and automation tools to streaml
     [MyApp] Health check failed (3/3). Initiating recovery.
     [MyApp] Started child process with PID: 17852
     ```
-  - You can use these events to visualize uptime, restart counts, and service health in Grafana or other dashboards.
+  - **Monitoring & Automated Triggers:**
+    - **Log Shipping:** Tools like **Promtail**, **Vector**, or **Logstash** can tail `Servy.Service.log` to stream metrics, trigger alerts, and build Grafana dashboards (tracking uptime, restart counts, and failure rates).
+    - **Event Viewer Scraping:** Native Windows log forwarders or the Prometheus `windows_exporter` can scrape Event Log entries directly.
+    - **Failure Actions:** On repeated health check failures, Servy can automatically trigger a recovery action - **Restart Service** (default), **Restart Process**, **Restart Computer**, or **None** - execute an external script (`FailureProgramPath`), or ping a webhook (`HeartbeatUrl`), which appends `/fail` when `EnableHeartbeatUrlFlags` is enabled.
 
 - **Alerting Tools**
   - Servy supports [Service Event Notifications](./Service-Event-Notifications) for Windows toast notifications and email alerts when a service fails.
@@ -76,7 +82,7 @@ Servy allows services to send out-of-band diagnostic heartbeat pings to external
 ### Configuration Parameters
 
 - **Heartbeat URL**: Optional string. An absolute HTTP/HTTPS URL (e.g., `https://hc-ping.com/your-uuid`) used for sending out-of-band diagnostic heartbeat pings to external monitoring services.
-- **Heartbeat URL Timeout**: Optional integer, default is `10` seconds (range: `2`–`30` seconds). Timeout in seconds for the heartbeat HTTP GET request.
+- **Heartbeat URL Timeout**: Optional integer, default is `10` seconds (range: `2`-`30` seconds). Timeout in seconds for the heartbeat HTTP GET request.
 - **Heartbeat URL Flags**: Optional switch/boolean. Appends `/start` when the service starts and `/fail` when recovery fails, to the Heartbeat URL.
 
 ### Operational Execution Rules

@@ -257,24 +257,24 @@ The **Infrastructure Layer** is implemented in the `Servy.Infrastructure` projec
 
 #### Responsibilities
 
-* **Database Access** – Interacts with Servy's SQLite database (`Servy.db` by default in `%ProgramData%\Servy\db\`).
-* **Data Persistence** – Reads and writes service configurations, logs, and related metadata.
+* **Database Access** - Interacts with Servy's SQLite database (`Servy.db` by default in `%ProgramData%\Servy\db\`).
+* **Data Persistence** - Reads and writes service configurations, logs, and related metadata.
 
 #### Dapper ORM
 
-Servy.Infrastructure uses [Dapper](https://github.com/DapperLib/Dapper), a lightweight Object–Relational Mapper (ORM) for .NET, to map database rows to strongly-typed C# objects.
+Servy.Infrastructure uses [Dapper](https://github.com/DapperLib/Dapper), a lightweight Object-Relational Mapper (ORM) for .NET, to map database rows to strongly-typed C# objects.
 
 **Key benefits of using Dapper in Servy:**
 
-* **Performance** – Minimal overhead compared to raw ADO.NET, making it suitable for high-frequency queries.
-* **Simplicity** – Allows writing SQL directly for clarity and control.
-* **Type Safety** – Automatically maps query results to Servy's DTOs and entity classes.
+* **Performance** - Minimal overhead compared to raw ADO.NET, making it suitable for high-frequency queries.
+* **Simplicity** - Allows writing SQL directly for clarity and control.
+* **Type Safety** - Automatically maps query results to Servy's DTOs and entity classes.
 
 #### Usage Pattern
 
-1. **Define SQL Queries** – Queries are written explicitly in the repository classes.
-2. **Execute with Dapper** – `IDbConnection` is used with Dapper's extension methods such as `Query<T>()` and `Execute()`.
-3. **Return Mapped Objects** – Results are returned as DTOs to the Business Logic Layer (`Servy.Core`).
+1. **Define SQL Queries** - Queries are written explicitly in the repository classes.
+2. **Execute with Dapper** - `IDbConnection` is used with Dapper's extension methods such as `Query<T>()` and `Execute()`.
+3. **Return Mapped Objects** - Results are returned as DTOs to the Business Logic Layer (`Servy.Core`).
 ```cs
 public virtual async Task<ServiceDto?> GetByNameAsync(
     string? name,

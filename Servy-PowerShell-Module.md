@@ -229,8 +229,8 @@ Uninstall-ServyService @uninstallParams
 | `-Password` | SecureString | No | Password for the service account |
 | `-EnvVars` | string | No | Environment variables (`Name=Value;Name=Value`) |
 | `-Deps` | string | No | Windows service dependencies (by service name) |
-| `-StartTimeout` | int | No | Timeout to wait for successful start (range: `1`–`86400` seconds) |
-| `-StopTimeout` | int | No | Timeout to wait for process exit (range: `1`–`86400` seconds) |
+| `-StartTimeout` | int | No | Timeout to wait for successful start (range: `1`-`86400` seconds) |
+| `-StopTimeout` | int | No | Timeout to wait for process exit (range: `1`-`86400` seconds) |
 | `-EnableConsoleUI` | switch | No | Enable console UI (disables stdout/stderr redirection) |
 | `-Quiet` | switch | No | Suppress spinner and run non-interactively |
 
@@ -242,10 +242,10 @@ Uninstall-ServyService @uninstallParams
 | `-Stderr` | string | Optional | Log file path for capturing stderr |
 | `-EnableRotation` | switch | Optional | *Deprecated*: use `-EnableSizeRotation` |
 | `-EnableSizeRotation` | switch | Optional | Enable size-based log rotation |
-| `-RotationSize` | int | Optional | Max log file size before rotation (range: `1`–`10240` MB) |
+| `-RotationSize` | int | Optional | Max log file size before rotation (range: `1`-`10240` MB) |
 | `-EnableDateRotation` | switch | Optional | Enable date-based log rotation |
 | `-DateRotationType` | string | Optional | Options: `Daily`, `Weekly`, `Monthly`, `None` |
-| `-MaxRotations` | int | Optional | Rotated logs to keep (range: `0`–`10000`; `0` = unlimited) |
+| `-MaxRotations` | int | Optional | Rotated logs to keep (range: `0`-`10000`; `0` = unlimited) |
 | `-UseLocalTimeForRotation` | switch | Optional | Calculate rotation using local server time instead of UTC |
 | `-EnableDebugLogs` | switch | Optional | Enable debug logging to `Servy.Service.log` |
 
@@ -254,13 +254,13 @@ Uninstall-ServyService @uninstallParams
 | Parameter | Type | Status | Values / Range / Notes |
 | --- | --- | --- | --- |
 | `-EnableHealth` | switch | Optional | Enable automated health monitoring |
-| `-HeartbeatInterval` | int | Optional | Heartbeat interval in seconds (range: `5`–`86400` seconds) |
-| `-MaxFailedChecks` | int | Optional | Failed checks before triggering recovery (range: `1`–`100000`) |
+| `-HeartbeatInterval` | int | Optional | Heartbeat interval in seconds (range: `5`-`86400` seconds) |
+| `-MaxFailedChecks` | int | Optional | Failed checks before triggering recovery (range: `1`-`100000`) |
 | `-RecoveryAction` | string | Optional | Options: `None`, `RestartService`, `RestartProcess`, `RestartComputer` |
 | `-RecoveryOnCleanExit` | switch | Optional | Run recovery action even if process exits with code 0 |
-| `-MaxRestartAttempts` | int | Optional | Max restart attempts (range: `0`–`100000`; `0` = unlimited) |
+| `-MaxRestartAttempts` | int | Optional | Max restart attempts (range: `0`-`100000`; `0` = unlimited) |
 | `-HeartbeatUrl` | string | Optional | Out-of-band diagnostic ping URL (e.g., healthchecks.io) |
-| `-HeartbeatUrlTimeoutSeconds` | int | Optional | Ping response timeout (range: `2`–`30` seconds) |
+| `-HeartbeatUrlTimeoutSeconds` | int | Optional | Ping response timeout (range: `2`-`30` seconds) |
 | `-EnableHeartbeatUrlFlags` | switch | Optional | Include heartbeat URL flags (`/start`, `/fail`) |
 | `-FailureProgramPath` | string | Optional | Path to program/script run upon service failure |
 | `-FailureProgramStartupDir` | string | Optional | Working directory for failure program |
@@ -276,8 +276,8 @@ Uninstall-ServyService @uninstallParams
 | `-PreLaunchEnv` | string | Optional | Environment variables for PreLaunch executable |
 | `-PreLaunchStdout` | string | Optional | File path for PreLaunch stdout log |
 | `-PreLaunchStderr` | string | Optional | File path for PreLaunch stderr log |
-| `-PreLaunchTimeout` | int | Optional | PreLaunch timeout (range: `0`–`86400`s; `0` = fire-and-forget) |
-| `-PreLaunchRetryAttempts` | int | Optional | Retry attempts for PreLaunch executable (range: `0`–`100000`) |
+| `-PreLaunchTimeout` | int | Optional | PreLaunch timeout (range: `0`-`86400`s; `0` = fire-and-forget) |
+| `-PreLaunchRetryAttempts` | int | Optional | Retry attempts for PreLaunch executable (range: `0`-`100000`) |
 | `-PreLaunchIgnoreFailure` | switch | Optional | Proceed with service start even if PreLaunch fails |
 | `-PostLaunchPath` | string | Optional | Executable/script run after service launch (fire-and-forget) |
 | `-PostLaunchStartupDir` | string | Optional | Working directory for PostLaunch script |
@@ -285,7 +285,7 @@ Uninstall-ServyService @uninstallParams
 | `-PreStopPath` | string | Optional | Executable/script run before service stops |
 | `-PreStopStartupDir` | string | Optional | Working directory for PreStop script |
 | `-PreStopParams` | string | Optional | Additional parameters for PreStop executable |
-| `-PreStopTimeout` | int | Optional | PreStop timeout (range: `0`–`86400`s; `0` = fire-and-forget) |
+| `-PreStopTimeout` | int | Optional | PreStop timeout (range: `0`-`86400`s; `0` = fire-and-forget) |
 | `-PreStopLogAsError` | switch | Optional | Treat PreStop failures as errors |
 | `-PostStopPath` | string | Optional | Executable/script run after service stops |
 | `-PostStopStartupDir` | string | Optional | Working directory for PostStop script |
