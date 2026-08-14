@@ -6,6 +6,7 @@
    1. [CLI](#cli)
    1. [PowerShell](#powershell)
 1. [Import](#import)
+   1. [Security Note](#security-note)
    1. [Format](#format)
    1. [XML Sample](#xml-sample)
    1. [JSON Sample](#json-sample)
@@ -87,6 +88,17 @@ If the specified service is not found in Servy's database, the PowerShell cmdlet
 ## Import
 > [!NOTE]
 > If a password and user are needed, they must be re-entered after import.
+
+### Security Note
+
+> [!SECURITY]
+> **Infiltration Guard: Local Import Enforcement**
+>
+> Importing service configurations from Universal Naming Convention (UNC) paths or through redirected paths (such as symbolic links, junctions, or mapped network drives) poses severe security risks, including attacker-controlled configuration injection, path redirection exploits, and privilege escalation.
+>
+> To preserve system integrity, the import pipeline explicitly blocks non-local paths using a multi-layered validation chain that inspects explicit UNC prefixes, queries drive interfaces, walks reparse point ancestors, evaluates file-level symlinks, blocks reserved device names, enforces protected directory boundaries, and verifies the canonical handle via `GetFinalPathNameByHandle`.
+>
+> For full technical details on these attack vectors and the defensive validation pipeline, see [Infiltration Guard: Local Import Enforcement](./Security.md#infiltration-guard-local-import-enforcement) on the Security page.
 
 ### Format
 You can import service configurations in XML or JSON formats.
