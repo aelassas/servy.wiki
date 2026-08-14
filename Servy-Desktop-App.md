@@ -134,7 +134,7 @@ For detailed information about the post-stop hook, check out the [Pre-Stop & Pos
 - **Run Anything:** Wrap executables, scripts, or batch files as native Windows services.
 - **Smart Recovery:** Automatically restart services or the entire host machine based on custom health monitoring rules.
 - **Flexible Lifecycle Hooks:** Execute custom code at every stage (pre-launch, post-launch, pre-stop, and post-stop).
-- **Enterprise Logging:** Robust log rotation by size or date with real-time tailing in the Manager console.
+- **Log Rotation:** Rotate logs by size or date, with real-time tailing in the Manager console.
 - **Secure Credentials:** Encrypted storage of service account passwords using industry-standard AES.
 - **Real-time Monitoring:** Integrated CPU and RAM performance tracking.
 - **Dependency Mapping:** Visual dependency trees to troubleshoot startup sequences.

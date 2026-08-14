@@ -208,7 +208,7 @@ Yes, you can run a service under LocalSystem, domain accounts, AD, gMSA, or any 
 
 ### How do I update a service configuration?
 
-If a service is already installed, you can update its configuration through Servy Manager. Simply open the service's configuration, make your changes, and click **Install** to apply them. Finally, restart the service to ensure all changes take effect.
+If a service is already installed, you can update its configuration through Servy Manager. Open the service's configuration, make your changes, and click **Install** to apply them. Finally, restart the service to ensure all changes take effect.
 
 ### Can I use Servy in automated deployments (CI/CD)?
 
