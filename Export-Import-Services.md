@@ -91,7 +91,7 @@ If the specified service is not found in Servy's database, the PowerShell cmdlet
 
 ### Security Note
 
-> [!SECURITY]
+> [!CAUTION]
 > **Infiltration Guard: Local Import Enforcement**
 >
 > Importing service configurations from Universal Naming Convention (UNC) paths or through redirected paths (such as symbolic links, junctions, or mapped network drives) poses severe security risks, including attacker-controlled configuration injection, path redirection exploits, and privilege escalation.
