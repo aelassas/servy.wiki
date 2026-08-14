@@ -77,7 +77,7 @@ Servy allows services to send out-of-band diagnostic heartbeat pings to external
 
 - **Heartbeat URL**: Optional string. An absolute HTTP/HTTPS URL (e.g., `https://hc-ping.com/your-uuid`) used for sending out-of-band diagnostic heartbeat pings to external monitoring services.
 - **Heartbeat URL Timeout**: Optional integer, default is `10` seconds (range: `2`–`30` seconds). Timeout in seconds for the heartbeat HTTP GET request.
-- **Heartbeat URL Flags**: Optional switch/boolean. Enables extended operational lifecycle state tracking flags (`/start`, `/fail`) appended to the Heartbeat URL. When enabled, Servy appends `/start` when the service starts up and `/fail` if recovery fails or a process crash occurs.
+- **Heartbeat URL Flags**: Optional switch/boolean. Appends `/start` when the service starts and `/fail` when recovery fails, to the Heartbeat URL.
 
 ### Operational Execution Rules
 

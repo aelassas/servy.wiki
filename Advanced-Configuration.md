@@ -105,14 +105,14 @@ The settings below apply to the Windows service wrapper, restarter, desktop app,
 | Setting | Default | Description |
 | :--- | :--- | :--- |
 | `RestartTimeoutSeconds` | `120` | Maximum time, in seconds, that the Restarter waits for the service to stop and start again before giving up. Bounded to `[1, 86400]`. |
-| `General Logging` | — | Uses the settings from the **General Logging** section above. |
+| `General Logging` | - | Uses the settings from the **General Logging** section above. |
 
 ### Desktop App Settings
 
 | Setting | Default | Description |
 | :--- | :--- | :--- |
 | `ManagerAppPublishPath` | `.\Servy.Manager.exe` | Path to the Servy Manager app launched from the Desktop app. Resolved relative to the Desktop app's base directory if not absolute. |
-| `General Logging` | — | Uses the settings from the **General Logging** section above. |
+| `General Logging` | - | Uses the settings from the **General Logging** section above. |
 
 ### Manager App Settings
 
@@ -127,7 +127,7 @@ The settings below apply to the Windows service wrapper, restarter, desktop app,
 | `SearchDebounceDelayMs` | `300` | Debounce window, in milliseconds, before the search box re-runs the filter in the Console tab. Bounded to `[100, 2000]`. |
 | `LogsWindowDays` | `3` | Number of days of Windows Event Log history shown in the Logs tab. Bounded to `[1, 30]`. |
 | `DesktopAppPublishPath` | `.\Servy.exe` | Path to the Servy desktop app launched from the Manager. Resolved relative to the Manager's base directory if not absolute. |
-| `General Logging` | — | Uses the settings from the **General Logging** section above. |
+| `General Logging` | - | Uses the settings from the **General Logging** section above. |
 
 > [!NOTE]
 > To prevent SCM contention, the actual bulk-operation parallelism is capped by: `Math.Max(1, Math.Min(Environment.ProcessorCount * 2, MaxBulkOperationParallelism))`.
@@ -136,7 +136,7 @@ The settings below apply to the Windows service wrapper, restarter, desktop app,
 
 | Setting | Default | Description |
 | :--- | :--- | :--- |
-| `General Logging` | — | Uses the settings from the **General Logging** section above. |
+| `General Logging` | - | Uses the settings from the **General Logging** section above. |
 
 ## Build Configuration Examples
 
