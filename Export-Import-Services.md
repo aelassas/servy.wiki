@@ -98,7 +98,7 @@ If the specified service is not found in Servy's database, the PowerShell cmdlet
 >
 > To preserve system integrity, the import pipeline explicitly blocks non-local paths using a multi-layered validation chain that inspects explicit UNC prefixes, queries drive interfaces, walks reparse point ancestors, evaluates file-level symlinks, blocks reserved device names, enforces protected directory boundaries, and verifies the canonical handle via `GetFinalPathNameByHandle`.
 >
-> For full technical details on these attack vectors and the defensive validation pipeline, see [Infiltration Guard: Local Import Enforcement](./Security.md#infiltration-guard-local-import-enforcement) on the Security page.
+> For full technical details on these attack vectors and the defensive validation pipeline, see [Infiltration Guard: Local Import Enforcement](./Security#infiltration-guard-local-import-enforcement) on the Security page.
 
 ### Format
 You can import service configurations in XML or JSON formats.
