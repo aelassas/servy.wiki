@@ -193,7 +193,8 @@ Copyright © 2026 Akram El Assas. All rights reserved.
                                   a non-zero exit code (recovery disabled) or after all
                                   recovery action retries have failed (recovery
                                   enabled). It is not run when the process fails to
-                                  start; that path stops the service. Supports environment variable expansion, example:
+                                  start; that path stops the service. Supports 
+                                  environment variable expansion, example:
                                   %JAVA_HOME%\bin\java.exe
 
   --failureProgramStartupDir      Specifies the directory in which the failure program
