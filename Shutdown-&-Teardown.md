@@ -32,16 +32,45 @@ When a system shutdown or reboot is detected, Servy executes a specialized teard
 > [!IMPORTANT]
 > **Compatibility:** You must reinstall your service using Servy v6.2+. Services installed with earlier versions lack the `SERVICE_ACCEPT_PRESHUTDOWN` flag in the SCM database and will ignore these high-priority notifications.
 
-
 ## Extending the Shutdown Window
 
 By default, a Servy service (v6.2+, which registers for pre-shutdown notifications) receives the global `PreshutdownTimeout` window (180 seconds on standard Windows configurations) before the SCM proceeds. Servy dynamically sends wait hints and checkpoints to report shutdown progress, preventing the OS from prematurely killing the wrapper during active cleanup.
 
-If your service and shutdown hooks complete within 180 seconds (or complete steadily while sending progress updates), no extra configuration is required. However, if your service needs an even higher hard ceiling before the OS enforces a timeout, you can increase the global system timeouts. Note that standard services receiving `SERVICE_CONTROL_STOP` in the subsequent shutdown phase are governed by `WaitToKillServiceTimeout`, which defaults to only **5 seconds** on current Windows versions.
+### Method 1: Per-Service Timeout Override (Recommended)
+
+You do **not** need to edit the registry or reboot the system to give a Servy-managed service a longer shutdown window. Servy automatically configures a per-service pre-shutdown timeout directly on the Windows Service Control Manager (SCM) via `ChangeServiceConfig2` using `SERVICE_CONFIG_PRESHUTDOWN_INFO`.
+
+The per-service pre-shutdown timeout is calculated dynamically whenever a service is installed or updated:
+
+$$\text{Preshutdown Timeout} = \text{Baseline} + \text{PreStopTimeout} + \text{SCM Buffer}$$
+
+Where:
+
+* **Baseline:** The highest value between your configured `StopTimeout` (or system floor default) and any previously recorded historical stop duration.
+* **PreStopTimeout:** The maximum duration allocated for the Pre-Stop executable hook (if configured).
+* **SCM Buffer:** A mandatory 15-second safety margin (`ScmTimeoutBufferSeconds`) added automatically to prevent OS timing race conditions.
+
+To grant a specific service a longer shutdown window:
+
+1. Increase the service's `-StopTimeout` (and `-PreStopTimeout` if a Pre-Stop hook is used) via the CLI, PowerShell cmdlet, or Servy Manager UI.
+2. Update the service configuration and re-install.
+
+The SCM immediately honors the custom pre-shutdown timeout for that specific service - **no registry edits, no system reboots, and no impact on other services on the machine.**
+
+> [!INFO]
+> For parameter specifications and usage examples, refer to:
+>
+> * [Servy CLI Reference](./Servy-CLI.md) (`--stopTimeout`, `--preStopTimeout`)
+> * [Servy PowerShell Module Reference](./Servy-PowerShell-Module.md) (`-StopTimeout`, `-PreStopTimeout`)
+> * [Pre-Stop & Post-Stop Actions](./Pre-Stop-&-Post-Stop-Actions.md)
+
+### Method 2: Global System Registry Fallback (Machine-Wide)
+
+If you need to increase the hard ceiling for non-Servy services receiving pre-shutdown notifications or extend the subsequent `WaitToKillServiceTimeout` phase (which governs standard services receiving `SERVICE_CONTROL_STOP` and defaults to only **5 seconds** on current Windows versions), you can modify the global registry keys.
 
 Because the Service Control Manager reads these global control registry keys during system startup, a full reboot is required after applying changes.
 
-The following PowerShell script extends the shutdown timeouts. Run it as **Administrator**, set the desired timeout in milliseconds, and then reboot the system.
+The following PowerShell script extends the global shutdown timeouts. Run it as **Administrator**, set the desired timeout in milliseconds, and then reboot the system.
 
 ```powershell
 # Registry path
@@ -67,6 +96,7 @@ Write-Host "A system reboot is required for these changes to take effect."
 
 ## Notes
 
-* **PreshutdownTimeout:** Controls the global fallback timeout (in milliseconds) Windows grants to pre-shutdown handling services (`SERVICE_CONTROL_PRESHUTDOWN`) before transitioning to the standard service stop phase.
-* **WaitToKillServiceTimeout:** Controls the global fallback timeout (in milliseconds) Windows grants to standard services (`SERVICE_CONTROL_STOP`) before forcibly terminating non-responsive processes.
-* **Configuration Tip:** Set `$timeoutValue` to exceed the maximum expected duration of your longest-running managed process and its associated shutdown hooks so Windows doesn't force-terminate it prematurely - this reduces the risk of an unclean exit but cannot guarantee one for a process that hangs or ignores its stop signal.
+* **Per-Service Preshutdown Timeout:** Configured via Servy's `StopTimeout` / `PreStopTimeout` settings. Registered directly with the SCM using `SERVICE_CONFIG_PRESHUTDOWN_INFO`. Takes effect immediately without a reboot.
+* **PreshutdownTimeout (Registry):** Controls the global fallback timeout (in milliseconds) Windows grants to pre-shutdown handling services (`SERVICE_CONTROL_PRESHUTDOWN`) that have not set an explicit per-service pre-shutdown timeout.
+* **WaitToKillServiceTimeout (Registry):** Controls the global fallback timeout (in milliseconds) Windows grants to standard services (`SERVICE_CONTROL_STOP`) before forcibly terminating non-responsive processes.
+* **Configuration Tip:** Set your service's `StopTimeout` to exceed the maximum expected duration of your longest-running managed process and its associated shutdown hooks so Windows doesn't force-terminate it prematurely.

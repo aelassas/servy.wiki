@@ -217,7 +217,7 @@ servy-cli install `
   --startupType="Automatic"
 ```
 This runs:
-```
+```text
 npm start -> next start
 ```
 which is the correct way to run Next.js in production.

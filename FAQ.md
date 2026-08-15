@@ -10,7 +10,7 @@ This FAQ covers topics ranging from initial setup and configuration to advanced 
 
 1. [What's the use case for Servy?](#whats-the-use-case-for-servy)
 1. [Should I run an app as a service or a tray app?](#should-i-run-an-app-as-a-service-or-a-tray-app)
-1. [Things that should be a service should already be a service?]( #things-that-should-be-a-service-should-already-be-a-service)
+1. [Things that should be a service should already be a service?](#things-that-should-be-a-service-should-already-be-a-service)
 1. [Why choose a Windows service instead of building outside the Windows ecosystem?](#why-choose-a-windows-service-instead-of-building-outside-the-windows-ecosystem)
 
 ### [Comparisons](#comparisons-1)
