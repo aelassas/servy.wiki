@@ -60,9 +60,9 @@ The SCM immediately honors the custom pre-shutdown timeout for that specific ser
 > [!NOTE]
 > For parameter specifications and usage examples, refer to:
 >
-> * [Servy CLI Reference](./Servy-CLI.md) (`--stopTimeout`, `--preStopTimeout`)
-> * [Servy PowerShell Module Reference](./Servy-PowerShell-Module.md) (`-StopTimeout`, `-PreStopTimeout`)
-> * [Pre-Stop & Post-Stop Actions](./Pre-Stop-&-Post-Stop-Actions.md)
+> * [Servy CLI Reference](./Servy-CLI) (`--stopTimeout`, `--preStopTimeout`)
+> * [Servy PowerShell Module Reference](./Servy-PowerShell-Module) (`-StopTimeout`, `-PreStopTimeout`)
+> * [Pre-Stop & Post-Stop Actions](./Pre-Stop-&-Post-Stop-Actions)
 
 ### Method 2: Global System Registry Fallback (Machine-Wide)
 
