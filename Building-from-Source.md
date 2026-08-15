@@ -23,6 +23,9 @@ To build and run either version locally, you will need:
   * [.NET 10.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) for the `main` branch
   * .NET Framework 4.8 Developer Pack (included with Visual Studio) for the `net48` branch
 
+> [!NOTE]
+> You will need to run Visual Studio as **Administrator** to be able to manage Windows Services.
+
 ### Steps
 1. Clone the repository:
     ```bash
@@ -49,5 +52,3 @@ To build and run either version locally, you will need:
 * To run the desktop app: set the startup project to **Servy** and run
 * To run the Manager app: set the startup project to **Servy.Manager** and run
 * To run the CLI app: set the startup project to **Servy.CLI** and run
-
-**Note:** You will need to run Visual Studio as **Administrator** to be able to manage Windows Services.
