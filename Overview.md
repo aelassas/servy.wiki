@@ -179,7 +179,7 @@ Configure an optional script or executable to run before the main service stops.
 
 <img alt="servy-config-pre-stop" src="https://github.com/user-attachments/assets/8b69bf5b-1e74-4d5d-b64f-55635e3cb798" />
 
-For detailed information about pre-stop hook, check out the [Pre-Stop & Post-Stop Actions](./Pre-Stop-&-Post-Stop-Actions) documentation.
+For detailed information about the pre-stop hook, check out the [Pre-Stop & Post-Stop Actions](./Pre-Stop-&-Post-Stop-Actions) documentation.
 
 ### Post-Stop
 
@@ -187,7 +187,7 @@ Configure an optional script or executable to run after the wrapped process and 
 
 <img alt="servy-config-post-stop" src="https://github.com/user-attachments/assets/43eb220c-f38a-41f7-ba36-cba9661a064c" />
 
-For detailed information about post-stop hook, check out the [Pre-Stop & Post-Stop Actions](./Pre-Stop-&-Post-Stop-Actions) documentation.
+For detailed information about the post-stop hook, check out the [Pre-Stop & Post-Stop Actions](./Pre-Stop-&-Post-Stop-Actions) documentation.
 
 ## Manager App
 
