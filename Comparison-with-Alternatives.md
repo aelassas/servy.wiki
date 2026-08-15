@@ -36,7 +36,6 @@ The table below shows a comparison of Servy, NSSM and WinSW.
 | Config Portability | ✅ Export and Import (XML/JSON) | ❌ | ❌ |
 | Actively Maintained | ✅ Yes | ❌ No (Inactive) | ❌ No (Inactive) |
 
-
 Servy is designed for teams that need reliable, monitored, and configurable Windows services. It combines a GUI, CLI, logging, notifications, and lifecycle management in one tool. NSSM and WinSW are still useful for lightweight service wrapping, but they do not offer the same level of operational visibility or management features.
 
 * NSSM: lightweight, but unmaintained and limited in features.
