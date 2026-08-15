@@ -57,7 +57,7 @@ To grant a specific service a longer shutdown window:
 
 The SCM immediately honors the custom pre-shutdown timeout for that specific service - **no registry edits, no system reboots, and no impact on other services on the machine.**
 
-> [!INFO]
+> [!NOTE]
 > For parameter specifications and usage examples, refer to:
 >
 > * [Servy CLI Reference](./Servy-CLI.md) (`--stopTimeout`, `--preStopTimeout`)
