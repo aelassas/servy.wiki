@@ -13,9 +13,9 @@
 
 ## Overview
 
-Servy is a Windows application that lets you run any executable as a Windows service through a simple CLI, PowerShell module, or GUI interface. It provides a reliable solution for modern environments (**Windows 10/11**) and maintains deep compatibility for legacy infrastructure (**Windows 7/8 and older Server editions**).
+Servy is a Windows application that lets you run any executable as a Windows service through a simple CLI, PowerShell module, or GUI interface. It provides a reliable solution for the latest environments (**Windows 10 1809+**, **Windows 11**, and **Windows Server 2016+**) while maintaining deep compatibility for legacy infrastructure (**Windows 7 SP1**, **Windows 8**, **Windows 8.1**, and **Server 2008 R2+**) via a dedicated **.NET Framework 4.8** build.
 
-Designed as a modern alternative to NSSM and WinSW, Servy is built in C# to ensure transparency and modularity. The codebase is strictly organized to separate core logic, service management, and UI layers, making it highly maintainable for future .NET evolutions.
+Designed as a next-generation alternative to NSSM and WinSW, Servy is built in C# to ensure transparency and modularity. The codebase is strictly organized to separate core logic, service management, and UI layers, making it highly maintainable for future .NET evolutions.
 
 Servy is available in two versions, each maintained in a separate branch:
 
@@ -160,6 +160,7 @@ The main WPF application provides a user interface for creating and managing Win
 * Service name & description configuration
 * Startup type selection (Automatic, AutomaticDelayedStart, Manual, Disabled)
 * Process priority settings (Idle to Real Time)
+* CPU affinity
 * Custom working directory and parameters
 * Output redirection with log rotation
 * Health checks and automatic service recovery
@@ -210,6 +211,7 @@ The Servy CLI provides a text-based interface for advanced users and automation 
 * Full service lifecycle management (install, uninstall, start, stop)
 * Service configuration (name, description, startup type: Automatic/AutomaticDelayedStart/Manual/Disabled)
 * Process priority adjustment (Idle to Real Time)
+* CPU affinity
 * Custom working directory and command-line parameters
 * `stdout`/`stderr` redirection with log rotation options
 * Health monitoring and automatic service recovery triggers
@@ -233,7 +235,6 @@ Acts as the shared UI infrastructure and component library. It provides the "glu
 * **MVVM Infrastructure:** Provides the foundational implementations for the Model-View-ViewModel pattern, including `ViewModelBase`, `RelayCommand`, and the `AsyncCommand` with `IsBusy` signaling.
 * **WPF Services:** Contains shared abstractions for UI-specific interactions that cannot live in the Core library, such as `IFileDialogService` (File/Save dialogs), `IMessageBoxService` (modal prompts), `IHelpService`, `ICursorService`, and `IUiDispatcher` (UI-thread marshalling).
 * **Value Converters:** Centralizes formatting logic for the UI, including specialized converters for RAM usage, CPU metrics, and service status-to-color mapping.
-* **Visual Assets & Styles:** Holds shared `ResourceDictionaries`, including standard XAML styles for buttons, text boxes, and custom controls, ensuring a unified UI across different application entries.
 * **Design-Time Mocking:** Provides design-time data providers that allow XAML designers to visualize complex layouts without requiring a live connection to the Service Control Manager (SCM) or the SQLite database.
 
 ### Servy.Core (Core Library)
@@ -250,6 +251,10 @@ Shared library containing common functionality used across all projects.
 * `WindowsServiceApi` - Provides an abstraction for invoking native Windows Service API functions.
 * `Win32ErrorProvider` - Provides access to the last Win32 error code.
 * `RotatingStreamWriter` - Writes text to a file with automatic log rotation based on file size or date.
+* `SecureData` - Provides thread-safe, authenticated encryption (Encrypt-then-MAC).
+* `SecurityHelper` - Provides utility methods for managing filesystem security and Access Control Lists (ACLs).
+* `ServiceValidationRules` - Provides centralized validation logic for service configurations across all Servy components.
+* `PathSecurityGuard` - Provides a centralized static security gate used to evaluate, resolve, and sanitize filesystem paths.
 
 ### Servy.Infrastructure (Infrastructure layer)
 
@@ -338,7 +343,7 @@ Windows Service executable that wraps and manages target processes.
 * Launch and manage target executables
 * Handle process monitoring and restart logic
 * Redirect `stdout`/`stderr` with rotation
-* Apply process priority and working directory settings
+* Apply process priority, CPU affinity and working directory settings
 * Health checks and automatic service recovery
 * Run pre-launch and post-launch hooks
 * Run pre-stop and post-stop hooks
@@ -351,7 +356,7 @@ Windows Service executable that wraps and manages target processes.
 3. **OnShutdown** - Final shutdown notification (short OS-controlled window).
 4. **OnStop** - Standard SCM stop.
 
-For more information check out [Shutdown & Teardown](./Shutdown-&-Teardown) documentation.
+For more information, check out the [Shutdown & the Teardown](./Shutdown-&-Teardown) documentation.
 
 ### Servy.Restarter (Restart Manager)
 
