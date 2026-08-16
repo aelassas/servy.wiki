@@ -81,7 +81,7 @@ Servy protects sensitive data using DPAPI-derived keying material combined with 
 
 ### 5. In-Memory Defense (Memory Zeroing)
 
-Security doesn't stop at the hard drive. To protect against advanced memory scraping attacks, Servy securely handles secrets in RAM. Our `SecureData` class implements `IDisposable` and utilizes `CryptographicOperations.ZeroMemory()` to wipe every sensitive buffer as soon as it is no longer needed:
+Security doesn't stop at the hard drive. To protect against advanced memory scraping attacks, Servy securely handles secrets in RAM. The `SecureData` class implements `IDisposable` and utilizes `CryptographicOperations.ZeroMemory()` to wipe every sensitive buffer as soon as it is no longer needed:
 
 * **Transient Data:** Plaintext and ciphertext buffers are zeroed immediately after each encryption/decryption call.
 * **Initialization Material:** The master key clone passed during construction is wiped as soon as sub-keys are derived.
