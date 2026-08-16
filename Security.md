@@ -66,7 +66,7 @@ In previous versions, Servy relied on Windows defaults for the `%ProgramData%\Se
 
 ### 2. Machine-Unique Encryption (Dynamic Entropy)
 
-Servy uses the Windows Data Protection API (DPAPI) with an added security layer. To prevent binary analysis (where someone reads our code to find a secret), Servy derives its encryption entropy from your computer's unique `MachineGuid`.
+Servy uses the Windows Data Protection API (DPAPI) with an added security layer. To prevent binary analysis (where someone reads the source code to find a secret), Servy derives its encryption entropy from your computer's unique `MachineGuid`.
 
   * **Why it is safe:** Encryption entropy is derived at runtime from your Windows Registry rather than hardcoded in the application binary.
   * **Non-Portable:** Because every computer has a different ID, your `aes_key.dat` file is useless if copied to another machine.
@@ -158,10 +158,10 @@ To counter these vectors, the engine pipes all configuration paths through a str
 
 Security requires transparency. You should not have to guess if Servy is safe.
 
-  * **Digitally Signed:** All executables and installers are signed by SignPath. This proves the code has not been altered since it left our build server.
+  * **Digitally Signed:** All executables and installers are signed by SignPath. This proves the code has not been altered since it left the build server.
   * **SBOM (Software Bill of Materials):** Servy releases include a full inventory of every component and dependency in the CycloneDX format.
-  * **Vulnerability Scanning:** GitHub Dependabot raises an alert whenever a published advisory matches one of our dependencies.
-  * **Scanned Releases:** Release binaries are scanned on VirusTotal, and false-positive reports are submitted to Microsoft Security Intelligence.
+  * **Vulnerability Scanning:** GitHub Dependabot raises an alert whenever a published advisory matches one of the dependencies.
+  * **Scanned Releases:** Release binaries are scanned on VirusTotal, and false-positive reports are submitted to Microsoft Security Intelligence and affected AV vendors.
 
 ## The Servy Trust Boundary
 
@@ -200,7 +200,7 @@ The `aes_iv.dat` file holds the static IV used by the legacy v1 cipher format (S
 
 ## Critical Warning: Machine Migration
 
-Because our encryption is tied to your specific Windows installation, you cannot copy the `.dat` files to a new server.
+Because the encryption is tied to your specific Windows installation, you cannot copy the `.dat` files to a new server.
 
 To move Servy to a new PC:
 1. Export your services on the old machine. The export is unencrypted, so treat it like a physical key: `Parameters`, `EnvironmentVariables`, etc. may be written in plaintext.
@@ -208,7 +208,7 @@ To move Servy to a new PC:
 1. Import the services. Because Servy never persists the LogOn account or password into the export, **the imported services will run as LocalSystem by default**.
 1. **Re-enter the service account credentials manually** in Servy Manager (or via `servy-cli install`) for any service that should not run as **LocalSystem**.
 
-Step 4 is mandatory if your services run under a domain account, MSA, or local account.
+Step 4 is mandatory if your services run under a domain account, gMSA, or local account.
 
 ## Best Practices
 
@@ -221,6 +221,6 @@ Step 4 is mandatory if your services run under a domain account, MSA, or local a
   * **Access Denied on Startup:** This usually means the account running the service does not have permissions to the `%ProgramData%\Servy` folder. Refer to the Permissions Table above.
   * **Decryption Error:** This happens if the `.dat` files were moved from another computer or if the Windows `MachineGuid` was altered. You will need to re-enter every encrypted field - `Password`, `Parameters`, `EnvironmentVariables`, `PreLaunchEnvironmentVariables`, and the corresponding hook `Parameters` (`PreLaunchParameters`, `PostLaunchParameters`, `PreStopParameters`, `PostStopParameters`, `FailureProgramParameters`) - because all of them are stored under the same machine-bound AES key. If you have an Export from the original machine, import it now (per *Critical Warning: Machine Migration*) instead of reconfiguring each service by hand.
 
-Servy v7.9+ automates the routine parts of Windows security - Access Control Lists and machine-bound key derivation - so a locked-down setup is the default rather than a manual checklist.
+Servy v7.9+ automates the routine parts of Windows security - Access Control Lists (ACLs) and machine-bound key derivation - so a locked-down setup is the default rather than a manual checklist.
 
-Questions? Check our full [Troubleshooting Guide](./Troubleshooting) or open a [GitHub Issue](https://github.com/aelassas/servy/issues) to get help from the community and developers.
+Questions? Check the full [Troubleshooting Guide](./Troubleshooting) or open a [GitHub Issue](https://github.com/aelassas/servy/issues) to get help from the community and developers.
