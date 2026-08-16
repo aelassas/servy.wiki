@@ -252,7 +252,7 @@ Shared library containing common functionality used across all projects.
 * `WindowsServiceApi` - Provides an abstraction for invoking native Windows Service API functions.
 * `Win32ErrorProvider` - Provides access to the last Win32 error code.
 * `RotatingStreamWriter` - Writes text to a file with automatic log rotation based on file size or date.
-* `SecureData` - Provides thread-safe, authenticated encryption (Encrypt-then-MAC).
+* `SecureData` - Provides thread-safe authenticated encryption (Encrypt-then-MAC).
 * `SecurityHelper` - Provides utility methods for managing filesystem security and Access Control Lists (ACLs).
 * `ServiceValidationRules` - Provides centralized validation logic for service configurations across all Servy components.
 * `PathSecurityGuard` - Provides a centralized static security gate used to evaluate, resolve, and sanitize filesystem paths.
