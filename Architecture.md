@@ -248,6 +248,7 @@ Shared library containing common functionality used across all projects.
 **Core Components:**
 * `ServiceManager` - Provides methods to install, uninstall, start, stop, restart, and update Windows services.
 * `ServiceControllerWrapper` - Defines an abstraction for controlling and monitoring the status of a Windows service.
+* `NativeMethods` - Provides a comprehensive collection of Win32 API definitions, structures, and constants for Windows Service management, process lifecycle control, and security rights.
 * `WindowsServiceApi` - Provides an abstraction for invoking native Windows Service API functions.
 * `Win32ErrorProvider` - Provides access to the last Win32 error code.
 * `RotatingStreamWriter` - Writes text to a file with automatic log rotation based on file size or date.
