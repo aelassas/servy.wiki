@@ -256,6 +256,7 @@ Shared library containing common functionality used across all projects.
 * `SecurityHelper` - Provides utility methods for managing filesystem security and Access Control Lists (ACLs).
 * `ServiceValidationRules` - Provides centralized validation logic for service configurations across all Servy components.
 * `PathSecurityGuard` - Provides a centralized static security gate used to evaluate, resolve, and sanitize filesystem paths.
+* `ImportGuard` - Provides the shared import-side gate for configuration files: path security, size threshold, and content read from the validated stream.
 
 ### Servy.Infrastructure (Infrastructure layer)
 
