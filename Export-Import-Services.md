@@ -120,24 +120,24 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | CpuAffinity | string? | No | Logical CPUs the process may run on, as a core list/range or hex mask (e.g. `0-3,8` or `0xFF00`). |
 | StdoutPath | string? | No | Optional path for the standard output log. |
 | StderrPath | string? | No | Optional path for the standard error log. |
-| StartTimeout | int? | No | The timeout in seconds to wait for the process to start successfully before considering the startup as failed. |
-| StopTimeout | int? | No | The timeout in seconds to wait for the process to exit. |
+| StartTimeout | int? | No | The timeout in seconds to wait for the process to start successfully before considering the startup as failed (range: `1`-`86400`). |
+| StopTimeout | int? | No | The timeout in seconds to wait for the process to exit (range: `1`-`86400`). |
 | EnableConsoleUI | bool? | No | When true, the wrapped process runs with a visible console window; stdout/stderr redirection is disabled. Default is false. |
 | EnableSizeRotation | bool? | No | Whether size-based log rotation is enabled. |
-| RotationSize | int? | No | Maximum size of the log file in Megabytes (MB) before rotation. |
+| RotationSize | int? | No | Maximum size of the log file in Megabytes (MB) before rotation (range: `1`-`10240`). |
 | EnableDateRotation | bool? | No | Whether date-based log rotation is enabled. |
 | DateRotationType | int? | No | Date rotation type. (integer value from [DateRotationType](#daterotationtype) table). |
 | UseLocalTimeForRotation | bool? | No | Whether to use local server time for log rotation instead of UTC. Default is false (UTC). |
-| MaxRotations | int? | No | Max log files to keep. Set to `0` for unlimited. |
+| MaxRotations | int? | No | Max log files to keep (range: `0`-`10000`; `0` = unlimited). |
 | EnableDebugLogs | bool? | No | Whether to enable debug logs in the local log file. Not recommended on production environments, as these logs may contain sensitive data. |
 | EnableHealthMonitoring | bool? | No | Whether health monitoring is enabled. |
-| HeartbeatInterval | int? | No | Heartbeat interval in seconds for health monitoring. |
-| MaxFailedChecks | int? | No | Maximum number of consecutive failed health checks before triggering recovery. |
+| HeartbeatInterval | int? | No | Heartbeat interval in seconds for health monitoring (range: `5`-`86400`). |
+| MaxFailedChecks | int? | No | Maximum number of consecutive failed health checks before triggering recovery (range: `1`-`100000`). |
 | RecoveryAction | int? | No | Recovery action (integer value from [RecoveryAction](#recoveryaction) table). |
 | RecoveryOnCleanExit | bool? | No | Whether to trigger the recovery action even when the wrapped process exits with a clean (zero) exit code. Default is `false`. (Available since 8.4) |
-| MaxRestartAttempts | int? | No | Maximum number of restart attempts if the service fails. |
+| MaxRestartAttempts | int? | No | Maximum number of restart attempts if the service fails (range: `0`-`100000`; `0` = unlimited, which bypasses the failure program - see [Health Monitoring & Recovery](./Health-Monitoring-&-Recovery)). |
 | HeartbeatUrl | string? | No | Absolute URL for out-of-band diagnostic heartbeat pings. |
-| HeartbeatUrlTimeoutSeconds | int? | No | Timeout in seconds for the heartbeat URL request. |
+| HeartbeatUrlTimeoutSeconds | int? | No | Timeout in seconds for the heartbeat URL request (range: `2`-`30`). |
 | EnableHeartbeatUrlFlags | bool? | No | Append /start and /fail lifecycle suffixes to heartbeat URL pings. |
 | FailureProgramPath | string? | No | Optional path to the process to run on failure. |
 | FailureProgramStartupDirectory | string? | No | Optional working directory for the failure program. |
@@ -150,8 +150,8 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | PreLaunchEnvironmentVariables | string? | No | Optional environment variables for the pre-launch executable, in `key=value` format. |
 | PreLaunchStdoutPath | string? | No | Optional path for the pre-launch executable's standard output log. |
 | PreLaunchStderrPath | string? | No | Optional path for the pre-launch executable's standard error log. |
-| PreLaunchTimeoutSeconds | int? | No | Maximum time in seconds to wait for the pre-launch executable to complete. |
-| PreLaunchRetryAttempts | int? | No | Maximum number of retry attempts for the pre-launch executable. |
+| PreLaunchTimeoutSeconds | int? | No | Maximum time in seconds to wait for the pre-launch executable to complete (range: `0`-`86400`; `0` = fire-and-forget). |
+| PreLaunchRetryAttempts | int? | No | Maximum number of retry attempts for the pre-launch executable (range: `0`-`100000`). |
 | PreLaunchIgnoreFailure | bool? | No | Whether to ignore failure of the pre-launch executable. |
 | PostLaunchExecutablePath | string? | No | Optional path to an executable that runs after the process starts successfully. |
 | PostLaunchStartupDirectory | string? | No | Optional startup directory for the post-launch executable. |
@@ -159,7 +159,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | PreStopExecutablePath | string? | No | Optional path to an executable that runs before the service stops. |
 | PreStopStartupDirectory | string? | No | Optional startup directory for the pre-stop executable. |
 | PreStopParameters | string? | No | Optional parameters for the pre-stop executable. |
-| PreStopTimeoutSeconds | int? | No | Maximum time in seconds to wait for the pre-stop executable to complete. |
+| PreStopTimeoutSeconds | int? | No | Maximum time in seconds to wait for the pre-stop executable to complete (range: `0`-`86400`; `0` = fire-and-forget). |
 | PreStopLogAsError | bool? | No | Whether to log pre-stop failure as error. |
 | PostStopExecutablePath | string? | No | Optional path to an executable that runs after the service stops. |
 | PostStopStartupDirectory | string? | No | Optional startup directory for the post-stop executable. |
