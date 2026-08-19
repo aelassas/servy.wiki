@@ -128,7 +128,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | EnableDateRotation | bool? | No | Whether date-based log rotation is enabled. |
 | DateRotationType | int? | No | Date rotation type. (integer value from [DateRotationType](#daterotationtype) table). |
 | UseLocalTimeForRotation | bool? | No | Whether to use local server time for log rotation instead of UTC. Default is false (UTC). |
-| MaxRotations| int? | No | Max log files to keep. Set to `0` for unlimited. |
+| MaxRotations | int? | No | Max log files to keep. Set to `0` for unlimited. |
 | EnableDebugLogs | bool? | No | Whether to enable debug logs in the local log file. Not recommended on production environments, as these logs may contain sensitive data. |
 | EnableHealthMonitoring | bool? | No | Whether health monitoring is enabled. |
 | HeartbeatInterval | int? | No | Heartbeat interval in seconds for health monitoring. |
@@ -140,8 +140,8 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | HeartbeatUrlTimeoutSeconds | int? | No | Timeout in seconds for the heartbeat URL request. |
 | EnableHeartbeatUrlFlags | bool? | No | Append /start and /fail lifecycle suffixes to heartbeat URL pings. |
 | FailureProgramPath | string? | No | Optional path to the process to run on failure. |
-| FailureProgramStartupDirectory| string? | No | Optional working directory for the failure program. |
-| FailureProgramParameters| string? | No | Optional command-line parameters for the failure program. |
+| FailureProgramStartupDirectory | string? | No | Optional working directory for the failure program. |
+| FailureProgramParameters | string? | No | Optional command-line parameters for the failure program. |
 | EnvironmentVariables | string? | No | Optional environment variables, in `key=value` format separated by semicolons. |
 | ServiceDependencies | string? | No | Optional names of dependent services, separated by semicolons. |
 | PreLaunchExecutablePath | string? | No | Optional path to an executable that runs before the service starts. |
@@ -175,7 +175,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | 2     | Automatic | The service starts automatically by the Service Control Manager during system startup. |
 | 3     | Manual    | The service must be started manually by the user or an application. |
 | 4     | Disabled  | The service is disabled and cannot be started. |
-| 5     | AutomaticDelayedStart| The service starts automatically, but with a delay after other auto-start services. |
+| 5     | AutomaticDelayedStart | The service starts automatically, but with a delay after other auto-start services. |
 
 #### Priority
 
@@ -268,8 +268,8 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <PostStopStartupDirectory>C:\Program Files\TestService</PostStopStartupDirectory>
   <PostStopParameters>-stopArg1 -stopArg2</PostStopParameters>
 </ServiceDto>
-
 ```
+
 ### JSON Sample
 
 ```json
@@ -340,6 +340,8 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 
 If valid, the configuration is displayed in the UI. If the service is installed, the configuration is persisted in the database.
 
+If the file is rejected, an error dialog names the reason and nothing is written to the database.
+
 ### CLI
 * Run the following command to import in XML format:
   ```cmd
@@ -357,7 +359,10 @@ If valid, the configuration is displayed in the UI. If the service is installed,
   ```cmd
   servy-cli import --config="json" --path="C:\MyRegisteredService.json" --install
   ```
+
 If valid, the configuration is saved to the database and the service is installed if `--install` option is supplied.
+
+If the file is missing, malformed, blocked by the local-path guard, or contains an invalid field, no service is created and the CLI terminates with an exit code of 1.
 
 ### PowerShell
 * Import Servy PowerShell module:
@@ -385,3 +390,5 @@ If valid, the configuration is saved to the database and the service is installe
   ```
 
 If the configuration is valid, it is saved to the Servy database and the service is installed if the `-Install` switch is provided.
+
+Under the same conditions the cmdlet throws; wrap the call in `try/catch` as with `Export-ServyServiceConfig`.
