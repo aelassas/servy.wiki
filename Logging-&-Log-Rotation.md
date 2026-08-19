@@ -10,11 +10,9 @@
 1. [PowerShell Example](#powershell-example)
 1. [Internal Servy Logs](#internal-servy-logs)
 
-
 ## Introduction
 
 Servy provides flexible logging to monitor your services in real time, capturing important events in Windows Event Logs, local log files at `%ProgramData%\Servy\logs\` as well as standard output and error streams (`stdout`/`stderr`). Logs can be viewed in Servy Manager, filtered by level, date, or keyword, and optionally rotated to prevent disk space issues.
-
 
 ## Logs in Servy Manager
 
@@ -24,7 +22,6 @@ Servy provides flexible logging to monitor your services in real time, capturing
 - **Logs Tab**: Quickly search logs by log level, date, and keyword for easy monitoring and troubleshooting.
 - **Message Format**: Each log entry starts with `[ServiceName]` followed by the message.
   - Example: `[MyService] Health monitoring started.`
-
 
 ## Event IDs
 
@@ -89,7 +86,6 @@ servy-cli install `
   --debug
 ```
 
-
 ## PowerShell Options
 
 - `-Stdout` (string)
@@ -101,7 +97,6 @@ servy-cli install `
 - `-UseLocalTimeForRotation` (switch)
 - `-MaxRotations` (int, 0 = unlimited)
 - `-EnableDebugLogs` - Enable debug logs. Records environment variables and process parameters in `%ProgramData%\Servy\logs\Servy.Service.log`. Not recommended for production.
-
 
 ## PowerShell Example
 

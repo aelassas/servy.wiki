@@ -125,7 +125,6 @@ Windows services are still relevant in enterprise, regulated, and on-prem setups
 
 Servy is not about promoting Windows over other platforms. It is about solving a real, recurring problem for teams that already run on Windows and need reliable background processes with proper lifecycle management, logging, and recovery. For those environments, a Windows service is still the correct and supported solution.
 
-
 ## Comparisons
 
 ### Is Servy the same as Windows Task Scheduler?
@@ -182,7 +181,6 @@ If your goal is to keep a Node.js backend running reliably on a Windows server, 
 
 Servy is for the opposite situation: when you already have an app and you can't or don't want to rewrite it. You point Servy to an exe, and it adds practical operational features like logging, restart policies, and lifecycle hooks without changing the application code.
 
-
 ## Technical Configuration
 
 ### What types of applications can Servy run as a service?
@@ -196,7 +194,6 @@ Run them via their interpreters (`cmd.exe` or `powershell.exe`) by specifying th
 ### Does Servy support both console apps and GUI apps?
 
 Yes. While services usually run background tasks, Servy can also host GUI apps as services if needed, though GUI interaction will be limited in service contexts (Session 0). This is generally discouraged by Microsoft and should only be used for legacy or transitional scenarios.
-
 
 ### Can I set a custom working directory?
 
@@ -332,7 +329,6 @@ When configured, Servy handles pings automatically:
 * **Healthy Execution:** Sends a GET request to `https://hc-ping.com/your-uuid` on every successful health check loop pass.
 * **Failure or Crash:** Sends a GET request to `https://hc-ping.com/your-uuid/fail` when a crash occurs or recovery attempts are exhausted (if flags are enabled).
 
-
 ### How can I get failure alerts sent to Slack, Microsoft Teams, Phone Call, or WhatsApp?
 
 Servy relies on out-of-band monitoring services to deliver real-time incident alerts. Point Servy's **Heartbeat URL** to a ping provider like [healthchecks.io](https://healthchecks.io/), which natively connects to downstream notification platforms.
@@ -402,7 +398,6 @@ Yes. The portable `servy-cli.exe` is a single self-contained executable and requ
 ### What happens if I uninstall Servy?
 
 Services installed with Servy remain registered in Windows and working until you explicitly uninstall them. You can remove them safely through Servy Manager or the CLI. The service continues to function because it is a standard SCM-registered service, not dependent on the Servy UI or CLI.
-
 
 ## Advanced & Specific Scenarios
 
@@ -500,7 +495,6 @@ Install-ServyService @installParams
 </ServiceDto>
 ```
 
-
 #### How the Hexadecimal Bitmask Works
 
 Here is a breakdown of how the hexadecimal bitmask `"0xFF00"` maps to **Cores 8 through 15**, along with the exact step-by-step math behind it.
@@ -523,7 +517,6 @@ To see which cores are enabled, expand the hexadecimal value `0xFF00` into its 1
 Putting it together as a 16-bit number:
 
 $$\text{Binary: } 1111\ 1111\ 0000\ 0000_2$$
-
 
 ##### 2. Map Binary Bits to Processor Cores
 

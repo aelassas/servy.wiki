@@ -14,7 +14,6 @@ This guide explains how to fine-tune the Servy ecosystem, from application refre
 1. [Build Configuration Examples](#build-configuration-examples)
 1. [See Also](#see-also)
 
-
 ## File Locations & Prerequisites
 
 ### Prerequisites
@@ -65,7 +64,6 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 * `Monthly`: Rotates on the first day of every calendar month. **Defaults to UTC**;
     set `UseLocalTimeForRotation: true` to use local time.
 * `None`: **(Default)** Files only rotate when they hit the size limit.
-
 
 ## Settings Reference
 

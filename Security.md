@@ -33,7 +33,6 @@ You can verify that the "Locked Room" is active by checking the Access Control L
 (Get-Acl "$env:ProgramData\Servy").Access | Select-Object IdentityReference, IsInherited, AccessControlType
 ```
 
-
 **What to look for in the output:**
 
 * **IdentityReference:** You should typically see three principals: `NT AUTHORITY\SYSTEM`, `BUILTIN\Administrators`, and the specific **user account** that installed Servy.

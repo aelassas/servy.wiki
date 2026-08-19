@@ -9,6 +9,7 @@
     - Normalizes space-width Unicode spaces (U+00A0, U+2000-U+200A) to standard ASCII spaces.
     - Removes trailing spaces from empty/blank lines.
     - Strips trailing spaces on content lines (preserves 2-space hard breaks by default, or strips ALL with -Strict).
+    - Normalizes multiple consecutive blank lines outside code blocks to a single blank line.
 
 .PARAMETER Path
     Target directory containing .md files. Defaults to current directory.
@@ -67,6 +68,8 @@ foreach ($file in $mdFiles) {
     $lines = $rawContent -split "\r?\n"
     $modified = $false
     $updatedLines = [System.Collections.Generic.List[string]]::new()
+    $inCodeBlock = $false
+    $blankLineCount = 0
 
     foreach ($line in $lines) {
         # 1. Strip zero-width characters entirely (U+200B Zero-Width Space, U+FEFF Zero-Width No-Break Space / BOM)
@@ -100,6 +103,29 @@ foreach ($file in $mdFiles) {
 
         if ($cleanLine -ne $line) {
             $modified = $true
+        }
+
+        # Track code block fences (3 or more backticks or tildes)
+        if ($cleanLine -match '^\s*(\x60{3,}|~{3,})') {
+            $inCodeBlock = -not $inCodeBlock
+            $blankLineCount = 0
+            $updatedLines.Add($cleanLine)
+            continue
+        }
+
+        # 5. Collapse multiple consecutive blank lines outside code blocks
+        if (-not $inCodeBlock) {
+            if ($cleanLine -eq '') {
+                $blankLineCount++
+                if ($blankLineCount -gt 1) {
+                    $modified = $true
+                    continue
+                }
+            } else {
+                $blankLineCount = 0
+            }
+        } else {
+            $blankLineCount = 0
         }
 
         $updatedLines.Add($cleanLine)

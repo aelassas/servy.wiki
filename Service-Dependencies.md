@@ -77,6 +77,5 @@ This view is especially useful for understanding startup and shutdown order, dia
 
 <img alt="servy-manager-dependencies" src="https://github.com/user-attachments/assets/9d69b45c-4059-4dd1-86f8-a9a5f9a35427" />
 
-
 > [!TIP]
 > You can combine service dependencies with pre-launch scripts and health checks to ensure that your service starts reliably in complex environments.

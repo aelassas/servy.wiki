@@ -74,7 +74,6 @@ Splatting also:
 * Makes it easier to add or remove parameters
 * Keeps examples readable as the API evolves
 
-
 ### Install a New Service
 
 ```powershell
@@ -182,7 +181,6 @@ sc.exe stop  WexflowServer
 **Note:** When using PowerShell, invoke `sc.exe` explicitly (for example, `sc.exe start ServiceName`) from an **elevated PowerShell session**. PowerShell defines `sc` as an alias, so omitting the `.exe` may result in unexpected behavior. This is standard PowerShell behavior and not related to Servy.
 
 Once installed, the service behaves like any other native Windows service and does not depend on Servy-specific commands to run.
-
 
 ### Uninstall a Service
 

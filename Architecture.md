@@ -10,7 +10,6 @@
 1. [Tests](#tests)
 1. [Contributing](#contributing)
 
-
 ## Overview
 
 Servy is a Windows application that lets you run any executable as a Windows service through a simple CLI, PowerShell module, or GUI interface. It provides a reliable solution for the latest environments (**Windows 10 1809+**, **Windows 11**, and **Windows Server 2016+**) while maintaining deep compatibility for legacy infrastructure (**Windows 7 SP1**, **Windows 8**, **Windows 8.1**, and **Server 2008 R2+**) via a dedicated **.NET Framework 4.8** build.
@@ -44,7 +43,6 @@ Servy is available in two versions, each maintained in a separate branch:
 | **Architecture** | x64 / ARM64 | x64 |
 | **Privileges** | Administrator | Administrator |
 
-
 ## Project Structure
 
 The Servy solution consists of eight main projects:
@@ -61,7 +59,6 @@ The Servy solution consists of eight main projects:
 | **Servy.Infrastructure** | Class Library | Data access, persistence, and integration with external systems (e.g., SQLite database) |
 | **Servy.Service** | Windows Service | Windows Service executable that wraps target processes |
 | **Servy.Restarter** | Console Application | Service restart utility |
-
 
 ## Architecture Layers
 
@@ -181,7 +178,6 @@ Servy Manager is the graphical interface for managing Windows services created w
 * Offer tools for viewing and editing service configurations directly within the application
 * Integrate with logging to make monitoring and troubleshooting services faster and more efficient
 
-
 **Key Features:**
 * Service listing: View all services installed or imported in Servy
 * Service control: Start, stop, and restart services from the UI
@@ -225,7 +221,6 @@ The Servy CLI provides a text-based interface for advanced users and automation 
 
 **Note:**
 The CLI is designed as a lightweight, script-friendly alternative to the WPF interface, focusing on automation and headless scenarios while sharing core service management logic with the GUI application.
-
 
 ### Servy.UI
 Acts as the shared UI infrastructure and component library. It provides the "glue" that allows `Servy` (Desktop App) and `Servy.Manager` (Manager App) to share a consistent architecture, behavior, and visual style.
@@ -364,7 +359,6 @@ For more information, check out the [Shutdown & the Teardown](./Shutdown-&-Teard
 
 Utility component for handling service restart.
 
-
 ## Integration Flow
 
 ```mermaid
@@ -411,7 +405,6 @@ The architecture applies the **Observer** pattern as well. The `IProcessWrapper`
 Servy employs **Dependency Injection** across many parts of the codebase. Constructors for classes like `ServiceManager`, `ServiceCommands`, `Service`, and repository classes take interfaces as parameters, promoting loose coupling and making the system easier to test. This approach is used across the `Servy.Core`, `Servy.Service`, `Servy.Infrastructure`, and `Servy` projects.
 
 Finally, the **Repository** pattern provides a clean abstraction over the SQLite database. Dapper queries and commands are wrapped inside repository classes, so the Core and Service layers operate on strongly-typed objects without needing to know any SQL details.
-
 
 ## Tests
 Servy's stability and reliability are ensured through a comprehensive suite of unit and integration tests. These test projects prevent regressions and provide the confidence needed to introduce new features or refactor existing logic.

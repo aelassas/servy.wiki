@@ -252,19 +252,16 @@ For every heartbeat cycle, Servy follows this decision-making process:
 1. **The Heartbeat Check**
    - Servy checks the liveness of the child process (process existence and responsiveness).
 
-
 2. **IF HEALTHY:**
    - **Transient Reset:** The memory-based `_failedChecks` counter is immediately reset to `0`.
    - **Ping URL:** Servy sends a standard HTTP GET ping to `HeartbeatUrl` (if configured).
    - **Stability Check:** Servy compares the current time against the `restartAttempts` file's "Last Write Time."
    - **Persistence Reset:** If the duration exceeds the **Adaptive Stability Window**, the file-based `restartAttempts` is reset to `0`.
 
-
 3. **IF UNHEALTHY:**
    - **Transient Increment:** The memory-based `_failedChecks` counter increments.
    - **Threshold Check:** If `_failedChecks < MaxFailedChecks`, the cycle ends (waiting for the next heartbeat).
    - **Gatekeeper Check:** If the threshold is met, Servy checks if a recovery is already in progress (`_isRecovering`). If true, the cycle ends to prevent overlapping recovery actions.
-
 
 4. **RECOVERY ORCHESTRATION:**
    - **Failure Signal:** If `EnableHeartbeatUrlFlags` is enabled, Servy sends a `/fail` HTTP GET ping to `HeartbeatUrl`.
@@ -275,7 +272,6 @@ For every heartbeat cycle, Servy follows this decision-making process:
      - Set `_isRecovering = true`.
      - Execute the configured `RecoveryAction` (Restart Process, Service, or Computer).
    - **Reboot Persistence:** If the action was `RestartComputer`, the persistent timestamp remains on disk. Upon system reboot, the "Stability Check" (Step 2) will see the recent timestamp and preserve the failure count, preventing a reboot loop.
-
 
 ### Reboot Detection Example
 

@@ -59,7 +59,6 @@ The current list includes:
 | **Windows AppCompat** | `__COMPAT_LAYER`, `SHIM_FILE_LOG`, `SHIM_DEBUG_LEVEL`, `_NT_SYMBOL_PATH`, `_NT_ALT_SYMBOL_PATH`, `_NT_SOURCE_PATH`, `MICROSOFT_TELEMETRY_ENV_OVERRIDE` | Hardens execution trees against debugging diagnostics vectors, system symbol repository redirections, and application compatibility shim injection layer techniques. |
 | **PowerShell Hardening Bypass** | `__PSLockDownPolicy`, `PSExecutionPolicyPreference` | Mitigates unauthorized administrative policy changes at process initialization by blocking programmatic overrides targeting Windows execution restrictions or the system LanguageMode. |
 
-
 If you need to extend `PATH` for the service process, modify the *system* `PATH` or use a custom variable name and reference it inside your application configuration.
 
 ### Example of Expansion Logic

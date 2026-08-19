@@ -229,7 +229,6 @@ Servy writes logs to both the Windows Event Log and log files in `%ProgramData%\
 
 <img alt="servy-manager-logs" src="https://github.com/user-attachments/assets/f925182b-fc1e-4334-b19d-b368f11713b2" />
 
-
 ## CLI / PowerShell
 
 Servy also comes with a [PowerShell module](./Servy-PowerShell-Module) and [CLI commands](./Servy-CLI), enabling full automation and integration into CI/CD pipelines.
@@ -245,7 +244,6 @@ Servy also comes with a [PowerShell module](./Servy-PowerShell-Module) and [CLI 
 [PowerShell module](./Servy-PowerShell-Module)
 
 <img alt="servy-powershell" src="https://github.com/user-attachments/assets/7c3684ee-7337-4967-bf70-d3056a54d8c7" />
-
 
 ## See Also
 * [Installation Guide](./Installation-Guide)

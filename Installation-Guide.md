@@ -17,7 +17,6 @@ Servy is provided in two distinct builds to ensure compatibility across modern a
 * **Modern Build (.NET 10.0+):** Best for Windows 10, 11, and modern Windows Server.
 * **Legacy Build (.NET Framework 4.8):** Best for Windows 7, 8, and older Server editions.
 
-
 ## System Requirements
 
 > [!CAUTION]

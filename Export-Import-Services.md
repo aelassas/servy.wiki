@@ -188,7 +188,6 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | 4     | High        | The process has high priority, it receives more CPU time compared to normal priority. |
 | 5     | RealTime    | The process has real-time priority, the highest priority. Use with caution as it can monopolize CPU resources and starve other processes. |
 
-
 #### DateRotationType
 
 | Value | Name    | Description |

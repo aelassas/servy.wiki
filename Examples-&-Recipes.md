@@ -27,7 +27,6 @@ This documentation shows how to run almost any application as a native Windows s
 1. [Ollama AI Instance](#run-an-ollama-ai-instance-as-a-service)
 1. [Ghost CMS](#run-a-ghost-cms-instance-as-a-service)
 
-
 ### [Compiled Languages](#compiled-languages-1)
 1. [Go](#run-a-go-app-as-a-service)
 1. [Rust](#run-a-rust-app-as-a-service)
@@ -541,7 +540,6 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-
 ### Run a Python Script as a Service
 ```powershell
 servy-cli install `
@@ -670,7 +668,6 @@ servy-cli install `
 > **Per-user distributions:** WSL distros are registered per user account. Under the default **LocalSystem** account, `wsl.exe` finds no distributions and the service exits immediately (`WSL_E_DISTRO_NOT_FOUND`). Install the service with `--user` set to the account that owns the distro (see *Service Account & Permissions*), and note that the WSL VM lifecycle then follows that user's session policies.
 
 ## Data Science & Analytics
-
 
 ### Run a Julia Script as a Service
 

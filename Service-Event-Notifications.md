@@ -95,7 +95,6 @@ For server environments where users may not have an active desktop session, Serv
     $cred | Export-Clixml -Path (Join-Path $targetDir "smtp-cred.xml")
     ```
 
-
 > [!IMPORTANT]
 > **CRITICAL SECURITY NOTE:** Windows encrypts this XML file using the Data Protection API (DPAPI). This means the file can **only be decrypted by the exact user account that created it**. You must run the `Get-Credential` command while logged in as the same user account that will run the Scheduled Task. If the task runs as `SYSTEM`, you must generate the credentials as `SYSTEM`.
 
@@ -127,7 +126,6 @@ If you cannot use PsExec, change the Scheduled Task to run under a dedicated ser
           * Select **"Run whether user is logged on or not"**.
           * Check **"Run with highest privileges"**.
           * Ensure the user specified in the security options matches the user who generated `smtp-cred.xml` in Step 3.
-
 
 > [!IMPORTANT]
 > If you are using the portable version of Servy, you must edit `ServyFailureEmail.xml` and replace `{SERVY_INSTALL_PATH}` with the absolute path to the directory containing your Servy executable.

@@ -66,7 +66,6 @@ Servy writes logs to both the Windows Event Log and log files in `%ProgramData%\
 - Dependency tree: Preview and inspect service dependencies
 - Logs: Quickly search logs by log level, date and keyword
 
-
 ## Availability
 
 Servy Manager is distributed in multiple editions to cover modern and older systems:

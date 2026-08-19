@@ -13,7 +13,6 @@ This page provides a comprehensive guide on how to configure, install, and manag
 1. [Managing Services](#managing-services)
 1. [See Also](#see-also)
 
-
 ## Introduction
 
 Servy is a service wrapper that transforms any executable, script, or runtime (Node.js, Python, Java, etc.) into a managed Windows Service. It provides enterprise-grade features like automatic recovery, log rotation, CPU and RAM monitoring, and lifecycle hooks that native Windows services lack.
@@ -29,7 +28,6 @@ Servy is a service wrapper that transforms any executable, script, or runtime (N
 4. **Configure optional settings**: Set **Process Parameters**, **Startup Directory**, or **Description** as needed.
 5. **Install**: Click the **Install** button to register it with the Windows Service Control Manager (SCM).
 6. **Start**: Click **Start** to bring your service online immediately.
-
 
 ## Service Configuration
 
@@ -51,7 +49,6 @@ Servy is a service wrapper that transforms any executable, script, or runtime (N
     * **Stop Timeout**: Seconds to wait for the process to exit gracefully before killing it (Default: `5s`).
 * **Enable Console UI**: For interactive console apps; disables stdout/stderr redirection.
 
-
 ## Logging & Log Rotation
 
 Servy captures `stdout` (standard output) and `stderr` (error output) and writes them to files.
@@ -61,7 +58,6 @@ Servy captures `stdout` (standard output) and `stderr` (error output) and writes
 * **Retention**: Set **Max Rotations** to limit the number of old log files kept on disk.
 
 For advanced logging configurations, see [Logging & Log Rotation](./Logging-&-Log-Rotation).
-
 
 ## Health Monitoring & Recovery
 
@@ -73,7 +69,6 @@ Servy can monitor your application's health and automatically take action if it 
 * **Failure Program**: Specify an external script or app to run specifically when a failure is detected.
 
 For detailed setup, see [Health Monitoring & Recovery](./Health-Monitoring-&-Recovery).
-
 
 ## Advanced Configuration
 
