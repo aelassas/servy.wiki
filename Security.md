@@ -164,28 +164,38 @@ Security requires transparency. You should not have to guess if Servy is safe.
 
 ## The Servy Trust Boundary
 
-Servy operates on a Single Trust Boundary model. All services managed by Servy live in the same secure room: `%ProgramData%\Servy`.
+Servy operates under a **Single Trust Boundary** security model. All services managed by Servy execute and persist runtime data within a shared root vault directory: `%ProgramData%\Servy`.
 
-### What This Means for You
+### Architectural Design & Runtime Permissions
 
-  * **Shared Influence:** If you give a specific service account **Modify** access to the Servy folder, it can technically see the configuration of other services in that same folder.
-  * **Intended Use:** Servy is designed for dedicated app servers, CI/CD agents, and workstations.
-  * **Isolation Tip:** If you need absolute Zero Trust isolation between two services, they should be run on separate Virtual Machines or in Windows Containers.
+Because `Servy.Service.exe` executes directly under the identity of your configured service account, that account requires **Modify** permissions on the `%ProgramData%\Servy` directory tree to perform necessary runtime operations:
+
+* **Database Operations:** Writing service status updates to `%ProgramData%\Servy\db\Servy.db` requires POSIX/Win32 file locking permissions (`-wal` and `-shm` write-ahead logs) on the containing database directory.
+* **Helper Extraction:** Extracting runtime helper binaries (such as `Servy.Restarter.exe`) during lifecycle recovery routines.
+* **Logging & Recovery:** Writing logs to (`%ProgramData%\Servy\logs\Servy.Service.log`) and serializing process recovery metadata (`%ProgramData%\Servy\recovery\`).
+
+### What This Means for Your Deployment
+
+* **Shared Trust Tier:** All service accounts granted `Modify` access to `%ProgramData%\Servy` share the same security boundary. A custom service account can read the shared SQLite configuration database, inspect logs for other services, or interact with files in the vault.
+* **Cross-Service Influence:** Because `Modify` access is granted across the vault root, a compromised service account could alter shared database records, modify recovery binaries, or tamper with logs of co-located services.
+* **Intended Use Environment:** Servy is engineered for dedicated application servers, CI/CD runner environments, and workstations where all configured service accounts belong to a single, mutually trusted administrative tier.
+* **Zero Trust Isolation:** If your security architecture requires strict multi-tenant isolation (where Service A must be cryptographically and permission-isolated from Service B), services should be deployed across distinct Virtual Machines, isolated OS installations, or Windows Containers.
 
 ### Automatic Permissions Table (v7.9+)
 
-| Identity | Access Level | Managed By |
-| :--- | :--- | :--- |
-| SYSTEM | Full Control | Servy (Automatic) |
-| Administrators | Full Control | Servy (Automatic) |
-| **Installing User (when not SYSTEM)** | **Full Control** | **Servy (Automatic)** |
-| Custom Service Accounts | Modify | User (Manual) |
-| Standard Users | None | Servy (Automatic) |
-
-> The installing user ACE is added by `SecurityHelper.ApplySecurityRules` only when the current process identity is **neither SYSTEM nor an Administrator**; for elevated (admin) installs the account instead appears via the installer-added ACE.
+| Identity | Access Level | Managed By | Description |
+| :--- | :--- | :--- | :--- |
+| **SYSTEM** | Full Control | Servy (Automatic) | Required for local system service host management. |
+| **Administrators** | Full Control | Servy (Automatic) | Required for administrative configuration. |
+| **Installing User** | Full Control | Servy (Automatic) | Preserved for operational continuity when installed non-elevated. |
+| **Custom Service Accounts** | Modify | User (Manual) | Must be granted manually for services running under non-SYSTEM identities. |
+| **Standard Users** | None | Servy (Automatic) | Explicitly purged on startup to prevent standard user tampering. |
 
 > [!NOTE]
-> If you run a service under a custom Service Account, you must manually grant that account **Modify** rights to `%ProgramData%\Servy`. Standard users are blocked by default for your protection.
+> The installing user ACE is added by `SecurityHelper.ApplySecurityRules` only when the current process identity is **neither SYSTEM nor an Administrator**; for elevated (admin) installs the account instead appears via the installer-added ACE.
+
+> [!IMPORTANT]
+> If you configure a service to run under a custom local or domain Service Account (or gMSA), you **must manually grant that account `Modify` rights** to `%ProgramData%\Servy` (and allow inheritance to subfolders). Without `Modify` rights, the service runner will fail to initialize database write locks, logs, or extract recovery helpers.
 
 ## File Locations and Recovery
 
