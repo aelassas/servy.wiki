@@ -172,7 +172,7 @@ Because `Servy.Service.exe` executes directly under the identity of your configu
 
 * **Database Operations:** Writing service status updates to `%ProgramData%\Servy\db\Servy.db` requires POSIX/Win32 file locking permissions (`-wal` and `-shm` write-ahead logs) on the containing database directory.
 * **Helper Extraction:** Extracting runtime helper binaries (such as `Servy.Restarter.exe`) during lifecycle recovery routines.
-* **Logging & Recovery:** Writing logs to (`%ProgramData%\Servy\logs\Servy.Service.log`) and serializing process recovery metadata (`%ProgramData%\Servy\recovery\`).
+* **Logging & Recovery:** Writing logs to `%ProgramData%\Servy\logs\Servy.Service.log` and serializing process recovery metadata (`%ProgramData%\Servy\recovery\`).
 
 ### What This Means for Your Deployment
 
