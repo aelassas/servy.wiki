@@ -153,7 +153,7 @@ To counter these vectors, the engine pipes all configuration paths through a str
 4. **File-Level Symlink Evaluation:** Directly inspects filesystem attributes to confirm the target file is a physical, non-symbolic entity.
 5. **Reserved Device Blocks:** Prevents spoofing attempts using legacy system device designations (e.g., `CON`, `PRN`, `AUX`).
 6. **Protected System Directory Fencing:** Prevents configuration loading out of primary administrative operating system paths.
-7. **Win32 Kernel Handle Finalization:** Opens a temporary restricted read handle to execute a low-level volume query via `GetFinalPathNameByHandle`. Resolves the final canonical path via `GetFinalPathNameByHandle`, ensuring junctions, subst mappings, and virtual devices cannot conceal a UNC target.
+7. **Win32 Kernel Handle Finalization:** Opens a temporary restricted read handle and resolves the target's final canonical path via `GetFinalPathNameByHandle`, ensuring junctions, subst mappings, and virtual devices cannot conceal a UNC target.
 
 ## Supply Chain and Trust
 
