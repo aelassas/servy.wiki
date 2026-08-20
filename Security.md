@@ -192,6 +192,9 @@ Because `Servy.Service.exe` executes directly under the identity of your configu
 | **Standard Users** | None | Servy (Automatic) | Explicitly purged on startup to prevent standard user tampering. |
 
 > [!NOTE]
+> In Servy's ACL hardening context, **Standard Users** refers to broad identity groups including `Everyone`, `Users`, or `Authenticated Users`.
+
+> [!NOTE]
 > The installing user ACE is added by `SecurityHelper.ApplySecurityRules` only when the current process identity is **neither SYSTEM nor an Administrator**; for elevated (admin) installs the account instead appears via the installer-added ACE.
 
 > [!IMPORTANT]
