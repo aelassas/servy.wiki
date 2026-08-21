@@ -21,7 +21,7 @@ Servy Manager is a utility for Servy that provides a centralized interface to ma
 ### Services Tab
 The Manager provides a central place to view all installed services, their status, CPU & RAM usage in real time, and quick actions (start, stop, restart, install, uninstall, remove, edit, copy PID).
 
-<img alt="servy-gui-services" src="https://github.com/user-attachments/assets/bed472ea-35b5-4b78-9f19-3377f2a73342" />
+<img alt="servy-manager-services" src="https://github.com/user-attachments/assets/bed472ea-35b5-4b78-9f19-3377f2a73342" />
 
 ### Performance Tab
 Monitor CPU & RAM usage in real time from the Performance tab with live graphs.
@@ -50,7 +50,7 @@ This view is especially useful for understanding startup and shutdown order, dia
 
 Servy writes logs to both the Windows Event Log and log files in `%ProgramData%\Servy\logs`, and its built-in log viewer lets you inspect them in real time directly from the GUI.
 
-<img alt="servy-gui-logs" src="https://github.com/user-attachments/assets/53eba82a-a879-4aa6-8af8-68928fa5aa5a" />
+<img alt="servy-manager-logs" src="https://github.com/user-attachments/assets/53eba82a-a879-4aa6-8af8-68928fa5aa5a" />
 
 ## Features
 
@@ -70,12 +70,12 @@ Servy writes logs to both the Windows Event Log and log files in `%ProgramData%\
 
 Servy Manager is distributed in multiple editions to cover modern and older systems:
 
-- .NET 10.0+ (recommended)
+- .NET 10.0+ (Recommended)
   - Self-contained installer
-  - Does not require any .NET runtime
+  - Does not require any .NET runtime to be pre-installed
 
-- .NET Framework 4.8 (for older systems)
-  - Installer package
+- .NET Framework 4.8 (For older systems)
+  - Standard installer package
   - Requires .NET Framework 4.8 Runtime
 
 ## Usage

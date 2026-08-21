@@ -47,7 +47,7 @@ For more details on CPU affinity, see the [FAQ](./FAQ#how-and-why-should-i-use-c
 
 This tab lets you configure `stdout` and `stderr` logging, including size-based log rotation, date-based log rotation, the maximum number of rotated log files to retain, and additional options such as enabling debug logs.
 
-<img alt="logging" src="https://github.com/user-attachments/assets/b79978ec-1740-464d-b9c7-57b2151cc853" />
+<img alt="servy-config-logging" src="https://github.com/user-attachments/assets/b79978ec-1740-464d-b9c7-57b2151cc853" />
 
 > [!NOTE]
 > Enabling the debug option will record sensitive information in the local log file at `%ProgramData%\Servy\logs\Servy.Service.log`. This behavior only occurs when local logging is enabled, which is the default setting. To maintain security, sensitive data is never recorded in the Windows Event Log or displayed within the CLI and PowerShell module.
@@ -66,7 +66,7 @@ For detailed information about health monitoring and recovery, check out the [He
 
 The advanced tab provides additional configuration options such as environment variables and service dependencies.
 
-<img alt="advanced" src="https://github.com/user-attachments/assets/75aaf4e2-8b6d-4d9f-a3e3-5534dd466961" />
+<img alt="servy-config-advanced" src="https://github.com/user-attachments/assets/75aaf4e2-8b6d-4d9f-a3e3-5534dd466961" />
 
 For detailed information about environment variables, check out the [Environment Variables](./Environment-Variables) documentation.
 
@@ -78,7 +78,7 @@ This tab allows you to configure the service account, including support for loca
 
 Servy securely encrypts stored passwords using AES. For more details, see the [Security](./Security) page.
 
-<img alt="logon" src="https://github.com/user-attachments/assets/e1d8e4cd-dcbb-4126-8928-a0428566a6dc" />
+<img alt="servy-config-logon" src="https://github.com/user-attachments/assets/e1d8e4cd-dcbb-4126-8928-a0428566a6dc" />
 
 You can also run the service under:
 
@@ -86,7 +86,7 @@ You can also run the service under:
 - `NT AUTHORITY\LocalService`
 - Passwordless accounts
 
-<img alt="logon" src="https://github.com/user-attachments/assets/5681b397-6f38-4a19-9754-c5999e670fd7" />
+<img alt="servy-config-logon-builtin-accounts" src="https://github.com/user-attachments/assets/5681b397-6f38-4a19-9754-c5999e670fd7" />
 
 > [!IMPORTANT]
 > If the service runs under an account other than Local System, you must grant **Modify** access to `%ProgramData%\Servy` for the service account and run the mandatory hardening script (`Set-ServyExePermissions.ps1 -TargetAccount "domain\user"`) to lock down binary executables to **Read & Execute**, preventing unprivileged binary tampering and local privilege escalation. For script location and execution instructions, see the [Executable Permission Hardening Guide](./Security#executable-permission-hardening-mandatory).
@@ -107,7 +107,7 @@ For detailed information about the pre-launch hook, check out the [Pre-Launch & 
 
 Configure an optional post-launch program that runs after the process starts successfully.
 
-<img alt="post-launch" src="https://github.com/user-attachments/assets/8877dca7-c89f-4285-b5f4-b6ccab17e538" />
+<img alt="servy-config-post-launch" src="https://github.com/user-attachments/assets/8877dca7-c89f-4285-b5f4-b6ccab17e538" />
 
 Orphaned post-launch hooks are cleaned up when the service stops.
 

@@ -44,7 +44,7 @@ Here is the updated note for `Usage.md` with the requested hyperlink included:
 * **Startup Directory**: The working directory for the process. Defaults to the executable's folder.
 * **Parameters**: Command-line arguments passed to the executable.
 * **Startup Type**: Choose between `Automatic (Default)`, `Automatic (Delayed start)`, `Manual`, or `Disabled`.
-* **Process Priority**: Choose between `Idle`, `Below Normal`, `Normal (Default)`, `Above Normal`, `High` or `Real Time (Use with caution)`.
+* **Process Priority**: Choose between `Idle`, `Below Normal`, `Normal (Default)`, `Above Normal`, `High`, or `Real Time (Use with caution)`.
 * **Cpu Affinity**: Logical CPUs the process may run on (e.g., `0-3,8` or `0xFF00`). See this [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy) for further details.
 * **Timeouts**:
     * **Start Timeout**: Seconds to wait for a successful start (Default: `10s`).
@@ -78,7 +78,7 @@ For detailed setup, see [Health Monitoring & Recovery](./Health-Monitoring-&-Rec
 Define process-specific environment variables without polluting the system-wide environment.
 * **Format**: `KEY=VALUE` (one per line or separated by `;`).
 * **Expansion**: Supports referencing other variables, e.g., `PATH=%PATH%;C:\CustomBin`.
-* **Escaping**: Use `\;` for literal semicolons and `\=`  for literal equals.
+* **Escaping**: Use `\;` for literal semicolons and `\=` for literal equals.
 
 See [Environment Variables](./Environment-Variables) for the full resolution order.
 

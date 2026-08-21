@@ -16,7 +16,7 @@ Servy provides flexible logging to monitor your services in real time, capturing
 
 ## Logs in Servy Manager
 
-<img alt="servy-gui-logs" src="https://github.com/user-attachments/assets/53eba82a-a879-4aa6-8af8-68928fa5aa5a" />
+<img alt="servy-manager-logs" src="https://github.com/user-attachments/assets/53eba82a-a879-4aa6-8af8-68928fa5aa5a" />
 
 - Important events are logged in **Windows Event Viewer** and can be browsed from **Servy Manager**.
 - **Logs Tab**: Quickly search logs by log level, date, and keyword for easy monitoring and troubleshooting.
