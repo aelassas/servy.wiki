@@ -220,7 +220,7 @@ The script executes a two-pass ACL update to safely convert directory-inherited 
 ### What This Means for Your Deployment
 
 * **Shared Trust Tier:** All service accounts granted `Modify` access to `%ProgramData%\Servy` share the same security boundary. A custom service account can read the shared SQLite configuration database, inspect logs for other services, or interact with files in the vault.
-* **Cross-Service Influence:** Because `Modify` access is granted across the vault root, a compromised service account could alter shared database records or tamper with logs of co-located services (unless core executables are hardened to `Read & Execute`).
+* **Cross-Service Influence:** Because `Modify` access is granted across the vault root, a compromised service account could alter shared database records, inspect files, or tamper with logs of co-located services. While running `Set-ServyExePermissions.ps1` hardens core binary executables and DLLs in the vault against binary tampering, it does not isolate runtime database access or log files between co-located services.
 * **Intended Use Environment:** Servy is engineered for dedicated application servers, CI/CD runner environments, and workstations where all configured service accounts belong to a single, mutually trusted administrative tier.
 * **Zero Trust Isolation:** If your security architecture requires strict multi-tenant isolation (where Service A must be cryptographically and permission-isolated from Service B), services should be deployed across distinct Virtual Machines, isolated OS installations, or Windows Containers.
 
