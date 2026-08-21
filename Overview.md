@@ -149,7 +149,7 @@ You can also run the service under:
 <img alt="logon" src="https://github.com/user-attachments/assets/5681b397-6f38-4a19-9754-c5999e670fd7" />
 
 > [!IMPORTANT]
-> **Permissions:** If the service runs under an account other than `LocalSystem`, you **must** grant **Modify** access to `%ProgramData%\Servy` for that account. See the [Security](./Security) page for more information.
+> If the service runs under an account other than Local System, you must grant **Modify** access to `%ProgramData%\Servy` for the service account and run the mandatory hardening script (`Set-ServyExePermissions.ps1 -TargetAccount "domain\user"`) to lock down binary executables to **Read & Execute**, preventing unprivileged binary tampering and local privilege escalation. For script location and execution instructions, see the [Executable Permission Hardening Guide](./Security#executable-permission-hardening-mandatory).
 
 ### Pre-Launch
 
