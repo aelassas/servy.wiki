@@ -225,7 +225,7 @@ Copyright © 2026 Akram El Assas. All rights reserved.
                                   under an account other than Local System, you must grant
                                   Modify access to %ProgramData%\Servy for the account running
                                   the service and execute the mandatory hardening script:
-                                  Set-ServyExePermissions.ps1 -TargetAccount domain\user to
+                                  Set-ServyExePermissions.ps1 -TargetAccount "domain\user" to
                                   prevent unprivileged binary tampering and local privilege
                                   escalation. Learn script location and execution usage at:
                                   https://github.com/aelassas/servy/wiki/Security#executable-pe
