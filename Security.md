@@ -40,7 +40,7 @@ You can verify that the "Locked Room" is active by checking the Access Control L
 
 * **IsInherited:** This must be **False** for all entries. Servy explicitly breaks inheritance from the `%ProgramData%` root to prevent "sideways" access from other applications or standard users.
 * **AccessControlType:** This should be **Allow**. There should be **no entries** for broad identity groups such as `Everyone`, `Users`, or `Authenticated Users`, as these are surgically purged during the hardening phase.
-* **Executable Hardening Status (v9.7+):** When inspecting individual core binaries under `%ProgramData%\Servy` (such as `Servy.Service.exe`), running `Set-ServyExePermissions.ps1` ensures that custom service runner accounts display `ReadAndExecute` rights rather than directory-inherited `Modify` or `FullControl` rights. See this [section](./Security#executable-permission-hardening-v97) for further details.
+* **Executable Hardening Status:** When inspecting individual core binaries under `%ProgramData%\Servy` (such as `Servy.Service.exe`), running `Set-ServyExePermissions.ps1` ensures that custom service runner accounts display `ReadAndExecute` rights rather than directory-inherited `Modify` or `FullControl` rights. See this [section](./Security#executable-permission-hardening) for further details.
 
 #### Implementation Context for Auditors
 To reconcile this with the source code, auditors can refer to the following logic gates:
@@ -176,18 +176,23 @@ Because `Servy.Service.exe` executes directly under the identity of your configu
 * **Helper Extraction:** Extracting runtime helper binaries (such as `Servy.Restarter.exe`) during lifecycle recovery routines.
 * **Logging & Recovery:** Writing logs to `%ProgramData%\Servy\logs\Servy.Service.log` and serializing process recovery metadata (`%ProgramData%\Servy\recovery\`).
 
-### Executable Permission Hardening (v9.7+)
+### Executable Permission Hardening (Mandatory)
 
-While non-administrative runner accounts require **Modify** access at the directory level (`%ProgramData%\Servy`) to write log streams, database locks, and state files, core binary executables should be restricted to **Read & Execute** (`RX`) to prevent unprivileged binary tampering, hijacking, or replacement.
+While non-administrative runner accounts require **Modify** access at the directory level (`%ProgramData%\Servy`) to write log streams, database locks, and state files, restricting core binary executables and loaded assemblies to **Read & Execute** (`RX`) is **mandatory for production security**.
 
-You can harden file permissions on core Servy binaries (`Servy.Service.exe`, `Servy.Service.CLI.exe`, and `Servy.Restarter.exe` or their `.Net48.exe` counterparts) using the `Set-ServyExePermissions.ps1` script.
+Running `Set-ServyExePermissions.ps1` protects your deployment against:
+* **Unprivileged Binary Replacement & Tampering:** Prevents a compromised service process or runner account from overwriting core binaries (`Servy.Service.exe`, `Servy.Restarter.exe`, etc.) to execute arbitrary code under elevated administrative contexts.
+* **DLL Hijacking:** Blocks rogue or compromised non-admin identities from planting or replacing shared `.dll` dependencies within the application vault directory.
+* **Local Privilege Escalation (LPE):** Ensures that service runner privileges cannot be leveraged to gain unauthorized write access over executable components executed by `SYSTEM` or `Administrators`.
+
+You can enforce this hardening on core Servy binaries (`Servy.Service.exe`, `Servy.Service.CLI.exe`, and `Servy.Restarter.exe` or their `.Net48.exe` and `*.dll` counterparts) using the `Set-ServyExePermissions.ps1` utility.
 
 #### Script Availability
 
 * **Servy v9.7+:** `Set-ServyExePermissions.ps1` is located directly in `%ProgramFiles%\Servy` after installation. For portable builds, it is included in the root of the portable package.
 * **Versions prior to v9.7:** Download the script directly from the repository:
-  * [Modern Build (.NET 10.0+)](https://github.com/aelassas/servy/blob/main/setup/Set-ServyExePermissions.ps1)
-  * [.NET Framework 4.8 Build](https://github.com/aelassas/servy/blob/net48/setup/Set-ServyExePermissions.ps1)
+  * [Modern Build (.NET 10.0+)](https://raw.githubusercontent.com/aelassas/servy/refs/heads/main/setup/Set-ServyExePermissions.ps1)
+  * [.NET Framework 4.8 Build](https://raw.githubusercontent.com/aelassas/servy/refs/heads/net48/setup/Set-ServyExePermissions.ps1)
 
 #### Hardening Utility Usage
 
@@ -195,7 +200,7 @@ Run the script from an **Elevated (Administrator)** PowerShell session, specifyi
 
 ```powershell
 # Local account / relative notation
-.\Set-ServyExePermissions.ps1 -TargetAccount ".\test_svc"
+.\Set-ServyExePermissions.ps1 -TargetAccount ".\user_svc"
 
 # Active Directory domain user or group
 .\Set-ServyExePermissions.ps1 -TargetAccount "MYDOMAIN\svc-servy"
