@@ -122,6 +122,13 @@ Copyright © 2026 Akram El Assas. All rights reserved.
   -a, --cpuAffinity               Logical CPUs the process may run on (e.g., '0-3,8' or
                                   '0xFF00').
 
+  --startTimeout                  Timeout in seconds to wait for the process to start
+                                  successfully before considering the startup as failed. Must
+                                  be between 1 and 86400 seconds. Defaults to 10 seconds.
+
+  --stopTimeout                   Timeout in seconds to wait for the process to exit. Must be
+                                  between 1 and 86400 seconds. Defaults to 5 seconds.
+
   --enableConsoleUI               Enable console user interface for the service. When enabled,
                                   stdout/stderr redirection is disabled.
 
@@ -152,6 +159,12 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
   --useLocalTimeForRotation       Use local server time for log rotation instead of UTC.
                                   Default is false.
+
+  --debug                         Whether debug logs are enabled. When enabled, environment
+                                  variables and process parameters are recorded in the
+                                  Servy.Service.log file. Not recommended for production
+                                  environments, as these logs may contain sensitive
+                                  information.
 
   --enableHealth                  Enable health monitoring.
 
@@ -296,19 +309,6 @@ Copyright © 2026 Akram El Assas. All rights reserved.
                                   SECURITY WARNING: Use the SERVY_POST_LAUNCH_PARAMETERS
                                   environment variable instead to avoid exposing sensitive
                                   parameters in OS process listings.
-
-  --debug                         Whether debug logs are enabled. When enabled, environment
-                                  variables and process parameters are recorded in the
-                                  Servy.Service.log file. Not recommended for production
-                                  environments, as these logs may contain sensitive
-                                  information.
-
-  --startTimeout                  Timeout in seconds to wait for the process to start
-                                  successfully before considering the startup as failed. Must
-                                  be between 1 and 86400 seconds. Defaults to 10 seconds.
-
-  --stopTimeout                   Timeout in seconds to wait for the process to exit. Must be
-                                  between 1 and 86400 seconds. Defaults to 5 seconds.
 
   --preStopPath                   The pre-stop executable path. Configure an optional script or
                                   executable to run before the main service stops. This can be
