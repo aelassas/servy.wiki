@@ -196,6 +196,9 @@ You can enforce this hardening on core Servy binaries (`Servy.Service.exe`, `Ser
 > [!NOTE]
 > Starting from v9.7, Servy automatically captures and preserves existing explicit Access Control Lists (ACLs) across atomic file updates for `*.exe` and `*.dll` files located in `%ProgramData%\Servy`. Once configured, your **Read & Execute** permission boundaries will persist automatically across application updates and embedded resource re-extractions.
 
+> [!IMPORTANT]
+> Prior to v9.7, ACLs for `*.exe` and `*.dll` files inside `%ProgramData%\Servy` are **not preserved** across atomic updates. Upgrading or re-extracting binaries on older versions will cause new files to inherit default directory permissions (`Modify`), requiring `Set-ServyExePermissions.ps1` to be re-run after each update to restore **Read & Execute** hardening.
+
 #### Script Availability
 
 * **Servy v9.7+:** `Set-ServyExePermissions.ps1` is located directly in `%ProgramFiles%\Servy` after installation. For portable builds, it is included in the root of the portable package.
