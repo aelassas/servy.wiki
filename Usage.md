@@ -34,7 +34,7 @@ Here is the updated note for `Usage.md` with the requested hyperlink included:
 ## Service Configuration
 
 > [!IMPORTANT]
-> If the service runs under an account other than Local System, you must grant **Modify** access to `%ProgramData%\Servy` for the service account and run the mandatory hardening script (`Set-ServyExePermissions.ps1 -TargetAccount domain\user`) to lock down binary executables to **Read & Execute**, preventing unprivileged binary tampering and local privilege escalation. For script location and execution instructions, see the [Executable Permission Hardening Guide](./Security#executable-permission-hardening-mandatory).
+> If the service runs under an account other than Local System, you must grant **Modify** access to `%ProgramData%\Servy` for the service account and run the mandatory hardening script (`Set-ServyExePermissions.ps1 -TargetAccount "domain\user"`) to lock down binary executables to **Read & Execute**, preventing unprivileged binary tampering and local privilege escalation. For script location and execution instructions, see the [Executable Permission Hardening Guide](./Security#executable-permission-hardening-mandatory).
 
 ### Primary Settings
 * **Service Name (required)**: The unique service name for Windows.
