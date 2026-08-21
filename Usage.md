@@ -42,10 +42,10 @@ Here is the updated note for `Usage.md` with the requested hyperlink included:
 * **Description**: A brief summary of the service's purpose.
 * **Process Path (required)**: Full path to the executable (e.g., `C:\Program Files\nodejs\node.exe`). Supports environment variable expansion.
 * **Startup Directory**: The working directory for the process. Defaults to the executable's folder.
-* **Parameters**: Command-line arguments passed to the executable.
+* **Process Parameters**: Command-line arguments passed to the executable.
 * **Startup Type**: Choose between `Automatic (Default)`, `Automatic (Delayed start)`, `Manual`, or `Disabled`.
 * **Process Priority**: Choose between `Idle`, `Below Normal`, `Normal (Default)`, `Above Normal`, `High`, or `Real Time (Use with caution)`.
-* **Cpu Affinity**: Logical CPUs the process may run on (e.g., `0-3,8` or `0xFF00`). See this [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy) for further details.
+* **CPU Affinity**: Logical CPUs the process may run on (e.g., `0-3,8` or `0xFF00`). See this [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy) for further details.
 * **Timeouts**:
     * **Start Timeout**: Seconds to wait for a successful start (Default: `10s`).
     * **Stop Timeout**: Seconds to wait for the process to exit gracefully before killing it (Default: `5s`).
