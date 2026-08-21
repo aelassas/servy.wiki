@@ -193,6 +193,9 @@ Running `Set-ServyExePermissions.ps1` protects your deployment against:
 
 You can enforce this hardening on core Servy binaries (`Servy.Service.exe`, `Servy.Service.CLI.exe`, and `Servy.Restarter.exe` or their `.Net48.exe` and `*.dll` counterparts) using the `Set-ServyExePermissions.ps1` utility.
 
+> [!NOTE]
+> Starting from v9.7, Servy automatically captures and preserves existing explicit Access Control Lists (ACLs) across atomic file updates for `*.exe` and `*.dll` files located in `%ProgramData%\Servy`. Once configured, your **Read & Execute** permission boundaries will persist automatically across application updates and embedded resource re-extractions.
+
 #### Script Availability
 
 * **Servy v9.7+:** `Set-ServyExePermissions.ps1` is located directly in `%ProgramFiles%\Servy` after installation. For portable builds, it is included in the root of the portable package.
