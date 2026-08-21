@@ -40,7 +40,7 @@ You can verify that the "Locked Room" is active by checking the Access Control L
 
 * **IsInherited:** This must be **False** for all entries. Servy explicitly breaks inheritance from the `%ProgramData%` root to prevent "sideways" access from other applications or standard users.
 * **AccessControlType:** This should be **Allow**. There should be **no entries** for broad identity groups such as `Everyone`, `Users`, or `Authenticated Users`, as these are surgically purged during the hardening phase.
-* **Executable Hardening Status:** When inspecting individual core binaries under `%ProgramData%\Servy` (such as `Servy.Service.exe`), running `Set-ServyExePermissions.ps1` ensures that custom service runner accounts display `ReadAndExecute` rights rather than directory-inherited `Modify` or `FullControl` rights. See this [section](./Security#executable-permission-hardening) for further details.
+* **Executable Hardening Status:** When inspecting individual core binaries under `%ProgramData%\Servy` (such as `Servy.Service.exe`), running `Set-ServyExePermissions.ps1` ensures that custom service runner accounts display `ReadAndExecute` rights rather than directory-inherited `Modify` or `FullControl` rights. See this [section](./Security#executable-permission-hardening-mandatory) for further details.
 
 #### Implementation Context for Auditors
 To reconcile this with the source code, auditors can refer to the following logic gates:
