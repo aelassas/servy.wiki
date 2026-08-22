@@ -247,7 +247,7 @@ The script executes a two-pass ACL update to safely convert directory-inherited 
 > The installing user ACE is added by `SecurityHelper.ApplySecurityRules` only when the current process identity is **neither SYSTEM nor an Administrator**; for elevated (admin) installs the account instead appears via the installer-added ACE.
 
 > [!IMPORTANT]
-> If you configure a service to run under a custom local or domain Service Account (or gMSA), you **must manually grant that account `Modify` rights** to `%ProgramData%\Servy` (and allow inheritance to subfolders). Without `Modify` rights, the service runner will fail to initialize database write locks, logs, or extract recovery helpers. Executable permissions can then be hardened independently on the `.exe` files using `Set-ServyExePermissions.ps1`.
+> If you configure a service to run under a custom local or domain Service Account (or gMSA), you **must manually grant that account `Modify` rights** to `%ProgramData%\Servy` (and allow inheritance to subfolders). Without `Modify` rights, the service runner will fail to initialize database write locks, logs, or extract recovery helpers. Executable permissions must then be hardened independently on the `.exe` files using `Set-ServyExePermissions.ps1`. See [Executable Permission Hardening (Mandatory)](./Security#executable-permission-hardening-mandatory) section for details.
 
 ## File Locations and Recovery
 
