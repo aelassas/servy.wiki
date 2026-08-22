@@ -29,7 +29,7 @@ Servy can be integrated with external monitoring and automation tools to streaml
     %ProgramData%\Servy\logs\Servy.Service.log
     ```
   - Example log entries:
-    ```
+    ```text
     [MyApp] Health monitoring started.
     [MyApp] Health check failed (1/3).
     [MyApp] Health check failed (2/3).
