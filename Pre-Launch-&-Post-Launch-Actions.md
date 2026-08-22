@@ -135,7 +135,7 @@ Post-launch hooks run after the service has started and are tracked for orphan c
 
 ### GUI Example
 
-<img alt="servy-config-post-launch" src="https://github.com/user-attachments/assets/c5b83f80-d2aa-428a-bbfc-8c4a015a3525" />
+<img alt="servy-config-post-launch" src="https://github.com/user-attachments/assets/8877dca7-c89f-4285-b5f4-b6ccab17e538" />
 
 ### CLI Example
 

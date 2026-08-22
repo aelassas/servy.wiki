@@ -227,7 +227,7 @@ This view is especially useful for understanding startup and shutdown order, dia
 
 Servy writes logs to both the Windows Event Log and log files in `%ProgramData%\Servy\logs`, and its built-in log viewer lets you inspect them in real time directly from the GUI.
 
-<img alt="servy-manager-logs" src="https://github.com/user-attachments/assets/f925182b-fc1e-4334-b19d-b368f11713b2" />
+<img alt="servy-manager-logs" src="https://github.com/user-attachments/assets/53eba82a-a879-4aa6-8af8-68928fa5aa5a" />
 
 ## CLI / PowerShell
 

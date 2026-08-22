@@ -86,7 +86,7 @@ The final environment seen by your process will be:
 
 The advanced tab in Servy allows setting environment variables for the service process:
 
-<img alt="servy-config-advanced" src="https://github.com/user-attachments/assets/351905e2-999b-4a77-9f59-255a882d5a20" />
+<img alt="servy-config-advanced" src="https://github.com/user-attachments/assets/75aaf4e2-8b6d-4d9f-a3e3-5534dd466961" />
 
 ## CLI Option: `--envVars`
 

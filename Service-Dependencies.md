@@ -20,7 +20,7 @@ This ensures that your service starts in the correct order and avoids errors if 
 
 The advanced tab provides additional configuration options such as service dependencies.
 
-<img alt="servy-config-advanced" src="https://github.com/user-attachments/assets/351905e2-999b-4a77-9f59-255a882d5a20" />
+<img alt="servy-config-advanced" src="https://github.com/user-attachments/assets/75aaf4e2-8b6d-4d9f-a3e3-5534dd466961" />
 
 ## CLI Option: `--deps`
 
