@@ -5,6 +5,7 @@ This guide explains how to fine-tune the Servy ecosystem, from application refre
 1. [File Locations & Prerequisites](#file-locations--prerequisites)
 1. [Logging Configuration](#logging-configuration)
 1. [Settings Reference](#settings-reference)
+    1. [Shared Core Settings](#shared-core-settings)
     1. [General Logging](#general-logging)
     1. [Servy Windows Service](#servy-windows-service)
     1. [Restarter Settings](#restarter-settings)
@@ -68,6 +69,70 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 ## Settings Reference
 
 The settings below apply to the Windows service wrapper, restarter, desktop app, manager app, and CLI. Use them when you need to fine-tune logging, refresh behavior, or operational limits for a specific component.
+
+### Shared Core Settings
+
+These settings configure data storage and encryption locations across the Servy ecosystem. Every Servy component reads these keys.
+
+> [!CRITICAL]
+> **Cross-Component Agreement & Path Formatting**
+> 
+> * **Absolute Paths Required:** In JSON configuration files, environment variables like `%ProgramData%` are not automatically expanded in connection strings. Always specify fully qualified absolute paths (e.g., `C:\\ProgramData\\Servy\\db\\Servy.db`) and escape backslashes (`\\\\`).
+> * **Consistency:** If you override any of these settings, **you must apply the exact same values across all components** (`appsettings.service.json`, `appsettings.restarter.json`, `appsettings.desktop.json`, `appsettings.manager.json`, and `appsettings.cli.json`).
+
+| Setting | Default Example | Description |
+| :--- | :--- | :--- |
+| `ConnectionStrings:DefaultConnection` | `Data Source=C:\ProgramData\Servy\db\Servy.db;Busy Timeout=5000;Journal Mode=WAL;Pooling=True;` | SQLite connection string. Configures database location, connection pooling, and WAL mode parameters. |
+| `Security:AESKeyFilePath` | `C:\ProgramData\Servy\security\aes_key.dat` | Absolute path to the AES encryption key file used to protect sensitive service credentials. |
+| `Security:AESIVFilePath` | `C:\ProgramData\Servy\security\aes_iv.dat` | **(Legacy)** Absolute path to the static AES Initialization Vector (IV) file used by the v1 cipher format (Servy < 6.5). Unused in current builds (`AllowLegacyV1Decryption = false`). |
+
+Here's a sample `appsettings.service.json`:
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Data Source=C:\\ProgramData\\Servy\\db\\Servy.db;Busy Timeout=5000;Journal Mode=WAL;Pooling=True;"
+  },
+  "Security": {
+    "AESKeyFilePath": "C:\\ProgramData\\Servy\\security\\aes_key.dat"
+  },
+  "Timing": {
+    "WaitChunkMs": 5000,
+    "ScmAdditionalTimeMs": 15000
+  },
+  "LogLevel": "INFO",
+  "EnableSizeRotation": true,
+  "LogRotationSizeMB": 10,
+  "LogRollingInterval": "Daily",
+  "MaxBackupLogFiles": 10,
+  "UseLocalTimeForRotation": true,
+  "EnableEventLog": true
+}
+```
+
+Here's a sample `Servy.Service.Net48.exe.config`:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <appSettings>
+    <!-- Shared Core Settings -->
+    <add key="DefaultConnection" value="Data Source=C:\ProgramData\Servy\db\Servy.db;Busy Timeout=5000;Journal Mode=WAL;Pooling=True;" />
+    <add key="Security:AESKeyFilePath" value="C:\ProgramData\Servy\security\aes_key.dat" />
+
+    <!-- Timing Configurations -->
+    <add key="Timing:WaitChunkMs" value="5000" />
+    <add key="Timing:ScmAdditionalTimeMs" value="15000" />
+
+    <!-- Logging Configurations -->
+    <add key="LogLevel" value="INFO" />
+    <add key="EnableSizeRotation" value="true" />
+    <add key="LogRotationSizeMB" value="10" />
+    <add key="LogRollingInterval" value="Daily" />
+    <add key="MaxBackupLogFiles" value="10" />
+    <add key="UseLocalTimeForRotation" value="true" />
+    <add key="EnableEventLog" value="true" />
+  </appSettings>
+</configuration>
+```
 
 ### General Logging
 
