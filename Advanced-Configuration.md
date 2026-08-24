@@ -74,7 +74,7 @@ The settings below apply to the Windows service wrapper, restarter, desktop app,
 
 These settings configure data storage and encryption locations across the Servy ecosystem. Every Servy component reads these keys.
 
-> [!CRITICAL]
+> [!CAUTION]
 > **Cross-Component Agreement & Path Formatting**
 > 
 > * **Absolute Paths Required:** In JSON configuration files, environment variables like `%ProgramData%` are not automatically expanded in connection strings. Always specify fully qualified absolute paths (e.g., `C:\\ProgramData\\Servy\\db\\Servy.db`) and escape backslashes (`\\\\`).
