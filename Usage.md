@@ -19,8 +19,6 @@ Servy is a service wrapper that transforms any executable, script, or runtime (N
 
 ## Quick Start
 
-Here is the updated note for `Usage.md` with the requested hyperlink included:
-
 > [!IMPORTANT]
 > Before installing a service, make sure you are running with administrator rights and that the target account has the required access to `%ProgramData%\Servy` and any application folders it needs to use.
 
