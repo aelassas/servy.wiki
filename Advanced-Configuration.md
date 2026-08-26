@@ -76,7 +76,7 @@ These settings configure data storage and encryption locations across the Servy 
 
 > [!CAUTION]
 > **Cross-Component Agreement & Path Formatting**
-> 
+>
 > * **Absolute Paths Required:** In JSON configuration files, environment variables like `%ProgramData%` are not automatically expanded in connection strings. Always specify fully qualified absolute paths (e.g., `C:\\ProgramData\\Servy\\db\\Servy.db`) and escape backslashes (`\\\\`).
 > * **Consistency:** If you override any of these settings, **you must apply the exact same values across all components** (`appsettings.service.json`, `appsettings.restarter.json`, `appsettings.desktop.json`, `appsettings.manager.json`, and `appsettings.cli.json`).
 
