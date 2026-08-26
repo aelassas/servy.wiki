@@ -5,6 +5,7 @@
    1. [Requirements](#requirements)
    1. [Steps](#steps)
    1. [Running the Applications](#running-the-applications)
+   1. [Running the Tests](#running-the-tests)
 
 ## Source Code
 
@@ -20,8 +21,8 @@ To build and run either version locally, you will need:
 
 * Visual Studio 2026 or later
 * .NET SDK matching the target version:
-  * [.NET 10.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) for the `main` branch
-  * .NET Framework 4.8 Developer Pack (included with Visual Studio) for the `net48` branch
+  * [.NET 10.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) for the `main` branch. The exact SDK build required is specified in `global.json` at the repository root (`sdk.version`). Because `rollForward` is set to `disable`, you must install that precise SDK version from the [.NET release archives](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
+  * .NET Framework 4.8 Developer Pack (included with Visual Studio) for the `net48` branch. (Not governed by `global.json`).
 
 > [!NOTE]
 > You will need to run Visual Studio as **Administrator** to be able to manage Windows Services.
@@ -52,3 +53,19 @@ To build and run either version locally, you will need:
 * To run the desktop app: set the startup project to **Servy** and run
 * To run the Manager app: set the startup project to **Servy.Manager** and run
 * To run the CLI app: set the startup project to **Servy.CLI** and run
+
+### Running the Tests
+On `main`, the test runner uses Microsoft.Testing.Platform (MTP) as configured in `global.json`.
+
+* To run the complete test suite (unit tests and integration tests) with code coverage:
+    ```powershell
+    .\tests\test.ps1
+    ```
+* To run unit tests via standard .NET CLI:
+    ```powershell
+    dotnet test
+    ```
+* Alternatively, run individual test executables directly:
+    ```powershell
+    dotnet run --project src\Servy.Core.UnitTests\Servy.Core.UnitTests.csproj
+    ```

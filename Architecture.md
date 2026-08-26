@@ -357,7 +357,14 @@ For more information, check out the [Shutdown & the Teardown](./Shutdown-&-Teard
 
 ### Servy.Restarter (Restart Manager)
 
-Utility component for handling service restart.
+Out-of-process utility component dedicated to orchestrating service restarts. A running Windows service cannot safely manage its own stop-and-start cycle through the Service Control Manager (SCM), so `ServiceHelper.RestartService` launches `Servy.Restarter.exe` as an independent process to handle the lifecycle transition cleanly without deadlocking.
+
+**Key Responsibilities:**
+* **Out-of-Process Execution:** Takes the target service name and optional log directory override via command-line arguments (`args[0]` and `args[1]`), decoupling the restart sequence from the stopping host process.
+* **SCM Lifecycle Orchestration:** Interacts with the SCM using `ServiceController` and `IServiceRestarter` interfaces to issue stop commands, wait for complete service teardown, and execute a fresh start.
+* **Bootstrapping & Mitigation Controls:** Initializes an isolated event-log source, loads `appsettings.restarter.json` (configuring properties like `RestartTimeoutSeconds`), applies the SQLite CVE-2025-6965 mitigation check, and sets up dedicated service-scoped logging.
+* **Exit Code Signaling:** Returns a non-zero exit code to report failure back to `ServiceHelper` if the service fails to transition within the configured timeout threshold.
+* **Bounded Lifespan:** Operates under a strict execution window—the host process force-kills the restarter if the orchestration exceeds 240 seconds.
 
 ## Integration Flow
 
