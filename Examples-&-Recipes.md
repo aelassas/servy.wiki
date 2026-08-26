@@ -132,6 +132,8 @@ Use the `--user` and `--password` options when installing the service, and ensur
 * The application's startup directory
 * Any additional files, folders, or network resources the app depends on
 
+And that the mandatory hardening script has been run for `%ProgramData%\Servy`. See [Executable Permission Hardening](./Security#executable-permission-hardening-mandatory).
+
 ### Example: Install using a dedicated service account
 
 ```powershell
@@ -832,7 +834,7 @@ If it cannot, Servy will not hide the problem. It will surface it clearly throug
 
 * **Environment Variables:** If your application relies on specific environment variables (like `JAVA_HOME`), ensure they are set as System variables, as services run under the SYSTEM account by default.
 * **Logging:** Use Servy Manager to configure log rotation and capture `stdout`/`stderr` for debugging background services.
-* **Permissions:** Ensure the service account has NTFS **Modify** permissions for the application's startup directory and `%ProgramData%\Servy`.
+* **Permissions:** Ensure the service account has NTFS **Modify** permissions for the application's startup directory and `%ProgramData%\Servy`. And that the mandatory hardening script has been run for `%ProgramData%\Servy`. See [Executable Permission Hardening](./Security#executable-permission-hardening-mandatory).
 
 ## See Also
 * [Installation Guide](./Installation-Guide)

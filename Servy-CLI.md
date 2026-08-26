@@ -18,7 +18,7 @@ Servy includes a command-line interface (CLI) designed for full scripting, autom
 
 The CLI offers a lightweight, script-friendly alternative to the desktop app, focusing on automation and headless use cases while leveraging the same core service management logic as the desktop application.
 
-After installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli` directly from any elevated Command Prompt or PowerShell session.
+After a default installation `servy-cli` is on the system **PATH** - see [Installation Guide](./Installation-Guide#add-servy-to-path) for the option that controls this and for the portable package.
 
 > [!NOTE]
 > In servy-cli, the equals sign (`=`) is not supported when using single-character shortcuts (like `-n` or `-p`).

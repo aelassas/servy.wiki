@@ -46,9 +46,11 @@ $$\text{Preshutdown Timeout} = \text{Baseline} + \text{PreStopTimeout} + \text{S
 
 Where:
 
-* **Baseline:** The highest value between your configured `StopTimeout` (or system floor default) and any previously recorded historical stop duration.
-* **PreStopTimeout:** The maximum duration allocated for the Pre-Stop executable hook (if configured).
+* **Baseline:** The highest of three values: your configured `StopTimeout`, any previously recorded historical stop duration (itself capped at 86400 seconds), and a floor of **5 seconds** (`DefaultStopTimeout`). A `StopTimeout` below the floor does not shorten the window.
+* **PreStopTimeout:** The maximum duration allocated for the Pre-Stop executable hook, or 0 when no Pre-Stop executable is configured.
 * **SCM Buffer:** A mandatory 15-second safety margin (`ScmTimeoutBufferSeconds`) added automatically to prevent OS timing race conditions.
+
+For example, a service with `-StopTimeout 60` and `-PreStopTimeout 30` that has never recorded a slower stop is registered with a pre-shutdown timeout of `60 + 30 + 15 = 105` seconds. Leaving both at their defaults gives `5 + 5 + 15 = 25` seconds.
 
 To grant a specific service a longer shutdown window:
 

@@ -9,6 +9,7 @@
 1. [Features](#features)
 1. [Availability](#availability)
 1. [Usage](#usage)
+1. [Keyboard Shortcuts](#keyboard-shortcuts)
 1. [See Also](#see-also)
 
 > [!NOTE]
@@ -94,6 +95,17 @@ Servy Manager is distributed in multiple editions to cover modern and older syst
    - **Console:** Stream live `stdout` and `stderr` logs in real time.
    - **Dependencies:** Inspect service dependency trees and relationships.
    - **Logs:** Search and filter Servy event log entries and diagnostic history.
+
+## Keyboard Shortcuts
+
+| Shortcut | Where | What it does |
+| --- | --- | --- |
+| `F5` | Services | Refreshes the full service list. Statuses also refresh automatically. |
+| `F5` | Logs | Re-runs the current log search. |
+| `F5` | Dependencies | Refreshes the dependency tree. |
+| `Ctrl` + `A` | Services | Selects every service in the list. Works even when the search box has focus, where it replaces the usual select-all-text behaviour. |
+
+`F5` has no effect on the Console tab, which streams continuously.
 
 ## See Also
 

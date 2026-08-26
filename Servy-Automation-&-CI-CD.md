@@ -76,7 +76,7 @@ And the PowerShell module is available at:
 %ProgramFiles%\Servy\Servy.psm1
 ```
 
-After installation, the Servy directory is automatically added to the system **PATH** environment variable. This allows you to run `servy-cli` directly from any elevated Command Prompt or PowerShell session.
+After a default installation `servy-cli` is on the system **PATH** - see [Installation Guide](./Installation-Guide#add-servy-to-path) for the option that controls this and for the portable package.
 
 ## CLI Usage
 

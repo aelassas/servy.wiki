@@ -6,6 +6,7 @@ This guide covers the requirements and various methods for installing Servy on W
    1. [Version Comparison](#version-comparison)
 1. [Installation Options](#installation-options)
    1. [Quick Install](#quick-install)
+   1. [System PATH](#add-servy-to-path)
    1. [Manual Installation](#manual-installation)
    1. [Silent Install/Uninstall](#silent-installuninstall)
 1. [Security & Antivirus Setup](#security--antivirus-setup)
@@ -60,6 +61,10 @@ scoop install servy
 **Patch My PC**
 
 Servy is available in the official [Patch My PC catalog](https://patchmypc.com/supported-products/) for enterprise automated deployment and updates via Microsoft Intune and ConfigMgr (SCCM).
+
+### Add Servy to PATH
+
+The installer's **Add Servy to PATH** option (Additional Options page, enabled by default, requires the CLI component) adds the Servy directory to the system **PATH**, so `servy-cli` runs from any elevated Command Prompt or PowerShell session. Clear it to leave `PATH` untouched; uninstalling removes the entry only if the installer added it. The portable package makes no `PATH` change - add its directory yourself, or use Scoop, which puts `servy-cli` on `PATH` through its own shim.
 
 ### Manual Installation
 1. [Download the latest release](https://github.com/aelassas/servy/releases/latest).
