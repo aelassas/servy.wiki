@@ -6,7 +6,7 @@ This guide covers the requirements and various methods for installing Servy on W
    1. [Version Comparison](#version-comparison)
 1. [Installation Options](#installation-options)
    1. [Quick Install](#quick-install)
-   1. [System PATH](#add-servy-to-path)
+   1. [Add Servy to PATH](#add-servy-to-path)
    1. [Manual Installation](#manual-installation)
    1. [Silent Install/Uninstall](#silent-installuninstall)
 1. [Security & Antivirus Setup](#security--antivirus-setup)
