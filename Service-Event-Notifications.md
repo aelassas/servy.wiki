@@ -90,7 +90,6 @@ For server environments where users may not have an active desktop session, Serv
 
     ```powershell
     $targetDir = "C:\Program Files\Servy\taskschd"
-    cd $targetDir
     $cred = Get-Credential
     $cred | Export-Clixml -Path (Join-Path $targetDir "smtp-cred.xml")
     ```
