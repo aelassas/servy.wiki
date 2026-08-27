@@ -101,8 +101,8 @@ servy-cli uninstall --name="MyApp"
 **Notes:**
 - All commands return exit codes suitable for CI/CD pipeline checks.
 - See [Automation Best Practices](#automation-best-practices) for idempotency, restart rules, and security guidelines.
-- Full CLI documentation is available [here](./Servy-CLI).
-- Full PowerShell module documentation is available [here](./Servy-PowerShell-Module).
+- Full CLI documentation is available in the [Servy CLI](./Servy-CLI) reference.
+- Full PowerShell module documentation is available in the [Servy PowerShell Module](./Servy-PowerShell-Module) reference.
 
 ## Jenkins Integration
 

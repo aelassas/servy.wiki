@@ -140,7 +140,7 @@ Here's a sample `Servy.Service.Net48.exe.config`:
 | :--- | :--- | :--- |
 | `LogLevel` | `INFO` | Verbosity of the output. |
 | `EnableSizeRotation` | `true` | Enables size-based log rotation for internal log files. When disabled, `LogRotationSizeMB` has no effect (available from v9.4+). |
-| `LogRotationSizeMB` | `10` | Maximum log file size in MB before a file is archived. Requires `EnableSizeRotation` to be `true`. |
+| `LogRotationSizeMB` | `10` | Maximum log file size in MB before a file is archived. Requires `EnableSizeRotation` to be `true`. Must be greater than `0`; `0` or a negative value is silently replaced by the `10` MB default. To disable size-based rotation, set `EnableSizeRotation` to `false` instead. |
 | `MaxBackupLogFiles` | `10` | Number of archived logs retained. Set to `0` for unlimited. |
 | `EnableEventLog` | `true` | Controls whether Servy and the Windows Service infrastructure write to the Windows Event Log. |
 | `UseLocalTimeForRotation` | `false` | Uses local system time instead of UTC when determining date-based log rotation boundaries. |
@@ -167,7 +167,7 @@ Here's a sample `Servy.Service.Net48.exe.config`:
 
 | Setting | Default | Description |
 | :--- | :--- | :--- |
-| `RestartTimeoutSeconds` | `120` | Maximum time, in seconds, that the Restarter waits for the service to stop and start again before giving up. Bounded to `[1, 86400]`. |
+| `RestartTimeoutSeconds` | `120` | Maximum time, in seconds, that the Restarter waits for the service to stop and start again before giving up. Bounded to `[1, 86400]`. **Values above 240 are not reachable in practice:** the Servy host service force-kills `Servy.Restarter.exe` after 240 seconds (4 minutes), and the Restarter logs a warning at startup when the configured value exceeds it. |
 | `General Logging` | - | Uses the settings from the **General Logging** section above. |
 
 ### Desktop App Settings
