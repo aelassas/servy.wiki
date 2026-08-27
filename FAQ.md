@@ -540,7 +540,13 @@ To calculate the bitmask value programmatically, sum the powers of two ($2^k$) f
 
 $$\text{AffinityMask} = \sum_{k=8}^{15} 2^k$$
 
-$$\begin{aligned} \text{AffinityMask} &= 2^8 + 2^9 + 2^{10} + 2^{11} + 2^{12} + 2^{13} + 2^{14} + 2^{15} \\ &= 256 + 512 + 1024 + 2048 + 4096 + 8192 + 16384 + 32768 \\ &= 65,280_{10} \end{aligned}$$
+```math
+\begin{aligned}
+\text{AffinityMask} &= 2^8 + 2^9 + 2^{10} + 2^{11} + 2^{12} + 2^{13} + 2^{14} + 2^{15} \\
+                    &= 256 + 512 + 1024 + 2048 + 4096 + 8192 + 16384 + 32768 \\
+                    &= 65,280_{10}
+\end{aligned}
+```
 
 Converting decimal $65,280$ to hexadecimal yields `0xFF00`:
 
