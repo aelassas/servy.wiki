@@ -62,6 +62,9 @@ scoop install servy
 
 Servy is available in the official [Patch My PC catalog](https://patchmypc.com/supported-products/) for enterprise automated deployment and updates via Microsoft Intune and ConfigMgr (SCCM).
 
+> [!NOTE]
+> **Legacy OS Support (Windows 7 SP1 / 8.x / Server 2008 R2):** Package managers carry the self-contained modern build. For older platforms, download `servy-x.x-net48-x64-installer.exe` or `servy-x.x-net48-x64-portable.7z` directly from [GitHub Releases](https://github.com/aelassas/servy/releases/latest) (requires .NET Framework 4.8).
+
 ### Add Servy to PATH
 
 The installer's **Add Servy to PATH** option (Additional Options page, enabled by default, requires the CLI component) adds the Servy directory to the system **PATH**, so `servy-cli` runs from any elevated Command Prompt or PowerShell session. Clear it to leave `PATH` untouched; uninstalling removes the entry only if the installer added it. The portable package makes no `PATH` change - add its directory yourself, or use Scoop, which puts `servy-cli` on `PATH` through its own shim.

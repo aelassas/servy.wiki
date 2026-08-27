@@ -1,15 +1,15 @@
 ## Table of Contents
 
-1.  [Introduction](#introduction)
-1.  [Requirements](#requirements)
-1.  [Setup Toast Notifications via Task Scheduler](#setup-toast-notifications-via-task-scheduler)
-1.  [Manual Notification (Optional)](#manual-notification-optional)
-1.  [Email Notifications](#email-notifications)
-1.  [Heartbeat Ping URL Notifications](#heartbeat-ping-url-notifications)
-1.  [External Alerts via Heartbeat URLs (Slack, Teams, Phone Call, etc.)](#external-alerts-via-heartbeat-urls-slack-teams-phone-call-etc)
-1.  [Limitations](#limitations)
-1.  [Tips](#tips)
-1.  [Troubleshooting](#troubleshooting)
+1. [Introduction](#introduction)
+1. [Requirements](#requirements)
+1. [Setup Toast Notifications via Task Scheduler](#setup-toast-notifications-via-task-scheduler)
+1. [Manual Notification (Optional)](#manual-notification-optional)
+1. [Email Notifications](#email-notifications)
+1. [Heartbeat Ping URL Notifications](#heartbeat-ping-url-notifications)
+1. [External Alerts via Heartbeat URLs (Slack, Teams, Phone Call, etc.)](#external-alerts-via-heartbeat-urls-slack-teams-phone-call-etc)
+1. [Limitations](#limitations)
+1. [Tips](#tips)
+1. [Troubleshooting](#troubleshooting)
 
 ## Introduction
 
@@ -20,7 +20,6 @@ Servy can notify users when a managed service fails by showing interactive Windo
 ### Common
 * Servy must be installed and running.
 * Access to the Windows Application Event Log.
-* PowerShell execution policy must allow running scripts. If restricted, run `Set-ExecutionPolicy RemoteSigned` from an elevated session.
 
 ### For Toast notifications (`ServyFailureNotification.ps1`)
 * Windows 10 or 11, Windows Server 2016+
@@ -36,12 +35,12 @@ Servy can notify users when a managed service fails by showing interactive Windo
 
 ## Setup Toast Notifications via Task Scheduler
 
-1.  Install Servy as usual.
-2.  Ensure the notification script exists at:
+1. Install Servy as usual.
+2. Ensure the notification script exists at:
     ```text
     %ProgramFiles%\Servy\taskschd\ServyFailureNotification.ps1
     ```
-3.  Import the Scheduled Task:
+3. Import the Scheduled Task:
       * Open **Task Scheduler**.
       * Click **Import Task…** from the right-hand Actions pane.
       * Navigate to and select:
@@ -66,13 +65,19 @@ You can test or run the notification script manually in a PowerShell window:
 
 The script will automatically parse the Event Log for the latest Servy errors and display a toast containing the service name and the specific error message.
 
+> [!NOTE]
+> The scheduled tasks are unaffected by the machine's PowerShell execution policy - they run through `ServyFailureNotification.vbs`, which invokes PowerShell with `-ExecutionPolicy Bypass`. Only this manual invocation is subject to it. If it is blocked, run the script the same way the task does rather than changing the machine policy:
+> ```powershell
+> powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Program Files\Servy\taskschd\ServyFailureNotification.ps1"
+> ```
+
 ## Email Notifications
 
 For server environments where users may not have an active desktop session, Servy can be configured to send email notifications.
 
-1.  Install Servy as usual.
+1. Install Servy as usual.
 
-2.  Configure your SMTP settings by editing `%ProgramFiles%\Servy\taskschd\smtp-config.xml`:
+2. Configure your SMTP settings by editing `%ProgramFiles%\Servy\taskschd\smtp-config.xml`:
 
     ```xml
     <?xml version="1.0" encoding="UTF-8"?>
@@ -86,11 +91,10 @@ For server environments where users may not have an active desktop session, Serv
     </SmtpConfig>
     ```
 
-3.  To avoid hardcoding passwords in plaintext, the email script requires an encrypted XML credential file. Open PowerShell as Administrator and run the following block:
+3. To avoid hardcoding passwords in plaintext, the email script requires an encrypted XML credential file. Open PowerShell as Administrator and run the following block:
 
     ```powershell
     $targetDir = "C:\Program Files\Servy\taskschd"
-    cd $targetDir
     $cred = Get-Credential
     $cred | Export-Clixml -Path (Join-Path $targetDir "smtp-cred.xml")
     ```
@@ -114,7 +118,7 @@ $cred | Export-Clixml -Path (Join-Path $targetDir "smtp-cred.xml")
 
 If you cannot use PsExec, change the Scheduled Task to run under a dedicated service account instead - that account can then generate `smtp-cred.xml` from its own logon session.
 
-4.  Import the Scheduled Task:
+4. Import the Scheduled Task:
 
       * Open **Task Scheduler**.
       * Click **Import Task…**

@@ -66,7 +66,7 @@ In previous versions, Servy relied on Windows defaults for the `%ProgramData%\Se
 
 * **Breaks Inheritance:** Servy disconnects the folder from the open permissions of the parent drive.
 * **Explicit Purge:** Servy removes access for the `Users`, `Authenticated Users`, and `Everyone` groups.
-* **Restricted Entry:** Only `SYSTEM` and `Administrators` are allowed in. This prevents Local Privilege Escalation: the risk of a standard user tampering with a service to gain Admin rights.
+* **Restricted Entry:** Only broad, unprivileged groups are removed - `Users`, `Authenticated Users` and `Everyone`. `SYSTEM` and `Administrators` are granted Full Control, the installing user is preserved (see the table below), and explicit `Allow` rules you have granted to named accounts are kept. This prevents Local Privilege Escalation: the risk of a standard user tampering with a service to gain Admin rights.
 
 * **Downward Inheritance:** All subfolders and files within `%ProgramData%\Servy` automatically inherit these strict parent ACLs, ensuring new service directories, configurations, and logs remain locked down by default.
 * **Custom Permissions Preserved (with caveat):** Explicit `Allow` ACEs you have added for *named identities* are retained. Any **`Allow`** rule targeting the broad groups `Users`, `Authenticated Users`, or `Everyone` is removed on every run. **`Deny`** rules for those broad groups are left in place; only `Deny` rules targeting `Administrators`, `LocalSystem`, or the installing user are removed as an anti-squatting measure.

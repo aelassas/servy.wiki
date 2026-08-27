@@ -50,7 +50,7 @@ For further details, check out the [Installation Guide](./Installation-Guide).
 ### Package Manager Installation
 - **WinGet**:
   ```powershell
-  winget install servy
+  winget install --id aelassas.Servy -e --accept-package-agreements --accept-source-agreements --silent
   ```
 - **Chocolatey**:
   ```powershell
@@ -65,6 +65,9 @@ For further details, check out the [Installation Guide](./Installation-Guide).
 - **Patch My PC**:
 
   Servy is available in the official [Patch My PC catalog](https://patchmypc.com/supported-products/) for enterprise automated deployment and updates via Microsoft Intune and ConfigMgr (SCCM).
+
+> [!NOTE]
+> For unattended automated environments and CI/CD pipelines, WinGet commands must explicitly include `--accept-package-agreements --accept-source-agreements --silent` to prevent interactive prompt stalls, alongside `--id aelassas.Servy -e` to pin the package by exact identity rather than performing an ambiguous search.
 
 Once installed, the CLI executable is available at:
 ```text
@@ -101,8 +104,8 @@ servy-cli uninstall --name="MyApp"
 **Notes:**
 - All commands return exit codes suitable for CI/CD pipeline checks.
 - See [Automation Best Practices](#automation-best-practices) for idempotency, restart rules, and security guidelines.
-- Full CLI documentation is available [here](./Servy-CLI).
-- Full PowerShell module documentation is available [here](./Servy-PowerShell-Module).
+- Full CLI documentation is available in the [Servy CLI](./Servy-CLI) reference.
+- Full PowerShell module documentation is available in the [Servy PowerShell Module](./Servy-PowerShell-Module) reference.
 
 ## Jenkins Integration
 

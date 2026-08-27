@@ -22,8 +22,7 @@ This documentation shows how to run almost any application as a native Windows s
 1. [Redis](#run-a-redis-server-as-a-service)
 1. [PocketBase](#run-a-pocketbase-instance-as-a-service)
 
-### [AI and Modern Tools](#ai-and-modern-tools-1)
-
+### [AI & Modern Tools](#ai--modern-tools-1)
 1. [Ollama AI Instance](#run-an-ollama-ai-instance-as-a-service)
 1. [Ghost CMS](#run-a-ghost-cms-instance-as-a-service)
 
@@ -66,7 +65,7 @@ This documentation shows how to run almost any application as a native Windows s
 
 ## Introduction
 
-Servy can run any app into a native Windows service. This page provides examples for the most popular languages and frameworks, ready to run as background services.
+Servy can run any app as a native Windows service. This page provides examples for the most popular languages and frameworks, ready to run as background services.
 
 Services can be installed and configured through the Servy Desktop App or the PowerShell module, but this page focuses on real-world examples using the Servy CLI for automation, scripting, and CI/CD pipelines.
 
@@ -126,7 +125,7 @@ Keep in mind:
 
 If your application needs access to network shares, databases, or restricted folders, configure a **dedicated service account** instead of running under the default **LocalSystem** account.
 
-Use the `--user` and `--password` options when installing the service, and ensure the account has **Modify** permissions for:
+Use the `--user` option when installing the service and supply the password through the `SERVY_PASSWORD` environment variable (see the example below), and ensure the account has **Modify** permissions for:
 
 * `%ProgramData%\Servy`
 * The application's startup directory
@@ -135,6 +134,8 @@ Use the `--user` and `--password` options when installing the service, and ensur
 And that the mandatory hardening script has been run for `%ProgramData%\Servy`. See [Executable Permission Hardening](./Security#executable-permission-hardening-mandatory).
 
 ### Example: Install using a dedicated service account
+
+`servy-cli` reads the account password from `SERVY_PASSWORD` when `--password` is not supplied, which keeps it out of process listings and shell history.
 
 ```powershell
 # Set the password in the current process environment first
@@ -360,7 +361,7 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-## AI and Modern Tools
+## AI & Modern Tools
 
 ### Run an Ollama AI Instance as a Service
 

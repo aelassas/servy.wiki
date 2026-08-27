@@ -143,7 +143,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | FailureProgramStartupDirectory | string? | No | Optional working directory for the failure program. |
 | FailureProgramParameters | string? | No | Optional command-line parameters for the failure program. |
 | EnvironmentVariables | string? | No | Optional environment variables, in `key=value` format separated by semicolons. |
-| ServiceDependencies | string? | No | Optional names of dependent services, separated by semicolons. |
+| ServiceDependencies | string? | No | Optional names of the services this service depends on, separated by semicolons. |
 | PreLaunchExecutablePath | string? | No | Optional path to an executable that runs before the service starts. |
 | PreLaunchStartupDirectory | string? | No | Optional startup directory for the pre-launch executable. |
 | PreLaunchParameters | string? | No | Optional parameters for the pre-launch executable. |

@@ -255,7 +255,7 @@ Shared library containing common functionality used across all projects.
 
 ### Servy.Infrastructure (Infrastructure layer)
 
-The **Infrastructure Layer** is implemented in the `Servy.Infrastructure` project.  It is responsible for all **data persistence and retrieval operations**.
+The **Infrastructure Layer** is implemented in the `Servy.Infrastructure` project. It is responsible for all **data persistence and retrieval operations**.
 
 #### Responsibilities
 
@@ -353,7 +353,7 @@ Windows Service executable that wraps and manages target processes.
 3. **OnShutdown** - Final shutdown notification (short OS-controlled window).
 4. **OnStop** - Standard SCM stop.
 
-For more information, check out the [Shutdown & the Teardown](./Shutdown-&-Teardown) documentation.
+For more information, check out the [Shutdown & Teardown](./Shutdown-&-Teardown) documentation.
 
 ### Servy.Restarter (Restart Manager)
 
@@ -364,7 +364,7 @@ Out-of-process utility component dedicated to orchestrating service restarts. A 
 * **SCM Lifecycle Orchestration:** Interacts with the SCM using `ServiceController` and `IServiceRestarter` interfaces to issue stop commands, wait for complete service teardown, and execute a fresh start.
 * **Bootstrapping & Mitigation Controls:** Initializes an isolated event-log source, loads `appsettings.restarter.json` (configuring properties like `RestartTimeoutSeconds`), applies the SQLite CVE-2025-6965 mitigation check, and sets up dedicated service-scoped logging.
 * **Exit Code Signaling:** Returns a non-zero exit code to report failure back to `ServiceHelper` if the service fails to transition within the configured timeout threshold.
-* **Bounded Lifespan:** Operates under a strict execution window—the host process force-kills the restarter if the orchestration exceeds 240 seconds.
+* **Bounded Lifespan:** Operates under a strict execution window - the host process force-kills the restarter if the orchestration exceeds 240 seconds.
 
 ## Integration Flow
 
@@ -435,9 +435,9 @@ Servy's stability and reliability are ensured through a comprehensive suite of u
 
 ### Continuous Integration and Coverage
 
-Every commit triggers the automated test workflow (`test.yml`) via GitHub Actions. Code coverage is measured across all projects in the solution, covering core libraries, UI components, and integration test suites. This ensures that process management logic, service wrappers, and user interfaces are regularly tested against the project's quality baseline.
+Every push to `main` triggers the automated test workflow (`test.yml`) via GitHub Actions across an x64 and ARM64 matrix, alongside a manual `workflow_dispatch` entry point. Pull requests are gated by `build.yml` (compilation) and `security.yml` (vulnerable-package scan); the full test suite runs once the change lands on `main`. Code coverage is measured across the solution's production projects - covering core libraries, infrastructure modules, UI components, and service wrappers - while excluding dedicated test suites (`-*.UnitTests;-*.IntegrationTests;-Servy.Testing`).
 
-The workflow integrates with Codecov and Coveralls to provide a historical view of test health and coverage trends as the codebase evolves. This CI/CD pipeline ensures that every change is verified before being merged, maintaining the stability and reliability expected of the platform.
+The workflow integrates with Codecov and Coveralls to provide a historical view of test health and coverage trends based on the primary x64 execution matrix node as the codebase evolves. This CI/CD pipeline ensures that merged changes are continuously validated against the project's quality baseline, maintaining the stability and reliability expected of the platform.
 
 ## Contributing
 
