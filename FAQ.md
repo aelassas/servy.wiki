@@ -326,7 +326,7 @@ Configure these fields in your service settings:
 
 When configured, Servy handles pings automatically:
 * **Startup:** Sends a GET request to `https://hc-ping.com/your-uuid/start` (if flags are enabled).
-* **Healthy Execution:** Sends a GET request to `https://hc-ping.com/your-uuid` on every successful health check loop pass.
+* **Healthy Execution:** Sends a GET request to `https://hc-ping.com/your-uuid` on a steady-state health check pass, or to `.../start` if the pass follows one or more failed checks (if flags are enabled).
 * **Failure or Crash:** Sends a GET request to `https://hc-ping.com/your-uuid/fail` when a crash occurs or recovery attempts are exhausted (if flags are enabled).
 
 ### How can I get failure alerts sent to Slack, Microsoft Teams, Phone Call, or WhatsApp?

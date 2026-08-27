@@ -12,7 +12,7 @@
 
 Servy supports optional service dependencies, allowing a service to start only after one or more other Windows services are running.
 
-Enter each dependent service by its service name (not the display name) on a new line or separate them with semicolons (`;`).
+Enter each service this service depends on by its service name (not the display name) on a new line or separate them with semicolons (`;`).
 
 This ensures that your service starts in the correct order and avoids errors if required services are not yet running.
 

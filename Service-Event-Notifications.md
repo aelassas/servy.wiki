@@ -20,7 +20,6 @@ Servy can notify users when a managed service fails by showing interactive Windo
 ### Common
 * Servy must be installed and running.
 * Access to the Windows Application Event Log.
-* PowerShell execution policy must allow running scripts. If restricted, run `Set-ExecutionPolicy RemoteSigned` from an elevated session.
 
 ### For Toast notifications (`ServyFailureNotification.ps1`)
 * Windows 10 or 11, Windows Server 2016+
@@ -65,6 +64,12 @@ You can test or run the notification script manually in a PowerShell window:
 ```
 
 The script will automatically parse the Event Log for the latest Servy errors and display a toast containing the service name and the specific error message.
+
+> [!NOTE]
+> The scheduled tasks are unaffected by the machine's PowerShell execution policy - they run through `ServyFailureNotification.vbs`, which invokes PowerShell with `-ExecutionPolicy Bypass`. Only this manual invocation is subject to it. If it is blocked, run the script the same way the task does rather than changing the machine policy:
+> ```powershell
+> powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Program Files\Servy\taskschd\ServyFailureNotification.ps1"
+> ```
 
 ## Email Notifications
 
