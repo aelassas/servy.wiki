@@ -271,7 +271,7 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
    ```
 
 > [!IMPORTANT]
-> Deleting it on the template is not enough - the clone gets its own copy from the image, so the
+> Deleting the staged dump archive on the template is not enough - the clone gets its own copy from the image, so the
 > removal has to run on each deployed VM after the restore.
 
 ## See Also
