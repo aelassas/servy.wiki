@@ -182,9 +182,27 @@ Because `Servy.Service.exe` executes directly under the identity of your configu
 * **Helper Extraction:** Extracting runtime helper binaries (such as `Servy.Restarter.exe`) during lifecycle recovery routines.
 * **Logging & Recovery:** Writing logs to `%ProgramData%\Servy\logs\Servy.Service.log` and serializing process recovery metadata (`%ProgramData%\Servy\recovery\`).
 
+Here is the updated markdown with the preservation behavior explicitly documented under the utility usage and tip sections.
+
+```markdown
+## The Servy Trust Boundary
+
+Servy operates under a **Single Trust Boundary** security model. All services managed by Servy execute and persist runtime data within a shared root vault directory: `%ProgramData%\Servy`.
+
+### Architectural Design & Runtime Permissions
+
+Because `Servy.Service.exe` executes directly under the identity of your configured service account, that account requires **Modify** permissions on the `%ProgramData%\Servy` directory tree to perform necessary runtime operations:
+
+* **Database Operations:** Writing service status updates to `%ProgramData%\Servy\db\Servy.db` requires POSIX/Win32 file locking permissions (`-wal` and `-shm` write-ahead logs) on the containing database directory.
+* **Helper Extraction:** Extracting runtime helper binaries (such as `Servy.Restarter.exe`) during lifecycle recovery routines.
+* **Logging & Recovery:** Writing logs to `%ProgramData%\Servy\logs\Servy.Service.log` and serializing process recovery metadata (`%ProgramData%\Servy\recovery\`).
+
 ### Executable Permission Hardening (Mandatory)
 
-While non-administrative runner accounts require **Modify** access at the directory level (`%ProgramData%\Servy`) to write log streams, database locks, and state files, restricting core binary executables and loaded assemblies to **Read & Execute** (`RX`) is **mandatory for production security**.
+While non-administrative runner accounts require **Modify** access at the directory level (`%ProgramData%\Servy`) to write log streams, database locks, and state files, restricting core binary executables and loaded assemblies to **Read & Execute** (`RX`) is **strictly mandatory for any custom account running a Servy service**.
+
+> [!CAUTION]
+> **Mandatory Script Execution:** If a custom account possesses **Modify** permissions on the `%ProgramData%\Servy` root vault and `Set-ServyExePermissions.ps1` has **not** been run for that specific account (or a group containing it), the Servy service will fail to start. Running this hardening script is required for service startup and operational stability.
 
 Running `Set-ServyExePermissions.ps1` protects your deployment against:
 * **Unprivileged Binary Replacement & Tampering:** Prevents a compromised service process or runner account from overwriting core binaries (`Servy.Service.exe`, `Servy.Restarter.exe`, etc.) to execute arbitrary code under elevated administrative contexts.
@@ -221,7 +239,13 @@ Run the script from an **Elevated (Administrator)** PowerShell session, specifyi
 .\Set-ServyExePermissions.ps1 -TargetAccount "CORP\app-gmsa$"
 ```
 
-The script executes a two-pass ACL update to safely convert directory-inherited permissions into explicit rules, purges previous `Modify` privileges for the specified account on the binaries, locks them down to `Read & Execute`, and preserves `Full Control` for `NT AUTHORITY\SYSTEM` and `BUILTIN\Administrators` using language-agnostic Well-Known SIDs.
+The script converts directory-inherited permissions into explicit rules, purges previous `Modify` privileges for the specified account on the binaries, locks them down to `Read & Execute`, and preserves `Full Control` for `NT AUTHORITY\SYSTEM` and `BUILTIN\Administrators` using language-agnostic Well-Known SIDs.
+
+> [!NOTE]
+> **Preservation of Existing Permissions:** Re-running `Set-ServyExePermissions.ps1` to configure new users or groups preserves all previously assigned custom permissions. Explicit ACEs established during prior script executions remain intact, allowing you to add runner accounts incrementally without revoking existing permissions.
+
+> [!TIP]
+> **Managing Multiple Service Accounts:** If you plan to manage dozens of custom runner accounts on a single server, consider creating a dedicated local or domain security group (e.g., `Servy-ServiceRunners`). You can run `Set-ServyExePermissions.ps1 -TargetAccount "Servy-ServiceRunners"` once, and simply add any new custom service accounts (`.\servy_svc`, `LocalService`, etc.) to that group.
 
 ### What This Means for Your Deployment
 
