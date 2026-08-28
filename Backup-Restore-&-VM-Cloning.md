@@ -13,7 +13,6 @@ This document covers backup and recovery procedures for Servy service configurat
    * [4. Key Storage vs. Dynamic Entropy Clarification](#4-key-storage-vs-dynamic-entropy-clarification)
 1. [Recommended VMware / Golden Image Deployment Workflow](#recommended-vmware--golden-image-deployment-workflow)
 
-
 ## Backup & Restore Utility Scripts
 
 Starting from **v10.0**, Servy includes two administrative PowerShell scripts located directly in `%ProgramFiles%\Servy\` (or the root of portable distributions) to streamline environment migrations, backup routines, and template-based provisioning. For versions prior to v10.0, the scripts can be downloaded directly from the official repository:
@@ -120,6 +119,7 @@ Starting from **v10.0**, Servy includes two administrative PowerShell scripts lo
 
 > [!IMPORTANT]
 > **CREDENTIAL RESET TO LOCALSYSYEM ON RESTORE**
+>
 > For security reasons, Windows Service Account logon credentials (Usernames and Passwords) are **never exported** into XML dumps. Restoring configurations via `Servy-Restore.ps1`, `servy-cli`, or Servy Manager will automatically reset all service logon identities to `LocalSystem`.
 > **Post-Restore Action Required:** If any restored service runs under a custom account (`.\test_svc`, `DOMAIN\svc_account`, or gMSA), you must manually re-enter the Logon Username and Password via Servy Manager, `servy-cli`, or PowerShell, and re-run executable hardening via `Set-ServyExePermissions.ps1`.
 
@@ -182,7 +182,7 @@ Both alterations invalidate the decryption capability of any `.dat` security fil
 To avoid DPAPI decryption failures across cloned virtual machines, do **not** attempt to copy `%ProgramData%\Servy\security\aes_key.dat` between OS instances. Instead, leverage `Servy-Dump.ps1` and `Servy-Restore.ps1` within your automated post-clone customization pipeline:
 
 ```text
-[ Golden Image / Template ] 
+[ Golden Image / Template ]
          │
          ├── 1. Install Servy (%ProgramFiles%\Servy)
          └── 2. Run Servy-Dump.ps1 (if pre-configured services exist)
