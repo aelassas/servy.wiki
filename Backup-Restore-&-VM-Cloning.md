@@ -140,7 +140,7 @@ Starting from **v10.0**, Servy includes two administrative PowerShell scripts lo
 > ```
 
 > [!IMPORTANT]
-> **CREDENTIAL RESET TO LOCALSYSYEM ON RESTORE**
+> **CREDENTIAL RESET TO LOCALSYSTEM ON RESTORE**
 >
 > For security reasons, Windows Service Account logon credentials (Usernames and Passwords) are **never exported** into XML dumps. Restoring configurations via `Servy-Restore.ps1`, `servy-cli`, or Servy Manager will automatically reset all service logon identities to `LocalSystem`.
 > **Post-Restore Action Required:** If any restored service runs under a custom account
