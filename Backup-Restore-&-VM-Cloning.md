@@ -77,6 +77,23 @@ Starting from **v10.0**, Servy includes two administrative PowerShell scripts lo
 .\Servy-Restore.ps1 -DumpArchivePath "C:\Backups\Servy_Dump.zip" -Install
 ```
 
+> [!WARNING]
+> **RESTORING OVERWRITES EXISTING SERVICES**
+>
+> `Servy-Restore.ps1` imports every configuration in the archive unconditionally. If a
+> service of the same name already exists on the target machine, its stored configuration
+> is **replaced**, and with `-Install` its Windows SCM registration is rewritten as well.
+> There is no prompt and no undo: any change made on the target since the dump was taken
+> is lost.
+>
+> This is harmless in the cloning workflow below, where the vault is purged first, but be
+> deliberate when restoring onto a machine that is already in service. Take a fresh dump of
+> the target before restoring an older archive over it:
+>
+> ```powershell
+> .\Servy-Dump.ps1 -DestinationArchivePath "C:\Backups\Servy_PreRestore.zip" -Overwrite
+> ```
+
 #### Parameters
 
 | Parameter | Type | Required | Description |
