@@ -268,10 +268,11 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
    Delete it as the last step of guest customization:
    ```powershell
    Remove-Item -LiteralPath "C:\Sysprep\Servy_Base_Dump.zip" -Force -ErrorAction SilentlyContinue
-   ```   
-   > [!IMPORTANT]
-   > Deleting it on the template is not enough - the clone gets its own copy from the image, so the
-   > removal has to run on each deployed VM after the restore.
+   ```
+
+> [!IMPORTANT]
+> Deleting it on the template is not enough - the clone gets its own copy from the image, so the
+> removal has to run on each deployed VM after the restore.
 
 ## See Also
 
