@@ -176,14 +176,31 @@ When managing virtualized infrastructure (VMware vSphere, Hyper-V, Azure VMs, AW
 
 ### 1. Will cloning VMs or deploying from templates break entropy and encryption?
 
-**YES (for the cloned instances).**
+**It depends on whether the clone is generalized.**
 
-When a virtual machine is cloned or deployed from a template, Windows generates a new system `MachineGuid` (or Sysprep resets the system SID and GUID).
+Servy binds its master AES key to two machine-specific inputs: the Windows DPAPI
+LocalMachine master key, and registry entropy read from
+`HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography\MachineGuid`.
 
-Because Servy binds its master AES encryption key (`aes_key.dat`) to a combination of **Windows DPAPI** and host registry entropy (`HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography\MachineGuid`):
+* **Sysprep / guest customization (`sysprep /generalize`, VMware Guest OS
+  Customization, Azure and AWS image deployment): YES, decryption breaks.**
+  Generalization regenerates both the machine SID and `MachineGuid`, and resets
+  the DPAPI machine keys. The cloned instance cannot decrypt `Password`,
+  `Parameters`, `EnvironmentVariables` or any other protected field in
+  `%ProgramData%\Servy\db\Servy.db`. Follow the workflow below.
 
-* The **source machine / template master** remains unaffected.
-* The **cloned instances** will fail to decrypt pre-existing encrypted fields (`Password`, `Parameters`, `EnvironmentVariables`, etc.) stored inside `%ProgramData%\Servy\db\Servy.db`.
+* **A raw clone with no generalization (VMware "Clone" without customization, a
+  Hyper-V export/import, a restored disk image): NO, decryption continues to
+  work.** Both the registry hive and the DPAPI machine keys are files on the
+  copied disk, so they are identical to the source and the existing vault stays
+  readable. No purge or re-import is required.
+
+* **The source machine / template master** is unaffected in either case.
+
+> [!WARNING]
+> A raw clone keeps the source machine's keys, which means every clone shares
+> them. If that is not acceptable in your environment, generalize the image and
+> follow the workflow below so each instance derives its own key.
 
 ### 2. Will changing Virtual CPU or RAM configurations break encryption?
 
