@@ -250,7 +250,7 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
          │
          ├── 1. Install Servy (%ProgramFiles%\Servy)
          └── 2. Run Servy-Dump.ps1 (if pre-configured services exist)
-         │      └─> .\Servy-Dump.ps1 -DestinationArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Overwrite
+         │      └─> .\Servy-Dump.ps1 -DestinationArchivePath "C:\Staging\Servy_Base_Dump.zip" -Overwrite
          │
          ▼ (VMware Clone / Sysprep Deployment)
 [ New Cloned VM Instance ]
