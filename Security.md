@@ -182,21 +182,6 @@ Because `Servy.Service.exe` executes directly under the identity of your configu
 * **Helper Extraction:** Extracting runtime helper binaries (such as `Servy.Restarter.exe`) during lifecycle recovery routines.
 * **Logging & Recovery:** Writing logs to `%ProgramData%\Servy\logs\Servy.Service.log` and serializing process recovery metadata (`%ProgramData%\Servy\recovery\`).
 
-Here is the updated markdown with the preservation behavior explicitly documented under the utility usage and tip sections.
-
-```markdown
-## The Servy Trust Boundary
-
-Servy operates under a **Single Trust Boundary** security model. All services managed by Servy execute and persist runtime data within a shared root vault directory: `%ProgramData%\Servy`.
-
-### Architectural Design & Runtime Permissions
-
-Because `Servy.Service.exe` executes directly under the identity of your configured service account, that account requires **Modify** permissions on the `%ProgramData%\Servy` directory tree to perform necessary runtime operations:
-
-* **Database Operations:** Writing service status updates to `%ProgramData%\Servy\db\Servy.db` requires POSIX/Win32 file locking permissions (`-wal` and `-shm` write-ahead logs) on the containing database directory.
-* **Helper Extraction:** Extracting runtime helper binaries (such as `Servy.Restarter.exe`) during lifecycle recovery routines.
-* **Logging & Recovery:** Writing logs to `%ProgramData%\Servy\logs\Servy.Service.log` and serializing process recovery metadata (`%ProgramData%\Servy\recovery\`).
-
 ### Executable Permission Hardening (Mandatory)
 
 While non-administrative runner accounts require **Modify** access at the directory level (`%ProgramData%\Servy`) to write log streams, database locks, and state files, restricting core binary executables and loaded assemblies to **Read & Execute** (`RX`) is **strictly mandatory for any custom account running a Servy service**.
