@@ -256,7 +256,7 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
 [ New Cloned VM Instance ]
          │
          ├── 3. Execute Sysprep / Guest Customization (New IP, Hostname, MachineGuid)
-         ├── 4. Ensure %ProgramData%\Servy is empty/uninitialized (Purge stale db/security folders)
+         ├── 4. Purge the stale vault: delete %ProgramData%\Servy\db and %ProgramData%\Servy\security
          ├── 5. Run Servy-Restore.ps1 -DumpArchivePath "C:\Staging\Servy_Dump.zip" -Install
          ├── 6. Re-enter Service Account Passwords (servy-cli / Servy Manager)
          └── 7. Run Set-ServyExePermissions.ps1 -TargetAccount "<RunnerAccount>"
@@ -270,7 +270,11 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
    .\Servy-Dump.ps1 -DestinationArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Overwrite
    ```
 3. **Deploy Clone:** Clone the VM in VMware and execute standard Guest OS Customization / Sysprep.
-4. **Cleanup the vault**: Ensure `%ProgramData%\Servy` is empty/uninitialized (Purge stale db/security folders)
+4. **Purge the Stale Vault:** On the cloned VM, delete the database and key material inherited from the template. Servy recreates both folders, with their hardened ACLs, on the next CLI operation.
+   ```powershell
+   Remove-Item -LiteralPath "$env:ProgramData\Servy\db" -Recurse -Force -ErrorAction SilentlyContinue
+   Remove-Item -LiteralPath "$env:ProgramData\Servy\security" -Recurse -Force -ErrorAction SilentlyContinue
+   ```
 5. **Restore Configurations:** On first boot of the newly cloned VM, run:
    ```powershell
    .\Servy-Restore.ps1 -DumpArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Install
@@ -290,6 +294,11 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
 > [!IMPORTANT]
 > Deleting the staged dump archive on the template is not enough - the clone gets its own copy from the image, so the
 > removal has to run on each deployed VM after the restore.
+
+> [!NOTE]
+> Only `db` and `security` folders need to be removed from the vault `%ProgramData%\Servy`. Deleting all of
+> `%ProgramData%\Servy` also discards `logs\` and `recovery\`, which is
+> unnecessary and costs you the service history from the template.
 
 ## See Also
 
