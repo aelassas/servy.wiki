@@ -64,6 +64,9 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 
 # Force overwrite of existing backup archive
 .\Servy-Dump.ps1 -DestinationArchivePath "C:\Backups\Servy_Dump.zip" -Overwrite
+
+# Force overwrite of existing backup archive and uninstalls each successfully exported service from the Windows SCM and removes it from the Servy database
+.\Servy-Dump.ps1 -DestinationArchivePath "C:\Backups\Servy_Dump.zip" -Overwrite -Uninstall
 ```
 
 #### Parameters
@@ -71,7 +74,6 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `-DestinationArchivePath` | `String` | **Yes** | Target zip archive destination file (e.g., `C:\Backups\Servy_Dump.zip`). If a directory path or trailing separator is provided, it writes to `$DestinationArchivePath\Servy_Dump.zip`; if no file extension is specified, `.zip` is appended. Use `-Overwrite` to replace an existing archive. |
-| `-Install` | `Switch` | No | Optionally installs each service into the Windows Service Control Manager (SCM) after importing its configuration. |
 | `-Overwrite` | `Switch` | No | Overwrite the destination dump archive if it already exists. |
 | `-Uninstall` | `Switch` | No | When present, uninstalls each successfully exported service from the Windows SCM and removes it from the Servy database. |
 
