@@ -84,6 +84,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 | `4` | I/O & Inspection Failure. The database could not be read, or the target destination path/directory is unwritable. |
 | `6` | Complete Export Failure. No service configurations could be exported; no output archive was generated. |
 | `7` | Partial Export Warning. The dump archive was successfully created, but one or more services failed to export. |
+| `8` | Archive Staging Mismatch. Staged configuration count does not match exported count; dump aborted. |
 
 > [!NOTE]
 > In an automated backup job, check that the archive file exists and is
