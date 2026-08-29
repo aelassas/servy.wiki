@@ -47,7 +47,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 
 ### Servy-Dump.ps1
 
-`Servy-Dump.ps1` inspects the local Servy SQLite database (`%ProgramData%\Servy\db\Servy.db`), enumerates all registered service definitions, and exports each service's configuration into an individual XML file using `Export-ServyServiceConfig`. See [Export & Import Services](https://www.google.com/search?q=./Export-Import-Services) for the configuration file format and the complete field reference. All XML definitions are then compressed into a single consolidated `.zip` archive.
+`Servy-Dump.ps1` inspects the local Servy SQLite database (`%ProgramData%\Servy\db\Servy.db`), enumerates all registered service definitions, and exports each service's configuration into an individual XML file using `Export-ServyServiceConfig`. See [Export & Import Services](./Export-Import-Services) for the configuration file format and the complete field reference. All XML definitions are then compressed into a single consolidated `.zip` archive.
 
 #### Script Features
 
@@ -70,9 +70,9 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `-DumpArchivePath` | `String` | **Yes** | Path specifying the target zip archive file to restore (e.g., `C:\Backups\Servy_Dump.zip`). If a directory path or trailing separator is provided, it writes to `$DumpArchivePath\Servy_Dump.zip`; if no file extension is specified, `.zip` is appended. Use `-Overwrite` to replace an existing archive. |
+| `-DestinationArchivePath` | `String` | **Yes** | Target zip archive destination file (e.g., `C:\Backups\Servy_Dump.zip`). If a directory path or trailing separator is provided, it writes to `$DestinationArchivePath\Servy_Dump.zip`; if no file extension is specified, `.zip` is appended. Use `-Overwrite` to replace an existing archive. |
 | `-Install` | `Switch` | No | Optionally installs each service into the Windows Service Control Manager (SCM) after importing its configuration. |
-| `-Overwrite` | `Switch` | No | Forces the script to overwrite the destination dump archive if it already exists. |
+| `-Overwrite` | `Switch` | No | Overwrite the destination dump archive if it already exists. |
 | `-Uninstall` | `Switch` | No | When present, uninstalls each successfully exported service from the Windows SCM and removes it from the Servy database. |
 
 #### Exit Codes
@@ -131,7 +131,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 | --- | --- | --- | --- |
 | `-DumpArchivePath` | `String` | **Yes** | Path specifying the target `.zip` backup archive to restore. |
 | `-Install` | `Switch` | No | Automatically registers each imported service with the Windows Service Control Manager (SCM). |
-| `-SkipIntegrityCheck` | `Switch` | No | Skips SHA-256 sidecar checksum verification if the `.sha256` sidecar file is absent. |
+| `-SkipIntegrityCheck` | `Switch` | No | Skips SHA-256 sidecar checksum verification entirely, whether or not a `.sha256` sidecar exists. |
 | `-MaxAllowedEntries` | `Int32` | No | Maximum number of entries permitted in the archive to prevent zip bomb attacks during extraction (defaults to `1000`, range: `1`-`100,000`). |
 | `-MaxUncompressedBytes` | `Int64` | No | Maximum total uncompressed size in bytes permitted during extraction (defaults to `104857600` bytes / 100 MB, range: `1`-`10737418240` bytes / 10 GB). |
 
@@ -143,6 +143,8 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 | `1` | Not running with Administrator privileges. |
 | `2` | The Servy PowerShell module (`Servy.psm1`) could not be located or imported. |
 | `3` | The specified dump archive does not exist. |
+| `4` | I/O & Extraction Failure. The archive could not be extracted, ACL hardening failed, or malformed entries were detected. |
+| `5` | Checksum Verification Failure. The `.sha256` sidecar is missing (without `-SkipIntegrityCheck`) or a hash mismatch was detected. |
 | `6` | Complete Import Failure. No service configurations could be imported from the archive. |
 | `7` | Partial Import Warning. The restore completed, but one or more services failed to import. |
 
