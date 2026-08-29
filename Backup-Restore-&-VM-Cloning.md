@@ -81,6 +81,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 | `1` | Not running with Administrator privileges. |
 | `2` | The Servy PowerShell module (`Servy.psm1`) could not be located or imported. |
 | `3` | The destination archive already exists and `-Overwrite` was not specified. |
+| `4` | I/O & Inspection Failure. The database could not be read, or the target destination path/directory is unwritable. |
 | `6` | Complete Export Failure. No service configurations could be exported; no output archive was generated. |
 | `7` | Partial Export Warning. The dump archive was successfully created, but one or more services failed to export. |
 
