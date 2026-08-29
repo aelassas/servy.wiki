@@ -134,7 +134,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 | --- | --- | --- | --- |
 | `-DumpArchivePath` | `String` | **Yes** | Path specifying the target `.zip` backup archive to restore. |
 | `-Install` | `Switch` | No | Automatically registers each imported service with the Windows Service Control Manager (SCM). |
-| `-SkipIntegrityCheck` | `Switch` | No | Skips SHA-256 sidecar checksum verification entirely, whether or not a `.sha256` sidecar exists. |
+| `-SkipIntegrityCheck` | `Switch` | No | Skips SHA-256 sidecar verification entirely: the archive is restored without an integrity check, whether the `.sha256` sidecar is absent, stale, or mismatching. |
 | `-MaxAllowedEntries` | `Int32` | No | Maximum number of entries permitted in the archive to prevent zip bomb attacks during extraction (defaults to `1000`, range: `1`-`100,000`). |
 | `-MaxUncompressedBytes` | `Int64` | No | Maximum total uncompressed size in bytes permitted during extraction (defaults to `104857600` bytes / 100 MB, range: `1`-`10737418240` bytes / 10 GB). |
 
