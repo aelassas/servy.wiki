@@ -18,16 +18,41 @@ This document covers backup and recovery procedures for Servy service configurat
 ## Backup & Restore Utility Scripts
 
 Starting from **v10.0**, Servy includes two administrative PowerShell scripts located directly in `%ProgramFiles%\Servy\` (or the root of portable distributions) to streamline environment migrations, backup routines, and template-based provisioning. For versions prior to v10.0, the scripts can be downloaded directly from the official repository:
-* [`Servy-Dump.ps1`](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy-Dump.ps1)
-* [`Servy-Restore.ps1`](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy-Restore.ps1)
+* [`Servy-Dump.ps1`](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy-Dump.ps1) (`main` branch)
+* [`Servy-Restore.ps1`](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy-Restore.ps1) (`main` branch)
+
+For the .NET Framework 4.8 build, the scripts can be downloaded directly from the `net48` branch:
+
+* [`Servy-Dump.ps1`](https://github.com/aelassas/servy/blob/net48/src/Servy.CLI/Servy-Dump.ps1) (`net48` branch)
+* [`Servy-Restore.ps1`](https://github.com/aelassas/servy/blob/net48/src/Servy.CLI/Servy-Restore.ps1) (`net48` branch)
+
+> [!IMPORTANT]
+> **SYSTEM REQUIREMENTS & OS FLOORS**
+>
+> Both scripts require Administrator privileges (`exit code 1`).
+> * **`main` Branch (.NET 10.0+ / Modern Builds):**
+> * **`Servy-Dump.ps1`**: Requires **Windows 10 / Windows Server 2016 or later** and **PowerShell 5.1+**. It queries `Servy.db` using the OS-native `%SystemRoot%\System32\winsqlite3.dll` with native UTF-16 marshaling.
+> * **`Servy-Restore.ps1`**: Requires **Windows 10 / Windows Server 2016 or later** and **PowerShell 5.1+**.
+> 
+> 
+> * **`net48` Branch (.NET Framework 4.8 / Legacy Builds):**
+> * **`Servy-Dump.ps1`**: Supports **Windows 7 SP1 / Windows Server 2008 R2 or later** and **PowerShell 2.0+**. Uses a multi-tier database inspection layer (prefers `System.Data.SQLite.dll` or `e_sqlite3.dll` in the Servy installation directory, with dynamic fallback to `winsqlite3.dll` / `sqlite3.dll`).
+> * **`Servy-Restore.ps1`**: Supports **Windows 7 SP1 / Windows Server 2008 R2 or later** and **PowerShell 2.0+**. Uses native COM `Shell.Application` extraction as a fallback when `Expand-Archive` or `.NET ZipFile` is unavailable.
+> 
+> 
+> * **Cross-Version Restore Compatibility:**
+>
+> `Servy-Restore.ps1` has no direct SQLite interop dependency—it operates via `Import-ServyServiceConfig`. Dump archives generated on modern machines can be restored directly onto legacy Windows 7 / Server 2008 R2 targets using the `net48` branch version of `Servy-Restore.ps1`.
 
 ### Servy-Dump.ps1
 
-`Servy-Dump.ps1` inspects the local Servy SQLite database (`%ProgramData%\Servy\db\Servy.db`), enumerates all registered service definitions, and exports each service's configuration into an individual XML file using `Export-ServyServiceConfig`. See [Export & Import Services](./Export-Import-Services) for the configuration file format and the complete field reference. All XML definitions are then compressed into a single consolidated `.zip` archive.
+`Servy-Dump.ps1` inspects the local Servy SQLite database (`%ProgramData%\Servy\db\Servy.db`), enumerates all registered service definitions, and exports each service's configuration into an individual XML file using `Export-ServyServiceConfig`. See [Export & Import Services](https://www.google.com/search?q=./Export-Import-Services) for the configuration file format and the complete field reference. All XML definitions are then compressed into a single consolidated `.zip` archive.
 
 #### Script Features
-* **Native Interop:** Queries `Servy.db` using Windows native `%SystemRoot%\System32\winsqlite3.dll` without requiring external DLL installations.
-* **Sanitized Filenames:** Automatically sanitizes service names containing illegal filesystem characters.
+
+* **Native & Multi-Tier Interop:** On `main` branch, queries `Servy.db` using Windows native `%SystemRoot%\System32\winsqlite3.dll` without requiring external DLL installations. On `net48` branch, uses managed `System.Data.SQLite.dll` / `e_sqlite3.dll` with dynamic `kernel32` fallback.
+* **Per-Service Error Isolation:** Individual export failures do not delete successfully exported files or abort the entire process. If at least one service exports, the zip archive is produced and exit code `7` is returned.
+* **Sanitized Filenames & Encoding Safety:** Automatically sanitizes service names containing illegal filesystem characters and uses native UTF-16 marshaling to safely handle Unicode service names (e.g., `Café-Svc` or `服务`).
 * **Safety Checks:** Requires elevated Administrator privileges and blocks accidental overwrites unless explicit permission is granted.
 
 #### Syntax & Usage
@@ -51,9 +76,9 @@ Starting from **v10.0**, Servy includes two administrative PowerShell scripts lo
 
 | Code | Meaning |
 | --- | --- |
-| `0` | Success. Note this is also returned when no database exists or no services are registered, in which case **no archive is written**. |
+| `0` | Success. All registered service configurations were successfully exported and archived. (Note: Also returned when no database exists or no services are registered, in which case **no archive is written**). |
 | `1` | Not running with Administrator privileges. |
-| `2` | The Servy PowerShell module (`Servy.psm1`) could not be imported. |
+| `2` | The Servy PowerShell module (`Servy.psm1`) could not be located or imported. |
 | `3` | The destination archive already exists and `-Overwrite` was not specified. |
 | `6` | Complete Export Failure. No service configurations could be exported; no output archive was generated. |
 | `7` | Partial Export Warning. The dump archive was successfully created, but one or more services failed to export. |
@@ -107,7 +132,7 @@ Starting from **v10.0**, Servy includes two administrative PowerShell scripts lo
 | --- | --- |
 | `0` | Success. Also returned when the archive contains no XML configuration files, in which case **nothing is imported**. |
 | `1` | Not running with Administrator privileges. |
-| `2` | The Servy PowerShell module (`Servy.psm1`) could not be imported. |
+| `2` | The Servy PowerShell module (`Servy.psm1`) could not be located or imported. |
 | `3` | The specified dump archive does not exist. |
 
 ## Security Warnings & Credential Handling
