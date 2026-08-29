@@ -306,9 +306,13 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
 ### Automation Steps
 
 1. **Prepare Golden Template:** Install Servy on the master image.
-2. **Export Base Configurations (Optional):** If your template includes standard base service definitions, run:
+2. **Export Base Configurations:** If your template includes standard base service definitions, run:
     ```powershell
     .\Servy-Dump.ps1 -DestinationArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Overwrite
+    ```
+    Use `-Uninstall` option if you want to uninstall all successfully exported Servy services:
+    ```powershell
+    .\Servy-Dump.ps1 -DestinationArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Overwrite -Uninstall
     ```
 3. **Deploy Clone:** Clone the VM in VMware and execute standard Guest OS Customization / Sysprep.
 4. **Purge the Stale Vault:** On the cloned VM, delete the database and key material inherited from the template. Servy recreates both folders, with their hardened ACLs, on the next CLI operation.
