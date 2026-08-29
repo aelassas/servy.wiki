@@ -135,6 +135,8 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 | `1` | Not running with Administrator privileges. |
 | `2` | The Servy PowerShell module (`Servy.psm1`) could not be located or imported. |
 | `3` | The specified dump archive does not exist. |
+| `6` | Complete Import Failure. No service configurations could be imported from the archive. |
+| `7` | Partial Import Warning. The restore completed, but one or more services failed to import. |
 
 ## Security Warnings & Credential Handling
 
