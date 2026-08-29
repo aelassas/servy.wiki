@@ -33,13 +33,13 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 > * **`main` Branch (.NET 10.0+ / Modern Builds):**
 >   * **`Servy-Dump.ps1`**: Requires **Windows 10 / Windows Server 2016 or later** and **PowerShell 5.1+**. It queries `Servy.db` using the OS-native `%SystemRoot%\System32\winsqlite3.dll` with native UTF-16 marshaling.
 >   * **`Servy-Restore.ps1`**: Requires **Windows 10 / Windows Server 2016 or later** and **PowerShell 5.1+**.
-> 
-> 
+>
+>
 > * **`net48` Branch (.NET Framework 4.8 / Legacy Builds):**
 >   * **`Servy-Dump.ps1`**: Supports **Windows 7 SP1 / Windows Server 2008 R2 or later** and **PowerShell 2.0+**. Uses a multi-tier database inspection layer (prefers `System.Data.SQLite.dll` or `e_sqlite3.dll` in the Servy installation directory, with dynamic fallback to `winsqlite3.dll` / `sqlite3.dll`).
 >   * **`Servy-Restore.ps1`**: Supports **Windows 7 SP1 / Windows Server 2008 R2 or later** and **PowerShell 2.0+**. Uses native COM `Shell.Application` extraction as a fallback when `Expand-Archive` or `.NET ZipFile` is unavailable.
-> 
-> 
+>
+>
 > * **Cross-Version Restore Compatibility:**
 >
 >   `Servy-Restore.ps1` has no direct SQLite interop dependency - it operates via `Import-ServyServiceConfig`. Dump archives generated on modern machines can be restored directly onto legacy Windows 7 / Server 2008 R2 targets using the `net48` branch version of `Servy-Restore.ps1`.
