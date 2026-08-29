@@ -266,28 +266,28 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
 
 1. **Prepare Golden Template:** Install Servy on the master image.
 2. **Export Base Configurations (Optional):** If your template includes standard base service definitions, run:
-  ```powershell
-  .\Servy-Dump.ps1 -DestinationArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Overwrite
-  ```
+    ```powershell
+    .\Servy-Dump.ps1 -DestinationArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Overwrite
+    ```
 3. **Deploy Clone:** Clone the VM in VMware and execute standard Guest OS Customization / Sysprep.
 4. **Purge the Stale Vault:** On the cloned VM, delete the database and key material inherited from the template. Servy recreates both folders, with their hardened ACLs, on the next CLI operation.
-  ```powershell
-  Remove-Item -LiteralPath "$env:ProgramData\Servy\db" -Recurse -Force -ErrorAction SilentlyContinue
-  Remove-Item -LiteralPath "$env:ProgramData\Servy\security" -Recurse -Force -ErrorAction SilentlyContinue
-  ```
+    ```powershell
+    Remove-Item -LiteralPath "$env:ProgramData\Servy\db" -Recurse -Force -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath "$env:ProgramData\Servy\security" -Recurse -Force -ErrorAction SilentlyContinue
+    ```
 5. **Restore Configurations:** On first boot of the newly cloned VM, run:
-  ```powershell
-  .\Servy-Restore.ps1 -DumpArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Install
-  ```
+    ```powershell
+    .\Servy-Restore.ps1 -DumpArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Install
+    ```
 Servy will automatically initialize a brand-new `aes_key.dat` tied to the new VM's unique `MachineGuid` and DPAPI scope.
 6. **Re-apply Logon Credentials & Binary Hardening:** Re-assign custom service runner credentials and enforce mandatory binary permissions:
-  ```powershell
-  .\Set-ServyExePermissions.ps1 -TargetAccount "DOMAIN\svc-runner"
-  ```
+    ```powershell
+    .\Set-ServyExePermissions.ps1 -TargetAccount "DOMAIN\svc-runner"
+    ```
 7. **Remove the staged dump archive.** The archive is plaintext (see the security warning above) and, staged inside the golden image, it is replicated to every VM deployed from that template. Delete it as the last step of guest customization:
-  ```powershell
-  Remove-Item -LiteralPath "C:\Sysprep\Servy_Base_Dump.zip" -Force -ErrorAction SilentlyContinue
-  ```
+    ```powershell
+    Remove-Item -LiteralPath "C:\Sysprep\Servy_Base_Dump.zip" -Force -ErrorAction SilentlyContinue
+    ```
 
 > [!IMPORTANT]
 > Deleting the staged dump archive on the template is not enough - the clone gets its own copy from the image, so the
