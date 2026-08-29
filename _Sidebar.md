@@ -21,7 +21,7 @@
 1. [Service Event Notifications](./Service-Event-Notifications)
 1. [Comparison with Alternatives](./Comparison-with-Alternatives)
 1. [Security](./Security)
-1. [Backup, Restore & VM Cloning](./Backup-Restore-&-VM-Cloning)
+1. [Backup/Restore & VM Cloning](./Backup-Restore-&-VM-Cloning)
 1. [Architecture](./Architecture)
 1. [Building from Source](./Building-from-Source)
 1. [Troubleshooting](./Troubleshooting)
