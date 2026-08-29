@@ -70,8 +70,11 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `-DestinationArchivePath` | `String` | **Yes** | Path specifying the target zip archive file (e.g., `C:\Backups\Servy_Dump.zip`). |
-| `-Overwrite` | `Switch` | No | Forces the script to replace the destination archive if it already exists. |
+| `-DumpArchivePath` | `String` | **Yes** | Path specifying the target zip archive file to restore (e.g., `C:\Backups\Servy_Dump.zip`). |
+| `-Install` | `Switch` | No | Optionally installs each service into the Windows Service Control Manager (SCM) after importing its configuration. |
+| `-SkipIntegrityCheck` | `Switch` | No | Skips SHA-256 sidecar checksum verification if the `.sha256` sidecar file is absent. |
+| `-MaxAllowedEntries` | `Int32` | No | Maximum number of entries permitted in the archive to prevent zip bomb attacks during extraction (defaults to `1000`). |
+| `-MaxUncompressedBytes` | `Int64` | No | Maximum total uncompressed size in bytes permitted during extraction (defaults to `104857600` bytes / 100 MB). |
 
 #### Exit Codes
 
@@ -82,6 +85,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 | `2` | The Servy PowerShell module (`Servy.psm1`) could not be located or imported. |
 | `3` | The destination archive already exists and `-Overwrite` was not specified. |
 | `4` | I/O & Inspection Failure. The database could not be read, or the target destination path/directory is unwritable. |
+| `5` | Setup Compilation Failure. Failed to compile native SQLite dynamic P/Invoke assembly bindings. |
 | `6` | Complete Export Failure. No service configurations could be exported; no output archive was generated. |
 | `7` | Partial Export Warning. The dump archive was successfully created, but one or more services failed to export. |
 | `8` | Archive Staging Mismatch. Staged configuration count does not match exported count; dump aborted. |
