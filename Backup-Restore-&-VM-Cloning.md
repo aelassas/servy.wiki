@@ -70,11 +70,10 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `-DumpArchivePath` | `String` | **Yes** | Path specifying the target zip archive file to restore (e.g., `C:\Backups\Servy_Dump.zip`). |
+| `-DumpArchivePath` | `String` | **Yes** | Path specifying the target zip archive file to restore (e.g., `C:\Backups\Servy_Dump.zip`). If a directory path or trailing separator is provided, it writes to `$DumpArchivePath\Servy_Dump.zip`; if no file extension is specified, `.zip` is appended. Use `-Overwrite` to replace an existing archive. |
 | `-Install` | `Switch` | No | Optionally installs each service into the Windows Service Control Manager (SCM) after importing its configuration. |
-| `-SkipIntegrityCheck` | `Switch` | No | Skips SHA-256 sidecar checksum verification if the `.sha256` sidecar file is absent. |
-| `-MaxAllowedEntries` | `Int32` | No | Maximum number of entries permitted in the archive to prevent zip bomb attacks during extraction (defaults to `1000`, range: `1`-`100,000`). |
-| `-MaxUncompressedBytes` | `Int64` | No | Maximum total uncompressed size in bytes permitted during extraction (defaults to `104857600` bytes / 100 MB, range: `1`-`10737418240` bytes / 10 GB). |
+| `-Overwrite` | `Switch` | No | Forces the script to overwrite the destination dump archive if it already exists. |
+| `-Uninstall` | `Switch` | No | When present, uninstalls each successfully exported service from the Windows SCM and removes it from the Servy database. |
 
 #### Exit Codes
 
@@ -132,6 +131,9 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 | --- | --- | --- | --- |
 | `-DumpArchivePath` | `String` | **Yes** | Path specifying the target `.zip` backup archive to restore. |
 | `-Install` | `Switch` | No | Automatically registers each imported service with the Windows Service Control Manager (SCM). |
+| `-SkipIntegrityCheck` | `Switch` | No | Skips SHA-256 sidecar checksum verification if the `.sha256` sidecar file is absent. |
+| `-MaxAllowedEntries` | `Int32` | No | Maximum number of entries permitted in the archive to prevent zip bomb attacks during extraction (defaults to `1000`, range: `1`-`100,000`). |
+| `-MaxUncompressedBytes` | `Int64` | No | Maximum total uncompressed size in bytes permitted during extraction (defaults to `104857600` bytes / 100 MB, range: `1`-`10737418240` bytes / 10 GB). |
 
 #### Exit Codes
 
