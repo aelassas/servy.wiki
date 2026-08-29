@@ -42,7 +42,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 > 
 > * **Cross-Version Restore Compatibility:**
 >
->   `Servy-Restore.ps1` has no direct SQLite interop dependency—it operates via `Import-ServyServiceConfig`. Dump archives generated on modern machines can be restored directly onto legacy Windows 7 / Server 2008 R2 targets using the `net48` branch version of `Servy-Restore.ps1`.
+>   `Servy-Restore.ps1` has no direct SQLite interop dependency - it operates via `Import-ServyServiceConfig`. Dump archives generated on modern machines can be restored directly onto legacy Windows 7 / Server 2008 R2 targets using the `net48` branch version of `Servy-Restore.ps1`.
 >
 
 ### Servy-Dump.ps1
