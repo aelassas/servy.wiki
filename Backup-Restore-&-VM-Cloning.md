@@ -136,11 +136,15 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 > There is no prompt and no undo: any change made on the target since the dump was taken
 > is lost.
 >
-> This is harmless in the cloning workflow below, where the vault is purged first, but be
-> deliberate when restoring onto a machine that is already in service. Take a fresh dump of
-> the target before restoring an older archive over it:
+> This behavior is intentional in the golden image cloning workflow below, where stale inherited configuration is purged prior to importing. However, be deliberate when restoring onto a machine that is actively in service.
+>
+> **Important Cryptographic Prerequisite:**
+> You can only create a pre-restore safety dump if the target system's local machine identity and DPAPI keys are intact. If the target OS has already undergone Sysprep, a Windows reinstall, or a machine SID regeneration, its existing database cannot be decrypted by `Servy-Dump.ps1`; the stale vault must be purged instead.
+>
+> If the target machine's DPAPI scope is intact and active services are running, take a fresh safety dump **before** restoring over them:
 >
 > ```powershell
+> # Take a safety backup on an active, healthy host prior to running a restore
 > .\Servy-Dump.ps1 -DestinationArchivePath "C:\Backups\Servy_PreRestore.zip" -Overwrite
 > ```
 
