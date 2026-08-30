@@ -337,7 +337,7 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
     ```powershell
     .\Servy-Dump.ps1 -DestinationArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Overwrite
     ```
-    Use the `-Uninstall` option if you want to uninstall all successfully exported Servy services from Windows Service Control Manager (SCM) and the Servy database:
+    Use the `-Uninstall` switch to remove every successfully exported service from both the Windows Service Control Manager (SCM) and the Servy database:
     ```powershell
     .\Servy-Dump.ps1 -DestinationArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Overwrite -Uninstall
     ```
