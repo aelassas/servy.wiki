@@ -10,7 +10,7 @@ The `Servy-Dump.ps1` and `Servy-Restore.ps1` utility scripts exist specifically 
    * [Servy-Dump.ps1](#servy-dumpps1)
    * [Servy-Restore.ps1](#servy-restoreps1)
 1. [Security Warnings & Credential Handling](#security-warnings--credential-handling)
-   * [What Does Not Survive a Dump/Restore Cycle](#what-does-not-survive-a-dumprestore-cycle)
+   * [What does not survive a dump/restore cycle?](#what-does-not-survive-a-dumprestore-cycle)
 1. [Virtual Machine Cloning & Migration (VMware / Hyper-V)](#virtual-machine-cloning--migration-vmware--hyper-v)
    * [1. Will cloning VMs or deploying from templates break entropy and encryption?](#1-will-cloning-vms-or-deploying-from-templates-break-entropy-and-encryption)
    * [2. Will changing Virtual CPU or RAM configurations break encryption?](#2-will-changing-virtual-cpu-or-ram-configurations-break-encryption)
@@ -206,7 +206,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 > or the [PowerShell module](./Servy-PowerShell-Module), and re-run executable hardening
 > via `Set-ServyExePermissions.ps1` (see [Security](./Security)).
 
-### What Does Not Survive a Dump/Restore Cycle
+### What does not survive a dump/restore cycle?
 
 Not every field in a service definition is carried through an export. Plan for these
 before relying on a restored clone being identical to its template:
