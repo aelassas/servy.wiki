@@ -117,7 +117,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 #### Syntax & Usage
 
 ```powershell
-# Restore service configurations (imports definitions into Servy database)
+# Restore service configurations (imports definitions into the Servy database)
 .\Servy-Restore.ps1 -DumpArchivePath "C:\Backups\Servy_Dump.zip"
 
 # Restore service configurations AND install them into Windows SCM
@@ -132,7 +132,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 >
 > `Servy-Restore.ps1` imports every configuration in the archive unconditionally. If a
 > service of the same name already exists on the target machine, its stored configuration
-> is **replaced**, and with `-Install` its Windows SCM registration is rewritten as well.
+> is **replaced**; and with the `-Install` option, its Windows SCM registration is rewritten as well.
 > There is no prompt and no undo: any change made on the target since the dump was taken
 > is lost.
 >
