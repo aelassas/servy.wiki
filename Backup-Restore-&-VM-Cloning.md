@@ -284,14 +284,16 @@ Servy does not inspect or bind keying material to network adapters, IP addresses
 * **Key Storage:** Encrypted key material (`aes_key.dat`) is stored on disk in `%ProgramData%\Servy\security\`.
 * **Dynamic Entropy:** Additional runtime entropy is derived directly from the operating system registry (`MachineGuid`).
 
+If `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography\MachineGuid` is missing, unreadable, or restricted by registry permissions during initial key generation, Servy falls back to using the host's `Environment.MachineName` as its dynamic entropy source and logs a critical security degradation event. A hostname is predictable and not unique per OS installation; two clones sharing a hostname would derive identical entropy. Furthermore, if a system running under this fallback state is subsequently renamed, the entropy calculation changes and breaks decryption for all protected fields.
+
 > [!WARNING]
-> If `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography\MachineGuid` is missing
-> or unreadable, Servy falls back to the machine's hostname as its entropy
-> source and logs `CRITICAL SECURITY DEGRADATION` to the event log and the file
-> log. A hostname is predictable and is not unique per OS installation, so two
-> clones that share a name would derive the same entropy. If you see that
-> message on a provisioned VM, confirm the registry value was created by the
-> guest customization step before putting the machine into service.
+> **DYNAMIC ENTROPY DEPENDENCY & REGISTRY SENSITIVITY**
+> Servy binds its DPAPI master key (`%ProgramData%\Servy\security\aes_key.dat`) to the system's `MachineGuid`. If `MachineGuid` is modified, deleted, corrupted, or blocked by registry permissions on an active installation, Servy will fail to unprotect its keying material; causing Servy Manager, `servy-cli`, and the background service to immediately fail decryption and halt operations.
+> If you encounter a decryption failure on an existing installation:
+> * Restore the original `MachineGuid` string in `HKLM\SOFTWARE\Microsoft\Cryptography`.
+> * Fix registry Access Control Lists (ACLs) if permission restrictions prevent Servy from reading `MachineGuid`.
+> * Revert the hostname if running under the fallback state.
+> * Otherwise, if a valid pre-existing dump archive is available, purge the stale vault (`%ProgramData%\Servy\db` and `%ProgramData%\Servy\security`) and restore configurations using `Servy-Restore.ps1`.
 
 > [!NOTE]
 > Key material written by Servy 7.8 or earlier carries no entropy. Servy reads it

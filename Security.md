@@ -75,8 +75,23 @@ In previous versions, Servy relied on Windows defaults for the `%ProgramData%\Se
 
 Servy uses the Windows Data Protection API (DPAPI) with an added security layer. To prevent binary analysis (where someone reads the source code to find a secret), Servy derives its encryption entropy from your computer's unique `MachineGuid`.
 
-  * **Why it is safe:** Encryption entropy is derived at runtime from your Windows Registry rather than hardcoded in the application binary.
-  * **Non-Portable:** Because every computer has a different ID, your `aes_key.dat` file is useless if copied to another machine.
+* **Why it is safe:** Encryption entropy is derived at runtime from your Windows Registry rather than hardcoded in the application binary.
+* **Non-Portable:** Because every computer has a different ID, your `aes_key.dat` file is useless if copied to another machine.
+
+If `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography\MachineGuid` is missing, unreadable, or restricted by registry permissions, Servy logs a critical security degradation error and falls back to deriving entropy from the host's `Environment.MachineName`. Under this fallback mode, renaming the host computer alters the entropy calculation and permanently breaks decryption for all protected configuration fields.
+
+> [!CAUTION]
+> **DYNAMIC ENTROPY DEPENDENCY & REGISTRY SENSITIVITY**
+>
+> Servy binds its DPAPI master key (`%ProgramData%\Servy\security\aes_key.dat`) to the system's `MachineGuid`. If `MachineGuid` is modified, deleted, corrupted, or blocked by registry permissions on an active installation, Servy will fail to unprotect its keying material; causing Servy Manager, `servy-cli`, and the background service to immediately fail decryption and halt operations.
+>
+> If `MachineGuid` is missing or unreadable during initial key generation, Servy falls back to using the machine's hostname (`Environment.MachineName`) as its dynamic entropy source and logs a critical security degradation event. If the host is subsequently renamed while running under this fallback state, DPAPI decryption will also fail.
+>
+> To recover from a decryption failure without re-importing service configurations:
+> * Restore the original `MachineGuid` string in `HKLM\SOFTWARE\Microsoft\Cryptography`.
+> * Fix registry Access Control Lists (ACLs) if permission restrictions prevent Servy from reading `MachineGuid`.
+> * Revert the hostname if running under the fallback state.
+> * Otherwise, if a valid pre-existing dump archive is available, purge the stale vault (`%ProgramData%\Servy\db` and `%ProgramData%\Servy\security`) and restore configurations using `Servy-Restore.ps1` (see [Backup/Restore & VM Cloning](./Backup-Restore-&-VM-Cloning)).
 
 ### 3. Cryptographic Key Derivation (HKDF)
 
