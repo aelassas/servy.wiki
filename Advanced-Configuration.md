@@ -86,7 +86,7 @@ These settings configure data storage and encryption locations across the Servy 
 | `Security:AESKeyFilePath` | `C:\ProgramData\Servy\security\aes_key.dat` | Absolute path to the AES encryption key file used to protect sensitive service credentials. |
 | `Security:AESIVFilePath` | `C:\ProgramData\Servy\security\aes_iv.dat` | **(Legacy)** Absolute path to the static AES Initialization Vector (IV) file used by the v1 cipher format (Servy < 6.5). Unused in current builds (`AllowLegacyV1Decryption = false`). |
 
-Here's a sample `appsettings.service.json`:
+Here's a sample shared core settings `appsettings.service.json`:
 ```json
 {
   "ConnectionStrings": {
@@ -94,42 +94,17 @@ Here's a sample `appsettings.service.json`:
   },
   "Security": {
     "AESKeyFilePath": "C:\\ProgramData\\Servy\\security\\aes_key.dat"
-  },
-  "Timing": {
-    "WaitChunkMs": 5000,
-    "ScmAdditionalTimeMs": 15000
-  },
-  "LogLevel": "INFO",
-  "EnableSizeRotation": true,
-  "LogRotationSizeMB": 10,
-  "LogRollingInterval": "Daily",
-  "MaxBackupLogFiles": 10,
-  "UseLocalTimeForRotation": true,
-  "EnableEventLog": true
+  }
 }
 ```
 
-Here's a sample `Servy.Service.Net48.exe.config`:
+Here's a sample shared core settings `Servy.Service.Net48.exe.config`:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <appSettings>
-    <!-- Shared Core Settings -->
     <add key="DefaultConnection" value="Data Source=C:\ProgramData\Servy\db\Servy.db;Busy Timeout=5000;Journal Mode=WAL;Pooling=True;" />
     <add key="Security:AESKeyFilePath" value="C:\ProgramData\Servy\security\aes_key.dat" />
-
-    <!-- Timing Configurations -->
-    <add key="Timing:WaitChunkMs" value="5000" />
-    <add key="Timing:ScmAdditionalTimeMs" value="15000" />
-
-    <!-- Logging Configurations -->
-    <add key="LogLevel" value="INFO" />
-    <add key="EnableSizeRotation" value="true" />
-    <add key="LogRotationSizeMB" value="10" />
-    <add key="LogRollingInterval" value="Daily" />
-    <add key="MaxBackupLogFiles" value="10" />
-    <add key="UseLocalTimeForRotation" value="true" />
-    <add key="EnableEventLog" value="true" />
   </appSettings>
 </configuration>
 ```
