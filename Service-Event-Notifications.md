@@ -141,7 +141,7 @@ In addition to local toasts and emails, Servy supports real-time out-of-band not
 Servy executes asynchronous HTTP GET calls based on operational lifecycle states:
 
 * **Startup Notification (`/start`):** When `--enableHeartbeatUrlFlags` is enabled, Servy issues a ping to `https://hc-ping.com/your-uuid/start` upon service startup to notify your monitoring platform that the process has initialized.
-* **Periodic Health Check Ping:** Every successful health check iteration transmits a ping to `https://hc-ping.com/your-uuid` to refresh the uptime timer.
+* **Periodic Health Check Ping:** A health check that finds the process healthy in steady state pings the exact base URL (`https://hc-ping.com/your-uuid`) to refresh the uptime timer. A healthy check that follows one or more failed checks instead re-sends `/start` (when `--enableHeartbeatUrlFlags` is enabled), signalling that the service recovered - see [Health Monitoring & Recovery](./Health-Monitoring-&-Recovery) for the full ping rules.
 * **Failure Alert Ping (`/fail`):** When a child process crashes, health check retries fail, or restart quotas are exceeded, Servy immediately fires a ping to `https://hc-ping.com/your-uuid/fail` (when `--enableHeartbeatUrlFlags` is enabled) to trigger instant alerts across your connected platforms (Slack, PagerDuty, Teams, SMS).
 
 ```powershell
