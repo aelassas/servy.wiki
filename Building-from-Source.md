@@ -67,5 +67,5 @@ On `main`, the test runner uses Microsoft.Testing.Platform (MTP) as configured i
     ```
 * Alternatively, run individual test executables directly:
     ```powershell
-    dotnet run --project src\Servy.Core.UnitTests\Servy.Core.UnitTests.csproj
+    dotnet run --project tests\Servy.Core.UnitTests\Servy.Core.UnitTests.csproj
     ```
