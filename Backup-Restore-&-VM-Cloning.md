@@ -206,7 +206,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 >
 > For security reasons, Windows Service Account logon credentials (usernames and passwords) are **never exported** into XML dumps. Restoring configurations via `Servy-Restore.ps1`, `servy-cli`, or Servy Manager will automatically reset all service logon identities to `LocalSystem`.
 >
-> **Post-Restore Action Required:** 
+> **Post-Restore Action Required:**
 >
 > If any restored service runs under a custom account
 > (`.\test_svc`, `DOMAIN\svc_account`, or gMSA), you must manually re-enter the logon
@@ -288,6 +288,7 @@ If `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography\MachineGuid` is missing, 
 
 > [!WARNING]
 > **DYNAMIC ENTROPY DEPENDENCY & REGISTRY SENSITIVITY**
+>
 > Servy binds its DPAPI master key (`%ProgramData%\Servy\security\aes_key.dat`) to the system's `MachineGuid`. If `MachineGuid` is modified, deleted, corrupted, or blocked by registry permissions on an active installation, Servy will fail to unprotect its keying material; causing Servy Manager, `servy-cli`, and the background service to immediately fail decryption and halt operations.
 > If you encounter a decryption failure on an existing installation:
 > * Restore the original `MachineGuid` string in `HKLM\SOFTWARE\Microsoft\Cryptography`.
