@@ -49,7 +49,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 
 #### Script Features
 
-* **Native & Multi-Tier Interop:** On `main` branch, queries `Servy.db` using Windows native `%SystemRoot%\System32\winsqlite3.dll` without requiring external DLL installations. On `net48` branch, uses managed `System.Data.SQLite.dll` / `e_sqlite3.dll` with dynamic `kernel32` fallback.
+* **Native & Multi-Tier Interop:** On the `main` branch, queries `Servy.db` using the Windows native `%SystemRoot%\System32\winsqlite3.dll` without requiring external DLL installations. On the `net48` branch, uses managed `System.Data.SQLite.dll` / `e_sqlite3.dll` with dynamic `kernel32` fallback.
 * **Per-Service Error Isolation:** Individual export failures do not delete successfully exported files or abort the entire process. If at least one service exports, the zip archive is produced and exit code `7` is returned.
 * **Sanitized Filenames & Encoding Safety:** Automatically sanitizes service names containing illegal filesystem characters and uses native UTF-16 marshaling to safely handle Unicode service names (e.g., `Café-Svc` or `服务`).
 * **Safety Checks:** Requires elevated Administrator privileges and blocks accidental overwrites unless explicit permission is granted.
@@ -63,7 +63,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 # Force overwrite of existing backup archive
 .\Servy-Dump.ps1 -DestinationArchivePath "C:\Backups\Servy_Dump.zip" -Overwrite
 
-# Force overwrite of existing backup archive and uninstalls each successfully exported service from the Windows SCM and removes it from the Servy database
+# Force overwrite of existing backup archive, uninstall each successfully exported service from the Windows SCM, and remove it from the Servy database
 .\Servy-Dump.ps1 -DestinationArchivePath "C:\Backups\Servy_Dump.zip" -Overwrite -Uninstall
 ```
 
@@ -97,7 +97,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 > [!WARNING]
 > **SECURITY & FILE PERMISSIONS NOTICE**
 >
-> Dump archives created by `Servy-Dump.ps1` (`.zip` dumps and `.sha256` sidecars) contain unencrypted plain-text service configurations. No credentials of any kind are exported -- `UserAccount`, `Password`, and `RunAsLocalSystem` are omitted from every export -- but sensitive data such as execution parameters, API keys, command-line arguments, environment variables, and pre/post hooks are written in plaintext.
+> Dump archives created by `Servy-Dump.ps1` (`.zip` dumps and `.sha256` sidecars) contain unencrypted plaintext service configurations. No credentials of any kind are exported - `UserAccount`, `Password`, and `RunAsLocalSystem` are omitted from every export - but sensitive data such as execution parameters, API keys, command-line arguments, environment variables, and pre/post hooks are written in plaintext.
 >
 > To prevent credential and configuration exposure, `Servy-Dump.ps1` automatically enforces strict Windows Access Control Lists (ACLs) on all generated output files:
 > * Permission inheritance from parent directories is broken.
@@ -178,8 +178,8 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 >
 > The archive also contains every **executable path** the service configuration
 > references: the wrapped program and its startup directory, the failure
-> program, and the pre-launch, post-launch, pre-stop and post-stop hook
-> executables with their arguments and environment.
+> program, and the pre-launch, post-launch, pre-stop, and post-stop hook executables with their
+> arguments and environment.
 >
 > Because restored services default to `LocalSystem` (see the callout below),
 > anyone able to **modify** a dump archive controls what runs as `LocalSystem`
@@ -195,10 +195,10 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 > [!IMPORTANT]
 > **CREDENTIAL RESET TO LOCALSYSTEM ON RESTORE**
 >
-> For security reasons, Windows Service Account logon credentials (Usernames and Passwords) are **never exported** into XML dumps. Restoring configurations via `Servy-Restore.ps1`, `servy-cli`, or Servy Manager will automatically reset all service logon identities to `LocalSystem`.
+> For security reasons, Windows Service Account logon credentials (usernames and passwords) are **never exported** into XML dumps. Restoring configurations via `Servy-Restore.ps1`, `servy-cli`, or Servy Manager will automatically reset all service logon identities to `LocalSystem`.
 > **Post-Restore Action Required:** If any restored service runs under a custom account
-> (`.\test_svc`, `DOMAIN\svc_account`, or gMSA), you must manually re-enter the Logon
-> Username and Password via [Servy Manager](./Servy-Manager), [`servy-cli`](./Servy-CLI)
+> (`.\test_svc`, `DOMAIN\svc_account`, or gMSA), you must manually re-enter the logon
+> **username and password** via [Servy Manager](./Servy-Manager), [`servy-cli`](./Servy-CLI)
 > or the [PowerShell module](./Servy-PowerShell-Module), and re-run executable hardening
 > via `Set-ServyExePermissions.ps1` (see [Security](./Security)).
 
@@ -207,7 +207,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 Not every field in a service definition is carried through an export. Plan for these
 before relying on a restored clone being identical to its template:
 
-| Field | Behaviour on import | Why it matters after a clone |
+| Field | Behavior on import | Why it matters after a clone |
 | --- | --- | --- |
 | `UserAccount` | Not exported; reset to `LocalSystem` | Re-enter for every service using a custom identity |
 | `Password` | Not exported; reset to empty | Re-enter alongside `UserAccount` |
@@ -267,7 +267,7 @@ Servy does **not** bind its keying material to hardware metrics such as CPU ID, 
 
 Servy does not inspect or bind keying material to network adapters, IP addresses, or MAC addresses. Swapping virtual NICs, reconfiguring networks, or upgrading VMware Tools will not invalidate existing decryption keys.
 
-### 4. Key Storage vs. Dynamic Entropy Clarification
+### 4. How does key storage differ from dynamic entropy?
 
 * **Key Storage:** Encrypted key material (`aes_key.dat`) is stored on disk in `%ProgramData%\Servy\security\`.
 * **Dynamic Entropy:** Additional runtime entropy is derived directly from the operating system registry (`MachineGuid`).
@@ -322,7 +322,7 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
     ```powershell
     .\Servy-Dump.ps1 -DestinationArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Overwrite
     ```
-    Use `-Uninstall` option if you want to uninstall all successfully exported Servy services from Windws Service Control Mananger (SCM) and Servy's database:
+    Use the `-Uninstall` option if you want to uninstall all successfully exported Servy services from Windows Service Control Manager (SCM) and the Servy database:
     ```powershell
     .\Servy-Dump.ps1 -DestinationArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Overwrite -Uninstall
     ```
@@ -337,21 +337,20 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
     .\Servy-Restore.ps1 -DumpArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Install
     ```
     Servy will automatically initialize a brand-new `aes_key.dat` tied to the new VM's unique `MachineGuid` and DPAPI scope.
-6. **Re-apply Logon Credentials & Binary Hardening:** Re-assign custom service runner credentials and enforce mandatory binary permissions:
+6. **Re-apply Logon Credentials & Binary Hardening:** Re-assign custom service runner credentials (e.g., Servy Manager, `servy-cli`, or Servy PowerShell module) and enforce mandatory binary permissions:
     ```powershell
     .\Set-ServyExePermissions.ps1 -TargetAccount "DOMAIN\svc-runner"
     ```
-7. **Remove the staged dump archive.** The archive is plaintext (see the security warning above) and, staged inside the golden image, it is replicated to every VM deployed from that template. Delete it as the last step of guest customization:
+7. **Remove Staged Dump Archive:** The archive is plaintext (see the security warning above) and, staged inside the golden image, it is replicated to every VM deployed from that template. Delete it as the last step of guest customization:
     ```powershell
     Remove-Item -LiteralPath "C:\Sysprep\Servy_Base_Dump.zip" -Force -ErrorAction SilentlyContinue
     ```
 
 > [!IMPORTANT]
-> Deleting the staged dump archive on the template is not enough - the clone gets its own copy from the image, so the
-> removal has to run on each deployed VM after the restore.
+> Deleting the staged dump archive on the template is not enough, as each clone gets its own copy from the image, so the removal has to run on each deployed VM after the restore.
 
 > [!NOTE]
-> Only `db` and `security` folders need to be removed from the vault `%ProgramData%\Servy`. Deleting all of
+> Only the `db\` and `security\` folders need to be removed from the vault `%ProgramData%\Servy`. Deleting all of
 > `%ProgramData%\Servy` also discards `logs\` and `recovery\`, which is
 > unnecessary and costs you the service history from the template.
 
