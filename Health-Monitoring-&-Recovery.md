@@ -191,7 +191,7 @@ This is the most critical layer. It manages the `restartAttempts` file on disk f
 
 The watchdog compares the timestamp of the last restart attempt against the **System Boot Time**.
 
-- **Logic:** If the file was modified before the current OS session, the stability reset logic is ignored for this boot session and the counter is maintained, even if the service starts cleanly after boot.
+- **Logic:** If the file was modified before the current OS session, the reset is skipped for that evaluation and the file's timestamp is re-anchored to the current session. The failure count survives the reboot, and the Adaptive Stability Window then starts counting fresh from boot - the counter clears only after the service stays healthy for the full window within the new session.
 - **Purpose:** This ensures that if the service triggered a `RestartComputer` action, it "remembers" that attempt when the machine boots back up. This prevents a reboot from being used to bypass recovery quotas.
 
 #### The Adaptive Stability Window
