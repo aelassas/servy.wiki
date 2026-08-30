@@ -59,13 +59,11 @@ These issues typically happen when Windows blocks something.
 
 Possible causes & fixes:
 
-* Servy not running as Administrator
-  Some operations (installing a service, binding ports <1024, writing to protected locations) require elevation.
-* Logs or working directory located in a protected folder
+* **Servy not running as Administrator:** Some operations (installing a service, binding ports <1024, writing to protected locations) require elevation.
+* **Logs or working directory located in a protected folder:**
   *Real case:* Writing logs to `C:\Program Files\MyApp\logs` caused access issues.
   Fix: Use a writable path like `C:\ServyData\logs` or adjust permissions.
-* The wrapped app itself needs admin rights
-  Example: Apps that manage firewall rules or interact with drivers.
+* **The wrapped app itself needs admin rights:** Example: Apps that manage firewall rules or interact with drivers.
 
 ## Logs Not Appearing
 
@@ -73,15 +71,13 @@ If your `stdout`/`stderr` logs are empty, Servy is running, but your app's outpu
 
 Possible causes & fixes:
 
-* Log directory is read-only or blocked by antivirus
+* **Log directory read-only or blocked by antivirus:**
   *Real case:* Windows Defender blocked file writes for an EXE that looked "suspicious." Adding an exclusion fixed it.
-* Your application doesn't flush output
+* **Unbuffered stdout/stderr output:**
   Some apps buffer logs until the process ends.
   Fix: Enable unbuffered output or add explicit flush calls.
-* Your app logs to its own file instead of `stdout`/`stderr`
-  Check your internal logging settings.
-* **Console UI mode is enabled (`--enableConsoleUI`)**: `stdout`/`stderr` redirection is intentionally disabled when Console UI is on.
-  Disable `--enableConsoleUI` if you need Servy to capture the app's output to the configured log files.
+* **App logs directly to its own file:** Check your internal application logging settings to ensure output is written to `stdout`/`stderr`.
+* **Console UI mode is enabled (`--enableConsoleUI`):** `stdout`/`stderr` redirection is intentionally disabled when Console UI is on. Disable `--enableConsoleUI` if you need Servy to capture the app's output to the configured log files.
 
 ## Health Checks Failing Too Soon
 
@@ -89,50 +85,48 @@ This happens when Servy thinks the app is unhealthy even though it's slow to sta
 
 Possible causes & fixes:
 
-* The wrapped process is exiting on startup (most common)
-  Servy's heartbeat checks whether the wrapped process is still running, not an HTTP health endpoint. If the heartbeat trips,
-  it almost always means the process crashed or exited. Check `stdout`/`stderr` logs for the actual error.
-* Startup time exceeds `HeartbeatInterval × MaxFailedChecks`
-  Default is `30s × 3 = 90s` before recovery fires. If your app needs longer, increase HeartbeatInterval or MaxFailedChecks.
-* Use a Pre-Launch hook for slow warm-up
-  If your app fails to come up within the heartbeat budget because of a heavy initialization step (loading ML models,
-  opening a SQL connection pool, etc.), move that step to a Pre-Launch hook so it completes BEFORE the main process is
-  considered started.
+* **Wrapped process exiting on startup:** Servy's heartbeat checks whether the wrapped process is still running, not an HTTP health endpoint. If the heartbeat trips, it almost always means the process crashed or exited. Check `stdout`/`stderr` logs for the actual error.
+* **Startup time exceeds initialization window:** Default is `30s × 3 = 90s` before recovery fires. If your app needs longer, increase `HeartbeatInterval` or `MaxFailedChecks`.
+* **Slow warm-up or initialization:** If your app fails to come up within the heartbeat budget because of a heavy initialization step (loading ML models, opening a SQL connection pool, etc.), move that step to a Pre-Launch hook so it completes BEFORE the main process is considered started.
 
 ## Process Starts but Exits Immediately
 
-* The app expects user interaction
-  GUI apps or apps that open a console window will quit instantly when run headless.
-* The app crashes due to missing dependencies
-  Check logs for missing DLLs, config errors, or runtime mismatches.
-* Bad command-line arguments
-  Incorrect flags or environment-specific paths can cause instant termination.
+Possible causes & fixes:
+
+* **App expects user interaction:** GUI apps or apps that open a console window will quit instantly when run headless.
+* **Missing dependencies or runtime errors:** Check logs for missing DLLs, config errors, or runtime mismatches.
+* **Bad command-line arguments:** Incorrect flags or environment-specific paths can cause instant termination.
 
 ## Service Installed but Not Visible in Windows Services
 
-* You may be running Servy from a different elevation context.
-  *Real case:* Installing a service as admin in one user session, then checking Services under a restricted user showed nothing.
-* Refresh the list or reopen `services.msc`.
-* Ensure the service name doesn't conflict with an existing Windows service.
+Possible causes & fixes:
+
+* **Elevation context mismatch:** Installing a service as admin in one user session, then checking Services under a restricted user showed nothing.
+* **Outdated view:** Refresh the list or reopen `services.msc`.
+* **Name collision:** Ensure the service name doesn't conflict with an existing Windows service.
 
 ## Service Won't Uninstall
 
-* Another tool (Task Manager, monitoring agent, antivirus) might still be holding a handle to the process.
-  Stop the service manually first.
-* Run Servy Manager in administrator mode.
-* Check if Windows marked the service for deletion - if so, a reboot is required before it can be reinstalled.
+Possible causes & fixes:
+
+* **Active process locks:** Another tool (Task Manager, monitoring agent, antivirus) might still be holding a handle to the process. Stop the service manually first.
+* **Insufficient privileges:** Run Servy Manager in administrator mode.
+* **Service marked for deletion:** Check if Windows marked the service for deletion; if so, a reboot is required before it can be reinstalled.
 
 ## High CPU or Memory Usage
 
-* Your app might behave differently as a background service.
-  Example: relative paths may cause it to load or write huge data files.
-* Use the correct working directory to prevent accidental file creation in system folders.
+Possible causes & fixes:
+
+* **Unexpected background behavior:** Your app might behave differently as a background service (e.g., relative paths may cause it to load or write huge data files).
+* **Missing working directory setting:** Use the correct working directory to prevent accidental file creation in system folders.
 
 ## Changes Not Applying After Updating Configuration
 
-* Restarting the Windows service is required for config changes to take effect.
-* Cached configs: Some apps read config only at startup.
-* Ensure there are no trailing commas, broken JSON, or duplicated fields in your config file.
+Possible causes & fixes:
+
+* **Pending service restart:** Restarting the Windows service is required for config changes to take effect.
+* **Cached application configs:** Some apps read config only at startup.
+* **Syntax or validation errors:** Ensure there are no trailing commas, broken JSON, or duplicated fields in your config file.
 
 ## Service Using a Domain Account Does Not Start After Reboot
 
