@@ -87,7 +87,7 @@ Servy allows services to send out-of-band diagnostic heartbeat pings to external
 
 ### Operational Execution Rules
 
-When `HeartbeatUrl` is configured and health monitoring is enabled (`--enableHealth`), Servy transmits asynchronous HTTP GET pings to the external endpoint during service startup (`/start`), on every successful health check (base URL), and upon process failures or recovery triggers (`/fail`).
+When `HeartbeatUrl` is configured and health monitoring is enabled (`--enableHealth`), Servy transmits asynchronous HTTP GET pings to the external endpoint during service startup (`/start`), on each steady-state successful health check (base URL), on the first successful check after failures (`/start`, signalling recovery), and upon process failures or recovery triggers (`/fail`).
 
 For full details on ping conditions, timeouts, and state management, see the canonical [Heartbeat Ping URL Logic](./Health-Monitoring-&-Recovery#heartbeat-ping-url-logic) documentation.
 
