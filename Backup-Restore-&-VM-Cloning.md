@@ -302,7 +302,7 @@ If `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography\MachineGuid` is missing, 
 > transparently re-saves it in the entropy-protected format on first successful
 > read. Seeing that warning once per file during an upgrade is expected.
 
-When a virtual machine or host OS is generalized:
+When machine identity is altered (such as on generalized clones, Windows reinstalls, or OS migrations):
 
 * **Windows DPAPI host keys change:** the OS resets its local cryptographic master keys.
 * **Registry `MachineGuid` changes:** the OS customization process generates a new unique identifier for the installation.
