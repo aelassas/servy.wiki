@@ -9,7 +9,7 @@
 
 ## OS Shutdown Handling (v6.2+)
 
-Servy v6.2+ introduces high reliability service teardown during operating system shutdown and reboot, matching the graceful-shutdown behavior expected of a Windows service wrapper.
+Servy v6.2+ introduces high-reliability service teardown during operating system shutdown and reboot, matching the graceful-shutdown behavior expected of a Windows service wrapper.
 
 ## The Shutdown Sequence
 
