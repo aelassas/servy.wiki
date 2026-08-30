@@ -202,7 +202,12 @@ Because `Servy.Service.exe` executes directly under the identity of your configu
 While non-administrative runner accounts require **Modify** access at the directory level (`%ProgramData%\Servy`) to write log streams, database locks, and state files, restricting core binary executables and loaded assemblies to **Read & Execute** (`RX`) is **strictly mandatory for any custom account running a Servy service**.
 
 > [!CAUTION]
-> **Mandatory Script Execution:** If a custom account possesses **Modify** permissions on the `%ProgramData%\Servy` root vault and `Set-ServyExePermissions.ps1` has **not** been run for that specific account (or a group containing it), the Servy service will fail to start. Running this hardening script is required for service startup and operational stability.
+> **MANDATORY SCRIPT EXECUTION & PERMISSION HARDENING**
+>
+> If a custom account possesses **Modify** permissions on the `%ProgramData%\Servy` root vault and the hardening script has **never** been executed, running `Set-ServyExePermissions.ps1` for that account (or a group containing it) is a **mandatory hardening step**: without it, the account retains inherited `Modify` rights on the core binaries and can replace or tamper with code executed by `SYSTEM` and `Administrators`. The service will still start without the script, which is precisely why the hardening step must not be skipped.
+>
+> **Behavior Once Hardened:**
+> Running `Set-ServyExePermissions.ps1` breaks ACL inheritance on Servy's core binaries and restricts explicit execution rights. Once this hardening script has been executed on the vault, any custom service account added later will **not** inherit rights from the `%ProgramData%\Servy` parent directory. If a new custom account is granted permissions on the vault root but `Set-ServyExePermissions.ps1` is **not** re-run for that account, the Windows Service Control Manager (SCM) will be denied execution rights on `Servy.Service.exe` (`ERROR_ACCESS_DENIED`), causing service startup to fail. Re-running the hardening script for every new custom account is required for operational continuity.
 
 Running `Set-ServyExePermissions.ps1` protects your deployment against:
 * **Unprivileged Binary Replacement & Tampering:** Prevents a compromised service process or runner account from overwriting core binaries (`Servy.Service.exe`, `Servy.Restarter.exe`, etc.) to execute arbitrary code under elevated administrative contexts.
