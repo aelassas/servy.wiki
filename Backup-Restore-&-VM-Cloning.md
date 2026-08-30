@@ -15,7 +15,7 @@ The `Servy-Dump.ps1` and `Servy-Restore.ps1` utility scripts exist specifically 
    * [1. Will cloning VMs or deploying from templates break entropy and encryption?](#1-will-cloning-vms-or-deploying-from-templates-break-entropy-and-encryption)
    * [2. Will changing Virtual CPU or RAM configurations break encryption?](#2-will-changing-virtual-cpu-or-ram-configurations-break-encryption)
    * [3. Will changing Virtual NIC MAC addresses break encryption?](#3-will-changing-virtual-nic-mac-addresses-break-encryption)
-   * [4. Key Storage vs. Dynamic Entropy Clarification](#4-key-storage-vs-dynamic-entropy-clarification)
+   * [4. How does key storage differ from dynamic entropy?](#4-how-does-key-storage-differ-from-dynamic-entropy)
 1. [Recommended VMware / Golden Image Deployment Workflow](#recommended-vmware--golden-image-deployment-workflow)
 1. [See Also](#see-also)
 
