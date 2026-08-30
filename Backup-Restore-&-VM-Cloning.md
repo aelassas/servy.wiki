@@ -347,6 +347,7 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
     Remove-Item -LiteralPath "$env:ProgramData\Servy\db" -Recurse -Force -ErrorAction SilentlyContinue
     Remove-Item -LiteralPath "$env:ProgramData\Servy\security" -Recurse -Force -ErrorAction SilentlyContinue
     ```
+    Only the `db\` and `security\` folders need to be removed from the vault `%ProgramData%\Servy`. Deleting all of `%ProgramData%\Servy` also discards `logs\` and `recovery\`, which is unnecessary and costs you the service history from the template.
 5. **Restore Configurations:** On first boot of the newly cloned VM, run:
     ```powershell
     .\Servy-Restore.ps1 -DumpArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Install
@@ -363,11 +364,6 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
 
 > [!IMPORTANT]
 > Deleting the staged dump archive on the template is not enough. Because each clone receives its own copy from the image, the removal must run on every deployed VM after the restore completes.
-
-> [!NOTE]
-> Only the `db\` and `security\` folders need to be removed from the vault `%ProgramData%\Servy`. Deleting all of
-> `%ProgramData%\Servy` also discards `logs\` and `recovery\`, which is
-> unnecessary and costs you the service history from the template.
 
 ## See Also
 
