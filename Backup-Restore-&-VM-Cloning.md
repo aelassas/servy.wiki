@@ -302,12 +302,12 @@ If `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography\MachineGuid` is missing, 
 > transparently re-saves it in the entropy-protected format on first successful
 > read. Seeing that warning once per file during an upgrade is expected.
 
-When a virtual machine is cloned:
+When a virtual machine or host OS is generalized:
 
-1. Windows DPAPI host keys change.
-2. Registry `MachineGuid` changes.
+* **Windows DPAPI host keys change;** the OS resets its local cryptographic master keys.
+* **Registry `MachineGuid` changes;** the OS customization process generates a new unique identifier for the installation.
 
-Both alterations invalidate the decryption capability of any `.dat` security files copied over from the original VM.
+Both alterations invalidate the decryption capability of the DPAPI master key (`%ProgramData%\Servy\security\aes_key.dat`) copied over from the original machine.
 
 ## Recommended VMware / Golden Image Deployment Workflow
 
