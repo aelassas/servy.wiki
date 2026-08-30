@@ -249,7 +249,7 @@ The post-launch hook is an optional script or executable that runs after the mai
 
 ### When is the post-launch process executed?
 
-Servy waits for a configurable timeout (default 10 seconds) to ensure the main process does not exit prematurely. If the process remains alive, the post-launch action is executed asynchronously.
+Servy waits for the service's **Start Timeout** (default 10 seconds, configurable via the Start Timeout setting, `--startTimeout` in the CLI, or `-StartTimeout` in the PowerShell module) to ensure the main process does not exit prematurely. If the process is still alive after that window, the post-launch action is executed asynchronously.
 
 ### What happens if the service stops while the post-launch process is waiting?
 
