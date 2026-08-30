@@ -139,6 +139,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 > This behavior is intentional in the golden image cloning workflow below, where stale inherited configuration is purged prior to importing. However, be deliberate when restoring onto a machine that is actively in service.
 >
 > **Important Cryptographic Prerequisite:**
+>
 > You can only create a pre-restore safety dump if the target system's local machine identity and DPAPI keys are intact. If the target OS has already undergone Sysprep, a Windows reinstall, or a machine SID regeneration, its existing database cannot be decrypted by `Servy-Dump.ps1`; the stale vault must be purged instead.
 >
 > If the target machine's DPAPI scope is intact and active services are running, take a fresh safety dump **before** restoring over them:
