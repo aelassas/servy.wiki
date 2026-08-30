@@ -424,7 +424,7 @@ servy-cli install `
 
 Below is an example usage of the `install` command with a pre-launch script:
 ```powershell
-  servy-cli install `
+servy-cli install `
   --name="MyLegacyService" `
   --description="Runs legacy app with dynamic config" `
   --path="C:\Apps\LegacyApp\LegacyApp.exe" `
@@ -436,18 +436,18 @@ Below is an example usage of the `install` command with a pre-launch script:
   --preLaunchEnv="ENV=production;API_KEY=abcdef123" `
   --preLaunchStdout="C:\Logs\prelaunch_stdout.log" `
   --preLaunchStderr="C:\Logs\prelaunch_stderr.log" `
-  --preLaunchTimeout="60" `
-  --preLaunchRetryAttempts="2" `
+  --preLaunchTimeout=60 `
+  --preLaunchRetryAttempts=2 `
   --preLaunchIgnoreFailure `
   --enableHealth `
-  --heartbeatInterval="30" `
-  --maxFailedChecks="3" `
+  --heartbeatInterval=30 `
+  --maxFailedChecks=3 `
   --recoveryAction="RestartService" `
-  --maxRestartAttempts="5" `
+  --maxRestartAttempts=5 `
   --stdout="C:\Logs\service_stdout.log" `
   --stderr="C:\Logs\service_stderr.log" `
   --enableSizeRotation `
-  --rotationSize="10"
+  --rotationSize=10
 ```
 
 For more details on CPU affinity, see the [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy).
