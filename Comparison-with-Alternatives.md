@@ -26,7 +26,7 @@ The table below shows a comparison of Servy, NSSM and WinSW.
 | Pre/Post Launch Hooks | ✅ Advanced with retries and timeouts | ❌ No support | ⚪ Basic |
 | Pre/Post Stop Hooks | ✅ Advanced pulsed cleanup | ❌ No support | ❌ No support |
 | Performance Tracking | ✅ Real-time CPU and RAM graphs | ❌ No support | ❌ No support |
-| CPU Affinity| ✅ Advanced | ❌ No support | ❌ No support |
+| CPU Affinity | ✅ Advanced | ❌ No support | ❌ No support |
 | Service Accounts | ✅ System, Domain, AD, and gMSA support | ⚪ Limited | ⚪ Limited |
 | Logging and Rotation | ✅ Advanced size and date rotation | ⚪ Basic | ⚪ Basic |
 | Live Console Preview | ✅ Real-time stdout and stderr streaming | ❌ No support | ❌ No support |

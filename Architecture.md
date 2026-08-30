@@ -53,7 +53,7 @@ The Servy solution consists of eight main projects:
 |---------|------|-------------|
 | **Servy** | WPF Application | Main user interface for service configuration and management |
 | **Servy.Manager** | WPF Application | Main user interface for managing and monitoring installed services |
-| **Servy.UI** | WPF Class Library | Shared components, services and WPF utilities|
+| **Servy.UI** | WPF Class Library | Shared components, services and WPF utilities |
 | **Servy.CLI** | Console Application | Main CLI for service configuration and management |
 | **Servy.Core** | Class Library | Shared functionality, utilities, and data models |
 | **Servy.Infrastructure** | Class Library | Data access, persistence, and integration with external systems (e.g., SQLite database) |
