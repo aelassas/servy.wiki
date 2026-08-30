@@ -304,8 +304,8 @@ If `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography\MachineGuid` is missing, 
 
 When a virtual machine or host OS is generalized:
 
-* **Windows DPAPI host keys change;** the OS resets its local cryptographic master keys.
-* **Registry `MachineGuid` changes;** the OS customization process generates a new unique identifier for the installation.
+* **Windows DPAPI host keys change:** the OS resets its local cryptographic master keys.
+* **Registry `MachineGuid` changes:** the OS customization process generates a new unique identifier for the installation.
 
 Both alterations invalidate the decryption capability of the DPAPI master key (`%ProgramData%\Servy\security\aes_key.dat`) copied over from the original machine.
 
