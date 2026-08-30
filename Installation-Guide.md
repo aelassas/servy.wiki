@@ -148,8 +148,8 @@ To install the manager app and CLI only, use these options:
 
 You can uninstall Servy silently (without any UI) from an administrator command prompt using the following command (PowerShell):
 ```powershell
-# For .NET 10.0+ and .NET Framework 4.8
-& "C:\Program Files\Servy\unins000.exe" /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
+# Default location; adjust the path if Servy was installed to a custom directory
+& "$env:ProgramFiles\Servy\unins000.exe" /VERYSILENT /NORESTART /SUPPRESSMSGBOXES
 ```
 
 #### Switches explained
