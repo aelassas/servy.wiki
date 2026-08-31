@@ -67,7 +67,7 @@ Possible causes & fixes:
 
 ## Logs Not Appearing
 
-If your `stdout`/`stderr` logs are empty, Servy is running, but your app's output isn't being captured.
+If your `stdout`/`stderr` logs are empty while Servy is running, your app's output isn't being captured.
 
 Possible causes & fixes:
 
