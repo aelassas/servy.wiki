@@ -37,7 +37,7 @@ The following sections illustrate the key components of the Desktop App, showing
 
 ### Service Details
 
-This tab lets you configure the main service properties such as name, description, executable path, startup directory, and startup type.
+This tab lets you configure the main service properties such as name, description, executable path, arguments, startup directory, and startup type.
 
 <img alt="servy-config-main" src="https://github.com/user-attachments/assets/ada585ff-1f6a-487f-ac37-4779137dd6b4" />
 
@@ -93,7 +93,7 @@ You can also run the service under:
 
 ### Pre-Launch
 
-Configure an optional pre-launch program that runs before the main service process starts. This can be used to prepare the environment, set up dependencies, or run initialization scripts. By default, the pre-launch hook runs synchronously with a timeout. If it fails or times out, the service won't start unless Ignore Failure is enabled.
+Configure an optional pre-launch program that runs before the main service process starts. This can be used to prepare the environment, set up dependencies, or run initialization scripts. By default, the pre-launch hook runs synchronously with a timeout. If the pre-launch script exits with a non-zero exit code or times out, the service will fail to start unless the **Ignore Failure** option is enabled.
 
 Set the timeout to 0 to run the pre-launch hook in fire-and-forget mode. When set to 0, the hook is started and the service is launched immediately without waiting for completion. Use this only for tasks that do not affect the service's ability to start or run correctly. `stdout`/`stderr` redirection and retries are not available in fire-and-forget mode.
 
@@ -143,17 +143,17 @@ For detailed information about the post-stop hook, check out the [Pre-Stop & Pos
 
 Servy Desktop App is distributed in multiple editions to cover modern and older systems:
 
-- .NET 10.0+ (Recommended)
+- **.NET 10.0+ (Recommended)**
   - Self-contained installer
   - Does not require any .NET runtime to be pre-installed
 
-- .NET Framework 4.8 (For older systems)
+- **.NET Framework 4.8 (For older systems)**
   - Standard installer package
   - Requires .NET Framework 4.8 Runtime
 
 ## Usage
 
-1. **Launch:** Run the Servy Desktop App (Servy.exe).
+1. **Launch:** Run the Servy Desktop App (`Servy.exe`).
 1. **Configure:** Enter your application path and service details in the "Service Details" (Main) tab.
 1. **Options:** Customize your environment variables, logging preferences, and recovery actions in the respective tabs.
 1. **Install:** Click the "Install" button to register the service with the Windows Service Control Manager (SCM).

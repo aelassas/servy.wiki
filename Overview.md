@@ -95,9 +95,11 @@ Explore more [examples and recipes](./Examples-&-Recipes) for Python, Java, Go, 
 
 ## Desktop App
 
+The [Servy Desktop App](./Servy-Desktop-App) provides an intuitive graphical interface to configure, install, and manage individual Windows services.
+
 ### Service Details
 
-This tab lets you configure the main service properties such as name, description, executable path, arguments, startup directory, and startup type.
+Configure core service properties including name, description, executable path, arguments, working directory, and startup type. See [Servy Desktop App](./Servy-Desktop-App#service-details).
 
 <img alt="servy-config-main" src="https://github.com/user-attachments/assets/ada585ff-1f6a-487f-ac37-4779137dd6b4" />
 
@@ -105,18 +107,18 @@ For more details on CPU affinity, see the [FAQ](./FAQ#how-and-why-should-i-use-c
 
 ### Logging
 
-This tab lets you configure `stdout` and `stderr` logging, including size-based log rotation, date-based log rotation, the maximum number of rotated log files to retain, and additional options such as enabling debug logs.
+Configure `stdout` and `stderr` log file redirection, size-based and date-based log rotation, and retention policies. See [Logging & Log Rotation](./Logging-&-Log-Rotation).
 
 <img alt="servy-config-logging" src="https://github.com/user-attachments/assets/b79978ec-1740-464d-b9c7-57b2151cc853" />
 
 > [!NOTE]
-> Enabling the debug option will record sensitive information in the local log file at `%ProgramData%\Servy\logs\Servy.Service.log`. This behavior only occurs when internal local logging is enabled in the `Servy.Service` configuration settings file (enabled by default). To maintain security, sensitive data is never recorded in the Windows Event Log or displayed within the CLI and PowerShell module.
+> Enabling the debug option will record sensitive information in the local log file at `%ProgramData%\Servy\logs\Servy.Service.log`. This behavior only occurs when local logging is enabled, which is the default setting. To maintain security, sensitive data is never recorded in the Windows Event Log or displayed within the CLI and PowerShell module.
 
 For detailed information about logging, check out the [Logging & Log Rotation](./Logging-&-Log-Rotation) documentation.
 
 ### Recovery
 
-This tab lets you configure automated health-monitoring and failure-handling behavior. It enables continuous internal liveness checks, optional out-of-band diagnostic pings to external monitoring platforms (e.g., [healthchecks.io](https://healthchecks.io) or [Uptime Kuma](https://github.com/louislam/uptime-kuma) Push Monitors), and customizable recovery actions to keep your application running reliably without manual intervention.
+Configure automated liveness checks, external diagnostic heartbeat pings, and automatic restart behavior. See [Health Monitoring & Recovery](./Health-Monitoring-&-Recovery).
 
 <img alt="servy-config-recovery" src="https://github.com/user-attachments/assets/84c1efba-096c-4573-88e6-5ca5b4c61a4c" />
 
@@ -124,7 +126,7 @@ For detailed information about health monitoring and recovery, check out the [He
 
 ### Advanced
 
-The advanced tab provides additional configuration options such as environment variables and service dependencies.
+Set custom process environment variables and Windows service dependencies. See [Environment Variables](./Environment-Variables) and [Service Dependencies](./Service-Dependencies).
 
 <img alt="servy-config-advanced" src="https://github.com/user-attachments/assets/75aaf4e2-8b6d-4d9f-a3e3-5534dd466961" />
 
@@ -134,9 +136,7 @@ For detailed information about service dependencies, check out the [Service Depe
 
 ### Log On
 
-This tab allows you to configure the service account, including support for local accounts, domain accounts, and gMSA accounts.
-
-Servy securely encrypts stored passwords using AES. For more details, see the [Security](./Security) page.
+Configure service execution accounts including `LocalSystem`, built-in service accounts, domain accounts, and gMSAs. See [Security](./Security).
 
 <img alt="servy-config-logon" src="https://github.com/user-attachments/assets/e1d8e4cd-dcbb-4126-8928-a0428566a6dc" />
 
@@ -153,11 +153,7 @@ You can also run the service under:
 
 ### Pre-Launch
 
-Configure an optional pre-launch program that runs before the main service process starts. This can be used to prepare the environment, set up dependencies, or run initialization scripts. By default, the pre-launch hook runs synchronously with a timeout. If the pre-launch script exits with a non-zero exit code or times out, the service will fail to start unless the **Ignore Failure** option is enabled.
-
-Set the timeout to 0 to run the pre-launch hook in fire-and-forget mode. When set to 0, the hook is started and the service is launched immediately without waiting for completion. Use this only for tasks that do not affect the service's ability to start or run correctly. `stdout`/`stderr` redirection and retries are not available in fire-and-forget mode.
-
-Orphaned fire-and-forget pre-launch hooks are cleaned up when the service stops.
+Execute custom initialization scripts or executables before the main service process starts. See [Pre-Launch & Post-Launch Actions](./Pre-Launch-&-Post-Launch-Actions).
 
 <img alt="servy-config-pre-launch" src="https://github.com/user-attachments/assets/74dc7d88-60cf-453d-b070-9bf270a42e77" />
 
@@ -165,17 +161,15 @@ For detailed information about the pre-launch hook, check out the [Pre-Launch & 
 
 ### Post-Launch
 
-Configure an optional post-launch program that runs after the process starts successfully.
+Run auxiliary tasks immediately after the primary process launches successfully. See [Pre-Launch & Post-Launch Actions](./Pre-Launch-&-Post-Launch-Actions).
 
 <img alt="servy-config-post-launch" src="https://github.com/user-attachments/assets/8877dca7-c89f-4285-b5f4-b6ccab17e538" />
-
-Orphaned post-launch hooks are cleaned up when the service stops.
 
 For detailed information about the post-launch hook, check out the [Pre-Launch & Post-Launch Actions](./Pre-Launch-&-Post-Launch-Actions) documentation.
 
 ### Pre-Stop
 
-Configure an optional script or executable to run before the main service stops. This can be used for graceful shutdown tasks such as notifying external systems or draining resources. The pre-stop process runs synchronously and extends the service stop timeout while it is running. Set the timeout to 0 to run the pre-stop process in fire-and-forget mode.
+Run graceful shutdown tasks or resource draining scripts prior to stopping the main service. See [Pre-Stop & Post-Stop Actions](./Pre-Stop-&-Post-Stop-Actions).
 
 <img alt="servy-config-pre-stop" src="https://github.com/user-attachments/assets/8b69bf5b-1e74-4d5d-b64f-55635e3cb798" />
 
@@ -183,7 +177,7 @@ For detailed information about the pre-stop hook, check out the [Pre-Stop & Post
 
 ### Post-Stop
 
-Configure an optional script or executable to run after the wrapped process and all of its child processes have exited. The post-stop process is started in fire-and-forget mode and does not block service shutdown.
+Execute post-cleanup tasks after the primary service and all child processes have completely exited. See [Pre-Stop & Post-Stop Actions](./Pre-Stop-&-Post-Stop-Actions).
 
 <img alt="servy-config-post-stop" src="https://github.com/user-attachments/assets/43eb220c-f38a-41f7-ba36-cba9661a064c" />
 
@@ -191,57 +185,51 @@ For detailed information about the post-stop hook, check out the [Pre-Stop & Pos
 
 ## Manager App
 
-Servy Manager is a utility for Servy that provides a centralized interface to manage and monitor all services installed or imported into Servy.
+[Servy Manager](./Servy-Manager) is a central administrative interface to manage, monitor, and inspect all services installed across the system.
 
 ### Services
 
-The Manager provides a central place to view all installed services, their status, CPU & RAM usage in real time, and quick actions (start, stop, restart, install, uninstall, remove, edit, copy PID).
+View all registered services, inspect real-time CPU/RAM metrics, and trigger lifecycle actions. See [Servy Manager](./Servy-Manager#services).
 
 <img alt="servy-manager-services" src="https://github.com/user-attachments/assets/bed472ea-35b5-4b78-9f19-3377f2a73342" />
 
 ### Performance
 
-Monitor CPU & RAM usage in real time from the Performance tab with live graphs.
+Track real-time CPU and memory utilization using live visual performance graphs. See [Servy Manager](./Servy-Manager#performance).
 
 <img alt="servy-manager-performance" src="https://github.com/user-attachments/assets/82ad2034-eb74-49fd-aabd-f68e9bac7394" />
 
 ### Console
 
-Monitor service `stdout` and `stderr` output in real time from a single, unified console.
-
-The Console view automatically loads recent log history, continues tailing live output, and keeps both streams ordered by timestamp for accurate troubleshooting.
-
-You can filter logs instantly, pause updates while selecting or copying text, and resume live streaming without losing context.
+Stream unified `stdout` and `stderr` console output in real time with live filtering and tailing controls. See [Servy Manager](./Servy-Manager#console).
 
 <img alt="servy-manager-console" src="https://github.com/user-attachments/assets/8734acde-b59c-478c-b4af-797ea99d5884" />
 
 ### Dependencies
 
-The Dependencies tab provides a visual representation of a service dependency tree retrieved from the Service Control Manager (SCM). Each dependency is displayed with its current status, where running services are shown in green, stopped services in red, and cycles in orange. The tree can be refreshed at any time using the Refresh button or by pressing **F5**.
-
-This view is especially useful for understanding startup and shutdown order, diagnosing why a service fails to start, and quickly identifying stopped or missing dependencies that may impact service availability.
+Inspect full Windows Service Control Manager (SCM) dependency trees with status color coding. See [Servy Manager](./Servy-Manager#dependencies).
 
 <img alt="servy-manager-dependencies" src="https://github.com/user-attachments/assets/9d69b45c-4059-4dd1-86f8-a9a5f9a35427" />
 
 ### Logs
 
-Servy writes logs to both the Windows Event Log and log files in `%ProgramData%\Servy\logs`, and its built-in log viewer lets you inspect them in real time directly from the GUI.
+Inspect Windows Event Log entries directly within the application viewer. See [Servy Manager](./Servy-Manager#logs).
 
 <img alt="servy-manager-logs" src="https://github.com/user-attachments/assets/53eba82a-a879-4aa6-8af8-68928fa5aa5a" />
 
 ## CLI / PowerShell
 
-Servy also comes with a [PowerShell module](./Servy-PowerShell-Module) and [CLI commands](./Servy-CLI), enabling full automation and integration into CI/CD pipelines.
+Servy includes a command-line interface (`servy-cli`) and a [PowerShell module](./Servy-PowerShell-Module) for full automation and CI/CD integration.
 
 ### CLI
 
-[CLI commands](./Servy-CLI)
+Execute service operations directly via command-line arguments or configuration files. See [Servy CLI](./Servy-CLI).
 
 <img alt="servy-cli" src="https://github.com/user-attachments/assets/b47127dd-8e83-4920-acbf-d5bc64ca6f12" />
 
 ### PowerShell
 
-[PowerShell module](./Servy-PowerShell-Module)
+Manage services natively using PowerShell cmdlets and pipeline objects. See [Servy PowerShell Module](./Servy-PowerShell-Module).
 
 <img alt="servy-powershell" src="https://github.com/user-attachments/assets/7c3684ee-7337-4967-bf70-d3056a54d8c7" />
 
