@@ -1,5 +1,3 @@
-This guide covers the requirements and various methods for installing Servy on Windows systems.
-
 ## Table of Contents
 1. [Introduction](#introduction)
 1. [System Requirements](#system-requirements)
@@ -12,6 +10,8 @@ This guide covers the requirements and various methods for installing Servy on W
 1. [Security & Antivirus Setup](#security--antivirus-setup)
 
 ## Introduction
+
+This guide covers the requirements and various methods for installing Servy on Windows systems.
 
 Servy is provided in two distinct builds to ensure compatibility across modern and legacy Windows environments.
 

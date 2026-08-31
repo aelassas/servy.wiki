@@ -1,11 +1,6 @@
-This document covers backup and recovery procedures for Servy service configurations using the official PowerShell utility scripts (`Servy-Dump.ps1` and `Servy-Restore.ps1`), along with architectural guidelines for machine migrations, Windows reinstalls, virtual machine cloning, imaging, and template migrations (VMware, Hyper-V, Azure, AWS).
-
-Servy automatically encrypts sensitive fields stored in its configuration database; including process parameters, environment variables, passwords, API keys, and pre/post lifecycle hooks; using a master AES key bound to the local OS installation via Windows Data Protection API (DPAPI) and the system's `MachineGuid` (`HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography\MachineGuid`). Because this cryptographic vault is strictly tied to the specific Windows installation, performing operations that alter machine identity; such as copying database files to another host, reinstalling Windows, restoring OS disk images, or cloning virtual machines (VMware/Hyper-V); permanently breaks decryption capabilities for those protected fields.
-
-The `Servy-Dump.ps1` and `Servy-Restore.ps1` utility scripts exist specifically to bridge this gap: they allow administrators to safely export service definitions into unencrypted XML archives on a source machine and re-import them onto target systems, seamlessly initializing a fresh, machine-bound cryptographic vault on the destination host.
-
 ## Table of Contents
 
+1. [Introduction](#introduction)
 1. [Backup & Restore Utility Scripts](#backup--restore-utility-scripts)
    * [Servy-Dump.ps1](#servy-dumpps1)
    * [Servy-Restore.ps1](#servy-restoreps1)
@@ -18,6 +13,14 @@ The `Servy-Dump.ps1` and `Servy-Restore.ps1` utility scripts exist specifically 
    * [4. How does key storage differ from dynamic entropy?](#4-how-does-key-storage-differ-from-dynamic-entropy)
 1. [Recommended VMware / Golden Image Deployment Workflow](#recommended-vmware--golden-image-deployment-workflow)
 1. [See Also](#see-also)
+
+## Introduction
+
+This document covers backup and recovery procedures for Servy service configurations using the official PowerShell utility scripts (`Servy-Dump.ps1` and `Servy-Restore.ps1`), along with architectural guidelines for machine migrations, Windows reinstalls, virtual machine cloning, imaging, and template migrations (VMware, Hyper-V, Azure, AWS).
+
+Servy automatically encrypts sensitive fields stored in its configuration database; including process parameters, environment variables, passwords, API keys, and pre/post lifecycle hooks; using a master AES key bound to the local OS installation via Windows Data Protection API (DPAPI) and the system's `MachineGuid` (`HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography\MachineGuid`). Because this cryptographic vault is strictly tied to the specific Windows installation, performing operations that alter machine identity; such as copying database files to another host, reinstalling Windows, restoring OS disk images, or cloning virtual machines (VMware/Hyper-V); permanently breaks decryption capabilities for those protected fields.
+
+The `Servy-Dump.ps1` and `Servy-Restore.ps1` utility scripts exist specifically to bridge this gap: they allow administrators to safely export service definitions into unencrypted XML archives on a source machine and re-import them onto target systems, seamlessly initializing a fresh, machine-bound cryptographic vault on the destination host.
 
 ## Backup & Restore Utility Scripts
 

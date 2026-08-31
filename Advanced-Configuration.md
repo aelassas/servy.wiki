@@ -1,7 +1,6 @@
-This guide explains how to fine-tune the Servy ecosystem, from application refresh rates to advanced log rotation strategies.
-
 ## Table of Contents
 
+1. [Introduction](#introduction)
 1. [File Locations & Prerequisites](#file-locations--prerequisites)
 1. [Logging Configuration](#logging-configuration)
 1. [Settings Reference](#settings-reference)
@@ -14,6 +13,10 @@ This guide explains how to fine-tune the Servy ecosystem, from application refre
     1. [CLI Settings](#cli-settings)
 1. [Build Configuration Examples](#build-configuration-examples)
 1. [See Also](#see-also)
+
+## Introduction
+
+This guide explains how to fine-tune the Servy ecosystem, from application refresh rates to advanced log rotation strategies.
 
 ## File Locations & Prerequisites
 

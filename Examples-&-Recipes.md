@@ -1,5 +1,3 @@
-This documentation shows how to run almost any application as a native Windows service using the Servy CLI. It includes practical examples across languages, runtimes, and infrastructure tools. Use the table of contents to jump directly to the runtime or setup you need.
-
 ## Table of Contents
 1. [Introduction](#introduction)
 1. [Quick Start (Any App)](#quick-start-any-app)
@@ -64,6 +62,8 @@ This documentation shows how to run almost any application as a native Windows s
 1. [Kopia](#run-kopia-as-a-service)
 
 ## Introduction
+
+This documentation shows how to run almost any application as a native Windows service using the Servy CLI. It includes practical examples across languages, runtimes, and infrastructure tools. Use the table of contents to jump directly to the runtime or setup you need.
 
 Servy can run any app as a native Windows service. This page provides examples for the most popular languages and frameworks, ready to run as background services.
 

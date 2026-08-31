@@ -1,5 +1,3 @@
-This page provides a comprehensive guide on how to configure, install, and manage services using Servy. Whether you are using the Servy (GUI), CLI, or PowerShell, the underlying principles remain the same.
-
 ## Table of Contents
 
 1. [Introduction](#introduction)
@@ -14,6 +12,8 @@ This page provides a comprehensive guide on how to configure, install, and manag
 1. [See Also](#see-also)
 
 ## Introduction
+
+This page provides a comprehensive guide on how to configure, install, and manage services using Servy. Whether you are using the Servy (GUI), CLI, or PowerShell, the underlying principles remain the same.
 
 Servy is a service wrapper that transforms any executable, script, or runtime (Node.js, Python, Java, etc.) into a managed Windows Service. It provides enterprise-grade features like automatic recovery, log rotation, CPU and RAM monitoring, and lifecycle hooks that native Windows services lack.
 

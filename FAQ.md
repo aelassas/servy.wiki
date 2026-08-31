@@ -1,10 +1,6 @@
-Welcome to the Servy Frequently Asked Questions guide. Servy is a Windows service wrapper designed to run non-service applications, including those written in Node.js, Python, Go, Java, or .NET, as reliable and first-class Windows services.
-
-Many background applications begin life as simple console processes. In production environments, however, they often require structured lifecycle management such as automatic restarts, graceful shutdowns, and continuous monitoring. Servy bridges the gap between portable application code and the Windows Service Control Manager (SCM) by providing a centralized way to manage logs, environment variables, process health, and recovery behavior without requiring changes to the application itself.
-
-This FAQ covers topics ranging from initial setup and configuration to advanced lifecycle hooks and process tree management.
-
 ## Table of Contents
+
+### [Introduction](#introduction)
 
 ### [General Overview](#general-overview-1)
 
@@ -90,6 +86,14 @@ This FAQ covers topics ranging from initial setup and configuration to advanced 
 1. [Does Servy support ClickOnce-like update behavior?](#does-servy-support-clickonce-like-update-behavior)
 1. [Can Servy run Windows Update from a PowerShell script as a service?](#can-servy-run-windows-update-from-a-powershell-script-as-a-service)
 1. [How and why should I use CPU affinity with Servy?](#how-and-why-should-i-use-cpu-affinity-with-servy)
+
+## Introduction
+
+Welcome to the Servy Frequently Asked Questions guide. Servy is a Windows service wrapper designed to run non-service applications, including those written in Node.js, Python, Go, Java, or .NET, as reliable and first-class Windows services.
+
+Many background applications begin life as simple console processes. In production environments, however, they often require structured lifecycle management such as automatic restarts, graceful shutdowns, and continuous monitoring. Servy bridges the gap between portable application code and the Windows Service Control Manager (SCM) by providing a centralized way to manage logs, environment variables, process health, and recovery behavior without requiring changes to the application itself.
+
+This FAQ covers topics ranging from initial setup and configuration to advanced lifecycle hooks and process tree management.
 
 ## General Overview
 
