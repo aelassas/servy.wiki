@@ -212,7 +212,7 @@ Uninstall-ServyService @uninstallParams
 
 #### Core Configuration
 
-| Parameter | Type | Required | Details / Range / Values |
+| Parameter | Type | Required | Values / Range / Notes |
 | --- | --- | --- | --- |
 | `-Name` | string | **Yes** | Service unique identifier name |
 | `-Path` | string | **Yes** | Path to the executable process |
@@ -237,7 +237,7 @@ Uninstall-ServyService @uninstallParams
 
 #### Logging
 
-| Parameter | Type | Status | Values / Range / Notes |
+| Parameter | Type | Required | Values / Range / Notes |
 | --- | --- | --- | --- |
 | `-Stdout` | string | Optional | Log file path for capturing stdout |
 | `-Stderr` | string | Optional | Log file path for capturing stderr |
@@ -252,7 +252,7 @@ Uninstall-ServyService @uninstallParams
 
 #### Health Monitoring & Self-Healing
 
-| Parameter | Type | Status | Values / Range / Notes |
+| Parameter | Type | Required | Values / Range / Notes |
 | --- | --- | --- | --- |
 | `-EnableHealth` | switch | Optional | Enable automated health monitoring |
 | `-HeartbeatInterval` | int | Optional | Heartbeat interval in seconds (range: `5`-`86400` seconds) |
@@ -269,7 +269,7 @@ Uninstall-ServyService @uninstallParams
 
 #### Lifecycle Hooks (Pre/Post Launch & Stop)
 
-| Parameter | Type | Status | Values / Range / Notes |
+| Parameter | Type | Required | Values / Range / Notes |
 | --- | --- | --- | --- |
 | `-PreLaunchPath` | string | Optional | Executable/script run before service launch |
 | `-PreLaunchStartupDir` | string | Optional | Working directory for PreLaunch script |
