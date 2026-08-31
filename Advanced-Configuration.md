@@ -95,7 +95,7 @@ These settings configure data storage and encryption locations across the Servy 
 | `Security:AESKeyFilePath` | `C:\ProgramData\Servy\security\aes_key.dat` | Absolute path to the AES encryption key file used to protect sensitive service credentials. |
 | `Security:AESIVFilePath` | `C:\ProgramData\Servy\security\aes_iv.dat` | **(Legacy)** Absolute path to the static AES Initialization Vector (IV) file used by the v1 cipher format (Servy < 6.5). Unused in current builds (`AllowLegacyV1Decryption = false`). |
 
-Here's a sample shared core settings `appsettings.service.json`:
+Here is a sample shared core settings file, `appsettings.service.json`:
 ```json
 {
   "ConnectionStrings": {
@@ -107,7 +107,7 @@ Here's a sample shared core settings `appsettings.service.json`:
 }
 ```
 
-Here's a sample shared core settings `Servy.Service.Net48.exe.config`:
+Here is a sample shared core settings file, `Servy.Service.Net48.exe.config`:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
