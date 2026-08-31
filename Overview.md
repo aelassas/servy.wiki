@@ -37,6 +37,7 @@ You can manage services using the desktop app (GUI), the CLI (`servy-cli`), or P
 > **Desktop Interaction and Session 0 Isolation**
 >
 > Servy can wrap any executable as a native Windows service, including GUI apps as long as they do not require an interactive desktop session. Like all Windows service wrappers (including NSSM and WinSW), Servy processes execute within **Session 0**, which runs in an isolated environment without interactive desktop access.
+>
 > If you attempt to run a GUI application that requires an interactive desktop as a service, it will fail to start or crash at runtime, often throwing errors such as Access Violation (`0xC0000005`) or Null Pointer Exception. If your application requires an active desktop session, use an alternative automation tool (such as **Windows Task Scheduler** configured to run only when a user is logged on) instead.
 
 > [!NOTE]
