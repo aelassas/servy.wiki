@@ -12,6 +12,7 @@
    * [3. Will changing Virtual NIC MAC addresses break encryption?](#3-will-changing-virtual-nic-mac-addresses-break-encryption)
    * [4. How does key storage differ from dynamic entropy?](#4-how-does-key-storage-differ-from-dynamic-entropy)
 1. [Recommended VMware / Golden Image Deployment Workflow](#recommended-vmware--golden-image-deployment-workflow)
+   * [Automation Steps](#automation-steps)
 1. [See Also](#see-also)
 
 ## Introduction

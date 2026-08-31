@@ -1,9 +1,17 @@
 ## Table of Contents
 
 1. [Introduction](#introduction)
+   1. [Compatibility & Runtime Requirements](#compatibility--runtime-requirements)
 1. [Installation](#installation)
 1. [Usage Examples](#usage-examples)
+   1. [Why use parameter splatting?](#why-use-parameter-splatting)
+   1. [Install a New Service](#install-a-new-service)
+   1. [Export Service Configuration](#export-service-configuration)
+   1. [Import Service Configuration](#import-service-configuration)
+   1. [Start, Stop, Restart, and Check Status](#start-stop-restart-and-check-status)
+   1. [Uninstall a Service](#uninstall-a-service)
 1. [Cmdlets Reference](#cmdlets-reference)
+   1. [Install-ServyService Parameter Reference](#install-servyservice-parameter-reference)
 1. [Troubleshooting](#troubleshooting)
 1. [See Also](#see-also)
 1. [References](#references)

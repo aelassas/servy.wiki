@@ -1,10 +1,15 @@
 ## Table of Contents
 1. [Introduction](#introduction)
 1. [Quick Start (Any App)](#quick-start-any-app)
+   1. [Example: Run a simple HTTP server](#example-run-a-simple-http-server)
 1. [How Servy Runs Your App](#how-servy-runs-your-app)
 1. [Service Account & Permissions](#service-account--permissions)
+   1. [Example: Install using a dedicated service account](#example-install-using-a-dedicated-service-account)
 1. [Verifying the Service](#verifying-the-service)
 1. [Common Problems & Fixes](#common-problems--fixes)
+   1. [Service starts then stops immediately](#service-starts-then-stops-immediately)
+   1. [Works in terminal but not as a service](#works-in-terminal-but-not-as-a-service)
+   1. [No logs are produced](#no-logs-are-produced)
 1. [Tips & Notes](#tips--notes)
 1. [See Also](#see-also)
 
