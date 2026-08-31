@@ -48,7 +48,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 >
 > * **Cross-Version Restore Compatibility:**
 >
->   `Servy-Restore.ps1` has no direct SQLite interop dependency - it operates via `Import-ServyServiceConfig`. Dump archives generated on modern machines can be restored directly onto legacy Windows 7 / Server 2008 R2 targets using the `net48` branch version of `Servy-Restore.ps1`.
+> `Servy-Restore.ps1` has no direct SQLite interop dependency; it operates via `Import-ServyServiceConfig`. Dump archives generated on modern machines can be restored directly onto legacy Windows 7 / Server 2008 R2 targets using the `net48` branch version of `Servy-Restore.ps1`.
 >
 
 ### Servy-Dump.ps1
@@ -105,7 +105,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 > [!WARNING]
 > **SECURITY & FILE PERMISSIONS NOTICE**
 >
-> Dump archives created by `Servy-Dump.ps1` (`.zip` dumps and `.sha256` sidecars) contain unencrypted plaintext service configurations. No credentials of any kind are exported - `UserAccount`, `Password`, and `RunAsLocalSystem` are omitted from every export - but sensitive data such as execution parameters, API keys, command-line arguments, environment variables, and pre/post hooks are written in plaintext.
+> Dump archives created by `Servy-Dump.ps1` (`.zip` dumps and `.sha256` sidecars) contain unencrypted, plaintext service configurations. No credentials of any kind are exported (`UserAccount`, `Password`, and `RunAsLocalSystem` are omitted from every export), but sensitive data such as execution parameters, API keys, command-line arguments, environment variables, and pre/post hooks are written in plaintext.
 >
 > To prevent credential and configuration exposure, `Servy-Dump.ps1` automatically enforces strict Windows Access Control Lists (ACLs) on all generated output files:
 > * Permission inheritance from parent directories is broken.
@@ -194,12 +194,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 > program, and the pre-launch, post-launch, pre-stop, and post-stop hook executables with their
 > arguments and environment.
 >
-> Because restored services default to `LocalSystem` (see the callout below),
-> anyone able to **modify** a dump archive controls what runs as `LocalSystem`
-> on every machine restored from it. Restrict **write** access as strictly as
-> read access, and store dump archives in a directory whose ACL grants only
-> Administrators and SYSTEM - the same protection the installer applies to
-> `%ProgramData%\Servy`:
+> Because restored services default to `LocalSystem` (see the callout below), anyone able to **modify** a dump archive controls what runs as `LocalSystem` on every machine restored from it. Restrict **write** access as strictly as read access, and store dump archives in a directory whose ACL grants access only to Administrators and SYSTEM, which is the same protection the installer applies to `%ProgramData%\Servy`:
 >
 > ```powershell
 > icacls "C:\Staging" /inheritance:r /grant:r "*S-1-5-32-544:(OI)(CI)F" "*S-1-5-18:(OI)(CI)F"
