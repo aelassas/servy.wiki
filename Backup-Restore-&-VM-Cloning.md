@@ -208,7 +208,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 > **Post-Restore Action Required:**
 >
 > If any restored service runs under a custom account
-> (`.\test_svc`, `DOMAIN\svc_account`, or gMSA), you must manually re-enter the logon
+> (`.\svc_account`, `DOMAIN\svc_account`, or gMSA), you must manually re-enter the logon
 > **username and password** via [Servy Manager](./Servy-Manager), [`servy-cli`](./Servy-CLI)
 > or the [PowerShell module](./Servy-PowerShell-Module), and re-run executable hardening
 > via `Set-ServyExePermissions.ps1` (see [Security](./Security)).
