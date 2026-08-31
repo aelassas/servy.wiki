@@ -36,9 +36,7 @@ Servy is provided in two distinct builds to ensure compatibility across modern a
 
 ## Installation Options
 
-You have two paths to install Servy: use a package manager if your environment supports it, or download the installer and install it manually when you need full control over the setup process.
-
-[Download](https://github.com/aelassas/servy/releases/latest) and install manually or install via a package manager:
+You have two paths to install Servy: use a package manager if your environment supports it, or [download the installer](https://github.com/aelassas/servy/releases/latest) and install it manually when you need full control over the setup process.
 
 ### Quick Install
 
