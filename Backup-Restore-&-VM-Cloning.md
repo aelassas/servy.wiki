@@ -91,7 +91,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 | `1` | Not running with Administrator privileges. |
 | `2` | The Servy PowerShell module (`Servy.psm1`) could not be located or imported. |
 | `3` | The destination archive already exists and `-Overwrite` was not specified. |
-| `4` | The database could not be read, the target destination path/directory is unwritable, or ACL hardening failed. |
+| `4` | I/O & Inspection Failure. The database could not be read, the destination path is invalid or unwritable, archive compression or ACL hardening failed, or an unexpected runtime error occurred. |
 | `5` | Setup Compilation Failure. Failed to compile native SQLite dynamic P/Invoke assembly bindings. |
 | `6` | Complete Export Failure. No service configurations could be exported; no output archive was generated. |
 | `7` | The dump archive was successfully created, but one or more services failed to export or uninstall. |
