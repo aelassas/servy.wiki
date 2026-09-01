@@ -360,7 +360,7 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
     Remove-Item -LiteralPath "C:\Sysprep\Servy_Base_Dump.zip" -Force -ErrorAction SilentlyContinue
     ```
 
-> [!CRITICAL]
+> [!CAUTION]
 > Deleting the staged dump archive on the template is not enough. Because each clone receives its own copy from the image, the removal must run on every deployed VM after the restore completes.
 
 ## See Also
