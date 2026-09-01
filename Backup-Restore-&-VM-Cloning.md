@@ -25,7 +25,7 @@ The `Servy-Dump.ps1` and `Servy-Restore.ps1` utility scripts exist specifically 
 
 ## Backup & Restore Utility Scripts
 
-Starting from **v10.0**, Servy includes two administrative PowerShell scripts located directly in `%ProgramFiles%\Servy\` (or the root of portable distributions) to streamline environment migrations, backup routines, and template-based provisioning. For versions prior to v10.0, the scripts can be downloaded directly from the official repository:
+Starting with **v10.0+**, Servy includes two administrative PowerShell scripts located directly in `%ProgramFiles%\Servy\` (or the root of portable distributions) to streamline environment migrations, backup routines, and template-based provisioning. For versions prior to v10.0, the scripts can be downloaded directly from the official repository:
 * [`Servy-Dump.ps1`](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy-Dump.ps1) (`main` branch)
 * [`Servy-Restore.ps1`](https://github.com/aelassas/servy/blob/main/src/Servy.CLI/Servy-Restore.ps1) (`main` branch)
 
@@ -37,7 +37,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 > [!IMPORTANT]
 > **SYSTEM REQUIREMENTS & OS FLOORS**
 >
-> Both scripts require Administrator privileges (`exit code 1`).
+> Both scripts require Administrator privileges (returns `exit code 1` if not run as Administrator).
 > * **`main` Branch (.NET 10.0+ / Modern Builds):**
 >   * **`Servy-Dump.ps1`**: Requires **Windows 10 / Windows Server 2016 or later** and **PowerShell 5.1+**. It queries `Servy.db` using the OS-native `%SystemRoot%\System32\winsqlite3.dll` with native UTF-16 marshaling.
 >   * **`Servy-Restore.ps1`**: Requires **Windows 10 / Windows Server 2016 or later** and **PowerShell 5.1+**.
@@ -97,7 +97,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 | `7` | The dump archive was successfully created, but one or more services failed to export or uninstall. |
 | `8` | Archive Staging Mismatch. Staged configuration count does not match exported count; dump aborted. |
 
-> [!NOTE]
+> [!WARNING]
 > In an automated backup job, check that the archive file exists and is
 > non-empty in addition to checking the exit code. Exit code `0` alone does not
 > guarantee an archive was produced.
@@ -136,9 +136,8 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 >
 > `Servy-Restore.ps1` imports every configuration in the archive unconditionally. If a
 > service of the same name already exists on the target machine, its stored configuration
-> is **replaced**; and with the `-Install` option, its Windows SCM registration is rewritten as well.
-> There is no prompt and no undo: any change made on the target since the dump was taken
-> is lost.
+> is **replaced**; and with the `-Install` option, its Windows SCM registration is rewritten.
+> There is no confirmation prompt and no undo capability: any configuration changes made on the target since the dump was taken will be overwritten.
 >
 > This behavior is intentional in the golden image cloning workflow below, where stale inherited configuration is purged prior to importing. However, be deliberate when restoring onto a machine that is actively in service.
 >
@@ -203,7 +202,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 > [!IMPORTANT]
 > **CREDENTIAL RESET TO LOCALSYSTEM ON RESTORE**
 >
-> For security reasons, Windows Service Account logon credentials (usernames and passwords) are **never exported** into XML dumps. Restoring configurations via `Servy-Restore.ps1`, `servy-cli`, or Servy Manager will automatically reset all service logon identities to `LocalSystem`.
+> For security reasons, Servy does not export Windows Service Account credentials (usernames and passwords). Restoring configurations via `Servy-Restore.ps1`, `servy-cli`, or Servy Manager will automatically reset all service logon identities to `LocalSystem`.
 >
 > **Post-Restore Action Required:**
 >
@@ -270,7 +269,7 @@ LocalMachine master key, and registry entropy read from
 
 **NO.**
 
-Servy does **not** bind its keying material to hardware metrics such as CPU ID, RAM capacity, BIOS UUIDs, or motherboard serial numbers. It binds strictly to the Windows DPAPI master key and the OS registry value (`MachineGuid`). Modifying vCPU or RAM allocations in VMware has zero impact on cryptographic decryption.
+Servy does **not** bind its keying material to hardware metrics such as CPU ID, RAM capacity, BIOS UUIDs, or motherboard serial numbers. It binds exclusively to the Windows DPAPI master key and the OS-stored registry value (`MachineGuid`). Modifying vCPU or RAM allocations in VMware has zero impact on cryptographic decryption.
 
 ### 3. Will changing Virtual NIC MAC addresses break encryption?
 
@@ -361,7 +360,7 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
     Remove-Item -LiteralPath "C:\Sysprep\Servy_Base_Dump.zip" -Force -ErrorAction SilentlyContinue
     ```
 
-> [!IMPORTANT]
+> [!CRITICAL]
 > Deleting the staged dump archive on the template is not enough. Because each clone receives its own copy from the image, the removal must run on every deployed VM after the restore completes.
 
 ## See Also
