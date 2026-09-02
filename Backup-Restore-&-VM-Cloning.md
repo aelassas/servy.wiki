@@ -81,7 +81,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 | --- | --- | --- | --- |
 | `-DestinationArchivePath` | `String` | **Yes** | Target zip archive destination file (e.g., `C:\Backups\Servy_Dump.zip`). If a directory path or trailing separator is provided, it writes to `$DestinationArchivePath\Servy_Dump.zip`; if no file extension is specified, `.zip` is appended. Use `-Overwrite` to replace an existing archive. |
 | `-Overwrite` | `Switch` | No | Overwrite the destination dump archive if it already exists. |
-| `-Uninstall` | `Switch` | No | When present, uninstalls each successfully exported service from the Windows SCM and removes it from the Servy database. |
+| `-Uninstall` | `Switch` | No | When present, uninstalls each successfully exported service from the Windows SCM and removes it from the Servy database. Prompts for confirmation via `ShouldProcess` before uninstallation unless `-Confirm:$false` is specified. |
 
 #### Exit Codes
 
