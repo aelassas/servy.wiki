@@ -115,7 +115,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 > If secondary service runner accounts require read access to dump archives, administrators must explicitly grant those permissions after the dump completes.
 
 > [!TIP]
-> Servy-Dump.ps1 prompts for confirmation before uninstalling services. To suppress the prompt in an automated workflow, use `-Confirm:$false`:
+> `Servy-Dump.ps1` prompts for confirmation before uninstalling services. To suppress the prompt in an automated workflow, use `-Confirm:$false`:
 > ```powershell
 > .\Servy-Dump.ps1 -DestinationArchivePath "C:\Backups\Servy_Dump.zip" -Overwrite -Uninstall -Confirm:$false
 > ```
