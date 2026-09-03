@@ -73,7 +73,7 @@ After a default installation `servy-cli` is on the system **PATH** - see [Instal
 
 You can manage services using the [desktop app (GUI)](./Servy-Desktop-App), the [CLI](./Servy-CLI), or [PowerShell](./Servy-PowerShell-Module).
 
-Here's a minimal example using the CLI to run a Node.js app as a Windows service:
+Here's a minimal example using the CLI to run a Node.js app as a Windows service. Run it from an elevated PowerShell prompt: installing, starting and stopping a Windows service all require administrator privileges.
 
 ```powershell
 servy-cli install `
