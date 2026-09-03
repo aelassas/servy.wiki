@@ -254,6 +254,9 @@ The script converts directory-inherited permissions into explicit rules, purges 
 > [!TIP]
 > **Managing Multiple Service Accounts:** If you plan to manage dozens of custom runner accounts on a single server, consider creating a dedicated local or domain security group (e.g., `Servy-ServiceRunners`). You can run `Set-ServyExePermissions.ps1 -TargetAccount "Servy-ServiceRunners"` once, and simply add any new custom service accounts (`.\servy_svc`, `LocalService`, etc.) to that group.
 
+> [!IMPORTANT]
+> **Important Security Note on Administrative Service Accounts:** Ensure the target service account supplied to `Set-ServyExePermissions.ps1` is **not** a member of the local `BUILTIN\Administrators` group. Because Windows evaluates all group SIDs attached to an access token and `Allow` ACEs do not subtract rights, any account in `BUILTIN\Administrators` inherently inherits `FullControl` over hardened binaries through group membership. To enforce Servy's single trust boundary model and restrict runner access to strict `Read & Execute` or `Read` permissions, use a dedicated, unprivileged service account.
+
 ### What This Means for Your Deployment
 
 * **Shared Trust Tier:** All service accounts granted `Modify` access to `%ProgramData%\Servy` share the same security boundary. A custom service account can read the shared SQLite configuration database, inspect logs for other services, or interact with files in the vault.
