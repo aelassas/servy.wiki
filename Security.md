@@ -236,6 +236,9 @@ You can enforce this hardening on core Servy binaries (`Servy.Service.exe`, `Ser
 Run the script from an **Elevated (Administrator)** PowerShell session, specifying your service runner or target account:
 
 ```powershell
+# LocalService account
+.\Set-ServyExePermissions.ps1 -TargetAccount "LocalService"
+
 # Local account / relative notation
 .\Set-ServyExePermissions.ps1 -TargetAccount ".\user_svc"
 
