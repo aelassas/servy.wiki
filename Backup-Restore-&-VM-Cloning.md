@@ -71,8 +71,11 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 # Force overwrite of existing dump archive
 .\Servy-Dump.ps1 -DestinationArchivePath "C:\Backups\Servy_Dump.zip" -Overwrite
 
-# Force overwrite of existing dump archive, uninstall each successfully exported service from the Windows SCM, and remove it from the Servy database
+# Force overwrite of existing dump archive, uninstall each successfully exported service from the Windows SCM, and remove it from the Servy database (prompts for uninstallation confirmation)
 .\Servy-Dump.ps1 -DestinationArchivePath "C:\Backups\Servy_Dump.zip" -Overwrite -Uninstall
+
+# Suppress confirmation prompts for uninstallation in an automated workflow
+.\Servy-Dump.ps1 -DestinationArchivePath "C:\Backups\Servy_Dump.zip" -Overwrite -Uninstall -Confirm:$false
 ```
 
 #### Parameters
