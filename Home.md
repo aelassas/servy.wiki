@@ -17,4 +17,3 @@ The modern build supports **Windows 10 (1809+)**, **Windows 11**, and **Windows 
 * **Track runtime health and logs:** View CPU/RAM usage, live console output, and rotated log files.
 * **Use flexible service identities:** Run under Local System, local/domain accounts, Active Directory accounts, or gMSAs.
 * **Support modern and legacy Windows:** Native x64 and ARM64 support on the modern build, with x64 support on the .NET Framework 4.8 build.
-
