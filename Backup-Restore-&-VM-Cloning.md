@@ -334,7 +334,9 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
          ├── 3. Execute Sysprep / Guest Customization (New IP, Hostname, MachineGuid)
          ├── 4. Purge the stale vault: delete %ProgramData%\Servy\db and %ProgramData%\Servy\security
          ├── 5. Run Servy-Restore.ps1 -DumpArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Install
-         ├── 6. Re-enter Service Account Passwords, grant Modify access to "%ProgramData%\Servy" & Run Set-ServyExePermissions.ps1
+         ├── 6. Re-enter Service Account Passwords
+                └─> Grant Modify access to "%ProgramData%\Servy"
+                └─> Run Set-ServyExePermissions.ps1
          └── 7. Remove Staged Dump Archive (C:\Sysprep\Servy_Base_Dump.zip)
 ```
 
