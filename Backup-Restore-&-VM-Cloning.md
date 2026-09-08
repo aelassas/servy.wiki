@@ -219,8 +219,8 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 > If any restored service runs under a custom account
 > (`.\svc_account`, `DOMAIN\svc_account`, or gMSA), you must manually re-enter the logon
 > **username and password** via [Servy Manager](./Servy-Manager), [`servy-cli`](./Servy-CLI)
-> or the [PowerShell module](./Servy-PowerShell-Module), and re-run executable hardening
-> via `Set-ServyExePermissions.ps1` (see [Security](./Security)).
+> or the [PowerShell module](./Servy-PowerShell-Module), grant **Modify** access to `%ProgramData%\Servy`,
+> and re-run executable hardening via `Set-ServyExePermissions.ps1` (see [Security](./Security)).
 
 ### What does not survive a dump/restore cycle?
 
