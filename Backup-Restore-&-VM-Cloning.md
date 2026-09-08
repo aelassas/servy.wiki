@@ -363,7 +363,7 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
     .\Servy-Restore.ps1 -DumpArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Install
     ```
     Servy will automatically initialize a brand-new `aes_key.dat` tied to the new VM's unique `MachineGuid` and DPAPI scope.
-6. **Re-apply Logon Credentials & Binary Hardening:** Re-assign custom service runner credentials (e.g., Servy Manager, `servy-cli`, or Servy PowerShell module) and enforce mandatory binary permissions:
+6. **Re-apply Logon Credentials & Binary Hardening:** Re-assign custom service runner credentials (e.g., Servy Manager, `servy-cli`, or Servy PowerShell module), Grant **Modify** access to `%ProgramData%\Servy`, and enforce mandatory binary permissions:
     ```powershell
     .\Set-ServyExePermissions.ps1 -TargetAccount "DOMAIN\svc-runner"
     ```
