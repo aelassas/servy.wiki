@@ -227,7 +227,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 Not every field in a service definition is carried through an export. Plan for these
 before relying on a restored clone being identical to its template:
 
-| Field | Behavior on import | Operational Impact |
+| Field | Behavior on import | Operational impact |
 | --- | --- | --- |
 | `UserAccount` | Not exported; reset to `LocalSystem` | Re-enter for every service using a custom identity |
 | `Password` | Not exported; reset to empty | Re-enter alongside `UserAccount` |
