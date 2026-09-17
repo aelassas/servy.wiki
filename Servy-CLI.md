@@ -191,7 +191,8 @@ Copyright © 2026 Akram El Assas. All rights reserved.
                                   AUTHORITY\NetworkService, NT
                                   AUTHORITY\LocalService, or a user account without
                                   the required privileges. Only the restart process
-                                  action will be available for these accounts.
+                                  action will be available for these accounts. Only
+                                  used when health monitoring is enabled.
 
   --recoveryOnCleanExit           Enable running recovery action even if the
                                   process exits successfully. Default is false.
