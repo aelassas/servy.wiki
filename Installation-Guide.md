@@ -150,8 +150,8 @@ To install the manager app and CLI only, use these options:
 #### Custom Installation Directory
 
 To specify a custom installation directory, use the `/DIR` parameter from the command line:
-```
-`.\servy-<version>-x64-installer.exe /VERYSILENT /DIR="C:\Your\Custom\Path" /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL`
+```powershell
+.\servy-<version>-x64-installer.exe /VERYSILENT /DIR="C:\Your\Custom\Path" /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL
 ```
 
 Using a custom path will not allow you to bypass the need for administrative rights. The installer executable is compiled with `PrivilegesRequired=admin`, which causes Windows to automatically trigger a UAC prompt and require elevated credentials before execution starts. Beyond writing files, the setup routine performs system-level configuration such as updating `HKLM` registry keys and setting strict ACLs on the `%ProgramData%\Servy` directory via `icacls.exe`.
