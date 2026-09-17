@@ -6,12 +6,12 @@
    1. [Quick Install](#quick-install)
    1. [Add Servy to PATH](#add-servy-to-path)
    1. [Manual Installation](#manual-installation)
-  1. [Silent Install/Uninstall](#silent-installuninstall)
-     1. [Silent Install](#silent-install)
-     1. [Custom Silent Install](#custom-silent-install)
-     1. [Custom Installation Directory](#custom-installation-directory)
-     1. [Silent Uninstall](#silent-uninstall)
-     1. [Switches Explained](#switches-explained)
+   1. [Silent Install/Uninstall](#silent-installuninstall)
+      1. [Silent Install](#silent-install)
+      1. [Custom Silent Install](#custom-silent-install)
+      1. [Custom Installation Directory](#custom-installation-directory)
+      1. [Silent Uninstall](#silent-uninstall)
+      1. [Switches Explained](#switches-explained)
 1. [Security & Antivirus Setup](#security--antivirus-setup)
 
 ## Introduction
