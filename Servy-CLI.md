@@ -177,10 +177,12 @@ Copyright © 2026 Akram El Assas. All rights reserved.
   --enableHealth                  Enable health monitoring.
 
   --heartbeatInterval             Heartbeat interval in seconds. Must be between 5
-                                  and 86400 seconds.
+                                  and 86400 seconds. Only used when health
+                                  monitoring is enabled.
 
   --maxFailedChecks               Maximum allowed failed health checks. Must be
-                                  between 1 and 100000.
+                                  between 1 and 100000. Only used when health
+                                  monitoring is enabled.
 
   --recoveryAction                Recovery action on failure. Options: None,
                                   RestartService, RestartProcess, RestartComputer.
@@ -193,10 +195,12 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
   --recoveryOnCleanExit           Enable running recovery action even if the
                                   process exits successfully. Default is false.
+                                  Only used when health monitoring is enabled.
 
   --maxRestartAttempts            Maximum restart attempts on failure. Must be
                                   between 0 and 100000. Set to 0 for unlimited
-                                  restart attempts.
+                                  restart attempts. Only used when health
+                                  monitoring is enabled.
 
   --heartbeatUrl                  Absolute URL for out-of-band diagnostic heartbeat
                                   pings. Only used when health monitoring is
@@ -204,10 +208,12 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
   --heartbeatUrlTimeoutSeconds    Timeout in seconds for external heartbeat URL
                                   requests. Must be between 2 and 30 seconds.
-                                  Defaults to 10 seconds.
+                                  Defaults to 10 seconds. Only used when health
+                                  monitoring is enabled.
 
   --enableHeartbeatUrlFlags       Append /start and /fail to the heartbeat URL on
-                                  service start and failure.
+                                  service start and failure. Only used when health
+                                  monitoring is enabled.
 
   --failureProgramPath            The failure program path. Configure a script or
                                   executable to run when the wrapped process exits
