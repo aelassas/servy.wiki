@@ -142,6 +142,19 @@ To install the manager app and CLI only, use these options:
 /SetupType=custom /Components=install_manager,install_cli
 ```
 
+#### Custom Installation Directory
+
+To specify a custom installation directory, use the `/DIR` parameter from the command line:
+```
+`.\servy-<version>-x64-installer.exe /VERYSILENT /DIR="C:\Your\Custom\Path" /NORESTART /SUPPRESSMSGBOXES /SP- /CLOSEAPPLICATIONS /NOCANCEL`
+```
+
+Using a custom path will not allow you to bypass the need for administrative rights. The installer executable is compiled with `PrivilegesRequired=admin`, which causes Windows to automatically trigger a UAC prompt and require elevated credentials before execution starts. Beyond writing files, the setup routine performs system-level configuration such as updating `HKLM` registry keys and setting strict ACLs on the `%ProgramData%\Servy` directory via `icacls.exe`.
+
+If you also want to prevent the installer from modifying the system `PATH` environment variable, you can explicitly deselect the `addpath` task using `/MERGETASKS="!addpath"`. If you want to skip all optional tasks entirely, including both the `PATH` update and desktop shortcuts, you can pass an empty task list using `/TASKS=""`.
+
+If you do not have administrative access on the target machine, you will not be able to use the `.exe` installer at all. In that scenario, you should use the portable package instead (`servy-<version>-x64.7z`). The portable archive can be extracted and executed directly from any folder where your user account has standard write access, such as `%LOCALAPPDATA%` or a user folder, without requiring elevation or installer scripts.
+
 #### Silent Uninstall
 
 You can uninstall Servy silently (without any UI) from an administrator command prompt using the following command (PowerShell):
