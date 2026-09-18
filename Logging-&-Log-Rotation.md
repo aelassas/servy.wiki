@@ -63,11 +63,11 @@ The "Logging" tab in the desktop app lets you configure `stdout` and `stderr` lo
 - `--stdout` - stdout log path
 - `--stderr` - stderr log path
 - `--enableSizeRotation`
-- `--rotationSize` - size in MB
+- `--rotationSize` - size in MB (1-10240)
 - `--enableDateRotation`
 - `--dateRotationType` - Daily, Weekly, Monthly, None (None disables date-based rotation; use when only size rotation is desired)
 - `--useLocalTimeForRotation` - use local time instead of UTC (default: false)
-- `--maxRotations` - number of files (0 = unlimited)
+- `--maxRotations` - number of files, 0 = unlimited (maximum 10000)
 - `--debug` - Enable debug logs. Records environment variables and process parameters in `%ProgramData%\Servy\logs\Servy.Service.log`. Not recommended for production.
 
 ## CLI Example
