@@ -161,9 +161,9 @@ For very simple scenarios, SrvAny can be sufficient when the goal is to start a 
 
 ### How does Servy compare to Docker Desktop?
 
-Just as Docker Desktop takes the black box of containers and gives you a visual dashboard for logs, resource usage, and lifecycle management, Servy does the same for the Windows Service Control Manager. It essentially modernizes the management of native background tasks so you don't have to hunt through system tools like Event Viewer or `services.msc` to see if your app is behaving.
+Docker Desktop gives you a visual dashboard for container logs, resource usage, and lifecycle management. Servy provides the same kind of visibility and control for the Windows Service Control Manager, so you don't have to hunt through system tools like Event Viewer or `services.msc` to see if your app is behaving.
 
-The key difference is that while Docker provides an isolated environment (containers), Servy provides observability and control for native processes. It's a good fit for scenarios where you want the Docker-like visibility of live stdout/stderr and resource telemetry, but you need your application to run directly on the host OS with full access to the Windows environment. It brings that modern, container-style management workflow to traditional Windows infrastructure.
+The key difference is that while Docker provides an isolated environment (containers), Servy provides observability and control for native processes. It's a good fit for scenarios where you want the Docker-like visibility of live stdout/stderr and resource telemetry, but you need your application to run directly on the host OS with full access to the Windows environment.
 
 ### How does Servy compare to Tanuki's wrapper and is it compatible with Waratek RASP?
 
