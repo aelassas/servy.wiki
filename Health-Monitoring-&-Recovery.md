@@ -38,15 +38,15 @@ The "Recovery" tab in the desktop app lets you configure automated health-monito
 
 Here are the available recovery options:
 
-  - **Heartbeat Interval**: optional, default is 30 seconds. This is the frequency at which Servy checks if the service is responsive. Minimum is 5 seconds. A heartbeat is an internal liveness check (process existence and state), not an application-level health probe.
-  - **Max Failed Checks**: optional, default is 3. The number of consecutive failed checks allowed before triggering a recovery action. Minimum is 1.
+  - **Heartbeat Interval**: optional, default is 30 seconds. This is the frequency at which Servy checks if the service is responsive. Minimum is 5 seconds. A heartbeat is an internal liveness check (process existence and state), not an application-level health probe. Minimum is 5 seconds, maximum is 86400 seconds (24 hours).
+  - **Max Failed Checks**: optional, default is 3. The number of consecutive failed checks allowed before triggering a recovery action. Minimum is 1. Minimum is 1, maximum is 100000.
   - **Recovery Action**: optional. Defines what happens when health checks fail. Options:
     - `RestartService` (default): restart the service
     - `RestartProcess`: restart the process without full service restart
     - `RestartComputer`: restart the host machine
     - `None`: take no action
   - **Recovery On Clean Exit**: optional. Triggers the defined recovery action even if the child process exits gracefully with a clean exit code (0). By default, a clean exit stops the service intentionally without triggering recovery.
-  - **Max Restart Attempts**: optional, default is 3. Minimum is 0; set to 0 for unlimited restart attempts. The maximum number of recovery attempts before giving up.
+  - **Max Restart Attempts**: optional, default is 3. Minimum is 0; set to 0 for unlimited restart attempts. The maximum number of recovery attempts before giving up. Minimum is 0 (unlimited), maximum is 100000.
   - **Heartbeat URL**: optional string. An absolute HTTP/HTTPS URL (e.g., `https://hc-ping.com/uuid`) used for sending out-of-band diagnostic heartbeat pings to external monitoring services (such as healthchecks.io or Uptime Kuma).
   - **Heartbeat URL Timeout**: optional integer, default is 10 seconds (range: 2-30 seconds). Timeout for the heartbeat HTTP GET request.
   - **Heartbeat URL Flags**: optional switch/boolean. Appends `/start` when the service starts and `/fail` when recovery fails, to the Heartbeat URL (e.g., transforming `https://hc-ping.com/your-uuid` into `https://hc-ping.com/your-uuid/start` or `https://hc-ping.com/your-uuid/fail`).
