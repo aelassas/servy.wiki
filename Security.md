@@ -52,8 +52,8 @@ You can verify that the "Locked Room" is active by checking the Access Control L
 
 #### Implementation Context for Auditors
 To reconcile this with the source code, auditors can refer to the following logic gates:
-* **Inno Setup (`servy.iss`):** The `ShouldAddCurrentUser` check ensures the interactive installer's account is added to the folder ACL.
-* **Runtime (`SecurityHelper.cs`):** The `ApplySecurityRules` method adds an explicit Full Control ACE for the current user **only when that user is neither the LocalSystem account nor a member of the Administrators group** (admins and SYSTEM are already covered by the mandatory Administrators/SYSTEM ACEs). The interactive installer's account ACE is added separately by the Inno Setup `ShouldAddCurrentUser` step and preserved by `ApplySecurityRules`.
+* **Inno Setup (`servy.iss`):** The installer executes with `PrivilegesRequired=admin` and explicitly grants permissions only to `BUILTIN\Administrators` and `NT AUTHORITY\SYSTEM`. It intentionally grants no personal user ACE because the elevated installer's user account is already fully covered by the `Administrators` group grant.
+* **Runtime (`SecurityHelper.cs`):** The `ApplySecurityRules` method adds an explicit Full Control ACE for the current user **only when the process is running non-elevated and is not the LocalSystem account** (elevated admins and SYSTEM are already covered by the mandatory Administrators/SYSTEM ACEs). Any non-elevated runtime process invoking vault creation triggers this path.
 
 #### Subdirectory Inheritance Note
 While the root vault (`%ProgramData%\Servy`) has inheritance explicitly broken, all internal child folders such as `recovery`, `db`, and `security` are created with inheritance enabled relative to the vault root. This ensures the three-principal "Locked Room" security model is maintained consistently throughout the entire data structure without redundant ACL writes.
