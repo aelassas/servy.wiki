@@ -300,13 +300,7 @@ The `aes_iv.dat` file holds the static IV used by the legacy v1 cipher format (S
 
 Because the encryption is tied to your specific Windows installation, you cannot copy the `.dat` files to a new server.
 
-To move Servy to a new PC:
-1. Export your services on the old machine. The export is unencrypted, so treat it like a physical key: `Parameters`, `EnvironmentVariables`, etc. may be written in plaintext.
-1. Move the export file to the new machine.
-1. Import the services. Because Servy never persists the LogOn account or password into the export, **the imported services will run as LocalSystem by default**.
-1. **Re-enter the service account credentials manually** in Servy Manager (or via `servy-cli install`) for any service that should not run as **LocalSystem**.
-
-Step 4 is mandatory if your services run under a domain account, gMSA, or local account.
+To move Servy to a new PC, use [Servy-Dump.ps1 and Servy-Restore.ps1](https://github.com/aelassas/servy/wiki/Backup-Restore-&-VM-Cloning) to export and import your service configurations. If you attempt to copy the `.dat` files to a new machine, Servy will fail to decrypt any of the sensitive fields.
 
 ## Best Practices
 
