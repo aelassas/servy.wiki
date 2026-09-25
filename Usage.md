@@ -41,12 +41,12 @@ Servy is a service wrapper that transforms any executable, script, or runtime (N
 * **Process Path (required)**: Full path to the executable (e.g., `C:\Program Files\nodejs\node.exe`). Supports environment variable expansion.
 * **Startup Directory**: The working directory for the process. Defaults to the executable's folder.
 * **Process Parameters**: Command-line arguments passed to the executable.
-* **Startup Type**: Choose between `Automatic (Default)`, `Automatic (Delayed start)`, `Manual`, or `Disabled`.
-* **Process Priority**: Choose between `Idle`, `Below Normal`, `Normal (Default)`, `Above Normal`, `High`, or `Real Time (Use with caution)`.
+* **Startup Type**: Choose between `Automatic (default)`, `Automatic (delayed start)`, `Manual`, or `Disabled`.
+* **Process Priority**: Choose between `Idle`, `Below Normal`, `Normal (default)`, `Above Normal`, `High`, or `Real Time (use with caution)`.
 * **CPU Affinity**: Logical CPUs the process may run on (e.g., `0-3,8` or `0xFF00`). See this [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy) for further details.
 * **Timeouts**:
-    * **Start Timeout**: Seconds to wait for a successful start (Default: `10s`).
-    * **Stop Timeout**: Seconds to wait for the process to exit gracefully before killing it (Default: `5s`).
+    * **Start Timeout**: Seconds to wait for a successful start (default: `10s`).
+    * **Stop Timeout**: Seconds to wait for the process to exit gracefully before killing it (default: `5s`).
 * **Enable Console UI**: For interactive console apps; disables stdout/stderr redirection.
 
 ## Logging & Log Rotation
@@ -64,7 +64,7 @@ For advanced logging configurations, see [Logging & Log Rotation](./Logging-&-Lo
 Servy can monitor your application's health and automatically take action if it fails.
 
 * **Heartbeat**: Servy checks if the process is still alive at defined intervals.
-* **Recovery Actions**: Choose to **Restart Process**, **Restart Service**, or **Restart Computer** upon failure.
+* **Recovery Actions**: Choose **Restart Service** (default), **Restart Process**, **Restart Computer**, or **None** upon failure.
 * **Heartbeat URL**: An absolute HTTP/HTTPS URL (e.g., `https://hc-ping.com/uuid`) used for sending out-of-band diagnostic heartbeat pings to external monitoring services (such as [healthchecks.io](https://healthchecks.io/) or Uptime Kuma).
 * **Failure Program**: Specify an external script or app to run specifically when a failure is detected.
 
