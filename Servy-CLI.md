@@ -519,7 +519,14 @@ For more details on CPU affinity, see the [FAQ](./FAQ#how-and-why-should-i-use-c
 ## Show Command
 The `show` command prints the service configuration held in Servy's database in a form meant to be read rather than parsed. It is the human-readable counterpart of [`export`](./Export-Import-Services), which writes the same records as XML or JSON.
 
-`show` requires Administrator privileges: the records live under `%ProgramData%\Servy` and describe how privileged processes are launched. The stored password is **never** printed - the record is read without decrypting it.
+`show` requires Administrator privileges: the records live under `%ProgramData%\Servy` and describe how privileged processes are launched.
+
+> [!WARNING]
+> **`show -n` prints secrets in the clear.** Nine columns are encrypted at rest - the four parameter fields, both pre/post-stop parameter fields, both environment-variable fields, and the password - and `show -n` decrypts and prints eight of them. An API key or connection string held in `--envVars`, `--params` or any hook's parameters appears verbatim on screen, so treat the output the way you would treat an export file: do not paste it into a ticket or a chat, and do not run it on a shared screen. This is the same data [`export`](./Export-Import-Services) has always written, for the same elevated caller.
+>
+> **The stored password is the one exception and is never printed**, in either mode - exactly as an exported XML or JSON file never contains it.
+>
+> The all-services list shows no encrypted column at all, so it is safe to share.
 
 ```text
 PS> servy-cli show --help

@@ -122,6 +122,14 @@ against the service name or description.
 
 Both require an elevated session, and neither ever prints the stored password.
 
+> [!WARNING]
+> **`Show-ServyService` prints secrets in the clear.** It decrypts and shows the parameter and
+> environment-variable fields, which are encrypted at rest, so an API key or connection string
+> passed as `-Params` or `-EnvVars` appears verbatim in the console. The module's output scrubber
+> only masks `--flag value` argument syntax, so it does not redact these rows. Treat the output the
+> way you would treat an export file. `Show-ServyServices` shows no encrypted column and is safe to
+> share.
+
 ```powershell
 # One service, full configuration
 Show-ServyService -Name "WexflowServer"
