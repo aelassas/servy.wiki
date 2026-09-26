@@ -551,7 +551,7 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 ```
 
 ### One service
-Pass `--name` (or `-n`) to print every stored setting of a single service, grouped by category. The service name comes first, then its live status and process id, then the rest. A category with nothing configured is omitted entirely, so an unused feature costs no screen space.
+Pass `--name` (or `-n`) to print every stored setting of a single service, grouped by category. The service name comes first, then its live status and process id, then the rest. A category with nothing configured is omitted entirely, so an unused feature costs no screen space. Every on/off setting reads `Yes` or `No`; `Status`, `Startup Type`, `Priority`, `Rotation Period` and `Recovery` keep the same invariant tokens the [`status`](#additional-commands) command prints, so they stay safe to parse.
 
 ```text
 PS> servy-cli show -n telegraf
@@ -573,9 +573,9 @@ Account
 Logs
   Stdout                : C:\Program Files\telegraf\log\out.log
   Stderr                : C:\Program Files\telegraf\log\err.log
-  Size Rotation         : Enabled
+  Size Rotation         : Yes
   Rotation Size         : 10 MB
-  Date Rotation         : Enabled
+  Date Rotation         : Yes
   Rotation Period       : Daily
   Max Files             : 7
 
@@ -587,8 +587,8 @@ Environment
   Environment Variables : ********
 
 Other
-  Console UI            : Disabled
-  Debug Logs            : Disabled
+  Console UI            : No
+  Debug Logs            : No
 ```
 
 Pass `--decrypt` (or `-d`) to read the masked fields. Only run it when you actually need the values, and treat the output the way you would treat an export file:
@@ -613,9 +613,9 @@ Account
 Logs
   Stdout                : C:\Program Files\telegraf\log\out.log
   Stderr                : C:\Program Files\telegraf\log\err.log
-  Size Rotation         : Enabled
+  Size Rotation         : Yes
   Rotation Size         : 10 MB
-  Date Rotation         : Enabled
+  Date Rotation         : Yes
   Rotation Period       : Daily
   Max Files             : 7
 
@@ -627,8 +627,8 @@ Environment
   Environment Variables : API_TOKEN=9f3c1a; API_HOST=example.internal
 
 Other
-  Console UI            : Disabled
-  Debug Logs            : Disabled
+  Console UI            : No
+  Debug Logs            : No
 ```
 
 The categories are `Account`, `Logs`, `Timeouts`, `Recovery`, `Failure Program`, `Environment`, `Pre-Launch`, `Post-Launch`, `Pre-Stop`, `Post-Stop` and `Other`.
