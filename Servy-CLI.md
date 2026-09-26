@@ -521,12 +521,12 @@ The `show` command prints the service configuration held in Servy's database in 
 
 `show` requires Administrator privileges: the records live under `%ProgramData%\Servy` and describe how privileged processes are launched.
 
-> [!WARNING]
-> **`show -n` prints secrets in the clear.** Nine columns are encrypted at rest - the four parameter fields, both pre/post-stop parameter fields, both environment-variable fields, and the password - and `show -n` decrypts and prints eight of them. An API key or connection string held in `--envVars`, `--params` or any hook's parameters appears verbatim on screen, so treat the output the way you would treat an export file: do not paste it into a ticket or a chat, and do not run it on a shared screen. This is the same data [`export`](./Export-Import-Services) has always written, for the same elevated caller.
+> [!NOTE]
+> **Encrypted fields are masked by default.** Servy encrypts nine columns at rest - the four parameter fields, both pre/post-stop parameter fields, both environment-variable fields, and the password. `show` prints each of them as `********` unless you ask for the values, and without `--decrypt` it does not even decrypt them, so the plaintext is never produced. A masked row still tells you the field is set: an unset column is left out entirely.
 >
-> **The stored password is the one exception and is never printed**, in either mode - exactly as an exported XML or JSON file never contains it.
+> **`--decrypt` (`-d`) reveals eight of the nine.** The stored password is the exception and stays masked even with the flag, exactly as an exported XML or JSON file never contains it.
 >
-> The all-services list shows no encrypted column at all, so it is safe to share.
+> `--decrypt` requires `--name`. The all-services list renders none of the encrypted columns, so there is nothing there to reveal.
 
 ```text
 PS> servy-cli show --help
@@ -538,6 +538,10 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
   -s, --search    Filter the service list by a keyword matched against the
                   service name or description. Cannot be combined with --name.
+
+  -d, --decrypt   Show the encrypted fields (parameters and environment
+                  variables) in clear text instead of masked. Requires --name.
+                  The stored password stays masked.
 
   -q, --quiet     Suppress spinner and run in non-interactive mode.
 
@@ -551,39 +555,80 @@ Pass `--name` (or `-n`) to print every stored setting of a single service, group
 
 ```text
 PS> servy-cli show -n telegraf
-Name              : telegraf
-Status            : Running
-Pid               : 7312
-Display Name      : Telegraf Agent
-Description       : Metrics collection agent
-Startup Type      : AutomaticDelayedStart
-Priority          : Normal
-Executable        : C:\Program Files\telegraf\telegraf.exe
-Startup Dir       : C:\Program Files\telegraf
-Parameters        : --config telegraf.conf --config-directory telegraf.d
+Name                    : telegraf
+Status                  : Running
+Pid                     : 7312
+Display Name            : Telegraf Agent
+Description             : Metrics collection agent
+Startup Type            : AutomaticDelayedStart
+Priority                : Normal
+Executable              : C:\Program Files\telegraf\telegraf.exe
+Startup Dir             : C:\Program Files\telegraf
+Parameters              : ********
+
+Account
+  User Account          : .\telegraf-svc
+  Password              : ********
 
 Logs
-  Stdout          : C:\Program Files\telegraf\log\out.log
-  Stderr          : C:\Program Files\telegraf\log\err.log
-  Size Rotation   : Enabled
-  Rotation Size   : 10 MB
-  Date Rotation   : Enabled
-  Rotation Period : Daily
-  Max Files       : 7
+  Stdout                : C:\Program Files\telegraf\log\out.log
+  Stderr                : C:\Program Files\telegraf\log\err.log
+  Size Rotation         : Enabled
+  Rotation Size         : 10 MB
+  Date Rotation         : Enabled
+  Rotation Period       : Daily
+  Max Files             : 7
 
 Timeouts
-  Start           : 10s
-  Stop            : 5s
+  Start                 : 10s
+  Stop                  : 5s
 
-Recovery
-  Health Check    : Disabled
-  Recovery        : RestartService
-  On Clean Exit   : No
-  Max Attempts    : 3
+Environment
+  Environment Variables : ********
 
 Other
-  Console UI      : Disabled
-  Debug Logs      : Disabled
+  Console UI            : Disabled
+  Debug Logs            : Disabled
+```
+
+Pass `--decrypt` (or `-d`) to read the masked fields. Only run it when you actually need the values, and treat the output the way you would treat an export file:
+
+```text
+PS> servy-cli show -n telegraf --decrypt
+Name                    : telegraf
+Status                  : Running
+Pid                     : 7312
+Display Name            : Telegraf Agent
+Description             : Metrics collection agent
+Startup Type            : AutomaticDelayedStart
+Priority                : Normal
+Executable              : C:\Program Files\telegraf\telegraf.exe
+Startup Dir             : C:\Program Files\telegraf
+Parameters              : --config telegraf.conf --config-directory telegraf.d
+
+Account
+  User Account          : .\telegraf-svc
+  Password              : ********
+
+Logs
+  Stdout                : C:\Program Files\telegraf\log\out.log
+  Stderr                : C:\Program Files\telegraf\log\err.log
+  Size Rotation         : Enabled
+  Rotation Size         : 10 MB
+  Date Rotation         : Enabled
+  Rotation Period       : Daily
+  Max Files             : 7
+
+Timeouts
+  Start                 : 10s
+  Stop                  : 5s
+
+Environment
+  Environment Variables : API_TOKEN=9f3c1a; API_HOST=example.internal
+
+Other
+  Console UI            : Disabled
+  Debug Logs            : Disabled
 ```
 
 The categories are `Account`, `Logs`, `Timeouts`, `Recovery`, `Failure Program`, `Environment`, `Pre-Launch`, `Post-Launch`, `Pre-Stop`, `Post-Stop` and `Other`.
@@ -628,7 +673,7 @@ backup-agent  Backup Agent  Nightly backup job  Manual        Stopped  -
 * `status`: Get a Windows service status by name.
 * `export`: Export a Servy Windows service configuration to a configuration file.
 * `import`: Import a Windows service configuration into Servy's database and optionally install it.
-* `show`: Show a Servy Windows service configuration in a human-readable form, or list all services when no name is given.
+* `show`: Show a Servy Windows service configuration in a human-readable form, or list all services when no name is given. Encrypted fields are masked unless `--decrypt` is passed.
 * `--version`: Show CLI version (it's a global flag).
 
 ## Tips
