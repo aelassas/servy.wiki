@@ -4,6 +4,7 @@
 1. [Basic Usage](#basic-usage)
 1. [Command Help](#command-help)
 1. [Install Command](#install-command)
+1. [Show Command](#show-command)
 1. [Additional Commands](#additional-commands)
 1. [Tips](#tips)
 1. [See Also](#see-also)
@@ -49,6 +50,9 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
   import       Import a Windows service configuration into the Servy database and
                optionally install the service.
+
+  show         Show a Servy Windows service configuration in a human-readable
+               form, or list all services when no name is given.
 
   help         Display more information on a specific command.
 
@@ -512,6 +516,103 @@ servy-cli install `
 
 For more details on CPU affinity, see the [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy).
 
+## Show Command
+The `show` command prints the service configuration held in Servy's database in a form meant to be read rather than parsed. It is the human-readable counterpart of [`export`](./Export-Import-Services), which writes the same records as XML or JSON.
+
+`show` requires Administrator privileges: the records live under `%ProgramData%\Servy` and describe how privileged processes are launched. The stored password is **never** printed - the record is read without decrypting it.
+
+```text
+PS> servy-cli show --help
+Servy.CLI <version>+<commit>
+Copyright © 2026 Akram El Assas. All rights reserved.
+
+  -n, --name      Name of the service to show. When omitted, all services are
+                  listed.
+
+  -s, --search    Filter the service list by a keyword matched against the
+                  service name or description. Cannot be combined with --name.
+
+  -q, --quiet     Suppress spinner and run in non-interactive mode.
+
+  --help          Display this help screen.
+
+  --version       Display version information.
+```
+
+### One service
+Pass `--name` (or `-n`) to print every stored setting of a single service, grouped by category. The service name comes first, then its live status and process id, then the rest. A category with nothing configured is omitted entirely, so an unused feature costs no screen space.
+
+```text
+PS> servy-cli show -n telegraf
+Name              : telegraf
+Status            : Running
+Pid               : 7312
+Display Name      : Telegraf Agent
+Description       : Metrics collection agent
+Startup Type      : AutomaticDelayedStart
+Priority          : Normal
+Executable        : C:\Program Files\telegraf\telegraf.exe
+Startup Dir       : C:\Program Files\telegraf
+Parameters        : --config telegraf.conf --config-directory telegraf.d
+
+Logs
+  Stdout          : C:\Program Files\telegraf\log\out.log
+  Stderr          : C:\Program Files\telegraf\log\err.log
+  Size Rotation   : Enabled
+  Rotation Size   : 10 MB
+  Date Rotation   : Enabled
+  Rotation Period : Daily
+  Max Files       : 7
+
+Timeouts
+  Start           : 10s
+  Stop            : 5s
+
+Recovery
+  Health Check    : Disabled
+  Recovery        : RestartService
+  On Clean Exit   : No
+  Max Attempts    : 3
+
+Other
+  Console UI      : Disabled
+  Debug Logs      : Disabled
+```
+
+The categories are `Account`, `Logs`, `Timeouts`, `Recovery`, `Failure Program`, `Environment`, `Pre-Launch`, `Post-Launch`, `Pre-Stop`, `Post-Stop` and `Other`.
+
+When the named service is not in the database the command fails with `The specified service was not found.` and a non-zero exit code.
+
+### All services
+With no `--name`, `show` lists every service in the database, one line each:
+
+```text
+PS> servy-cli show
+NAME          DISPLAY NAME      DESCRIPTION               STARTUP TYPE           STATUS   PID
+------------  ----------------  ------------------------  ---------------------  -------  ----
+backup-agent  Backup Agent      Nightly backup job        Manual                 Stopped  -
+nginx         Nginx Web Server  Reverse proxy             Automatic              Running  4188
+telegraf      Telegraf Agent    Metrics collection agent  AutomaticDelayedStart  Running  7312
+
+3 service(s).
+```
+
+Use `--search` (or `-s`) to narrow the list by a keyword matched against the service name or description - the same search the [Servy Manager](./Servy-Manager) list uses:
+
+```text
+PS> servy-cli show --search backup
+NAME          DISPLAY NAME  DESCRIPTION         STARTUP TYPE  STATUS   PID
+------------  ------------  ------------------  ------------  -------  ---
+backup-agent  Backup Agent  Nightly backup job  Manual        Stopped  -
+
+1 service(s).
+```
+
+`--search` narrows the list, so it cannot be combined with `--name`. When nothing matches, the command prints `No services found.` and succeeds.
+
+> [!NOTE]
+> A dash (`-`) in any field means the value is not set. The `STATUS` column reports `NotInstalled` for a service that is in Servy's database but no longer registered with the Windows Service Control Manager, and `Unknown` for one that is registered but whose status cannot be read. Status and startup-type values are the same invariant tokens the [`status`](#additional-commands) command prints, so they stay safe to parse in scripts.
+
 ## Additional Commands
 * `uninstall`: Uninstall an existing service by name.
 * `start`: Start a Windows service by name.
@@ -520,6 +621,7 @@ For more details on CPU affinity, see the [FAQ](./FAQ#how-and-why-should-i-use-c
 * `status`: Get a Windows service status by name.
 * `export`: Export a Servy Windows service configuration to a configuration file.
 * `import`: Import a Windows service configuration into Servy's database and optionally install it.
+* `show`: Show a Servy Windows service configuration in a human-readable form, or list all services when no name is given.
 * `--version`: Show CLI version (it's a global flag).
 
 ## Tips

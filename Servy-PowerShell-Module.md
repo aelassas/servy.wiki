@@ -6,6 +6,7 @@
 1. [Usage Examples](#usage-examples)
    1. [Why use parameter splatting?](#why-use-parameter-splatting)
    1. [Install a New Service](#install-a-new-service)
+   1. [Show Service Configuration](#show-service-configuration)
    1. [Export Service Configuration](#export-service-configuration)
    1. [Import Service Configuration](#import-service-configuration)
    1. [Start, Stop, Restart, and Check Status](#start-stop-restart-and-check-status)
@@ -112,6 +113,42 @@ Install-ServyService @installParams
 
 ```
 
+### Show Service Configuration
+
+`Show-ServyService` prints every stored setting of one service in a readable, category-grouped
+form - the name first, then the live status and process id, then the rest. `Show-ServyServices`
+lists all services instead, one line each, and takes an optional `-Search` keyword matched
+against the service name or description.
+
+Both require an elevated session, and neither ever prints the stored password.
+
+```powershell
+# One service, full configuration
+Show-ServyService -Name "WexflowServer"
+
+# Every service in the Servy database
+Show-ServyServices
+
+# Only the services whose name or description matches a keyword
+Show-ServyServices -Search "wexflow"
+```
+
+```text
+PS> Show-ServyServices
+NAME          DISPLAY NAME      DESCRIPTION               STARTUP TYPE           STATUS   PID
+------------  ----------------  ------------------------  ---------------------  -------  ----
+backup-agent  Backup Agent      Nightly backup job        Manual                 Stopped  -
+nginx         Nginx Web Server  Reverse proxy             Automatic              Running  4188
+telegraf      Telegraf Agent    Metrics collection agent  AutomaticDelayedStart  Running  7312
+
+3 service(s).
+```
+
+> [!NOTE]
+> These two cmdlets are for reading configuration at a console. To consume a service
+> configuration from a script, use `Export-ServyServiceConfig` and parse the XML or JSON,
+> which is a stable contract; the `show` layout is not.
+
 ### Export Service Configuration
 
 ```powershell
@@ -211,6 +248,8 @@ Uninstall-ServyService @uninstallParams
 | `Stop-ServyService` | `-Name` (string, **required**)<br>`-Quiet` (switch, optional) | **Stops a Windows service.**<br>Sends a termination signal to the service process. It respects the `StopTimeout` value set during installation, allowing the application to shut down gracefully before forcing termination.<br><br>**Example:**<br>- `Stop-ServyService -Name "MyApp" -Quiet` |
 | `Restart-ServyService` | `-Name` (string, **required**)<br>`-Quiet` (switch, optional) | **Restarts a Windows service.**<br>Performs a full stop operation followed by a start operation. This is the recommended way to apply configuration changes after an import.<br><br>**Example:**<br>- `Restart-ServyService -Name "MyApp"` |
 | `Get-ServyServiceStatus` | `-Name` (string, **required**)<br>`-Quiet` (switch, optional) | **Retrieves the current status of the service.**<br>Queries the SCM for the real-time state of the process.<br><br>**Possible Results:** `NotInstalled`, `Stopped`, `StartPending`, `StopPending`, `Running`, `ContinuePending`, `PausePending`, `Paused`, `Unknown`.<br><br>**Example:**<br>- `Get-ServyServiceStatus -Name "MyApp"` |
+| `Show-ServyService` | `-Name` (string, **required**)<br>`-Quiet` (switch, optional) | **Shows the full configuration of one service in a human-readable form.**<br>Wraps the Servy CLI `show` command. Prints the service name, its live status and process id first, then every stored setting grouped by category (`Account`, `Logs`, `Timeouts`, `Recovery`, `Failure Program`, `Environment`, `Pre-Launch`, `Post-Launch`, `Pre-Stop`, `Post-Stop`, `Other`). Categories with nothing configured are omitted. Requires an elevated session; the stored password is never printed.<br><br>**Example:**<br>- `Show-ServyService -Name "MyApp"` |
+| `Show-ServyServices` | `-Search` (string, optional)<br>`-Quiet` (switch, optional) | **Lists every service stored in the Servy database.**<br>Wraps the Servy CLI `show` command with no service name, printing one line per service with its name, display name, description, startup type, status and process id. Use `-Search` to narrow the list by a keyword matched against the service name or description, the same way the Servy Manager search box does. Requires an elevated session.<br><br>**Examples:**<br>- `Show-ServyServices`<br>- `Show-ServyServices -Search "web"` |
 | `Export-ServyServiceConfig` | `-Name` (string, **required**)<br>`-ConfigFileType` (string, **required**: `xml`, `json`)<br>`-Path` (string, **required**)<br>`-Quiet` (switch, optional) | **Exports the service configuration to a file.**<br>Saves all metadata (paths, timeouts, health checks, etc.) to an external file for backup or template creation.<br><br>**Examples:**<br>- `Export-ServyServiceConfig -Name "MyApp" -ConfigFileType "json" -Path "C:\Backups\MyApp.json"`<br>- `Export-ServyServiceConfig -Name "MyApp" -ConfigFileType "xml" -Path "C:\Backups\MyApp.xml"` |
 | `Import-ServyServiceConfig` | `-ConfigFileType` (string, **required**: `xml`, `json`)<br>`-Path` (string, **required**)<br>`-Install` (switch, optional)<br>`-Quiet` (switch, optional) | **Imports a configuration from a file.**<br>Loads settings from a previously exported file into the Servy database. Use the `-Install` switch to register the service with Windows immediately after import.<br><br>**Examples:**<br>- `Import-ServyServiceConfig -ConfigFileType "json" -Path "C:\Configs\NewApp.json" -Install`<br>- `Import-ServyServiceConfig -ConfigFileType "xml" -Path "C:\Configs\NewApp.xml"` |
 | `Get-ServyHelp` | `-Command` (string, optional)<br>`-Quiet` (switch, optional) | **Displays the Servy CLI help manual.**<br>Provides global usage instructions or detailed parameter explanations for a specific command if requested.<br><br>**Examples:**<br>- `Get-ServyHelp`<br>- `Get-ServyHelp -Command "install"` |
