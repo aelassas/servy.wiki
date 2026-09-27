@@ -85,13 +85,13 @@ Servy Manager is distributed in multiple editions to cover modern and older syst
 
 1. Launch Servy Manager (`Servy.Manager.exe`).
 1. Browse the list of services already installed or imported.
-1. Use the context menu to:
-   - Start/stop/restart a service
-   - Open/edit a configuration
-   - Export a configuration to XML/JSON
-   - Import a configuration into the database
-   - Copy PID
-1. To install a new service, import its configuration and then install it via the UI, or use Servy Desktop App for interactive setup.
+1. Use the buttons on each row to start, stop or restart a service.
+1. Use the row's `⋮` menu to:
+   - Install, uninstall or remove a service
+   - Open/edit its configuration
+   - Export its configuration to XML/JSON
+   - Copy its PID
+1. To add a service, use the **Import** menu (XML or JSON) to import its configuration into the database, then install it from the row's `⋮` menu, or use the Servy Desktop App for interactive setup.
 1. Select a service to inspect its detailed management tabs:
    - **Performance:** View real-time CPU and RAM usage graphs.
    - **Console:** Stream live `stdout` and `stderr` logs in real time.
