@@ -551,7 +551,7 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 ```
 
 ### One service
-Pass `--name` (or `-n`) to print every stored setting of a single service, grouped by category. The service name comes first, then its live status and process id, then the rest. A category with nothing configured is omitted entirely, so an unused feature costs no screen space. Every on/off setting reads `Yes` or `No`; `Status`, `Startup Type`, `Priority`, `Rotation Period` and `Recovery` keep the same invariant tokens the [`status`](#additional-commands) command prints, so they stay safe to parse.
+Pass `--name` (or `-n`) to print every stored setting of a single service, grouped by category. The service name comes first, then its live status and process id, then the rest. A category with nothing configured is omitted entirely, so an unused feature costs no screen space. Every on/off setting reads `Yes` or `No`; `Status`, `Startup Type`, `Priority`, `Rotation Period` and `Recovery` are printed as invariant enum names that are never localized, so they stay safe to parse. `Status` uses the same tokens the [`status`](#additional-commands) command prints.
 
 ```text
 PS> servy-cli show -n telegraf
@@ -663,7 +663,7 @@ backup-agent  Backup Agent  Nightly backup job  Manual        Stopped  -
 `--search` narrows the list, so it cannot be combined with `--name`. When nothing matches, the command prints `No services found.` and succeeds.
 
 > [!NOTE]
-> A dash (`-`) in any field means the value is not set. The `STATUS` column reports `NotInstalled` for a service that is in Servy's database but no longer registered with the Windows Service Control Manager, and `Unknown` for one that is registered but whose status cannot be read. Status and startup-type values are the same invariant tokens the [`status`](#additional-commands) command prints, so they stay safe to parse in scripts.
+> A dash (`-`) in any field means the value is not set. The `STATUS` column reports `NotInstalled` for a service that is in Servy's database but no longer registered with the Windows Service Control Manager, and `Unknown` for one that is registered but whose status cannot be read. Status and startup-type values are invariant enum names that are never localized, so they stay safe to parse in scripts; the status values are the same tokens the [`status`](#additional-commands) command prints.
 
 ## Additional Commands
 * `uninstall`: Uninstall an existing service by name.
