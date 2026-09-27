@@ -7,38 +7,29 @@ The modern build supports **Windows 10 (1809+)**, **Windows 11**, and **Windows 
 > [!TIP]
 > Use the sidebar to browse installation guides, configuration options, and more.
 
-## Key Benefits
-
-* **Run any executable as a Windows service:** Works with Node.js, Python, .NET, Java, Go, Rust, PHP, and Ruby applications.
-* **Manage services from one place:** Monitor and control them through the desktop app, CLI, or PowerShell.
-* **Control startup behavior:** Set a working directory, dependencies, environment variables, and startup parameters.
-* **Recover automatically:** Use heartbeat checks, restart policies, and service-health monitoring to keep apps running.
-* **Add lifecycle hooks:** Run pre-launch, post-launch, pre-stop, and post-stop tasks when needed.
-* **Track runtime health and logs:** View CPU/RAM usage, live console output, and rotated log files.
-* **Use flexible service identities:** Run under Local System, local/domain accounts, Active Directory accounts, or gMSAs.
-* **Support modern and legacy Windows:** Native x64 and ARM64 support on the modern build, with x64 support on the .NET Framework 4.8 build.
-
 ## Why Use a Windows Service Wrapper?
 
-Standard desktop and console applications (written in Node.js, Python, Java, Go, .NET, Rust, etc.) are built to run inside an active, interactive user session. In production environments, this introduces critical operational risks:
+Standard desktop and console applications written in environments like Node.js, Python, Java, Go, .NET, PHP, Ruby, or Rust run inside active, interactive user sessions. In production environments, this introduces critical operational risks:
 
-* **Logging off stops the app:** When a user logs out of Windows, the OS terminates all processes running in that user session.
-* **Boot requires manual login:** If the server reboots (due to Windows updates or power outages), applications won't start until someone manually logs back in.
-* **No automatic failure recovery:** If an app crashes, encounters an unhandled exception, or hangs, Windows will not automatically restart it.
-* **Unmanaged logs disk fill-up:** Long-running background console scripts continuously print output, eventually filling up disks or locking log files if unmanaged.
+* **Session Termination:** Logging out of Windows terminates all processes running inside that user session.
+* **Reboot Downtime:** Following system updates or power recycling, background applications fail to start until an administrator manually logs in.
+* **Unmonitored Crashes:** Unhandled runtime exceptions or silent process hangs leave services offline without automatic recovery.
+* **Unmanaged I/O Streams:** Standard console output streams written to disk grow indefinitely, risking disk exhaustion or file locks.
 
-A **Windows Service Wrapper** acts as a bridge between the Windows Service Control Manager (SCM) and standard executables or scripts. It allows any program to natively register, start, and run silently as a Windows Service without requiring source code modifications.
+A **Windows Service Wrapper** bridges non-service executables and the Windows Service Control Manager (SCM), allowing standard applications to register, execute, and restart automatically without source code changes.
 
 ## Core Problems Servy Solves
 
-While basic legacy wrappers (like NSSM or WinSW) solve the initial problem of hosting an executable as a service, Servy goes further to address real-world operational challenges:
+Servy addresses both standard service wrapping requirements and advanced operational challenges:
 
-| Problem | How Servy Solves It |
-| :--- | :--- |
-| **User Logoff & Reboot Downtime** | Runs applications silently in Session 0 at boot before any user logs in, ensuring 24/7 availability. |
-| **Silent App Crashes & Hangs** | Continuously monitors process health and performs automated restarts, heartbeat pings, or recovery actions. |
-| **Orphaned / Zombie Processes** | Cleanly terminates nested process trees (e.g., worker child processes spawned by Node/Python) when a service stops. |
-| **Disk Space Exhaustion** | Captures stdout/stderr with built-in automatic size-based and date-based log rotation. |
-| **Lack of Observability** | Provides real-time CPU/RAM usage graphs, live stdout/stderr console streaming, and searchable log inspection directly in Servy Manager. |
-| **Complex Dependencies & Boot Order** | Executes pre-launch, post-launch, pre-stop, and post-stop hooks with retries and timeouts for complex orchestration. |
-| **Security & Account Privilege** | Native support for running under least-privilege accounts, local/domain accounts, Active Directory, and Group Managed Service Accounts (gMSA). |
+| Operational Problem | How Servy Solves It |
+| --- | --- |
+| **User Logoff & Reboot Downtime** | Executes binaries silently in Session 0 at system boot before user login across x64 and ARM64 architectures. |
+| **Runtime Failures & Silent Crashes** | Provides health checks, heartbeat pings, configurable restart policies, and failure alerts via Windows notifications or email. |
+| **Orphaned / Zombie Child Processes** | Handles graceful shutdown via `Ctrl+C` or close-window signals, propagates stop signals to descendant process trees, and cleans up zombie processes. |
+| **Unmanaged Logs & Disk Space Exhaustion** | Redirects stdout/stderr streams to disk with automatic size-based and date-based rotation policies. |
+| **Lack of System Observability** | Delivers real-time CPU and RAM performance graphs, live console stream previews, dependency tree status indicators, and keyword-searchable log views in Servy Manager. |
+| **Complex Startup & Shutdown Workflows** | Executes pre-launch, post-launch, pre-stop, and post-stop hooks with configurable retries, timeouts, and failure handling. |
+| **Restricted Process & System Configurations** | Supports custom working directories, startup parameters, environment variable expansions, process priority levels, CPU affinity masking, and service dependencies. |
+| **Security & Identity Governance** | Runs under Local System, local or domain user accounts, Active Directory accounts, or Group Managed Service Accounts (gMSAs). |
+| **Deployment Automation & Management** | Provides a desktop application, a CLI (`servy-cli`), a PowerShell module, service import/export capabilities, and support for modern and legacy OS platforms (Windows 7 SP1+ and Server 2008 R2+). |
