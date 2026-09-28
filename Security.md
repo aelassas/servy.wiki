@@ -43,8 +43,8 @@ You can verify that the "Locked Room" is active by checking the Access Control L
 
 **What to look for in the output:**
 
-* **IdentityReference:** You should typically see three principals: `NT AUTHORITY\SYSTEM`, `BUILTIN\Administrators`, and the specific **user account** that installed Servy (or custom service runner accounts added manually).
-* *Note:* The installer and the `SecurityHelper` class grant the current user Full Control as a "Manual Key" to ensure operational continuity. If the installation was performed strictly by a process already running as `SYSTEM`, only the first two will appear. Custom non-administrative service accounts will appear here once granted `Modify` rights.
+* **IdentityReference:** You should typically see three principals: `NT AUTHORITY\SYSTEM`, `BUILTIN\Administrators`, and the specific **user account** that installed Servy (or custom service runner accounts added by `Set-ServyExePermissions.ps1`).
+* *Note:* The installer and the `SecurityHelper` class grant the current user Full Control as a "Manual Key" to ensure operational continuity. If the installation was performed strictly by a process already running as `SYSTEM`, only the first two will appear. Custom non-administrative service accounts will appear here, with `Modify` rights, once `Set-ServyExePermissions.ps1` has been run for them.
 
 * **IsInherited:** This must be **False** for all entries. Servy explicitly breaks inheritance from the `%ProgramData%` root to prevent "sideways" access from other applications or standard users.
 * **AccessControlType:** This should be **Allow**. There should be **no entries** for broad identity groups such as `Everyone`, `Users`, or `Authenticated Users`, as these are surgically purged during the hardening phase.
@@ -193,7 +193,7 @@ Servy operates under a **Single Trust Boundary** security model. All services ma
 
 ### Architectural Design & Runtime Permissions
 
-Because `Servy.Service.exe` executes directly under the identity of your configured service account, that account requires **Modify** permissions on the `%ProgramData%\Servy` directory tree to perform necessary runtime operations:
+Because `Servy.Service.exe` executes directly under the identity of your configured service account, that account requires **Modify** permissions on the `%ProgramData%\Servy` directory tree to perform necessary runtime operations. `Set-ServyExePermissions.ps1` grants them (see [Executable Permission Hardening (Mandatory)](#executable-permission-hardening-mandatory)):
 
 * **Database Operations:** Writing service status updates to `%ProgramData%\Servy\db\Servy.db` requires POSIX/Win32 file locking permissions (`-wal` and `-shm` write-ahead logs) on the containing database directory.
 * **Helper Extraction:** Extracting runtime helper binaries (such as `Servy.Restarter.exe`) during lifecycle recovery routines.
@@ -201,20 +201,23 @@ Because `Servy.Service.exe` executes directly under the identity of your configu
 
 ### Executable Permission Hardening (Mandatory)
 
-While non-administrative runner accounts require **Modify** access at the directory level (`%ProgramData%\Servy`) to write log streams, database locks, and state files, restricting core binary executables and loaded assemblies to **Read & Execute** (`RX`) is **strictly mandatory for any custom account running a Servy service**.
+Non-administrative runner accounts require **Modify** access at the directory level (`%ProgramData%\Servy`) to write log streams, database locks, and state files, while core binary executables and loaded assemblies must be restricted to **Read & Execute** (`RX`). `Set-ServyExePermissions.ps1` does both in one run, and running it is **strictly mandatory for any custom account running a Servy service**. There is no separate manual permission step.
 
 > [!CAUTION]
 > **MANDATORY SCRIPT EXECUTION & PERMISSION HARDENING**
 >
-> If a custom account possesses **Modify** permissions on the `%ProgramData%\Servy` root vault and the hardening script has **never** been executed, running `Set-ServyExePermissions.ps1` for that account (or a group containing it) is a **mandatory hardening step**: without it, the account retains inherited `Modify` rights on the core binaries and can replace or tamper with code executed by `SYSTEM` and `Administrators`. The service will still start without the script, which is precisely why the hardening step must not be skipped.
+> Run `Set-ServyExePermissions.ps1` for every custom account (or a group containing it) that runs a Servy service. It grants the account **Modify** on the `%ProgramData%\Servy` root vault and, in the same run, locks the core binaries down to **Read & Execute** and the configuration database to **Read, Write** (no **Delete**). Without it, the account has no access to the vault and the service cannot write its database, logs or recovery state.
+>
+> If an account was granted **Modify** on the vault by hand (the manual step older Servy versions asked for) and the hardening script has **never** been executed for it, the account retains inherited `Modify` rights on the core binaries and can replace or tamper with code executed by `SYSTEM` and `Administrators`. The service will still start in that state, which is precisely why the hardening step must not be skipped.
 >
 > **Behavior Once Hardened:**
-> Running `Set-ServyExePermissions.ps1` breaks ACL inheritance on Servy's core binaries and restricts explicit execution rights. Once this hardening script has been executed on the vault, any custom service account added later will **not** inherit rights from the `%ProgramData%\Servy` parent directory. If a new custom account is granted permissions on the vault root but `Set-ServyExePermissions.ps1` is **not** re-run for that account, the Windows Service Control Manager (SCM) will be denied execution rights on `Servy.Service.exe` (`ERROR_ACCESS_DENIED`), causing service startup to fail. Re-running the hardening script for every new custom account is required for operational continuity.
+> Running `Set-ServyExePermissions.ps1` breaks ACL inheritance on Servy's core binaries and restricts explicit execution rights. Once this hardening script has been executed on the vault, any custom service account added later will **not** inherit rights on the hardened binaries from the `%ProgramData%\Servy` parent directory. Run `Set-ServyExePermissions.ps1` for every new custom account: it grants the vault access and the binary execution rights together. If an account is granted permissions on the vault root by hand but the script is **not** run for it, the Windows Service Control Manager (SCM) will be denied execution rights on `Servy.Service.exe` (`ERROR_ACCESS_DENIED`), causing service startup to fail.
 
 Running `Set-ServyExePermissions.ps1` protects your deployment against:
 * **Unprivileged Binary Replacement & Tampering:** Prevents a compromised service process or runner account from overwriting core binaries (`Servy.Service.exe`, `Servy.Restarter.exe`, etc.) to execute arbitrary code under elevated administrative contexts.
 * **DLL Hijacking:** Blocks rogue or compromised non-admin identities from planting or replacing shared `.dll` dependencies within the application vault directory.
 * **Local Privilege Escalation (LPE):** Ensures that service runner privileges cannot be leveraged to gain unauthorized write access over executable components executed by `SYSTEM` or `Administrators`.
+* **Configuration Database Deletion:** `%ProgramData%\Servy\db\Servy.db` is granted **Read, Write** without **Delete**, so a compromised runner account cannot delete or replace the shared configuration database. It can still change its records; see [What This Means for Your Deployment](#what-this-means-for-your-deployment).
 
 You can enforce this hardening on core Servy binaries (`Servy.Service.exe`, `Servy.Service.CLI.exe`, and `Servy.Restarter.exe` or their `.Net48.exe` and `*.dll` counterparts) using the `Set-ServyExePermissions.ps1` utility.
 
@@ -230,6 +233,9 @@ You can enforce this hardening on core Servy binaries (`Servy.Service.exe`, `Ser
 * **Versions prior to v9.7:** Download the script directly from the repository:
   * [Modern Build (.NET 10.0+)](https://raw.githubusercontent.com/aelassas/servy/refs/heads/main/setup/Set-ServyExePermissions.ps1)
   * [.NET Framework 4.8 Build](https://raw.githubusercontent.com/aelassas/servy/refs/heads/net48/setup/Set-ServyExePermissions.ps1)
+
+> [!NOTE]
+> The copy of `Set-ServyExePermissions.ps1` shipped with Servy 10.1 and earlier does not grant the vault access: with it, first grant the account **Modify** on `%ProgramData%\Servy` (inherited by subfolders and files), or use the current script from the links above.
 
 #### Hardening Utility Usage
 
@@ -249,7 +255,7 @@ Run the script from an **Elevated (Administrator)** PowerShell session, specifyi
 .\Set-ServyExePermissions.ps1 -TargetAccount "CORP\app-gmsa$"
 ```
 
-The script converts directory-inherited permissions into explicit rules, purges previous `Modify` privileges for the specified account on the binaries, locks them down to `Read & Execute`, and preserves `Full Control` for `NT AUTHORITY\SYSTEM` and `BUILTIN\Administrators` using language-agnostic Well-Known SIDs.
+The script grants the specified account `Modify` on `%ProgramData%\Servy` (inherited by subfolders and files), then converts directory-inherited permissions on the binaries into explicit rules, purges previous `Modify` privileges for the account on them, locks them down to `Read & Execute` (`Read` for configuration files), and preserves `Full Control` for `NT AUTHORITY\SYSTEM` and `BUILTIN\Administrators` using language-agnostic Well-Known SIDs. On `db\Servy.db` it keeps the inherited rules as explicit ones, so other service accounts keep their access, and gives the specified account `Read, Write` without `Delete`. If `Servy.db` is recreated (for example after purging `db\` on a cloned VM), re-run the script.
 
 > [!NOTE]
 > **Preservation of Existing Permissions:** Re-running `Set-ServyExePermissions.ps1` to configure new users or groups preserves all previously assigned custom permissions. Explicit ACEs established during prior script executions remain intact, allowing you to add runner accounts incrementally without revoking existing permissions.
@@ -262,8 +268,8 @@ The script converts directory-inherited permissions into explicit rules, purges 
 
 ### What This Means for Your Deployment
 
-* **Shared Trust Tier:** All service accounts granted `Modify` access to `%ProgramData%\Servy` share the same security boundary. A custom service account can read the shared SQLite configuration database, inspect logs for other services, or interact with files in the vault.
-* **Cross-Service Influence:** Because `Modify` access is granted across the vault root, a compromised service account could alter shared database records, inspect files, or tamper with logs of co-located services. While running `Set-ServyExePermissions.ps1` hardens core binary executables and DLLs in the vault against binary tampering, it does not isolate runtime database access or log files between co-located services.
+* **Shared Trust Tier:** All service accounts holding `Modify` access to `%ProgramData%\Servy` share the same security boundary. A custom service account can read the shared SQLite configuration database, inspect logs for other services, or interact with files in the vault.
+* **Cross-Service Influence:** Because `Modify` access is granted across the vault root, a compromised service account could alter shared database records, inspect files, or tamper with logs of co-located services. While running `Set-ServyExePermissions.ps1` hardens core binary executables and DLLs in the vault against binary tampering and prevents deletion of `Servy.db`, it does not isolate runtime database access or log files between co-located services.
 * **Intended Use Environment:** Servy is engineered for dedicated application servers, CI/CD runner environments, and workstations where all configured service accounts belong to a single, mutually trusted administrative tier.
 * **Zero Trust Isolation:** If your security architecture requires strict multi-tenant isolation (where Service A must be cryptographically and permission-isolated from Service B), services should be deployed across distinct Virtual Machines, isolated OS installations, or Windows Containers.
 
@@ -274,7 +280,7 @@ The script converts directory-inherited permissions into explicit rules, purges 
 | **SYSTEM** | Full Control | Servy (Automatic) | Required for local system service host management. |
 | **Administrators** | Full Control | Servy (Automatic) | Required for administrative configuration. |
 | **Installing User** | Full Control | Servy (Automatic) | Preserved for operational continuity when installed non-elevated. |
-| **Custom Service Accounts** | Modify | User (Manual) | Must be granted manually for services running under non-SYSTEM identities. |
+| **Custom Service Accounts** | Modify | `Set-ServyExePermissions.ps1` | Granted by the hardening script, run once per account for services running under non-SYSTEM identities. |
 | **Standard Users** | None | Servy (Automatic) | Explicitly purged on startup to prevent standard user tampering. |
 
 > [!NOTE]
@@ -284,7 +290,7 @@ The script converts directory-inherited permissions into explicit rules, purges 
 > The installing user ACE is added by `SecurityHelper.ApplySecurityRules` only when the current process identity is **neither SYSTEM nor an Administrator**; for elevated (admin) installs the account instead appears via the installer-added ACE.
 
 > [!IMPORTANT]
-> If you configure a service to run under a custom local or domain Service Account (or gMSA), you **must manually grant that account `Modify` rights** to `%ProgramData%\Servy` (and allow inheritance to subfolders). Without `Modify` rights, the service runner will fail to initialize database write locks, logs, or extract recovery helpers. Executable permissions must then be hardened independently on the `.exe` files using `Set-ServyExePermissions.ps1`. See [Executable Permission Hardening (Mandatory)](./Security#executable-permission-hardening-mandatory) section for details.
+> If you configure a service to run under a custom local or domain Service Account (or gMSA), you **must run `Set-ServyExePermissions.ps1` for that account**. It grants the account `Modify` rights to `%ProgramData%\Servy` (inherited by subfolders) and hardens the executables, configuration files and database in the same run. Without `Modify` rights, the service runner will fail to initialize database write locks, logs, or extract recovery helpers. See [Executable Permission Hardening (Mandatory)](./Security#executable-permission-hardening-mandatory) section for details.
 
 ## File Locations and Recovery
 

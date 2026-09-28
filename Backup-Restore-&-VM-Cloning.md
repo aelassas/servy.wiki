@@ -228,8 +228,8 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 > If any restored service runs under a custom account
 > (`.\svc_account`, `DOMAIN\svc_account`, or gMSA), you must manually re-enter the logon
 > **username and password** via [Servy Manager](./Servy-Manager), [`servy-cli`](./Servy-CLI)
-> or the [PowerShell module](./Servy-PowerShell-Module), grant **Modify** access to `%ProgramData%\Servy`,
-> and re-run executable hardening via `Set-ServyExePermissions.ps1` (see [Security](./Security)).
+> or the [PowerShell module](./Servy-PowerShell-Module), and re-run `Set-ServyExePermissions.ps1` for the account,
+> which grants it **Modify** access to `%ProgramData%\Servy` and hardens the binaries and database (see [Security](./Security)).
 
 ### What does not survive a dump/restore cycle?
 
@@ -344,8 +344,7 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
          ├── 4. Purge the stale vault: delete %ProgramData%\Servy\db and %ProgramData%\Servy\security
          ├── 5. Run Servy-Restore.ps1 -DumpArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Install
          ├── 6. Re-enter Service Account Passwords
-                └─> Grant Modify access to "%ProgramData%\Servy"
-                └─> Run Set-ServyExePermissions.ps1
+                └─> Run Set-ServyExePermissions.ps1 (grants Modify on "%ProgramData%\Servy")
          └── 7. Remove Staged Dump Archive (C:\Sysprep\Servy_Base_Dump.zip)
 ```
 
@@ -372,7 +371,7 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
     .\Servy-Restore.ps1 -DumpArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Install
     ```
     Servy will automatically initialize a brand-new `aes_key.dat` tied to the new VM's unique `MachineGuid` and DPAPI scope.
-6. **Re-apply Logon Credentials & Binary Hardening:** Re-assign custom service runner credentials (e.g., Servy Manager, `servy-cli`, or Servy PowerShell module), Grant **Modify** access to `%ProgramData%\Servy`, and enforce mandatory binary permissions:
+6. **Re-apply Logon Credentials & Binary Hardening:** Re-assign custom service runner credentials (e.g., Servy Manager, `servy-cli`, or Servy PowerShell module), then run the hardening script, which grants **Modify** access to `%ProgramData%\Servy` and enforces the mandatory binary and database permissions:
     ```powershell
     .\Set-ServyExePermissions.ps1 -TargetAccount "DOMAIN\svc-runner"
     ```
