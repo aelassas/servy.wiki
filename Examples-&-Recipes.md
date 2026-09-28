@@ -130,7 +130,7 @@ Keep in mind:
 
 If your application needs access to network shares, databases, or restricted folders, configure a **dedicated service account** instead of running under the default **LocalSystem** account.
 
-Use the `--user` option when installing the service and supply the password through the `SERVY_PASSWORD` environment variable (see the example below). Starting from v10.2, Servy grants the account **Modify** access to `%ProgramData%\Servy` and hardens its binaries and database automatically when the service is installed; see [Executable Permission Hardening](./Security#executable-permission-hardening). Then ensure the account has **Modify** permissions for:
+Use the `--user` option when installing the service and supply the password through the `SERVY_PASSWORD` environment variable (see the example below). Starting from v10.2, Servy gives the account the access it needs under `%ProgramData%\Servy` (the database, logs and recovery folders, and read access to its binaries and encryption key) automatically when the service is installed; see [Executable Permission Hardening](./Security#executable-permission-hardening). Then ensure the account has **Modify** permissions for:
 
 * The application's startup directory
 * Any additional files, folders, or network resources the app depends on
@@ -837,7 +837,7 @@ If it cannot, Servy will not hide the problem. It will surface it clearly throug
 
 * **Environment Variables:** If your application relies on specific environment variables (like `JAVA_HOME`), ensure they are set as System variables, as services run under the SYSTEM account by default.
 * **Logging:** Use Servy Manager to configure log rotation and capture `stdout`/`stderr` for debugging background services.
-* **Permissions:** Ensure the service account has NTFS **Modify** permissions for the application's startup directory. Servy grants it **Modify** on `%ProgramData%\Servy` automatically when the service is installed (v10.2+). See [Executable Permission Hardening](./Security#executable-permission-hardening).
+* **Permissions:** Ensure the service account has NTFS **Modify** permissions for the application's startup directory. Servy gives it the access it needs under `%ProgramData%\Servy` automatically when the service is installed (v10.2+). See [Executable Permission Hardening](./Security#executable-permission-hardening).
 
 ## See Also
 * [Installation Guide](./Installation-Guide)

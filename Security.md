@@ -43,8 +43,8 @@ You can verify that the "Locked Room" is active by checking the Access Control L
 
 **What to look for in the output:**
 
-* **IdentityReference:** You should typically see three principals: `NT AUTHORITY\SYSTEM`, `BUILTIN\Administrators`, and the specific **user account** that installed Servy (or custom service runner accounts added by the executable permission hardening).
-* *Note:* The installer and the `SecurityHelper` class grant the current user Full Control as a "Manual Key" to ensure operational continuity. If the installation was performed strictly by a process already running as `SYSTEM`, only the first two will appear. Custom non-administrative service accounts will appear here, with `Modify` rights, once a service has been installed under them (Servy v10.2+ hardens the account automatically; on 10.1 and earlier, once `Set-ServyExePermissions.ps1` has been run for them).
+* **IdentityReference:** You should typically see three principals: `NT AUTHORITY\SYSTEM`, `BUILTIN\Administrators`, and the specific **user account** that installed Servy.
+* *Note:* The installer and the `SecurityHelper` class grant the current user Full Control as a "Manual Key" to ensure operational continuity. If the installation was performed strictly by a process already running as `SYSTEM`, only the first two will appear. Since v10.2, custom service accounts do **not** appear here: they get access only to the `db\`, `logs\` and `recovery\` folders and to the files they read (see [What Is Hardened](#what-is-hardened)). On 10.1 and earlier they appear here with `Modify` rights once `Set-ServyExePermissions.ps1` has been run for them.
 
 * **IsInherited:** This must be **False** for all entries. Servy explicitly breaks inheritance from the `%ProgramData%` root to prevent "sideways" access from other applications or standard users.
 * **AccessControlType:** This should be **Allow**. There should be **no entries** for broad identity groups such as `Everyone`, `Users`, or `Authenticated Users`, as these are surgically purged during the hardening phase.
@@ -193,14 +193,16 @@ Servy operates under a **Single Trust Boundary** security model. All services ma
 
 ### Architectural Design & Runtime Permissions
 
-Because `Servy.Service.exe` executes directly under the identity of your configured service account, that account requires **Modify** permissions on the `%ProgramData%\Servy` directory tree to perform necessary runtime operations. Starting from v10.2, Servy grants them automatically when the service is installed (see [Executable Permission Hardening](#executable-permission-hardening)):
+Because `Servy.Service.exe` (and `Servy.Restarter.exe`, which it launches) executes directly under the identity of your configured service account, that account needs write access to three places under `%ProgramData%\Servy`, and read access to the files it loads. Starting from v10.2, Servy grants exactly that when the service is installed (see [Executable Permission Hardening](#executable-permission-hardening)):
 
-* **Database Operations:** Writing service status updates to `%ProgramData%\Servy\db\Servy.db` requires POSIX/Win32 file locking permissions (`-wal` and `-shm` write-ahead logs) on the containing database directory.
-* **Logging & Recovery:** Writing logs to `%ProgramData%\Servy\logs\Servy.Service.log` and serializing process recovery metadata (`%ProgramData%\Servy\recovery\`).
+* **Database Operations:** Writing service status updates to `db\Servy.db`. SQLite runs in WAL mode, so it also creates and deletes the `Servy.db-wal` and `Servy.db-shm` files next to it.
+* **Logging:** Writing, rotating and pruning `logs\Servy.Service.log` and `logs\Servy.Restarter.log`.
+* **Recovery:** Saving the restart-attempt state in `recovery\`, which replaces the file through a temporary file on every save.
+* **Reading:** The executables (and, in the .NET Framework 4.8 build, the DLLs), their configuration files, and the encryption key `security\aes_key.dat`.
 
 ### Executable Permission Hardening
 
-Non-administrative runner accounts require **Modify** access at the directory level (`%ProgramData%\Servy`) to write log streams, database locks, and state files, while core binary executables and loaded assemblies must be restricted to **Read & Execute** (`RX`) and the encryption key to **Read**. Starting from v10.2, Servy applies this hardening itself. It is built into the Desktop App, Servy Manager, `servy-cli` and the PowerShell module, so it works wherever they run, including a portable `servy-cli.exe` copied on its own. No script and no manual step are needed.
+A service account gets the least privilege the service needs: nothing on the vault root, write access only in `db\`, `logs\` and `recovery\`, **Read & Execute** on the binaries and **Read** on the configuration files and the encryption key. Starting from v10.2, Servy applies this hardening itself. It is built into the Desktop App, Servy Manager, `servy-cli` and the PowerShell module, so it works wherever they run, including a portable `servy-cli.exe` copied on its own. No script and no manual step are needed.
 
 > [!NOTE]
 > **AUTOMATIC SINCE v10.2**
@@ -208,7 +210,7 @@ Non-administrative runner accounts require **Modify** access at the directory le
 > Servy hardens the vault for an account:
 >
 > * when it installs a service under an account other than Local System (including `LocalService`, `NetworkService`, virtual accounts and gMSAs), and when it reconfigures an existing service under such an account;
-> * again for every account a service runs under, whenever the Desktop App, Servy Manager or `servy-cli` extracts one of its binaries into `%ProgramData%\Servy` (a first run or an update), because a newly written file would otherwise inherit the vault's **Modify** grant.
+> * again for every account a service runs under, whenever the Desktop App, Servy Manager or `servy-cli` extracts one of its binaries into `%ProgramData%\Servy` (a first run or an update), because a newly written file carries no grant for the service accounts and would be unreadable to them.
 >
 > Local System, the `BUILTIN\Administrators` group and its members are left untouched: they keep **Full Control**, so there is nothing to restrict. The outcome is written to the Servy log. If the hardening cannot be applied, the service is still installed and the log says why; installing the service again re-applies it.
 
@@ -216,13 +218,14 @@ Non-administrative runner accounts require **Modify** access at the directory le
 
 | Path under `%ProgramData%\Servy` | Service account's rights |
 | :--- | :--- |
-| The vault folder | **Modify**, inherited by subfolders and files; **Delete** denied on the vault and its subfolders |
+| The vault folder itself | **None**. A grant a previous version wrote there is removed. |
+| `db\`, `logs\`, `recovery\` | On the folder: **List** and **Create Files**, never **Delete** (it cannot rename or delete the folder). On the files in it: **Read, Write, Delete** (SQLite's side files, log rotation, the recovery state). The folders are created if missing. |
 | `Servy.Service.exe`, `Servy.Service.CLI.exe`, `Servy.Restarter.exe`, `handle64.exe` / `handle64a.exe` (.NET Framework 4.8 build: the `*.Net48.exe` binaries, `handle64.exe` and every `*.dll`) | **Read & Execute** |
 | `appsettings.service.json`, `appsettings.restarter.json` (.NET Framework 4.8 build: the `*.exe.config` files) | **Read** |
-| `db\Servy.db` | **Read, Write** (no **Delete**) |
+| `db\Servy.db` | **Read, Write** (no **Delete**), hardened on its own |
 | `security\aes_key.dat` | **Read** |
 
-Each hardened file stops inheriting from the vault, is owned by `BUILTIN\Administrators`, and keeps **Full Control** for `NT AUTHORITY\SYSTEM` and `BUILTIN\Administrators` (well-known SIDs, so it works on any Windows language). Explicit grants to `Everyone`, `Users` and `Authenticated Users` are removed. Explicit entries for other accounts are kept, so hardening one service account never removes another's access; `db\Servy.db` and `aes_key.dat` keep their inherited entries as explicit ones for the same reason. A file that is a symbolic link or a junction, or that has more than one hard link, is left untouched and reported as a failure. A binary that is not present yet (for example `Servy.Service.CLI.exe` when only the Desktop App has been used) is hardened once it is extracted.
+Each hardened file stops inheriting from the vault, is owned by `BUILTIN\Administrators`, and keeps **Full Control** for `NT AUTHORITY\SYSTEM` and `BUILTIN\Administrators` (well-known SIDs, so it works on any Windows language). Explicit grants to `Everyone`, `Users` and `Authenticated Users` are removed. Explicit entries for other accounts are kept, so hardening one service account never removes another's access. The service account can delete nothing outside `db\`, `logs\` and `recovery\`, and neither `Servy.db` nor any folder. A file that is a symbolic link or a junction, or that has more than one hard link, is left untouched and reported as a failure. A binary that is not present yet (for example `Servy.Service.CLI.exe` when only the Desktop App has been used) is hardened once it is extracted.
 
 Since v10.2, `Servy.Restarter.exe` is extracted by the Desktop App, Servy Manager and `servy-cli` rather than by the service, so the service account needs no **Delete** right on it.
 
@@ -275,8 +278,8 @@ The script applies the same hardening as the table above, except for `aes_key.da
 
 ### What This Means for Your Deployment
 
-* **Shared Trust Tier:** All service accounts holding `Modify` access to `%ProgramData%\Servy` share the same security boundary. A custom service account can read the shared SQLite configuration database, inspect logs for other services, or interact with files in the vault.
-* **Cross-Service Influence:** Because `Modify` access is granted across the vault root, a compromised service account could alter shared database records, inspect files, or tamper with logs of co-located services. While the executable permission hardening protects core binary executables and DLLs in the vault against binary tampering and prevents deletion of `Servy.db`, it does not isolate runtime database access or log files between co-located services.
+* **Shared Trust Tier:** All service accounts share the configuration database, the logs folder and the recovery folder. A custom service account can read and change the shared SQLite configuration database and read or delete the logs and recovery state of other services.
+* **Cross-Service Influence:** A compromised service account could alter shared database records, or tamper with the logs and recovery state of co-located services. The executable permission hardening protects the binaries, DLLs, configuration files and encryption key against tampering and prevents deletion of `Servy.db`, but it does not isolate runtime database access, logs or recovery state between co-located services.
 * **Intended Use Environment:** Servy is engineered for dedicated application servers, CI/CD runner environments, and workstations where all configured service accounts belong to a single, mutually trusted administrative tier.
 * **Zero Trust Isolation:** If your security architecture requires strict multi-tenant isolation (where Service A must be cryptographically and permission-isolated from Service B), services should be deployed across distinct Virtual Machines, isolated OS installations, or Windows Containers.
 
@@ -287,7 +290,7 @@ The script applies the same hardening as the table above, except for `aes_key.da
 | **SYSTEM** | Full Control | Servy (Automatic) | Required for local system service host management. |
 | **Administrators** | Full Control | Servy (Automatic) | Required for administrative configuration. |
 | **Installing User** | Full Control | Servy (Automatic) | Preserved for operational continuity when installed non-elevated. |
-| **Custom Service Accounts** | Modify | Servy (Automatic, v10.2+) | Granted by Servy when a service is installed under a non-SYSTEM identity (by `Set-ServyExePermissions.ps1`, run by hand, on 10.1 and earlier). |
+| **Custom Service Accounts** | None on the vault root; scoped access below it (see [What Is Hardened](#what-is-hardened)) | Servy (Automatic, v10.2+) | Granted by Servy when a service is installed under a non-SYSTEM identity. On 10.1 and earlier, **Modify** on the vault, granted by `Set-ServyExePermissions.ps1` run by hand. |
 | **Standard Users** | None | Servy (Automatic) | Explicitly purged on startup to prevent standard user tampering. |
 
 > [!NOTE]
@@ -297,7 +300,7 @@ The script applies the same hardening as the table above, except for `aes_key.da
 > The installing user ACE is added by `SecurityHelper.ApplySecurityRules` only when the current process identity is **neither SYSTEM nor an Administrator**; for elevated (admin) installs the account instead appears via the installer-added ACE.
 
 > [!IMPORTANT]
-> If you configure a service to run under a custom local or domain Service Account (or gMSA), that account needs `Modify` rights to `%ProgramData%\Servy` (inherited by subfolders), and the executables, configuration files and database must be hardened. Starting from v10.2 Servy does both automatically when it installs the service; on 10.1 and earlier, run `Set-ServyExePermissions.ps1` for the account. Without `Modify` rights, the service runner will fail to initialize database write locks or logs. See [Executable Permission Hardening](./Security#executable-permission-hardening) section for details.
+> If you configure a service to run under a custom local or domain Service Account (or gMSA), that account needs write access to the database, logs and recovery folders and read access to the binaries, configuration files and encryption key. Starting from v10.2 Servy grants exactly that automatically when it installs the service; on 10.1 and earlier, run `Set-ServyExePermissions.ps1` for the account, which grants `Modify` on `%ProgramData%\Servy`. Without that access, the service runner will fail to initialize database write locks or logs. See [Executable Permission Hardening](./Security#executable-permission-hardening) section for details.
 
 ## File Locations and Recovery
 
