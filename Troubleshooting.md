@@ -39,7 +39,7 @@ This is one of the most common problems when wrapping an app as a Windows servic
 
 Possible causes & fixes:
 
-* **Access Denied / Permissions Issue:** If the service runs under an account other than **LocalSystem**, check the Servy log: since v10.2, Servy runs `Set-ServyExePermissions.ps1` for the account automatically when the service is installed, which grants the account **Modify** access to `%ProgramData%\Servy`, and logs a warning if that did not succeed. In that case, or on Servy 10.1 and earlier, run `Set-ServyExePermissions.ps1 -TargetAccount "domain\user"` from an elevated PowerShell session. See [Executable Permission Hardening](./Security#executable-permission-hardening).
+* **Access Denied / Permissions Issue:** If the service runs under an account other than **LocalSystem**, check the Servy log: since v10.2, Servy hardens the vault for the account automatically when the service is installed, which grants the account **Modify** access to `%ProgramData%\Servy`, and logs why if that did not succeed. Fix the cause and install the service again to re-apply it. On Servy 10.1 and earlier, run `Set-ServyExePermissions.ps1 -TargetAccount "domain\user"` from an elevated PowerShell session (see [Servy 10.1 and Earlier](./Security#servy-101-and-earlier)). See [Executable Permission Hardening](./Security#executable-permission-hardening).
 * **Missing working directory:**
   Many apps (Node.js, Python, .NET, Java…) rely on relative paths.
   *Real case:* A user had a Node app that read `./config.json`. It worked manually but failed as a service because Servy launched it from `C:\Program Files\nodejs\`. Setting the working directory fixed it.
