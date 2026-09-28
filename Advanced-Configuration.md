@@ -81,42 +81,18 @@ The settings below apply to the Windows service wrapper, restarter, desktop app,
 
 ### Shared Core Settings
 
-These settings configure data storage and encryption locations across the Servy ecosystem. Every Servy component reads these keys.
+Every Servy component (the Windows service wrapper, the restarter, the desktop app, the manager app and the CLI) uses the same configuration database and the same encryption key. Starting from v10.2 their locations are **fixed and read-only**: they always live in the Servy vault, `%ProgramData%\Servy`, which is the only folder whose permissions Servy hardens (see [Executable Permission Hardening](./Security#executable-permission-hardening)). A database or key stored anywhere else would not get those permissions.
 
-> [!CAUTION]
-> **Cross-Component Agreement & Path Formatting**
->
-> * **Absolute Paths Required:** In JSON configuration files, environment variables like `%ProgramData%` are not automatically expanded in connection strings. Always specify fully qualified absolute paths (e.g., `C:\\ProgramData\\Servy\\db\\Servy.db`) and escape backslashes (`\\`).
-> * **Consistency:** If you override any of these settings, **you must apply the exact same values across all components** (`appsettings.service.json`, `appsettings.restarter.json`, `appsettings.desktop.json`, `appsettings.manager.json`, and `appsettings.cli.json`).
+The keys below were configurable up to v10.1. Since v10.2 Servy **ignores** them if they are present in a settings file (`appsettings.*.json` in the .NET 10 build, `*.exe.config` in the .NET Framework 4.8 build), so you can leave an old entry in place or delete it.
 
-| Setting | Default Example | Description |
+| Setting (ignored since v10.2) | Fixed value | Description |
 | :--- | :--- | :--- |
-| `ConnectionStrings:DefaultConnection` | `Data Source=C:\ProgramData\Servy\db\Servy.db;Busy Timeout=5000;Journal Mode=WAL;Pooling=True;` | SQLite connection string. Configures database location, connection pooling, and WAL mode parameters. |
-| `Security:AESKeyFilePath` | `C:\ProgramData\Servy\security\aes_key.dat` | Absolute path to the AES encryption key file used to protect sensitive service credentials. |
-| `Security:AESIVFilePath` | `C:\ProgramData\Servy\security\aes_iv.dat` | **(Legacy)** Absolute path to the static AES Initialization Vector (IV) file used by the v1 cipher format (Servy < 6.5). Unused in current builds (`AllowLegacyV1Decryption = false`). |
+| `ConnectionStrings:DefaultConnection` (`DefaultConnection` in `.exe.config`) | `Data Source=%ProgramData%\Servy\db\Servy.db;Busy Timeout=5000;Journal Mode=WAL;Pooling=True;` | SQLite connection string of the configuration database. |
+| `Security:AESKeyFilePath` | `%ProgramData%\Servy\security\aes_key.dat` | AES encryption key file used to protect sensitive service settings such as passwords. |
+| `Security:AESIVFilePath` | `%ProgramData%\Servy\security\aes_iv.dat` | **(Legacy)** Static AES Initialization Vector (IV) file used by the v1 cipher format (Servy < 6.5). Unused in current builds (`AllowLegacyV1Decryption = false`). |
 
-Here is a sample shared core settings file, `appsettings.service.json`:
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Data Source=C:\\ProgramData\\Servy\\db\\Servy.db;Busy Timeout=5000;Journal Mode=WAL;Pooling=True;"
-  },
-  "Security": {
-    "AESKeyFilePath": "C:\\ProgramData\\Servy\\security\\aes_key.dat"
-  }
-}
-```
-
-Here is a sample shared core settings file, `Servy.Service.Net48.exe.config`:
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<configuration>
-  <appSettings>
-    <add key="DefaultConnection" value="Data Source=C:\ProgramData\Servy\db\Servy.db;Busy Timeout=5000;Journal Mode=WAL;Pooling=True;" />
-    <add key="Security:AESKeyFilePath" value="C:\ProgramData\Servy\security\aes_key.dat" />
-  </appSettings>
-</configuration>
-```
+> [!IMPORTANT]
+> **Upgrading from v10.1 or earlier with a custom location:** if you moved the database or the key with one of these settings, move the files back before you upgrade. Stop every Servy-managed service, close the desktop and manager apps, copy the database to `%ProgramData%\Servy\db\Servy.db` and the key to `%ProgramData%\Servy\security\aes_key.dat` (keep `aes_iv.dat` next to it if you have one), then upgrade. Otherwise v10.2 creates a new, empty database and a new key in the vault and does not see the services recorded in the old database. The key is bound to the machine, so this works only on the machine that created it; to move services to another machine, use [Backup, Restore & VM Cloning](./Backup-Restore-&-VM-Cloning).
 
 ### General Logging
 
