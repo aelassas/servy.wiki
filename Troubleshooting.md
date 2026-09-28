@@ -39,7 +39,7 @@ This is one of the most common problems when wrapping an app as a Windows servic
 
 Possible causes & fixes:
 
-* **Access Denied / Permissions Issue:** If the service runs under an account other than **LocalSystem**, run the mandatory hardening script (`Set-ServyExePermissions.ps1 -TargetAccount "domain\user"`) for the account running the service. It grants the account **Modify** access to `%ProgramData%\Servy`. See [Executable Permission Hardening](./Security#executable-permission-hardening-mandatory).
+* **Access Denied / Permissions Issue:** If the service runs under an account other than **LocalSystem**, check the Servy log: since v10.2, Servy runs `Set-ServyExePermissions.ps1` for the account automatically when the service is installed, which grants the account **Modify** access to `%ProgramData%\Servy`, and logs a warning if that did not succeed. In that case, or on Servy 10.1 and earlier, run `Set-ServyExePermissions.ps1 -TargetAccount "domain\user"` from an elevated PowerShell session. See [Executable Permission Hardening](./Security#executable-permission-hardening).
 * **Missing working directory:**
   Many apps (Node.js, Python, .NET, Java…) rely on relative paths.
   *Real case:* A user had a Node app that read `./config.json`. It worked manually but failed as a service because Servy launched it from `C:\Program Files\nodejs\`. Setting the working directory fixed it.
@@ -140,7 +140,7 @@ If the server is not joined to a domain, you can configure the setting locally u
 
 When this issue occurs, Windows records the failure in Event Viewer (`eventvwr.msc`) under Windows Logs, System, with the source set to Service Control Manager. The log entry typically states that the service could not log on because the user does not have the requested logon type on the computer. This confirms that the issue is related to Windows security policy rather than Servy itself.
 
-Also, make sure the mandatory hardening script has been run for the domain account; it is what grants the account **Modify** access to `%ProgramData%\Servy`. See [Executable Permission Hardening](./Security#executable-permission-hardening-mandatory).
+Also, check the Servy log for the automatic hardening of the domain account (v10.2+); it is what grants the account **Modify** access to `%ProgramData%\Servy`. See [Executable Permission Hardening](./Security#executable-permission-hardening).
 
 ## Servy "Check for Updates..." Not Working on Windows 7
 

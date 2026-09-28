@@ -155,9 +155,6 @@ You can also run the service under:
 
 <img alt="servy-config-logon-builtin-accounts" src="https://github.com/user-attachments/assets/5681b397-6f38-4a19-9754-c5999e670fd7" />
 
-> [!IMPORTANT]
-> If the service runs under an account other than Local System, you must run the mandatory hardening script (`Set-ServyExePermissions.ps1 -TargetAccount "domain\user"`) for the service account. It grants the account **Modify** access to `%ProgramData%\Servy` and locks down binary executables to **Read & Execute**, preventing unprivileged binary tampering and local privilege escalation. For script location and execution instructions, see the [Executable Permission Hardening Guide](./Security#executable-permission-hardening-mandatory).
-
 ### Pre-Launch
 
 Execute custom initialization scripts or executables before the main service process starts. See [Pre-Launch & Post-Launch Actions](./Pre-Launch-&-Post-Launch-Actions).
