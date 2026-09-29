@@ -229,7 +229,7 @@ Acts as the shared UI infrastructure and component library. It provides the "glu
 * **AppBootstrapper:** Orchestrates the application lifecycle, manages the `CancellationTokenSource` for application shutdown, and handles dependency injection (DI) registration for UI-specific services.
 * **MVVM Infrastructure:** Provides the foundational implementations for the Model-View-ViewModel pattern, including `ViewModelBase`, `RelayCommand`, and the `AsyncCommand` with `IsBusy` signaling.
 * **WPF Services:** Contains shared abstractions for UI-specific interactions that cannot live in the Core library, such as `IFileDialogService` (File/Save dialogs), `IMessageBoxService` (modal prompts), `IHelpService`, `ICursorService`, and `IUiDispatcher` (UI-thread marshalling).
-* **Value Converters:** Centralizes formatting logic for the UI, including specialized converters for RAM usage, CPU metrics, and service status-to-color mapping.
+* **Value Converters:** Hosts `InverseBooleanConverter`, the one converter both apps share. The Manager's display converters (CPU and RAM usage, localized status, startup type, PID and log level) live in `Servy.Manager/Converters`.
 * **Design-Time Mocking:** Provides design-time data providers that allow XAML designers to visualize complex layouts without requiring a live connection to the Service Control Manager (SCM) or the SQLite database.
 
 ### Servy.Core (Core Library)
@@ -260,7 +260,7 @@ The **Infrastructure Layer** is implemented in the `Servy.Infrastructure` projec
 #### Responsibilities
 
 * **Database Access** - Interacts with Servy's SQLite database (`Servy.db` by default in `%ProgramData%\Servy\db\`).
-* **Data Persistence** - Reads and writes service configurations, logs, and related metadata.
+* **Data Persistence** - Reads and writes service configurations (including each service's log paths and rotation settings) and the schema version. Service logs themselves are written to files and to the Windows Event Log, not to the database.
 
 #### Dapper ORM
 
@@ -361,7 +361,7 @@ Out-of-process utility component dedicated to orchestrating service restarts. A 
 
 **Key Responsibilities:**
 * **Out-of-Process Execution:** Takes the target service name and optional log directory override via command-line arguments (`args[0]` and `args[1]`), decoupling the restart sequence from the stopping host process.
-* **SCM Lifecycle Orchestration:** Interacts with the SCM using `ServiceController` and `IServiceRestarter` interfaces to issue stop commands, wait for complete service teardown, and execute a fresh start.
+* **SCM Lifecycle Orchestration:** Drives the SCM through Servy.Core's `IServiceControllerWrapper` (the `ServiceControllerWrapper` adapter over `System.ServiceProcess.ServiceController`), behind the `IServiceRestarter` interface, to issue stop commands, wait for complete service teardown, and execute a fresh start.
 * **Bootstrapping & Mitigation Controls:** Initializes an isolated event-log source, loads `appsettings.restarter.json` (configuring properties like `RestartTimeoutSeconds`), applies the SQLite CVE-2025-6965 mitigation check, and sets up dedicated service-scoped logging.
 * **Exit Code Signaling:** Returns a non-zero exit code to report failure back to `ServiceHelper` if the service fails to transition within the configured timeout threshold.
 * **Bounded Lifespan:** Operates under a strict execution window - the host process force-kills the restarter if the orchestration exceeds 240 seconds.
