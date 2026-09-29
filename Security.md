@@ -43,8 +43,8 @@ You can verify that the "Locked Room" is active by checking the Access Control L
 
 **What to look for in the output:**
 
-* **IdentityReference:** You should typically see three principals: `NT AUTHORITY\SYSTEM`, `BUILTIN\Administrators`, and the specific **user account** that installed Servy.
-* *Note:* The installer and the `SecurityHelper` class grant the current user Full Control as a "Manual Key" to ensure operational continuity. If the installation was performed strictly by a process already running as `SYSTEM`, only the first two will appear. Since v10.2, custom service accounts do **not** appear here: they get access only to the `db\`, `logs\` and `recovery\` folders and to the files they read (see [What Is Hardened](#what-is-hardened)). On 10.1 and earlier they appear here with `Modify` rights once `Set-ServyExePermissions.ps1` has been run for them.
+* **IdentityReference:** You should see two principals: `NT AUTHORITY\SYSTEM` and `BUILTIN\Administrators`.
+* *Note:* The installer grants no personal user ACE, and removes any grant it finds for the installing account, because it always runs elevated (`PrivilegesRequired=admin`). A third, per-user Full Control ACE appears only when the vault was created or re-hardened by a Servy process running non-elevated and not as `SYSTEM` (`SecurityHelper.ApplySecurityRules`). Since v10.2, custom service accounts do **not** appear here: they get access only to the `db\`, `logs\` and `recovery\` folders and to the files they read (see [What Is Hardened](#what-is-hardened)). On 10.1 and earlier they appear here with `Modify` rights once `Set-ServyExePermissions.ps1` has been run for them.
 
 * **IsInherited:** This must be **False** for all entries. Servy explicitly breaks inheritance from the `%ProgramData%` root to prevent "sideways" access from other applications or standard users.
 * **AccessControlType:** This should be **Allow**. There should be **no entries** for broad identity groups such as `Everyone`, `Users`, or `Authenticated Users`, as these are surgically purged during the hardening phase.
@@ -297,7 +297,7 @@ The script applies the same hardening as the table above, except for `aes_key.da
 > In Servy's ACL hardening context, **Standard Users** refers to broad identity groups including `Everyone`, `Users`, or `Authenticated Users`.
 
 > [!NOTE]
-> The installing user ACE is added by `SecurityHelper.ApplySecurityRules` only when the current process identity is **neither SYSTEM nor an Administrator**; for elevated (admin) installs the account instead appears via the installer-added ACE.
+> The installing user ACE is added by `SecurityHelper.ApplySecurityRules` only when the current process identity is **neither SYSTEM nor an Administrator**. An elevated (admin) install adds no ACE of its own: that account is already covered by the `BUILTIN\Administrators` grant.
 
 > [!IMPORTANT]
 > If you configure a service to run under a custom local or domain Service Account (or gMSA), that account needs write access to the database, logs and recovery folders and read access to the binaries, configuration files and encryption key. Starting from v10.2 Servy grants exactly that automatically when it installs the service; on 10.1 and earlier, run `Set-ServyExePermissions.ps1` for the account, which grants `Modify` on `%ProgramData%\Servy`. Without that access, the service runner will fail to initialize database write locks or logs. See [Executable Permission Hardening](./Security#executable-permission-hardening) section for details.
