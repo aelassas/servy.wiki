@@ -83,7 +83,7 @@ The settings below apply to the Windows service wrapper, restarter, desktop app,
 
 Every Servy component (the Windows service wrapper, the restarter, the desktop app, the manager app and the CLI) uses the same configuration database and the same encryption key. Starting from v10.2 their locations are **fixed and read-only**: they always live in the Servy vault, `%ProgramData%\Servy`, which is the only folder whose permissions Servy hardens (see [Executable Permission Hardening](./Security#executable-permission-hardening)). A database or key stored anywhere else would not get those permissions.
 
-The keys below were configurable up to v10.1. Since v10.2 Servy **ignores** them if they are present in a settings file (`appsettings.*.json` in the .NET 10 build, `*.exe.config` in the .NET Framework 4.8 build), so you can leave an old entry in place or delete it.
+The keys below were configurable up to v10.1. Since v10.2 Servy **ignores** them if they are present in a settings file (`appsettings.*.json` in the .NET 10 build, `*.exe.config` in the .NET Framework 4.8 build), and logs a warning naming the key and the settings file when one of them is still set. Remove the entry to silence the warning.
 
 | Setting (ignored since v10.2) | Fixed value | Description |
 | :--- | :--- | :--- |
