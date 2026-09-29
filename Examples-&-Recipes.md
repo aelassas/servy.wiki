@@ -566,6 +566,9 @@ Setting the `--enableConsoleUI` option instructs Servy to:
 * **Provide a valid terminal handle**, satisfying the application's requirement for a console environment.
 * **Ensure stability** for scripts that would otherwise exit immediately with an `Illegal operation on a terminal` or `No such file or directory` error when trying to access the console.
 
+> [!NOTE]
+> `--enableConsoleUI` disables stdout/stderr redirection: the process writes to its own console instead of to Servy's pipes, so `--stdout`/`--stderr` log files stay empty. Use it only for applications that fail without a console, and have them log to a file themselves. See [Logging & Log Rotation](./Logging-&-Log-Rotation).
+
 ### Run a PHP App as a Service
 
 ```powershell
@@ -826,6 +829,7 @@ Once Kopia is running as a service (server mode), use Kopia's internal Policy sy
 ### No logs are produced
 * App logs to relative paths
 * Startup directory is incorrect
+* `--enableConsoleUI` is set (it disables stdout/stderr capture)
 
 **Fix:** Set `--startupDir` explicitly and verify log paths.
 
