@@ -540,7 +540,8 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 ```
 
 ### One service
-Pass `--name` (or `-n`) to print every stored setting of a single service, grouped by category. The service name comes first, then its live status and process id, then the rest. A category whose columns are all empty is omitted entirely, so a hook you never configured costs no screen space. Settings that have a stored default - the timeouts, the retry and rotation counts and the on/off flags - are written for every service at install time, so the `Recovery`, `Pre-Launch` and `Pre-Stop` categories are always listed, with their defaults, even when the feature is switched off. The categories built only from optional paths and values - `Failure Program`, `Post-Launch`, `Post-Stop` and `Environment` - are the ones that disappear. Every on/off setting reads `Yes` or `No`; `Status`, `Startup Type`, `Priority`, `Rotation Period` and `Recovery` are printed as invariant enum names that are never localized, so they stay safe to parse. `Status` uses the same tokens the [`status`](#additional-commands) command prints.
+
+Pass `--name` (or `-n`) to print every stored setting of a single service, grouped by category. The service name comes first, then its live status and process id, then the rest. A category whose section trigger or path is unconfigured is omitted entirely, so features or hooks you never configured cost no screen space. Categories with active feature triggers (such as `Logs`, `Recovery`, and the hook sections) render all of their rows, displaying `-` for unset fields. The categories built only from optional paths and values: `Logs` (when stdout/stderr are blank), `Recovery` (when health monitoring is disabled), `Failure Program`, `Environment`, `Pre-Launch`, `Post-Launch`, `Pre-Stop` and `Post-Stop`, are omitted when inactive. Every on/off setting reads `Yes` or `No`; `Status`, `Startup Type`, `Priority`, `Rotation Period` and `Recovery` are printed as invariant enum names that are never localized, so they stay safe to parse. `Status` uses the same tokens the [`status`](#additional-commands) command prints.
 
 ```text
 PS> servy-cli show -n telegraf
@@ -563,6 +564,8 @@ Account
 Logs
   Stdout                : C:\Program Files\telegraf\log\out.log
   Stderr                : C:\Program Files\telegraf\log\err.log
+  Active Stdout         : -
+  Active Stderr         : -
   Size Rotation         : Yes
   Rotation Size         : 10 MB
   Date Rotation         : Yes
@@ -574,27 +577,8 @@ Timeouts
   Start                 : 10s
   Stop                  : 5s
 
-Recovery
-  Health Check          : No
-  Heartbeat             : 30s
-  Max Failed Checks     : 3
-  Recovery              : RestartService
-  On Clean Exit         : No
-  Max Attempts          : 3
-  URL Timeout           : 10s
-  URL Flags             : No
-
 Environment
   Environment Variables : ********
-
-Pre-Launch
-  Timeout               : 30s
-  Retry Attempts        : 0
-  Ignore Failure        : No
-
-Pre-Stop
-  Timeout               : 5s
-  Log As Error          : No
 
 Other
   Console UI            : No
@@ -624,6 +608,8 @@ Account
 Logs
   Stdout                : C:\Program Files\telegraf\log\out.log
   Stderr                : C:\Program Files\telegraf\log\err.log
+  Active Stdout         : -
+  Active Stderr         : -
   Size Rotation         : Yes
   Rotation Size         : 10 MB
   Date Rotation         : Yes
@@ -635,27 +621,8 @@ Timeouts
   Start                 : 10s
   Stop                  : 5s
 
-Recovery
-  Health Check          : No
-  Heartbeat             : 30s
-  Max Failed Checks     : 3
-  Recovery              : RestartService
-  On Clean Exit         : No
-  Max Attempts          : 3
-  URL Timeout           : 10s
-  URL Flags             : No
-
 Environment
   Environment Variables : API_TOKEN=9f3c1a; API_HOST=example.internal
-
-Pre-Launch
-  Timeout               : 30s
-  Retry Attempts        : 0
-  Ignore Failure        : No
-
-Pre-Stop
-  Timeout               : 5s
-  Log As Error          : No
 
 Other
   Console UI            : No
