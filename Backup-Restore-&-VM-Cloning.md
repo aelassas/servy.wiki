@@ -58,7 +58,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 #### Script Features
 
 * **Native & Multi-Tier Interop:** On the `main` branch, queries `Servy.db` using the Windows native `%SystemRoot%\System32\winsqlite3.dll` without requiring external DLL installations. On the `net48` branch, uses managed `System.Data.SQLite.dll` / `e_sqlite3.dll` with dynamic `kernel32` fallback.
-* **Per-Service Error Isolation:** Individual export failures do not delete successfully exported files or abort the entire process. If at least one service exports, the zip archive is produced and exit code `7` is returned.
+* **Per-Service Error Isolation:** Individual export failures do not delete successfully exported files or abort the entire process. If at least one service exports, the zip archive is produced and exit code `7` is returned. A failure to write the `.sha256` sidecar is reported the same way: the archive is kept and exit code `7` is returned.
 * **Sanitized Filenames & Encoding Safety:** Automatically sanitizes service names containing illegal filesystem characters and uses native UTF-16 marshaling to safely handle Unicode service names (e.g., `Café-Svc` or `服务`).
 * **Safety Checks:** Requires elevated Administrator privileges and blocks accidental overwrites unless explicit permission is granted.
 
@@ -98,7 +98,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 | `4` | I/O & Inspection Failure. The database could not be read, the destination path is invalid or unwritable, an existing SHA-256 sidecar could not be replaced under `-Overwrite`, archive compression or ACL hardening failed, or an unexpected runtime error occurred. |
 | `5` | Setup Compilation Failure. Failed to compile native SQLite dynamic P/Invoke assembly bindings. |
 | `6` | Complete Export Failure. No service configurations could be exported; no output archive was generated. |
-| `7` | The dump archive was successfully created, but one or more services failed to export or uninstall. |
+| `7` | Partial Export Warning. The dump archive was created, but one or more services failed to export or uninstall, or the `.sha256` sidecar could not be written. Without the sidecar, `Servy-Restore.ps1` refuses the archive (exit `5`) unless `-SkipIntegrityCheck` is used; regenerate it with `Get-FileHash` before restoring. |
 | `8` | Archive Staging Mismatch. Staged configuration count does not match exported count; dump aborted. |
 
 > [!WARNING]
