@@ -69,8 +69,11 @@ Determines how often a new log file is created. Available from Servy v7.8+.
 
 * `Daily`: Rotates at the start of each new calendar day. **Defaults to UTC**; set
     `UseLocalTimeForRotation: true` to rotate at midnight in the server's local time.
-* `Weekly`: Rotates once per calendar week (ISO 8601, FirstFourDayWeek, Monday as the
-    first day). **Defaults to UTC**; set `UseLocalTimeForRotation: true` to use local time.
+* `Weekly`: Rotates when the week number changes, with weeks starting on Monday and week 1
+    being the first week with at least four days in the new year (.NET `FirstFourDayWeek`).
+    This is close to ISO 8601 but not identical: the last days of December keep week 52 or 53,
+    so a week that spans 1 January also rotates on 1 January. **Defaults to UTC**; set
+    `UseLocalTimeForRotation: true` to use local time.
 * `Monthly`: Rotates on the first day of every calendar month. **Defaults to UTC**;
     set `UseLocalTimeForRotation: true` to use local time.
 * `None`: **(Default)** Files only rotate when they hit the size limit.
