@@ -45,7 +45,7 @@ Additionally, Servy supports running an optional script or executable after the 
 | Hook Type | Mode | Trigger | Failure Impact | Orphan Cleanup |
 | :--- | :--- | :--- | :--- | :--- |
 | **Pre-Launch** | **Synchronous** | Timeout > 0 | **Service won't start** | Yes |
-| **Pre-Launch** | **Fire-and-Forget** | Timeout = 0 | Logged, service starts | Yes |
+| **Pre-Launch** | **Fire-and-Forget** | Timeout = 0 | Exit code not awaited; a launch failure stops the service unless **Ignore Failure** is enabled | Yes |
 | **Post-Launch** | **Fire-and-Forget** | Default | Logged, service stays up | Yes |
 
 *For shutdown-related hooks, see [Pre-Stop & Post-Stop Actions](./Pre-Stop-&-Post-Stop-Actions).*
@@ -69,7 +69,7 @@ Additionally, Servy supports running an optional script or executable after the 
 
 By default, the pre-launch hook runs synchronously with a timeout. If the pre-launch script exits with a non-zero exit code or times out, the service will fail to start unless the **Ignore Failure** option is enabled.
 
-Setting the timeout to 0 runs the pre-launch hook in fire-and-forget mode. When set to 0, the hook is started and the service is launched immediately without waiting for completion. Use this only for tasks that do not affect the service's ability to start or run correctly. `stdout`/`stderr` redirection and retries are not available in fire-and-forget mode.
+Setting the timeout to 0 runs the pre-launch hook in fire-and-forget mode. When set to 0, the hook is started and the service is launched immediately without waiting for completion. Use this only for tasks that do not affect the service's ability to start or run correctly. `stdout`/`stderr` redirection and retries are not available in fire-and-forget mode. The hook's exit code is not awaited in this mode, but if the hook cannot be launched at all, the service still fails to start unless **Ignore Failure** is enabled.
 
 Fire-and-forget pre-launch hooks are executed as part of the start sequence and are tracked for orphan cleanup when the service stops.
 
