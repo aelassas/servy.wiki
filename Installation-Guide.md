@@ -181,7 +181,7 @@ You can uninstall Servy silently (without any UI) from an administrator command 
 
 ## Security & Antivirus Setup
 
-Servy is digitally signed and has been reviewed by Microsoft Security Intelligence, confirming that it is safe. It performs only standard installation tasks and does not contain malware, adware, or unwanted software. Servy passes VirusTotal scans and is published in the Windows Package Manager (WinGet), Chocolatey, Scoop, and Patch My PC enterprise catalog. You can safely install Servy from GitHub, WinGet, Chocolatey, Scoop, or Patch My PC.
+Servy's executables and installers are digitally signed by SignPath (see [Security](./Security#supply-chain-and-trust)). It performs only standard installation tasks and does not contain malware, adware, or unwanted software. Release binaries are scanned on VirusTotal, and false-positive reports are submitted to Microsoft Security Intelligence and affected AV vendors. Servy is published in the Windows Package Manager (WinGet), Chocolatey, Scoop, and Patch My PC enterprise catalog. Before running a downloaded installer, you can check its signature under **Properties > Digital Signatures**.
 
 To ensure smooth operation of the Servy Windows services, it is recommended to add the following folders to your Microsoft Defender or third-party antivirus exclusion list:
 ```text
