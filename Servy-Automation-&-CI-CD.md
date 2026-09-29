@@ -171,7 +171,7 @@ jobs:
 
       - name: Verify service status
         run: |
-          Get-Service -Name MyApp
+          if ((Get-Service -Name MyApp).Status -ne 'Running') { exit 1 }
         shell: powershell
 ```
 
@@ -191,8 +191,13 @@ servy-cli start --name="MyApp"
 - **Idempotency:** Always use the `install` command in your scripts. It safely handles both fresh installs and updates to existing services.
 - **Restart Required:** A service restart is necessary for configuration updates to take effect.
 - **Security Best Practice:** Avoid using sensitive flags (e.g., `--password`, `--params`, `--envVars`, `--preLaunchEnv`) in production or scripts. Passing these values as command-line arguments makes them visible to any user or process with access to the Windows Process List or shell history files. Instead, set the corresponding environment variables (e.g., `SERVY_PASSWORD`, `SERVY_PROCESS_PARAMETERS`, `SERVY_ENVIRONMENT_VARIABLES`) before running the install command. See [Security](./Security#6-sensitive-command-line-arguments--service-account-credentials) page for more information.
-- **Health Checks:** Use `servy-cli status --name="MyApp"` in your pipelines to verify the service reached the "Running" state after a deployment.
-- **Exit Codes:** Servy CLI returns standard exit codes (`0` for success, non-zero for failure). Ensure your CI/CD platform is configured to fail the build on non-zero returns.
+- **Health Checks:** `servy-cli status` exits `0` whenever it can read the status, including `Stopped` and `NotInstalled`, so its exit code alone does not prove the service is running. Check the status token it prints last:
+  ```powershell
+  $status = servy-cli status --name="MyApp" --quiet | Select-Object -Last 1
+  if ($status -notmatch '\bRunning$') { Write-Error "MyApp is not running: $status"; exit 1 }
+  ```
+  The token is invariant (`Running`, `Stopped`, `NotInstalled`, `Unknown`); only the surrounding message is localized.
+- **Exit Codes:** Servy CLI returns standard exit codes (`0` for success, non-zero for failure). Ensure your CI/CD platform is configured to fail the build on non-zero returns. A non-zero exit from `status` means the query itself failed, not that the service is down.
 - **Shutdown Handling:** For CI/CD environments that use ephemeral runners or auto-scaling groups, ensure your services are installed with **Servy v6.2+** to take advantage of `SERVICE_CONTROL_PRESHUTDOWN` for graceful teardowns.
 - **Quote Parameters:** In PowerShell, double-quoted strings expand `$variable` and `$(...)` before the CLI receives them. Use single quotes (`'...'`) when you need the CLI to receive the literal `$`/`` ` ``/`"` characters - for example: `--params='Set-Item Env:Foo "$bar"'`. Use double quotes when you actually want PowerShell to substitute, e.g. `--path="$env:ProgramFiles\MyApp\app.exe"`.
 
