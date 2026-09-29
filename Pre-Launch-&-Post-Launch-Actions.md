@@ -44,7 +44,7 @@ Additionally, Servy supports running an optional script or executable after the 
 
 | Hook Type | Mode | Trigger | Failure Impact | Orphan Cleanup |
 | :--- | :--- | :--- | :--- | :--- |
-| **Pre-Launch** | **Synchronous** | Timeout > 0 | **Service won't start** | Yes |
+| **Pre-Launch** | **Synchronous** | Timeout > 0 | Service won't start unless **Ignore Failure** is enabled | Yes |
 | **Pre-Launch** | **Fire-and-Forget** | Timeout = 0 | Exit code not awaited; a launch failure stops the service unless **Ignore Failure** is enabled | Yes |
 | **Post-Launch** | **Fire-and-Forget** | Default | Logged, service stays up | Yes |
 
