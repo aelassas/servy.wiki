@@ -181,12 +181,12 @@ Copyright © 2026 Akram El Assas. All rights reserved.
                                   and 100000. Only used when health monitoring is enabled.
 
   --recoveryAction                Recovery action on failure. Options: None, RestartService,
-                                  RestartProcess, RestartComputer. RestartService and
-                                  RestartComputer actions are not available if the service
+                                  RestartProcess, RestartComputer. Restart service and
+                                  restart computer actions are not available if the service
                                   runs under NT AUTHORITY\LocalService, NT
-                                  AUTHORITY\NetworkService, or a user account without the
-                                  required privileges. Only used when health monitoring is
-                                  enabled.
+                                  AUTHORITY\NetworkService, an IIS AppPool identity (IIS
+                                  APPPOOL\...), or a user account without the required
+                                  privileges. Only used when health monitoring is enabled.
 
   --recoveryOnCleanExit           Enable running recovery action even if the process exits
                                   successfully. Default is false. Only used when health
