@@ -197,7 +197,7 @@ Because `Servy.Service.exe` (and `Servy.Restarter.exe`, which it launches) execu
 
 * **Database Operations:** Writing service status updates to `db\Servy.db`. SQLite runs in WAL mode, so it also creates and deletes the `Servy.db-wal` and `Servy.db-shm` files next to it.
 * **Logging:** Writing, rotating and pruning `logs\Servy.Service.log` and `logs\Servy.Restarter.log`.
-* **Recovery:** Saving the restart-attempt state in `recovery\`, which replaces the file through a temporary file on every save.
+* **Recovery:** Saving the restart-attempt state in `recovery\`. The counter file is rewritten in place on every save.
 * **Reading:** The executables (and, in the .NET Framework 4.8 build, the DLLs), their configuration files, and the encryption key `security\aes_key.dat`.
 
 ### Executable Permission Hardening
