@@ -58,6 +58,9 @@ If health-monitoring is disabled, the failure program will run when the **child 
 
 **Environment Variables:** the failure program inherits the **main service's** `EnvironmentVariables`. There is no separate `Post-Launch / Pre-Stop / Post-Stop / Failure-Program EnvironmentVariables` setting - only `Pre-Launch` supports a per-hook override.
 
+> [!NOTE]
+> `RestartService` and `RestartComputer` are not available if the service runs under `NT AUTHORITY\LocalService`, `NT AUTHORITY\NetworkService`, an IIS AppPool identity (`IIS APPPOOL\...`), or a user account without the required privileges.
+
 > [!WARNING]
 > Setting Max Restart Attempts to 0 (unlimited retries) bypasses the FailureProgram path, because the "quota reached" condition is never met.
 
