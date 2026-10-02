@@ -188,8 +188,6 @@ This is the most critical layer. It manages the persistent `restartAttempts` cou
 - **Stability Reset:** The persistent counter is only reset to `0` once the service has been running successfully for longer than the **Adaptive Stability Window**.
 - **Logic:** If the time the counter was last written is older than the calculated threshold, Servy considers the service **stable** and clears the failure history.
 
-**Pro Tip:** To manually reset the failure counter after performing maintenance, you can delete the `restartAttempts` file located in the service's data directory (`%ProgramData%\Servy\recovery\ServiceName_shortHash_restartAttempts.dat`). This bypasses the Stability Window and allows for a clean start.
-
 #### Reboot Detection (Session Persistence)
 
 The watchdog compares the timestamp of the last restart attempt against the **System Boot Time**.
