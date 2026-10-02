@@ -168,7 +168,7 @@ The service monitors the child process using a periodic heartbeat timer to filte
 
 - **Failed Checks:** If the process is missing, has crashed, or exited cleanly while `RecoveryOnCleanExit` is enabled, a memory-based counter (`_failedChecks`) increments. (By default, a clean exit code of 0 stops the service intentionally).
 - **Transient Reset:** If the process returns to a healthy state and the current failure count is greater than 0, the memory counter is immediately reset to `0`. This ensures that occasional missed heartbeats do not accumulate over long periods; recovery is only triggered by **consecutive** failures.
-- **Persistence Sync:** When the process is healthy, the `restartAttempts` file is reset to `0` only if it is determined to be **expired**. A counter is considered expired if its last modification (the last recorded failure) occurred longer ago than the calculated **Adaptive Stability Window**. This ensures that the failure history is only cleared after a proven period of consistent uptime, rather than being wiped by a single "lucky" heartbeat from a "flapping" service.
+- **Persistence Sync:** When the process is healthy, the persistent `restartAttempts` counter is reset to `0` only if it is determined to be **expired**. A counter is considered expired if the time it was last written (the last recorded failure) is longer ago than the calculated **Adaptive Stability Window**. This ensures that the failure history is only cleared after a proven period of consistent uptime, rather than being wiped by a single "lucky" heartbeat from a "flapping" service.
 - **Threshold:** Recovery is only triggered after the number of consecutive failures reaches `MaxFailedChecks`. This prevents unnecessary restarts due to momentary OS hiccups or slow process responses.
 - **Purpose:** This dual-reset strategy ensures the watchdog is sensitive to immediate crashes but forgiving of intermittent, non-critical hiccups.
 
@@ -177,16 +177,16 @@ The service monitors the child process using a periodic heartbeat timer to filte
 When the failure threshold is reached, the system enters a managed **Recovery State**.
 
 - **The Gatekeeper Pattern:** A thread-safe flag (`_isRecovering`) blocks any further health checks until the recovery action (Restart Process, Service, or Computer) has completely finished.
-- **Quota Management:** Before executing recovery, the service checks a persistent file-based counter. If `MaxRestartAttempts` is reached, the service executes the `FailureProgram` and stops the service to allow for manual intervention.
+- **Quota Management:** Before executing recovery, the service checks a persistent counter kept by the Servy host service. If `MaxRestartAttempts` is reached, the service executes the `FailureProgram` and stops the service to allow for manual intervention.
 
 The failure program is executed only after the persistent restart counter reaches `MaxRestartAttempts`, never during intermediate recovery attempts.
 
 ### Stability Verification (Persistence-Based)
 
-This is the most critical layer. It manages the `restartAttempts` file on disk for each service. Unlike the transient counter, this is **not** reset immediately upon a successful heartbeat.
+This is the most critical layer. It manages the persistent `restartAttempts` counter for each service, which the Servy host service stores in `Servy.db` (the `RestartAttempts` and `RestartAttemptsUpdatedAtTicks` columns). Unlike the transient counter, this is **not** reset immediately upon a successful heartbeat.
 
 - **Stability Reset:** The persistent counter is only reset to `0` once the service has been running successfully for longer than the **Adaptive Stability Window**.
-- **Logic:** If the file's "Last Write Time" is older than the calculated threshold, Servy considers the service **stable** and clears the failure history.
+- **Logic:** If the time the counter was last written is older than the calculated threshold, Servy considers the service **stable** and clears the failure history.
 
 **Pro Tip:** To manually reset the failure counter after performing maintenance, you can delete the `restartAttempts` file located in the service's data directory (`%ProgramData%\Servy\recovery\ServiceName_shortHash_restartAttempts.dat`). This bypasses the Stability Window and allows for a clean start.
 
@@ -194,7 +194,7 @@ This is the most critical layer. It manages the `restartAttempts` file on disk f
 
 The watchdog compares the timestamp of the last restart attempt against the **System Boot Time**.
 
-- **Logic:** If the file was modified before the current OS session, the reset is skipped for that evaluation and the file's timestamp is re-anchored to the current session. The failure count survives the reboot, and the Adaptive Stability Window then starts counting fresh from boot - the counter clears only after the service stays healthy for the full window within the new session.
+- **Logic:** If the counter was last written before the current OS session, the reset is skipped for that evaluation and its timestamp is re-anchored to the current session. The failure count survives the reboot, and the Adaptive Stability Window then starts counting fresh from boot - the counter clears only after the service stays healthy for the full window within the new session.
 - **Purpose:** This ensures that if the service triggered a `RestartComputer` action, it "remembers" that attempt when the machine boots back up. This prevents a reboot from being used to bypass recovery quotas.
 
 #### The Adaptive Stability Window
@@ -259,8 +259,8 @@ For every heartbeat cycle, Servy follows this decision-making process:
 2. **IF HEALTHY:**
    - **Transient Reset:** The memory-based `_failedChecks` counter is immediately reset to `0`.
    - **Ping URL:** If `HeartbeatUrl` is configured, Servy pings the bare URL when the failure counter was already `0`. When the process has just recovered from one or more failed checks, it sends `/start` instead if `EnableHeartbeatUrlFlags` is enabled, and no ping otherwise (see [Heartbeat Ping URL Logic](#heartbeat-ping-url-logic)).
-   - **Stability Check:** Servy compares the current time against the `restartAttempts` file's "Last Write Time."
-   - **Persistence Reset:** If the duration exceeds the **Adaptive Stability Window**, the file-based `restartAttempts` is reset to `0`.
+   - **Stability Check:** Servy compares the current time against the time the `restartAttempts` counter was last written.
+   - **Persistence Reset:** If the duration exceeds the **Adaptive Stability Window**, the persistent `restartAttempts` counter is reset to `0`.
 
 3. **IF UNHEALTHY:**
    - **Transient Increment:** The memory-based `_failedChecks` counter increments.
@@ -269,13 +269,13 @@ For every heartbeat cycle, Servy follows this decision-making process:
 
 4. **RECOVERY ORCHESTRATION:**
    - **Failure Signal:** If `EnableHeartbeatUrlFlags` is enabled, Servy sends a `/fail` HTTP GET ping to `HeartbeatUrl`.
-   - **Quota Check:** Servy reads the persistent `restartAttempts` from disk.
+   - **Quota Check:** Servy reads the persistent `restartAttempts` counter from the Servy host service.
    - **Failure State:** If `restartAttempts >= MaxRestartAttempts`, the recovery limit is reached. Servy executes the `FailureProgram` (if configured) and **stops the service** to allow for manual intervention.
    - **Action State:** If the limit is not reached:
-     - Increment the persistent `restartAttempts` and update the file's Last Write Time.
+     - Increment the persistent `restartAttempts` counter. The host stamps the write with the current UTC time.
      - Set `_isRecovering = true`.
      - Execute the configured `RecoveryAction` (Restart Process, Service, or Computer).
-   - **Reboot Persistence:** If the action was `RestartComputer`, the persistent timestamp remains on disk. Upon system reboot, the "Stability Check" (Step 2) will see the recent timestamp and preserve the failure count, preventing a reboot loop.
+   - **Reboot Persistence:** If the action was `RestartComputer`, the persistent timestamp is kept in `Servy.db`. Upon system reboot, the "Stability Check" (Step 2) will see the recent timestamp and preserve the failure count, preventing a reboot loop.
 
 ### Reboot Detection Example
 
@@ -294,7 +294,7 @@ Consider a service configured with:
 1. **12:00** Service starts normally. `restartAttempts = 0`
 2. **12:05** Service crashes repeatedly and exceeds `MaxFailedChecks`
    - Servy triggers `RestartComputer`
-   - `restartAttempts` is incremented to 1 and written to disk
+   - `restartAttempts` is incremented to 1 and persisted
    - `restartAttempts` increments before attempting the recovery action
 3. **12:06** System reboots
 
@@ -302,7 +302,7 @@ Consider a service configured with:
 
 4. **12:10** Windows finishes reboot. Servy starts automatically
    - Loads `restartAttempts = 1`
-   - File Last Write Time is before current OS boot time, reboot detection prevents reset
+   - The counter was last written before the current OS boot time, reboot detection prevents reset
 5. **12:15** Service crashes again
    - Servy triggers `RestartComputer`
    - `restartAttempts` increments to 2
@@ -351,7 +351,7 @@ Consider a service configured with:
 1. **12:00** Service starts normally. `restartAttempts = 0`
 2. **12:05** Service crashes repeatedly and exceeds `MaxFailedChecks`
    - Servy triggers `RestartService`
-   - `restartAttempts` is incremented to 1 and written to disk
+   - `restartAttempts` is incremented to 1 and persisted
    - `restartAttempts` increments before attempting the recovery action
 3. **12:06** Service successfully restarts
 
