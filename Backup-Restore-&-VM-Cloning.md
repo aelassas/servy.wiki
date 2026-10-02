@@ -231,7 +231,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 > (`.\svc_account`, `DOMAIN\svc_account`, or gMSA), you must manually re-enter the logon
 > **username and password** via [Servy Manager](./Servy-Manager), [`servy-cli`](./Servy-CLI)
 > or the [PowerShell module](./Servy-PowerShell-Module). Reinstalling the service this way re-applies the hardening
-> automatically (v10.2+): the account gets write access to `logs\service\` and access to the `Servy` service's named pipe,
+> automatically (v10.2+): the account gets write access to the log folder of the service (`logs\service\<ServiceName>\`) and access to the `Servy` service's named pipe,
 > and the binaries and configuration files are hardened (see [Security](./Security)). On Servy 10.1 and earlier, also re-run
 > `Set-ServyExePermissions.ps1` for the account (see [Servy 10.1 and Earlier](./Security#servy-101-and-earlier)).
 
@@ -375,7 +375,7 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
     .\Servy-Restore.ps1 -DumpArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Install
     ```
     Servy will automatically initialize a brand-new `aes_key.dat` tied to the new VM's unique `MachineGuid` and DPAPI scope.
-6. **Re-apply Logon Credentials & Binary Hardening:** Re-assign custom service runner credentials (e.g., Servy Manager, `servy-cli`, or Servy PowerShell module). Since v10.2, reinstalling the service re-applies the hardening automatically: the account gets write access to `logs\service\` and access to the `Servy` service's named pipe, and the binary and configuration file permissions are enforced. On Servy 10.1 and earlier, run the hardening script afterwards (see [Servy 10.1 and Earlier](./Security#servy-101-and-earlier)):
+6. **Re-apply Logon Credentials & Binary Hardening:** Re-assign custom service runner credentials (e.g., Servy Manager, `servy-cli`, or Servy PowerShell module). Since v10.2, reinstalling the service re-applies the hardening automatically: the account gets write access to the log folder of the service (`logs\service\<ServiceName>\`) and access to the `Servy` service's named pipe, and the binary and configuration file permissions are enforced. On Servy 10.1 and earlier, run the hardening script afterwards (see [Servy 10.1 and Earlier](./Security#servy-101-and-earlier)):
     ```powershell
     .\Set-ServyExePermissions.ps1 -TargetAccount "DOMAIN\svc-runner"
     ```

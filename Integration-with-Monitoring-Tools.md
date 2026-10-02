@@ -24,9 +24,9 @@ Servy can be integrated with external monitoring and automation tools to streaml
   - See the full guide: [Servy Automation & CI/CD](./Servy-Automation-&-CI-CD)
 
 - **Prometheus, Grafana & Log Shippers**
-  - Health check events, process lifecycle transitions, and diagnostic entries are written to both the **Windows Event Log** (the **Application** log, source `Servy`) and Servy's central log file:
+  - Health check events, process lifecycle transitions, and diagnostic entries are written to both the **Windows Event Log** (the **Application** log, source `Servy`) and the service's own Servy log file:
     ```text
-    %ProgramData%\Servy\logs\service\Servy.Service.log
+    %ProgramData%\Servy\logs\service\<ServiceName>\Servy.Service.log
     ```
   - Example log entries:
     ```text

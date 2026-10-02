@@ -130,7 +130,7 @@ Keep in mind:
 
 If your application needs access to network shares, databases, or restricted folders, configure a **dedicated service account** instead of running under the default **LocalSystem** account.
 
-Use the `--user` option when installing the service and supply the password through the `SERVY_PASSWORD` environment variable (see the example below). Starting from v10.2, Servy gives the account the access it needs under `%ProgramData%\Servy` (write access to `logs\service\`, read access to its binaries and configuration files, and access to the `Servy` service's named pipe) automatically when the service is installed; see [Executable Permission Hardening](./Security#executable-permission-hardening). Then ensure the account has **Modify** permissions for:
+Use the `--user` option when installing the service and supply the password through the `SERVY_PASSWORD` environment variable (see the example below). Starting from v10.2, Servy gives the account the access it needs under `%ProgramData%\Servy` (write access to the log folder of the service, `logs\service\<ServiceName>\`, read access to its binaries and configuration files, and access to the `Servy` service's named pipe) automatically when the service is installed; see [Executable Permission Hardening](./Security#executable-permission-hardening). Then ensure the account has **Modify** permissions for:
 
 * The application's startup directory
 * Any additional files, folders, or network resources the app depends on
