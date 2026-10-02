@@ -26,7 +26,7 @@
 
 ## Security Overview
 
-Starting from v10.2, Servy is built for enterprise use. Every protection below is applied automatically, with no manual step and no sysadmin intervention:
+Starting with v10.2, Servy is built for enterprise use. Every protection below is applied automatically, with no manual step and no sysadmin intervention:
 
 * **100% per-service isolation between service accounts:** each service account can reach only its own configuration and runtime state (through the `Servy` service, which checks the caller of every request) and only its own log folder (`logs\service\<ServiceName>\`). It cannot read or change the configuration database, the encryption key, Servy's own logs or the logs of any service running under another account. See [The Servy Trust Boundary](#the-servy-trust-boundary).
 * **DPAPI and AES encryption:** sensitive fields are encrypted with AES-256 and authenticated with HMAC-SHA256, under a key protected by DPAPI and bound to the machine. See [How Servy Protects Your Data](#how-servy-protects-your-data).
