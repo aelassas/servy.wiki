@@ -158,7 +158,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 >
 > **Important Cryptographic Prerequisite:**
 >
-> You can only create a pre-restore safety dump if the target system's local machine identity and DPAPI keys are intact. If the target OS has already undergone Sysprep, a Windows reinstall, or a machine SID regeneration, its existing database cannot be decrypted by `Servy-Dump.ps1`; the stale vault (`%ProgramData%\Servy\db` and `%ProgramData%\Servy\security`) must be purged instead. Do not delete the entire `%ProgramData%\Servy` directory, as `%ProgramData%\Servy\logs` and `%ProgramData%\Servy\recovery` contain valuable runtime logs and service history that should be preserved.
+> You can only create a pre-restore safety dump if the target system's local machine identity and DPAPI keys are intact. If the target OS has already undergone Sysprep, a Windows reinstall, or a machine SID regeneration, its existing database cannot be decrypted by `Servy-Dump.ps1`; the stale vault (`%ProgramData%\Servy\db` and `%ProgramData%\Servy\security`) must be purged instead. Do not delete the entire `%ProgramData%\Servy` directory, as `%ProgramData%\Servy\logs` contains valuable runtime logs that should be preserved.
 >
 > If the target machine's DPAPI scope is intact and active services are running, take a fresh safety dump **before** restoring over them:
 >
@@ -231,8 +231,8 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 > (`.\svc_account`, `DOMAIN\svc_account`, or gMSA), you must manually re-enter the logon
 > **username and password** via [Servy Manager](./Servy-Manager), [`servy-cli`](./Servy-CLI)
 > or the [PowerShell module](./Servy-PowerShell-Module). Reinstalling the service this way re-applies the hardening
-> automatically (v10.2+): the account gets access to the database, logs and recovery folders, and the binaries, database
-> and encryption key are hardened (see [Security](./Security)). On Servy 10.1 and earlier, also re-run
+> automatically (v10.2+): the account gets write access to `logs\service\` and access to the `Servy` service's named pipe,
+> and the binaries and configuration files are hardened (see [Security](./Security)). On Servy 10.1 and earlier, also re-run
 > `Set-ServyExePermissions.ps1` for the account (see [Servy 10.1 and Earlier](./Security#servy-101-and-earlier)).
 
 ### What does not survive a dump/restore cycle?
@@ -369,13 +369,13 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
     Remove-Item -LiteralPath "$env:ProgramData\Servy\db" -Recurse -Force -ErrorAction SilentlyContinue
     Remove-Item -LiteralPath "$env:ProgramData\Servy\security" -Recurse -Force -ErrorAction SilentlyContinue
     ```
-    Only the `db\` and `security\` folders need to be removed from the vault `%ProgramData%\Servy`. Deleting all of `%ProgramData%\Servy` also discards `logs\` and `recovery\`, which is unnecessary and costs you the service history from the template.
+    Only the `db\` and `security\` folders need to be removed from the vault `%ProgramData%\Servy`. Deleting all of `%ProgramData%\Servy` also discards `logs\`, which is unnecessary and costs you the service logs from the template.
 5. **Restore Configurations:** On first boot of the newly cloned VM, run:
     ```powershell
     .\Servy-Restore.ps1 -DumpArchivePath "C:\Sysprep\Servy_Base_Dump.zip" -Install
     ```
     Servy will automatically initialize a brand-new `aes_key.dat` tied to the new VM's unique `MachineGuid` and DPAPI scope.
-6. **Re-apply Logon Credentials & Binary Hardening:** Re-assign custom service runner credentials (e.g., Servy Manager, `servy-cli`, or Servy PowerShell module). Since v10.2, reinstalling the service re-applies the hardening automatically: the account gets access to the database, logs and recovery folders and the binary, database and encryption key permissions are enforced. On Servy 10.1 and earlier, run the hardening script afterwards (see [Servy 10.1 and Earlier](./Security#servy-101-and-earlier)):
+6. **Re-apply Logon Credentials & Binary Hardening:** Re-assign custom service runner credentials (e.g., Servy Manager, `servy-cli`, or Servy PowerShell module). Since v10.2, reinstalling the service re-applies the hardening automatically: the account gets write access to `logs\service\` and access to the `Servy` service's named pipe, and the binary and configuration file permissions are enforced. On Servy 10.1 and earlier, run the hardening script afterwards (see [Servy 10.1 and Earlier](./Security#servy-101-and-earlier)):
     ```powershell
     .\Set-ServyExePermissions.ps1 -TargetAccount "DOMAIN\svc-runner"
     ```
