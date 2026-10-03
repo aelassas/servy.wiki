@@ -17,12 +17,19 @@ Servy provides the flexibility that advanced users expect while remaining straig
 
 The table below shows a comparison of Servy, NSSM and WinSW.
 
+Starting with v10.2, Servy provides enterprise-grade per-service isolation between custom accounts, machine-bound DPAPI and AES-256 authenticated encryption, and automated ACL and DACL hardening. All releases feature signed binaries, SBOMs, and continuous vulnerability scanning.
+
 **Legend:** ✅ Full Support &nbsp;·&nbsp; ⚪ Partial / Basic Support &nbsp;·&nbsp; ❌ Not Supported
 
 | Feature | Servy | NSSM | WinSW |
-| -- | -- | -- | -- |
+| --- | --- | --- | --- |
 | GUI Management | ✅ Real-time monitoring and config | ⚪ Basic installer GUI | ❌ No GUI |
 | CLI / Automation | ✅ PowerShell, CLI and CI/CD support | ✅ CLI | ✅ CLI only |
+| Per-Service Security Isolation | ✅ 100% IPC proxy boundary | ❌ Shared trust boundary | ❌ Shared trust boundary |
+| Encrypted Credentials & Configs | ✅ DPAPI, HKDF & AES-256 HMAC | ❌ Plaintext in registry | ⚪ Basic DPAPI in XML |
+| Automated Directory & Binary Hardening | ✅ Zero-touch ACL & DACL rules | ❌ Inherits OS defaults | ❌ Manual ACLs required |
+| Isolated Per-Service Log Folders | ✅ Isolated subfolders per service | ❌ Shared log paths | ❌ Shared log paths |
+| Supply Chain Verification | ✅ Signed, SBOM & VirusTotal scanned | ❌ Unsigned / No SBOM | ⚪ Signed binaries |
 | Pre/Post Launch Hooks | ✅ Advanced with retries and timeouts | ❌ No support | ⚪ Basic |
 | Pre/Post Stop Hooks | ✅ Advanced pulsed cleanup | ❌ No support | ❌ No support |
 | Performance Tracking | ✅ Real-time CPU and RAM graphs | ❌ No support | ❌ No support |
