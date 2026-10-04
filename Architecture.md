@@ -16,6 +16,8 @@ Servy is a Windows application that lets you run any executable as a Windows ser
 
 Designed as a next-generation alternative to NSSM and WinSW, Servy is built in C# to ensure transparency and modularity. The codebase is strictly organized to separate core logic, service management, and UI layers, making it highly maintainable for future .NET evolutions.
 
+Starting from v10.2, Servy runs a background Windows service of its own, **`Servy`** (`Servy.Host`), under `LocalSystem`. It is the only process that opens the configuration database (`Servy.db`) and the encryption key on behalf of a running service. Each service wrapper (`Servy.Service.exe`) still runs under the service's own account, but it no longer opens the database or the key itself: it asks the `Servy` service over a local named pipe (`SERVY_HOST_IPC_PIPE`) for its own configuration, and to store its runtime state (the PID of the wrapped process, the active `stdout`/`stderr` log paths, the stop timeout in effect) and its restart attempts counter. The `Servy` service answers a request about a service only to the process the Service Control Manager runs that service in, or to an administrator, so a service account can reach only its own configuration and runtime state. Each wrapper writes its own log to its own folder, `logs\services\<ServiceName>\`. Every service Servy installs depends on the `Servy` service, which the Desktop App, Servy Manager and `servy-cli` install and start when needed. See [Security](./Security#the-servy-trust-boundary) for the full trust model.
+
 Servy is available in two versions, each maintained in a separate branch:
 
 * **.NET 10.0+ version:** located on the [`main`](https://github.com/aelassas/servy/tree/main) branch
@@ -45,9 +47,34 @@ Servy is available in two versions, each maintained in a separate branch:
 
 ## Project Structure
 
-The Servy solution consists of eight main projects:
+The Servy solution consists of nine main projects:
 
-<img alt="servy solution" src="https://github.com/user-attachments/assets/d0f9e4f0-c092-430d-a002-5c6c3f7e2fb7" />
+```mermaid
+flowchart LR
+    SLN["Servy.sln"]
+
+    subgraph Apps ["Applications"]
+        P1["Servy<br/>WPF Application"]
+        P2["Servy.Manager<br/>WPF Application"]
+        P3["Servy.CLI<br/>Console Application"]
+    end
+
+    subgraph Libraries ["Libraries"]
+        P4["Servy.UI<br/>WPF Class Library"]
+        P5["Servy.Core<br/>Class Library"]
+        P6["Servy.Infrastructure<br/>Class Library"]
+    end
+
+    subgraph Services ["Windows Services and Utilities"]
+        P7["Servy.Host<br/>Windows Service"]
+        P8["Servy.Service<br/>Windows Service"]
+        P9["Servy.Restarter<br/>Console Application"]
+    end
+
+    SLN --> Apps
+    SLN --> Libraries
+    SLN --> Services
+```
 
 | Project | Type | Description |
 |---------|------|-------------|
@@ -57,6 +84,7 @@ The Servy solution consists of eight main projects:
 | **Servy.CLI** | Console Application | Main CLI for service configuration and management |
 | **Servy.Core** | Class Library | Shared functionality, utilities, and data models |
 | **Servy.Infrastructure** | Class Library | Data access, persistence, and integration with external systems (e.g., SQLite database) |
+| **Servy.Host** | Windows Service | The `Servy` service (`LocalSystem`): serves each service wrapper its own configuration and runtime state over a local named pipe, so service accounts never open the database or the encryption key |
 | **Servy.Service** | Windows Service | Windows Service executable that wraps target processes |
 | **Servy.Restarter** | Console Application | Service restart utility |
 
@@ -94,13 +122,29 @@ Servy follows Clean Architecture principles, separating responsibilities into di
 │                                   │
 ├───────────────────────────────────┤
 │                                   │
+│            Host Layer             │
+│                                   │
+│            (Servy.Host)           │
+│ The Servy service (LocalSystem).  │
+│ The only process that opens the   │
+│ database and the encryption key   │
+│ for running services. Serves each │
+│ wrapper its own data over a local │
+│ named pipe.                       │
+│                                   │
+├─────────────── IPC ───────────────┤
+│                                   │
 │           Service Layer           │
 │                                   │
 │          (Servy.Service)          │
 │ A Windows Service host that runs  │
 │ configured apps in the background,│
 │ monitors them, and applies health │
-│ checks and restart policies.      │
+│ checks and restart policies. Runs │
+│ under the service's own account   │
+│ and reads its configuration from  │
+│ Servy.Host, never from the        │
+│ database.                         │
 │                                   │
 └───────────────────────────────────┘
 ```
@@ -125,6 +169,19 @@ flowchart TB
         G[ServiceCommands]
     end
 
+    subgraph Host ["Servy.Host (Servy service, LocalSystem)"]
+        H[Named pipe listener]
+        I[Caller authorization]
+    end
+
+    subgraph Wrapper ["Servy.Service (service account)"]
+        J[Service wrapper]
+    end
+
+    subgraph IPC ["Servy.Core.NamedPipes"]
+        K[INamedPipesService / NamedPipesService]
+    end
+
     %% Dependencies
     A --> B
     A --> C
@@ -132,9 +189,15 @@ flowchart TB
     G --> E
     G --> F
     G --> B
+    H --> I
+    I --> B
+    J --> K
+    K -. "SERVY_HOST_IPC_PIPE" .-> H
 ```
 
 The Infrastructure layer (`Servy.Infrastructure`) implements the Core interfaces, providing concrete functionality like database persistence (`ServiceRepository`).
+
+Starting from v10.2, the Host layer (`Servy.Host`) is the only consumer of that persistence among the processes that run as services. It references `Servy.Core` and `Servy.Infrastructure`, opens `Servy.db` and the encryption key at startup, and answers the service wrappers over the named pipe. The Service layer (`Servy.Service`) references `Servy.Core` only: it reaches its configuration and runtime state through `INamedPipesService` (`Servy.Core.NamedPipes`), which sends each request to the `Servy` service instead of querying the database. The Desktop App, Servy Manager and the CLI still open the database directly, as administrators.
 
 The Application or Orchestrator layer coordinates domain operations, calling repositories and services, without containing business rules itself. In Clean Architecture terms, dependencies point inwards toward the Core, ensuring the inner domain remains stable even as infrastructure changes.
 
@@ -348,12 +411,31 @@ Windows Service executable that wraps and manages target processes.
 * Prevent orphaned/zombie processes and ensure resource cleanup
 
 **Service Lifecycle:**
-1. **OnStart** - Load configuration, start target process, register SERVICE_ACCEPT_PRESHUTDOWN with SCM.
+1. **OnStart** - Load configuration (since v10.2, from the `Servy` service over the named pipe), start target process, register SERVICE_ACCEPT_PRESHUTDOWN with SCM.
 2. **OnCustomCommand(SERVICE_CONTROL_PRESHUTDOWN)** - High-priority teardown for OS reboot/shutdown (extended SCM wait hint).
 3. **OnShutdown** - Final shutdown notification (short OS-controlled window).
 4. **OnStop** - Standard SCM stop.
 
 For more information, check out the [Shutdown & Teardown](./Shutdown-&-Teardown) documentation.
+
+### Servy.Host (Servy Service)
+
+Background Windows service, added in v10.2, registered as **`Servy`** (display name `Servy`) and running as `LocalSystem`. It is the only Servy process that opens `Servy.db` and the encryption key on behalf of the service wrappers, which talk to it over a local named pipe, `\\.\pipe\SERVY_HOST_IPC_PIPE`. The .NET Framework 4.8 build names its executable `Servy.Host.Net48.exe`.
+
+**Key Responsibilities:**
+* **Data Access on Behalf of the Wrappers:** At construction it loads `appsettings.host.json`, applies the SQLite CVE-2025-6965 mitigation check, and opens the data stack (`AppDbContext`, `ProtectedKeyProvider`, `SecureData`, `ServiceRepository`). Opening it runs the database migrations, including the import of the legacy `recovery\` restart counters, before any wrapper can ask for them.
+* **Named Pipe Listener:** `OnStart` builds the pipe's DACL, then starts several listener instances in the background, so services starting together at boot never queue behind one connection. Each connection carries one request, has a bounded time to complete, and is closed after the answer.
+* **Request Handling:** Serves four per-service actions: `GetByName` (the service's decrypted configuration, with the account password removed), `UpdateRuntimeState` (PID, active `stdout`/`stderr` paths, previous stop timeout), `GetRestartAttempts` and `UpdateRestartAttempts`. The configuration itself is never written through the pipe.
+* **Caller Authorization:** A request about a service is answered only when the caller is an administrator (or `LocalSystem`), or when the caller's process ID (`GetNamedPipeClientProcessId`) is the process ID the Service Control Manager reports for that service. Requests from another computer are refused.
+* **Pipe Access Control:** The pipe instances are created with `PIPE_REJECT_REMOTE_CLIENTS` (`LocalPipeServer`) and a protected DACL (`ServyHostPipeSecurity`): Full Control for `SYSTEM` and `Administrators`, and Read/Write only for the accounts the installed services run under. An administrator rebuilds the DACL with the `RefreshPipeAccess` action, which `ServiceManager` sends whenever a service is installed, moved to another account, uninstalled or removed, so the change applies without restarting the `Servy` service.
+
+**Server Verification (client side):** Before writing a request, `NamedPipesService` checks through `ServyHostServerVerifier` that the server end of the pipe is owned by the process the Service Control Manager reports for the `Servy` service, so another process cannot squat the pipe name and serve a forged configuration.
+
+**Installation:** The Inno Setup installer does not register the service. The Desktop App, Servy Manager and `servy-cli` extract `Servy.Host.exe` into `%ProgramData%\Servy` and call `ServyHostInstaller.EnsureInstalledAndRunningAsync`, which creates the service when it is missing (Automatic start, `LocalSystem`), points it at their own executable when it runs another one, and starts it. `ServyHostInstaller.EnsureServicesDependOnHostAsync` adds the dependency on `Servy` to services installed by an older version, and `ServiceManager` adds it to every service it installs. The name `Servy` is reserved and cannot be used for a user service. The uninstaller removes the `Servy` service only when no Servy-managed service remains.
+
+**Logging:** The host writes `Servy.Host.log` to `%ProgramData%\Servy\logs\`. Each wrapper writes `Servy.Service.log` (and its restarter `Servy.Restarter.log`) to its own folder, `logs\services\<ServiceName>\`.
+
+For the trust model this enforces, see [The Servy Trust Boundary](./Security#the-servy-trust-boundary).
 
 ### Servy.Restarter (Restart Manager)
 
@@ -374,26 +456,38 @@ sequenceDiagram
     participant WPF as Servy WPF App
     participant Core as Servy.Core
     participant SCM as Windows SCM
+    participant Host as Servy.Host
     participant Service as Servy.Service
     participant Target as Target Process
     participant Restarter as Servy.Restarter
 
+    WPF->>SCM: Install and start the Servy service if needed
+    SCM->>Host: OnStart()
+    Host->>Host: Build pipe DACL and start listeners
     User->>WPF: Configure service
     WPF->>Core: Validate configuration
     Core->>WPF: Validation result
-    WPF->>SCM: Install service
+    WPF->>SCM: Install service (depends on Servy)
     SCM->>Service: Create service entry
+    WPF->>Host: RefreshPipeAccess (custom account)
     WPF->>SCM: Start service
     SCM->>Service: OnStart()
-    Service->>Service: Load configuration
+    Service->>Host: GetByName over SERVY_HOST_IPC_PIPE
+    Host->>SCM: Process ID of the service
+    Host->>Host: Authorize caller, read Servy.db
+    Host-->>Service: Own configuration, without the password
     Service->>Target: Start process
+    Service->>Host: UpdateRuntimeState (PID, log paths)
     Service->>Service: Begin monitoring
     Service->>Service: Health check
     Note over Target: Process runs
     Service->>Service: Failure detected
+    Service->>Host: GetRestartAttempts / UpdateRestartAttempts
     Service->>Target: Restart process
     Service->>Restarter: Restart service
 ```
+
+Since v10.2, every exchange between `Servy.Service` and the database goes through `Servy.Host`. The wrapper never opens `Servy.db` or the encryption key, and the host answers it only about its own service.
 
 ## Design Patterns
 
@@ -409,9 +503,11 @@ The **Strategy** pattern is used throughout the `Service` class. It depends on i
 
 The architecture applies the **Observer** pattern as well. The `IProcessWrapper` interface defines events such as `OutputDataReceived`, `ErrorDataReceived`, and `Exited`, allowing other components to observe and react to changes in process state.
 
-Servy employs **Dependency Injection** across many parts of the codebase. Constructors for classes like `ServiceManager`, `ServiceCommands`, `Service`, and repository classes take interfaces as parameters, promoting loose coupling and making the system easier to test. This approach is used across the `Servy.Core`, `Servy.Service`, `Servy.Infrastructure`, and `Servy` projects.
+Servy employs **Dependency Injection** across many parts of the codebase. Constructors for classes like `ServiceManager`, `ServiceCommands`, `Service`, and repository classes take interfaces as parameters, promoting loose coupling and making the system easier to test. This approach is used across the `Servy.Core`, `Servy.Service`, `Servy.Host`, `Servy.Infrastructure`, and `Servy` projects. In `Servy.Host`, the machine-touching startup calls (event source, configuration, SQLite version check, data stack, Service Control Manager API, pipe caller identification) sit behind the `IServiceBootstrapEnvironment` seam, so the host's constructor can be tested without a real machine setup.
 
-Finally, the **Repository** pattern provides a clean abstraction over the SQLite database. Dapper queries and commands are wrapped inside repository classes, so the Core and Service layers operate on strongly-typed objects without needing to know any SQL details.
+Finally, the **Repository** pattern provides a clean abstraction over the SQLite database. Dapper queries and commands are wrapped inside repository classes, so the Core and Host layers operate on strongly-typed objects without needing to know any SQL details.
+
+Starting from v10.2, the service wrapper and the host follow a **Client-Server** model over a local named pipe. `INamedPipesService` acts as a **Proxy** for the data the wrapper needs: `GetByName`, `UpdateRuntimeState`, `GetRestartAttemptsAsync` and `UpdateRestartAttemptsAsync` mirror repository operations, but `NamedPipesService` serializes each call into an `IpcRequestDto`, sends it to the `Servy` service and returns the `IpcResponseDto` it gets back. On the server side, `Servy.Host` dispatches each request by its action name (a **Command**-style message), and only after an authorization check, so the access policy lives in one place (`IsAuthorized`) rather than in every caller.
 
 ## Tests
 Servy's stability and reliability are ensured through a comprehensive suite of unit and integration tests. These test projects prevent regressions and provide the confidence needed to introduce new features or refactor existing logic.
@@ -426,9 +522,11 @@ Servy's stability and reliability are ensured through a comprehensive suite of u
 | **Servy.Infrastructure.UnitTests** | Tests for data access, persistence, and SQLite database integrations. |
 | **Servy.Service.UnitTests** | Tests for the Windows service executable that wraps and runs target applications. |
 | **Servy.Restarter.UnitTests** | Tests for the utility responsible for performing service restarts. |
+| **Servy.Host.UnitTests** | Tests for the `Servy` service: request handling, caller authorization, pipe DACL rebuilds, and the bootstrap seam. |
 | **Servy.Core.IntegrationTests** | Integration tests focusing on the interaction between core logic and external system dependencies. |
 | **Servy.Infrastructure.IntegrationTests** | Integration tests for data persistence against a real SQLite database (schema initialization and Dapper execution). |
 | **Servy.Service.IntegrationTests** | Integration tests for the full service lifecycle and process management behaviors. |
+| **Servy.Host.IntegrationTests** | Integration tests that run the `Servy` service's named pipe listener for real (production pipe instances with the host's DACL, a SQLite repository, and the production `NamedPipesService` client); skipped when the run is not elevated. |
 | **Servy.UI.IntegrationTests** | Integration tests for UI workflow orchestration and navigation logic. |
 | **Servy.CLI.IntegrationTests** | Integration tests for the command-line interface against real CLI process execution. |
 | **Servy.Testing** | A shared utility project containing common test utilities used by all other test projects. |
