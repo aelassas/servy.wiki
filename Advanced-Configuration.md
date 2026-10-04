@@ -11,6 +11,7 @@
    1. [Shared Core Settings](#shared-core-settings)
    1. [General Logging](#general-logging)
    1. [Servy Windows Service](#servy-windows-service)
+   1. [Servy Host Service](#servy-host-service)
    1. [Restarter Settings](#restarter-settings)
    1. [Desktop App Settings](#desktop-app-settings)
    1. [Manager App Settings](#manager-app-settings)
@@ -36,6 +37,7 @@ This guide explains how to fine-tune the Servy ecosystem, from application refre
 | :--- | :--- | :--- |
 | **Windows Service** | `%ProgramData%\Servy\appsettings.service.json` | `...\Servy.Service.Net48.exe.config` |
 | **Windows Service (CLI)** | `%ProgramData%\Servy\appsettings.service.json` | `...\Servy.Service.CLI.Net48.exe.config` |
+| **Servy Host Service** | `%ProgramData%\Servy\appsettings.host.json` | `...\Servy.Host.Net48.exe.config` |
 | **Restarter** | `%ProgramData%\Servy\appsettings.restarter.json` | `...\Servy.Restarter.Net48.exe.config` |
 | **Desktop App** | `%ProgramFiles%\Servy\appsettings.desktop.json` | `...\Servy.exe.config` |
 | **Manager App** | `%ProgramFiles%\Servy\appsettings.manager.json` | `...\Servy.Manager.exe.config` |
@@ -126,6 +128,14 @@ The keys below were configurable up to v10.1. Since v10.2 Servy **ignores** them
 | `Timing:WaitChunkMs` | `5000` | Granularity, in milliseconds, of the wait loop used while running synchronous **pre-launch / pre-stop hooks**. It controls how often the wait is sliced to check for cancellation or timeout, and does not control health-check frequency. |
 | `Timing:ScmAdditionalTimeMs` | `15000` | Additional buffer time, in milliseconds, added to Service Control Manager (SCM) operations to prevent premature timeouts. |
 
+### Servy Host Service
+
+The `Servy` service (`Servy.Host.exe`, or `Servy.Host.Net48.exe` in the .NET Framework 4.8 build, see [Architecture](./Architecture#servyhost-servy-service)) reads its settings from the file next to its executable, `%ProgramData%\Servy`. The file is optional: when it is missing, every setting takes its default. It has no settings of its own beyond logging; the `Timing:*` settings above belong to the service wrapper and the host ignores them.
+
+| Setting | Default | Description |
+| :--- | :--- | :--- |
+| `General Logging` | - | Uses the settings from the **General Logging** section above. The host writes `Servy.Host.log` to `%ProgramData%\Servy\logs\`. |
+
 ### Restarter Settings
 
 | Setting | Default | Description |
@@ -206,6 +216,37 @@ The keys below were configurable up to v10.1. Since v10.2 Servy **ignores** them
     <add key="LogRollingInterval" value="Daily" />
     <add key="MaxBackupLogFiles" value="10" />
     <add key="UseLocalTimeForRotation" value="true" />
+    <add key="EnableEventLog" value="true" />
+  </appSettings>
+</configuration>
+```
+
+### Servy Host Service (.NET 10.0+ and .NET Framework 4.8)
+
+**Modern build file:** `%ProgramData%\Servy\appsettings.host.json`
+```json
+{
+  "LogLevel": "INFO",
+  "EnableSizeRotation": true,
+  "LogRotationSizeMB": 10,
+  "LogRollingInterval": "None",
+  "MaxBackupLogFiles": 10,
+  "UseLocalTimeForRotation": false,
+  "EnableEventLog": true
+}
+```
+
+**Legacy build file:** `%ProgramData%\Servy\Servy.Host.Net48.exe.config`
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <appSettings>
+    <add key="LogLevel" value="INFO" />
+    <add key="EnableSizeRotation" value="true" />
+    <add key="LogRotationSizeMB" value="10" />
+    <add key="LogRollingInterval" value="None" />
+    <add key="MaxBackupLogFiles" value="10" />
+    <add key="UseLocalTimeForRotation" value="false" />
     <add key="EnableEventLog" value="true" />
   </appSettings>
 </configuration>
