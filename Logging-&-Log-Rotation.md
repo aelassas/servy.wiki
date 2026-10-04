@@ -53,7 +53,7 @@ The "Logging" tab in the desktop app lets you configure `stdout` and `stderr` lo
 > If both size-based and date-based rotation are enabled, size-based rotation takes precedence.
 
 > [!NOTE]
-> Enabling the debug option will record sensitive information in the local log file at `%ProgramData%\Servy\logs\service\<ServiceName>\Servy.Service.log`. This behavior only occurs when local logging is enabled, which is the default setting. Sensitive data is never recorded in the Windows Event Log. The CLI `show` command and `Show-ServyService` mask the encrypted fields by default; `--decrypt` / `-Decrypt` prints the parameters and environment variables in clear text (the stored password always stays masked). See [Servy CLI](./Servy-CLI) and [Servy PowerShell Module](./Servy-PowerShell-Module).
+> Enabling the debug option will record sensitive information in the local log file at `%ProgramData%\Servy\logs\services\<ServiceName>\Servy.Service.log`. This behavior only occurs when local logging is enabled, which is the default setting. Sensitive data is never recorded in the Windows Event Log. The CLI `show` command and `Show-ServyService` mask the encrypted fields by default; `--decrypt` / `-Decrypt` prints the parameters and environment variables in clear text (the stored password always stays masked). See [Servy CLI](./Servy-CLI) and [Servy PowerShell Module](./Servy-PowerShell-Module).
 
 > [!NOTE]
 > Enabling **Console UI** (`--enableConsoleUI`) disables stdout/stderr redirection at the OS level - the child process keeps an attached console handle instead of pipes. Servy cannot capture or rotate the output in that mode, so the configured `--stdout` / `--stderr` paths will remain empty. Use one or the other, not both.
@@ -68,7 +68,7 @@ The "Logging" tab in the desktop app lets you configure `stdout` and `stderr` lo
 - `--dateRotationType` - Daily, Weekly, Monthly, None (None disables date-based rotation; use when only size rotation is desired)
 - `--useLocalTimeForRotation` - use local time instead of UTC (default: false)
 - `--maxRotations` - number of files, 0 = unlimited (maximum 10000)
-- `--debug` - Enable debug logs. Records environment variables and process parameters in `%ProgramData%\Servy\logs\service\<ServiceName>\Servy.Service.log`. Not recommended for production.
+- `--debug` - Enable debug logs. Records environment variables and process parameters in `%ProgramData%\Servy\logs\services\<ServiceName>\Servy.Service.log`. Not recommended for production.
 
 ## CLI Example
 
@@ -99,7 +99,7 @@ servy-cli install `
 - `-DateRotationType` (Daily, Weekly, Monthly, None - None disables date-based rotation; use when only size rotation is desired)
 - `-UseLocalTimeForRotation` (switch)
 - `-MaxRotations` (int, 0 = unlimited)
-- `-EnableDebugLogs` - Enable debug logs. Records environment variables and process parameters in `%ProgramData%\Servy\logs\service\<ServiceName>\Servy.Service.log`. Not recommended for production.
+- `-EnableDebugLogs` - Enable debug logs. Records environment variables and process parameters in `%ProgramData%\Servy\logs\services\<ServiceName>\Servy.Service.log`. Not recommended for production.
 
 ## PowerShell Example
 
@@ -128,6 +128,13 @@ Install-ServyService @installParams
 ```
 
 ## Internal Servy Logs
+
+Servy's own log files are under `%ProgramData%\Servy\logs\`:
+
+- `logs\` - the logs of the Desktop App, Servy Manager, `servy-cli` and the `Servy` host service (`Servy.Host.log`). Only `SYSTEM` and `Administrators` can read them.
+- `logs\services\<ServiceName>\` (v10.2+) - one folder per service, holding `Servy.Service.log` (the service wrapper) and `Servy.Restarter.log`. Only that service's account, `SYSTEM` and `Administrators` can reach it. A service name that holds a character a folder name cannot hold is percent-encoded (`My:Service` logs to `logs\services\My%3AService\`); see [Security](./Security) for the full rules.
+
+Before v10.2, every service wrote to a single shared `logs\Servy.Service.log`. An upgrade leaves that file where it is, untouched; no service writes to it any more, and it can be deleted once it is no longer needed.
 
 See [Advanced Configuration](./Advanced-Configuration).
 

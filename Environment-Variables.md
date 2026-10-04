@@ -35,7 +35,7 @@ Servy uses a sophisticated expansion engine that allows variables to reference e
 
 ### Protected Variables
 
-For security reasons Servy refuses to let `--envVars` / `-EnvVars` override a hard-coded list of variables that would otherwise enable privilege escalation or runtime injection (DLL/JIT profiler hijacking, debugger probes, search-path attacks, etc.). Any attempt to override one of these is silently ignored **each time the service starts** (during environment-variable expansion) and a warning is recorded in `%ProgramData%\Servy\logs\service\<ServiceName>\Servy.Service.log`:
+For security reasons Servy refuses to let `--envVars` / `-EnvVars` override a hard-coded list of variables that would otherwise enable privilege escalation or runtime injection (DLL/JIT profiler hijacking, debugger probes, search-path attacks, etc.). Any attempt to override one of these is silently ignored **each time the service starts** (during environment-variable expansion) and a warning is recorded in `%ProgramData%\Servy\logs\services\<ServiceName>\Servy.Service.log`:
 
 ```text
 Security: Blocked an attempt to override protected variable 'PATH'. Custom values for this variable are ignored to prevent privilege escalation.

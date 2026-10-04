@@ -47,7 +47,7 @@ Possible causes & fixes:
   Ensure all DLLs, configs or runtimes exist where your app expects them.
   *Example:* .NET apps missing runtime dependencies will silently fail.
 * **App crashes instantly:**
-  Open Servy Manager: Logs, check the rotating log files, or check `%ProgramData%\Servy\logs\service\<ServiceName>\Servy.Service.log`. You'll usually see the exception there.
+  Open Servy Manager: Logs, check the rotating log files, or check `%ProgramData%\Servy\logs\services\<ServiceName>\Servy.Service.log`. You'll usually see the exception there.
 * **App crashes with Console/UI handle errors:**
   If your app tries to visually update the command prompt (like clearing the screen or moving the cursor), it will crash when running as a background service since services don't have visible windows. To fix this without changing your code, enable the `--enableConsoleUI` option in the service configuration when installing your service.
 * **Environment variables missing:**
