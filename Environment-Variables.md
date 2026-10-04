@@ -29,9 +29,12 @@ This makes it possible to reference existing system variables, user-defined vari
 
 Servy uses a sophisticated expansion engine that allows variables to reference each other. The resolution follows this specific order:
 
-1. **System Environment:** All current system and process environment variables are loaded first.
+1. **System Environment:** All current system and process environment variables are loaded first. Since v10.2, System variables added in Windows after the service started are loaded too, read from the registry (`HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment`), so you no longer have to restart the machine for the service to see them. A variable the service already inherited is never replaced by the registry value.
 2. **Custom Overrides:** Variables defined in the **Environment Variables** field (or `--envVars`) are added next. If a custom variable has the same name as a system variable, the **custom value wins**.
 3. **Cross-Reference Expansion:** Finally, all variables are scanned for `%VAR%` placeholders. These placeholders are resolved using the final merged set of variables.
+
+> [!NOTE]
+> **New and updated System variables (v10.2+).** Windows gives a process its environment when it starts, and a Windows service inherits the environment of the Service Control Manager, which is only refreshed when the machine restarts. Since v10.2, a `%VAR%` placeholder that the current process does not know - in the paths, startup directories, parameters and environment variables above - is resolved from the System variables in the registry. This read is read-only and needs no administrator rights, so it works for the service under any account and for the Desktop App, Servy Manager and the CLI alike. A newly **added** System variable is therefore picked up the next time the service (or a hook) starts its process, without restarting Servy or the machine. A **changed value** of a variable that already existed when the process started is not: the inherited value keeps precedence, so restart the service (or the app) for it to take effect. User variables (`HKCU`) are not read this way.
 
 ### Protected Variables
 
