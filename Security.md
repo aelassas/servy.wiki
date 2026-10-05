@@ -239,9 +239,9 @@ A service account gets the least privilege its services need: nothing on the vau
 | `db\`, `security\` | **None**. The account's explicit entries on the folders and on the files directly inside them (`Servy.db`, `aes_key.dat`, ...) are removed. Only the `Servy` service, running as `LocalSystem`, opens them. |
 | `logs\` and everything under it, other than the account's own service log folders | **None**. The account cannot list, read, write or delete the logs of Servy, the shared `Servy.Service.log` that versions before v10.2 wrote to `logs\`, or the log folder of any service it does not run. The account's explicit entries on every file and folder under `logs\` are removed. |
 | `logs\services\<ServiceName>\`, for each service the account runs | On the folder: **List** and **Create Files** (creating the log, and the new file of a log rotation), never **Delete** (it cannot rename or delete the folder). On the files in it: **Read, Write, Delete** (log rotation and pruning). The folder is created if missing. |
-| `Servy.Host.exe` / `Servy.Host.Net48.exe` | **None** |
+| `Servy.Host.exe` / `Servy.Host.Net48.exe` | **None**. The service account cannot read, write or execute the host binaries. |
 | `*.exe` and `*.dll`: `Servy.Service.exe`, `Servy.Service.CLI.exe`, `Servy.Restarter.exe`, `handle64.exe` / `handle64a.exe` (.NET Framework 4.8 build: the `*.Net48.exe` binaries, `handle64.exe` and every `*.dll`) | **Read & Execute** |
-| `appsettings.host.json` / `Servy.Host.Net48.exe.config` | **None** |
+| `appsettings.host.json` / `Servy.Host.Net48.exe.config` | **None**. The service account cannot read the host configuration file. |
 | `*.json` and `*.config`: `appsettings.service.json`, `appsettings.restarter.json` (.NET Framework 4.8 build: the `*.exe.config` files) | **Read** only |
 
 The service account needs no right on `logs\` or `logs\services\` to reach `logs\services\<ServiceName>\`: Windows grants every account the **Bypass traverse checking** privilege by default, so a full path can be opened without listing its parents.
