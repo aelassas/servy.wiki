@@ -11,27 +11,27 @@ Starting from v10.2, Servy provides enterprise-grade per-service isolation betwe
 
 ## Why Use a Windows Service Wrapper?
 
-Standard desktop and console applications written in environments like Node.js, Python, Java, Go, .NET, PHP, Ruby, or Rust run inside active, interactive user sessions. In production environments, this introduces critical operational risks:
+Applications written in Node.js, Python, Java, Go, PHP, Ruby, Rust, or similar environments are usually started as ordinary console or desktop programs. They run inside a user session, which causes problems on servers and other unattended machines:
 
-* **Session Termination:** Logging out of Windows terminates all processes running inside that user session.
-* **Reboot Downtime:** Following system updates or power recycling, background applications fail to start until an administrator manually logs in.
-* **Unmonitored Crashes:** Unhandled runtime exceptions or silent process hangs leave services offline without automatic recovery.
-* **Unmanaged I/O Streams:** Standard console output streams written to disk grow indefinitely, risking disk exhaustion or file locks.
+* **Logoff:** When the user logs off, Windows ends all processes in that session, including the application.
+* **Reboot:** After a restart, the application does not run until someone logs in and starts it manually.
+* **Crashes and hangs:** If the process exits unexpectedly or stops responding, nothing restarts it.
+* **Output growth:** If console output is redirected to a file, the file grows without limit unless something rotates it.
 
-A **Windows Service Wrapper** bridges non-service executables and the Windows Service Control Manager (SCM), allowing standard applications to register, execute, and restart automatically without source code changes.
+A Windows service wrapper registers an ordinary executable with the Windows Service Control Manager (SCM) and runs it as a service. The application then starts at boot, runs without a logged-in user, and is restarted on failure, without any change to its source code.
 
 ## Core Problems Servy Solves
 
-Servy addresses both standard service wrapping requirements and advanced operational challenges:
+Servy covers the basics of running an executable as a service, plus the operational tasks that usually come with it.
 
-| Operational Problem | How Servy Solves It |
+| Problem | How Servy addresses it |
 | --- | --- |
-| **User Logoff & Reboot Downtime** | Executes binaries silently in Session 0 at system boot before user login across x64 and ARM64 architectures. |
-| **Runtime Failures & Silent Crashes** | Provides health checks, heartbeat pings, configurable restart policies, and failure alerts via Windows notifications or email. |
-| **Orphaned / Zombie Child Processes** | Handles graceful shutdown via `Ctrl+C` or close-window signals, propagates stop signals to descendant process trees, and cleans up zombie processes. |
-| **Unmanaged Logs & Disk Space Exhaustion** | Redirects stdout/stderr streams to disk with automatic size-based and date-based rotation policies. |
-| **Lack of System Observability** | Delivers real-time CPU and RAM performance graphs, live console stream previews, dependency tree status indicators, and keyword-searchable log views in Servy Manager. |
-| **Complex Startup & Shutdown Workflows** | Executes pre-launch, post-launch, pre-stop, and post-stop hooks with configurable retries, timeouts, and failure handling. |
-| **Restricted Process & System Configurations** | Supports custom working directories, startup parameters, environment variable expansions, process priority levels, CPU affinity masking, and service dependencies. |
-| **Security & Identity Governance** | Runs under Local System, local or domain user accounts, Active Directory accounts, or Group Managed Service Accounts (gMSAs). |
-| **Deployment Automation & Management** | Provides a desktop application, a CLI (`servy-cli`), a PowerShell module, service import/export capabilities, and support for modern and legacy OS platforms (Windows 7 SP1+ and Server 2008 R2+). |
+| **Application stops at logoff or does not start after reboot** | Runs the application as a Windows service in Session 0. It starts at boot, before any user logs in, on both x64 and ARM64. |
+| **Application crashes or hangs** | Monitors the process with health checks and heartbeats, restarts it according to a configurable recovery policy, and sends failure alerts through Windows notifications or email. |
+| **Child processes left running after a stop** | Stops the application with a `Ctrl+C` or close-window signal, forwards the stop request to its child processes, and terminates any that remain. |
+| **Log files that grow without limit** | Writes stdout and stderr to files and rotates them by size or by date. |
+| **Limited visibility into running services** | Servy Manager shows CPU and RAM usage graphs, live console output, the status of service dependencies, and searchable logs. |
+| **Setup and cleanup around startup and shutdown** | Runs pre-launch, post-launch, pre-stop, and post-stop programs, with configurable retries, timeouts, and failure handling. |
+| **Process and environment settings** | Supports a working directory, startup parameters, environment variables with expansion, process priority, CPU affinity, and service dependencies. |
+| **Service accounts and permissions** | Runs services as Local System, a local or domain user, or a Group Managed Service Account (gMSA). |
+| **Deployment and management** | Provides a desktop app, a CLI (`servy-cli`), a PowerShell module, and service import and export. It supports current Windows versions as well as Windows 7 SP1 and Windows Server 2008 R2 through the .NET Framework 4.8 build. |
