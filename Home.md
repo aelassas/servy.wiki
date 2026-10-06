@@ -20,6 +20,8 @@ Applications written in Node.js, Python, Java, Go, PHP, Ruby, Rust, or similar e
 
 A Windows service wrapper registers an ordinary executable with the Windows Service Control Manager (SCM) and runs it as a service. The application then starts at boot, runs without a logged-in user, and is restarted on failure, without any change to its source code.
 
+See [examples and recipes](./Examples-&-Recipes) for real-world usage and configurations across different environments.
+
 ## Core Problems Servy Solves
 
 Servy covers the basics of running an executable as a service, plus the operational tasks that usually come with it.
