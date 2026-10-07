@@ -32,7 +32,7 @@ Servy provides enterprise-grade per-service isolation between custom accounts, D
 **Legend:** ✅ Full Support &nbsp;·&nbsp; ⚪ Partial / Basic Support &nbsp;·&nbsp; ❌ Not Supported
 
 | Feature | Servy | NSSM | WinSW |
-| :--- | :---: | :---: | :---: |
+| --- | --- | --- | --- |
 | GUI Management | ✅ Real-time monitoring and config | ⚪ Basic installer GUI | ❌ No GUI |
 | CLI / Automation | ✅ PowerShell, CLI and CI/CD support | ✅ CLI | ✅ CLI only |
 | Per-Service Security Isolation | ✅ 100% IPC proxy boundary | ❌ Shared trust boundary | ❌ Shared trust boundary |
