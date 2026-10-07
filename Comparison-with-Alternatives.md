@@ -17,7 +17,7 @@ Servy provides the flexibility that advanced users expect while remaining straig
 
 The table below shows a comparison of Servy, NSSM and WinSW.
 
-Starting with v10.2, Servy provides enterprise-grade per-service isolation between custom accounts, machine-bound DPAPI and AES-256 authenticated encryption, and automated ACL and DACL hardening. All releases feature signed binaries, SBOMs, and continuous vulnerability scanning.
+Starting from v10.2, Servy provides enterprise-grade per-service isolation between custom accounts, DPAPI, HKDF & AES-256 HMAC authenticated encryption, and automated vault ACL hardening. All releases feature signed binaries, SBOMs, and continuous vulnerability scanning.
 
 **Legend:** ✅ Full Support &nbsp;·&nbsp; ⚪ Partial / Basic Support &nbsp;·&nbsp; ❌ Not Supported
 
