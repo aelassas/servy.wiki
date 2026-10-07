@@ -411,7 +411,7 @@ Windows Service executable that wraps and manages target processes.
 * Prevent orphaned/zombie processes and ensure resource cleanup
 
 **Service Lifecycle:**
-1. **OnStart** - Load configuration (since v10.2, from the `Servy` service over the named pipe), start target process, register SERVICE_ACCEPT_PRESHUTDOWN with SCM.
+1. **OnStart** - Load configuration (since v10.2, from the `Servy` service over the named pipe), start target process, register `SERVICE_ACCEPT_PRESHUTDOWN` with SCM.
 2. **OnCustomCommand(SERVICE_CONTROL_PRESHUTDOWN)** - High-priority teardown for OS reboot/shutdown (extended SCM wait hint).
 3. **OnShutdown** - Final shutdown notification (short OS-controlled window).
 4. **OnStop** - Standard SCM stop.
