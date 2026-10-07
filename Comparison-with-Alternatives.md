@@ -42,7 +42,7 @@ Starting with v10.2, Servy provides enterprise-grade per-service isolation betwe
 | Zombie Prevention | ✅ Recursive tree cleanup | ❌ No support | ❌ No support |
 | Health and Recovery | ✅ Built-in monitoring and auto-restart | ❌ No support | ⚪ Limited |
 | Heartbeat Ping URL | ✅ Out-of-band pings with `/start` & `/fail` flags | ❌ No support | ❌ No support |
-| Notifications | ✅ Windows OS alerts and Email | ❌ No support | ❌ No support |
+| Notifications | ✅ Windows OS alerts, Email and WhatsApp | ❌ No support | ❌ No support |
 | Config Portability | ✅ Export and Import (XML/JSON) | ❌ No support | ❌ No support |
 | Actively Maintained | ✅ Yes | ❌ No (Inactive) | ❌ No (Inactive) |
 
