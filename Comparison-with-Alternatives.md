@@ -1,28 +1,38 @@
 ## Table of Contents
 
 1. [Introduction](#introduction)
-1. [Comparison Table](#comparison-table)
+1. [The Contenders](#the-contenders)
+1. [Why the Wrapper Matters](#why-the-wrapper-matters)
+1. [The Comparison: Feature Breakdown](#the-comparison-feature-breakdown)
+1. [The Servy Advantage](#the-servy-advantage)
+1. [Conclusion](#conclusion)
 
-## Introduction
+### Introduction
 
-When it comes to running applications as Windows services, the most common tools are NSSM, WinSW, and now Servy:
+If you have worked in the Windows ecosystem for a while, you know the situation: you have a high-performance Node.js, Python, Java, or Go application that needs to run as a background service. Most developers turn to NSSM or WinSW to get the job done.
 
-* NSSM: lightweight but dated, providing only basic service wrapping functionality.
-* WinSW: open-source and XML-driven, widely used in Jenkins, but not actively maintained and lacks modern management features.
-* Servy: an open-source alternative providing a real-time GUI, full CLI and PowerShell modules, advanced `stdout`/`stderr` log rotation, automated health recovery, and event notifications.
+These tools have stood the test of time, but their age shows. They lack security, modern monitoring, robust process handling, and flexible automation.
 
-Servy provides the flexibility that advanced users expect while remaining straightforward for those who prefer a graphical UI. It is a practical option for running and monitoring Windows services with a full set of management and monitoring features.
+### The Contenders
 
-## Comparison Table
+* **NSSM (Non-Sucking Service Manager):** The "classic." It's incredibly lightweight but hasn't seen a stable update in over a decade. It is not secure for production environments, lacks modern observability, and often struggles with complex process trees.
+* **WinSW (Windows Service Wrapper):** A staple for Jenkins users. It's powerful and XML-driven, but it's currently in maintenance limbo and lacks a graphical interface for quick troubleshooting.
+* **Servy:** A secure, actively maintained, open-source alternative. It features a lightweight Desktop UI alongside a robust CLI and PowerShell module for seamless CI/CD automation.
 
-The table below shows a comparison of Servy, NSSM and WinSW.
+### Why the Wrapper Matters
 
-Starting from v10.2, Servy provides enterprise-grade per-service isolation between custom accounts, DPAPI, HKDF & AES-256 HMAC authenticated encryption, and automated vault ACL hardening. All releases feature signed binaries, SBOMs, and continuous vulnerability scanning.
+A service wrapper is not just a starter script. In production, it is the heartbeat of your application. If your wrapper cannot handle graceful signal propagation or proper process cleanup, you risk leaked resources and orphaned processes that manual reboots cannot always fix.
+
+### The Comparison: Feature Breakdown
+
+The table below shows a feature comparison between Servy, NSSM, and WinSW.
+
+Servy provides enterprise-grade per-service isolation between custom accounts, DPAPI, HKDF & AES-256 HMAC authenticated encryption, and automated vault ACL hardening. All releases feature signed binaries, SBOMs, and continuous vulnerability scanning. See [Security.md](https://github.com/aelassas/servy/wiki/Security) and [Architecture.md](https://github.com/aelassas/servy/wiki/Architecture) for details.
 
 **Legend:** ✅ Full Support &nbsp;·&nbsp; ⚪ Partial / Basic Support &nbsp;·&nbsp; ❌ Not Supported
 
 | Feature | Servy | NSSM | WinSW |
-| --- | --- | --- | --- |
+| :--- | :---: | :---: | :---: |
 | GUI Management | ✅ Real-time monitoring and config | ⚪ Basic installer GUI | ❌ No GUI |
 | CLI / Automation | ✅ PowerShell, CLI and CI/CD support | ✅ CLI | ✅ CLI only |
 | Per-Service Security Isolation | ✅ 100% IPC proxy boundary | ❌ Shared trust boundary | ❌ Shared trust boundary |
@@ -46,6 +56,20 @@ Starting from v10.2, Servy provides enterprise-grade per-service isolation betwe
 | Config Portability | ✅ Export and Import (XML/JSON) | ❌ No support | ❌ No support |
 | Actively Maintained | ✅ Yes | ❌ No (Inactive) | ❌ No (Inactive) |
 
-Servy is designed for teams that need reliable, monitored, and configurable Windows services. It combines a GUI, CLI, logging, notifications, and lifecycle management in one tool. NSSM and WinSW are still useful for lightweight service wrapping, but they do not offer the same level of operational visibility or management features.
+### The Servy Advantage
 
-Servy fills the gap by providing a modern, free, open-source alternative with both developer and enterprise-grade features.
+Servy was designed to address the limitations of legacy wrappers and provide a robust, reliable solution for modern services. Beyond basic service management, it supports scenarios that NSSM and WinSW cannot handle efficiently:
+
+1. **Observability and Diagnostics:** Servy provides live CPU and RAM graphs, while streaming standard output and error logs in real time. NSSM and WinSW require external monitoring tools to achieve this level of visibility.
+2. **Advanced Lifecycle Hooks:** Pre-launch, post-launch, pre-stop, and post-stop hooks with retry logic, timeouts, and failure handling allow complex orchestration. Legacy wrappers either lack hooks or offer only minimal functionality.
+3. **Process Tree Management:** Servy safely propagates stop signals and kills descendant processes recursively, preventing orphaned processes from consuming system resources. This ensures clean teardowns even in nested process trees.
+4. **Self-Healing and Notifications:** Built-in health checks and automatic recovery (including service auto-restart) maintain uptime. Servy triggers real-time alerts via Windows notifications, WhatsApp, or email when failures occur, which NSSM and WinSW do not natively support.
+5. **Flexible Accounts and Security:** Servy supports LocalSystem, domain accounts, Active Directory accounts, and gMSA, along with encrypted password storage. Legacy wrappers are limited in account support and security features.
+6. **Portable Configurations:** Servy supports exporting and importing configurations in XML and JSON formats, enabling easy replication, migration, and backup of service setups.
+7. **Cross-Version Compatibility:** Servy provides builds for modern and legacy Windows systems, allowing organizations with mixed environments to standardize on a single wrapper.
+
+In short, Servy solves the pain points that legacy wrappers leave unresolved and empowers teams with visibility, reliability, and control.
+
+### Conclusion
+
+While NSSM and WinSW served us well for years, they belong to a different era of system administration. For teams that require security, real-time monitoring, process safety, and deep integration with modern CI/CD pipelines, Servy is the clear successor. It's free, open-source, and fully supported on Windows 10+ and Windows Server 2016+, with dedicated builds available for legacy releases like Windows 7 SP1+ and Windows Server 2008 R2+.
