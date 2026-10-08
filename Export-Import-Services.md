@@ -143,6 +143,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | FailureProgramStartupDirectory | string? | No | Optional working directory for the failure program. |
 | FailureProgramParameters | string? | No | Optional command-line parameters for the failure program. |
 | EnvironmentVariables | string? | No | Optional environment variables, in `key=value` format separated by semicolons. |
+| AllowOverriddenRuntimeVars | bool? | No | Whether the environment variables may override protected runtime (Tier 2) variables such as `JAVA_HOME` or `JAVA_OPTS` (see [Protected Variables](./Environment-Variables#protected-variables)). Defaults to `false`. |
 | ServiceDependencies | string? | No | Optional names of the services this service depends on, separated by semicolons. |
 | PreLaunchExecutablePath | string? | No | Optional path to an executable that runs before the service starts. |
 | PreLaunchStartupDirectory | string? | No | Optional startup directory for the pre-launch executable. |
@@ -245,6 +246,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <FailureProgramStartupDirectory>C:\Apps\Notify</FailureProgramStartupDirectory>
   <FailureProgramParameters>C:\Apps\Notify\index.js</FailureProgramParameters>
   <EnvironmentVariables>APP_ENV=production;APP_CONFIG=C:\Apps\App\config.json</EnvironmentVariables>
+  <AllowOverriddenRuntimeVars>false</AllowOverriddenRuntimeVars>
   <ServiceDependencies>ServiceA;ServiceB</ServiceDependencies>
   <PreLaunchExecutablePath>C:\Program Files\TestService\PreLaunch.exe</PreLaunchExecutablePath>
   <PreLaunchStartupDirectory>C:\Program Files\TestService</PreLaunchStartupDirectory>
@@ -307,6 +309,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "FailureProgramStartupDirectory": "C:\\Apps\\Notify",
   "FailureProgramParameters": "C:\\Apps\\Notify\\index.js",
   "EnvironmentVariables": "APP_ENV=production;APP_CONFIG=C:\\Apps\\App\\config.json",
+  "AllowOverriddenRuntimeVars": false,
   "ServiceDependencies": "ServiceA;ServiceB",
   "PreLaunchExecutablePath": "C:\\Program Files\\TestService\\PreLaunch.exe",
   "PreLaunchStartupDirectory": "C:\\Program Files\\TestService",

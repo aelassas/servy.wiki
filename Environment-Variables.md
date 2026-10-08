@@ -42,16 +42,24 @@ Servy uses a sophisticated expansion engine that allows variables to reference e
 
 ### Protected Variables
 
-For security reasons, Servy restricts `--envVars` / `-EnvVars` from overriding a core set of variables that would otherwise enable privilege escalation, runtime injection (DLL/JIT profiler hijacking, debugger probes, search-path attacks, etc.), or process hijacking.
+For security reasons, Servy restricts `--envVars` / `-EnvVars` and `--preLaunchEnv` / `-PreLaunchEnv` from overriding a core set of variables that would otherwise enable privilege escalation, runtime injection (DLL/JIT profiler hijacking, debugger probes, search-path attacks, etc.), or process hijacking.
 
 Variables are divided into two distinct security tiers:
 1. **Immutable Core System Variables (Tier 1):** Essential operating system integrity boundaries that **can never be overridden** under any circumstances.
 2. **Overridable Runtime Variables (Tier 2):** Application, framework, and diagnostic variables blocked by default to prevent injection, but which can be overridden on a per-service basis if explicitly permitted by configuration policy (`AllowOverriddenRuntimeVars`).
 
+The setting applies to the main process and to every hook (pre-launch, post-launch, pre-stop, post-stop and the failure program), including the pre-launch environment variables.
+
 Any attempt to override a blocked variable is ignored **each time the service starts** (during environment-variable expansion), and a warning is recorded in `%ProgramData%\Servy\logs\services\<ServiceName>\Servy.Service.log`:
 
 ```text
 Security: Blocked an attempt to override protected runtime variable 'JAVA_OPTS'. Custom values for this variable are ignored to prevent runtime injection. Enable 'AllowOverriddenRuntimeVars' in service settings to allow this override.
+```
+
+A Tier 1 variable is always ignored, with this warning:
+
+```text
+Security: Blocked an attempt to override immutable system variable 'PATH'. Custom values for this variable are ignored to prevent core OS instability or privilege escalation.
 ```
 
 #### Tier 1: Immutable Core System Variables (Never Overridable)
@@ -86,13 +94,15 @@ These variables control framework execution options, classpaths, diagnostic atta
 
 If your application requires custom runtime options (such as custom heap memory limits in `JAVA_OPTS` or `CATALINA_OPTS` for Apache Tomcat), you can explicitly permit Tier 2 overrides for the service:
 
-* **Desktop Configurator UI:** Navigate to the **Advanced** tab -> check **`Allow Overriding Protected Runtime Variables`**.
-* **CLI:** Pass the `--allowOverriddenRuntimeVars` flag during installation or update:
+* **Desktop Configurator UI:** Navigate to the **Advanced** tab -> check **Allow Overridden Runtime Environment Variables (e.g., JAVA_HOME, JAVA_OPTS)**. The **See list of runtime variables.** link below it opens this section.
+* **CLI:** Pass the `--allowOverriddenRuntimeVars` flag when installing the service (to change the setting on an existing service, run `install` again):
 ```cmd
-servy-cli install --name="TomcatService" --path="C:\Tomcat\bin\catalina.bat" --envVars="JAVA_HOME=C:\JDK21;CATALINA_OPTS=-Xmx2048m" --allowOverriddenRuntimeVars
+servy-cli install --name="TomcatService" --path="C:\Tomcat\bin\catalina.bat" --params="run" --envVars="JAVA_HOME=C:\JDK21;CATALINA_OPTS=-Xmx2048m" --allowOverriddenRuntimeVars
 ```
+* **PowerShell:** Pass the `-AllowOverriddenRuntimeVars` switch to `Install-ServyService`.
+* **Import/Export:** Set `AllowOverriddenRuntimeVars` to `true` in the XML or JSON configuration (see [Export/Import Services](./Export-Import-Services)).
 
-When enabled, Servy logs an audit record upon service startup confirming that the runtime variable override was explicitly authorized:
+When enabled, Servy logs an audit record (Info level) for each overridden variable every time the service's process or one of its hooks is started, confirming that the runtime variable override was explicitly authorized:
 
 ```text
 Security Audit: Override for protected runtime variable 'CATALINA_OPTS' permitted by service policy configuration.

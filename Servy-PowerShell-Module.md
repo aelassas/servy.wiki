@@ -282,7 +282,7 @@ Uninstall-ServyService @uninstallParams
 | `-User` | string | No | Service account username (`.\username` or `DOMAIN\username`) |
 | `-Password` | SecureString | No | Password for the service account |
 | `-EnvVars` | string | No | Environment variables (`Name=Value;Name=Value`) |
-| `-AllowOverriddenRuntimeVars` | switch | No | Allow allow runtime environment variables to override the configured values |
+| `-AllowOverriddenRuntimeVars` | switch | No | Allow the service's environment variables to override protected runtime variables (e.g., `JAVA_HOME`, `JAVA_OPTS`, `CATALINA_OPTS`) |
 | `-Deps` | string | No | Windows service dependencies (by service name) |
 | `-StartTimeout` | int | No | Timeout to wait for successful start (range: `1`-`86400` seconds) |
 | `-StopTimeout` | int | No | Timeout to wait for process exit (range: `1`-`86400` seconds) |
