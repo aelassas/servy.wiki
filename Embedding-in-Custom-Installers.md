@@ -44,12 +44,14 @@ Place `servy-cli.exe` alongside your application binaries, then configure your `
   <Fragment>
     <DirectoryRef Id="INSTALLFOLDER">
       <!-- 1. Define command lines for silent installation, starting, stopping, and uninstallation -->
+      
+      <!-- Command line to install the service -->
       <SetProperty Before="InstallServyService" Id="InstallServyService" Value="&quot;[INSTALLFOLDER]servy-cli.exe&quot; install --name=&quot;MyService&quot; --path=&quot;[INSTALLFOLDER]myapp.exe&quot; --startupDir=&quot;[INSTALLFOLDER]&quot; --startupType=&quot;Automatic&quot; --params=&quot;--port 8080 --env production&quot;"/>
 
       <!-- Command line to start the service immediately after registration -->
       <SetProperty Before="StartServyService" Id="StartServyService" Value="&quot;[INSTALLFOLDER]servy-cli.exe&quot; start --name=&quot;MyService&quot;"/>
 
-      <!-- Stop the service prior to unregistration to release file locks -->
+      <!-- Command line to stop the service prior to unregistration to release file locks -->
       <SetProperty Before="StopServyService" Id="StopServyService" Value="&quot;[INSTALLFOLDER]servy-cli.exe&quot; stop --name=&quot;MyService&quot;"/>
 
       <!-- Command line to silently unregister and clean up the service on uninstall -->
@@ -57,7 +59,10 @@ Place `servy-cli.exe` alongside your application binaries, then configure your `
     </DirectoryRef>
 
     <!-- 2. Declare elevated Quiet Execution Custom Actions -->
+
+    <!-- Executed during installation to register the service -->
     <CustomAction BinaryKey="WixCA" DllEntry="CAQuietExec" Execute="deferred" Id="InstallServyService" Impersonate="no" Return="check"/>
+    
     <!-- Executed during installation to start the service immediately after registration -->
     <CustomAction BinaryKey="WixCA" DllEntry="CAQuietExec" Execute="deferred" Id="StartServyService" Impersonate="no" Return="ignore"/>
     
@@ -73,9 +78,8 @@ Place `servy-cli.exe` alongside your application binaries, then configure your `
       <Custom Action="InstallServyService" After="InstallFiles">NOT Installed AND NOT PATCH</Custom>
       <Custom Action="StartServyService" After="InstallServyService">NOT Installed AND NOT PATCH</Custom>
 
-      <!-- Stop the service process first, then unregister before files are removed -->
+      <!-- Execute stop and uninstall passes during uninstallation -->
       <Custom Action="StopServyService" Before="UninstallServyService">REMOVE="ALL"</Custom>
-      <!-- Execute uninstallation pass before files are deleted from disk -->
       <Custom Action="UninstallServyService" Before="RemoveFiles">REMOVE="ALL"</Custom>
     </InstallExecuteSequence>
   </Fragment>
