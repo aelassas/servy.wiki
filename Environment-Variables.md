@@ -42,19 +42,37 @@ Servy uses a sophisticated expansion engine that allows variables to reference e
 
 ### Protected Variables
 
-For security reasons Servy refuses to let `--envVars` / `-EnvVars` override a hard-coded list of variables that would otherwise enable privilege escalation or runtime injection (DLL/JIT profiler hijacking, debugger probes, search-path attacks, etc.). Any attempt to override one of these is silently ignored **each time the service starts** (during environment-variable expansion) and a warning is recorded in `%ProgramData%\Servy\logs\services\<ServiceName>\Servy.Service.log`:
+For security reasons, Servy restricts `--envVars` / `-EnvVars` from overriding a core set of variables that would otherwise enable privilege escalation, runtime injection (DLL/JIT profiler hijacking, debugger probes, search-path attacks, etc.), or process hijacking.
+
+Variables are divided into two distinct security tiers:
+1. **Immutable Core System Variables (Tier 1):** Essential operating system integrity boundaries that **can never be overridden** under any circumstances.
+2. **Overridable Runtime Variables (Tier 2):** Application, framework, and diagnostic variables blocked by default to prevent injection, but which can be overridden on a per-service basis if explicitly permitted by configuration policy (`AllowOverriddenRuntimeVars`).
+
+Any attempt to override a blocked variable is ignored **each time the service starts** (during environment-variable expansion), and a warning is recorded in `%ProgramData%\Servy\logs\services\<ServiceName>\Servy.Service.log`:
 
 ```text
-Security: Blocked an attempt to override protected variable 'PATH'. Custom values for this variable are ignored to prevent privilege escalation.
+Security: Blocked an attempt to override protected runtime variable 'JAVA_OPTS'. Custom values for this variable are ignored to prevent runtime injection. Enable 'AllowOverriddenRuntimeVars' in service settings to allow this override.
 ```
 
-The current list includes:
+#### Tier 1: Immutable Core System Variables (Never Overridable)
+
+These variables protect core Windows operating system paths, shell binaries, profile identity scopes, and security policy boundaries. They remain strictly untouchable regardless of configuration settings:
 
 | Category | Environment Variables | Security / Integrity Purpose |
 | --- | --- | --- |
 | **System Integrity** | `PATH`, `COMSPEC`, `SYSTEMROOT`, `WINDIR`, `SYSTEMDRIVE`, `TEMP`, `TMP`, `PATHEXT`, `PROGRAMFILES`, `PROGRAMFILES(X86)`, `PROGRAMW6432`, `COMMONPROGRAMFILES`, `COMMONPROGRAMFILES(X86)`, `COMMONPROGRAMW6432` | Protects core operating system paths, shell execution binaries, executable extension resolution rules, and system-wide temporary layout storage areas from redirection or manipulation. |
 | **Profile & Identity Redirection** | `APPDATA`, `LOCALAPPDATA`, `PUBLIC`, `HOMEDRIVE`, `HOMEPATH`, `HOME`, `USERDOMAIN`, `USERDOMAIN_ROAMINGPROFILE`, `LOGONSERVER` | Prevents the malicious redirection of active user profile locations, local cache repositories, home path scopes, or domain network logons which could allow credential harvesting or state poisoning. |
 | **User & Profile Integrity** | `USERNAME`, `USERPROFILE`, `ALLUSERSPROFILE`, `PROGRAMDATA`, `PSMODULEPATH` | Safeguards system configuration and initialization boundaries, tracking contexts, and default PowerShell utility module path discovery scopes from arbitrary interference. |
+| **Windows AppCompat & Symbol Debugging** | `__COMPAT_LAYER`, `SHIM_FILE_LOG`, `SHIM_DEBUG_LEVEL`, `_NT_SYMBOL_PATH`, `_NT_ALT_SYMBOL_PATH`, `_NT_SOURCE_PATH`, `MICROSOFT_TELEMETRY_ENV_OVERRIDE` | Hardens execution trees against debugging diagnostics vectors, system symbol repository redirections, and application compatibility shim injection layer techniques. |
+| **Global / Unix Compatibility** | `LD_PRELOAD`, `LD_LIBRARY_PATH`, `LD_AUDIT` | Controls dynamic tracking or link-editor behaviors within Unix compatibility frameworks, MinGW subsystems, WSL boundaries, or Cygwin sandboxes to stop arbitrary binary instrumentation. |
+| **PowerShell Hardening Bypass** | `__PSLockDownPolicy`, `PSExecutionPolicyPreference` | Mitigates unauthorized administrative policy changes at process initialization by blocking programmatic overrides targeting Windows execution restrictions or the system LanguageMode. |
+
+#### Tier 2: Overridable Runtime Variables (Blocked by Default)
+
+These variables control framework execution options, classpaths, diagnostic attaches, and runtime environments. They are blocked by default to prevent runtime injection, but can be unlocked on a per-service basis:
+
+| Category | Environment Variables | Security / Integrity Purpose |
+| --- | --- | --- |
 | **.NET Runtime Injection & Diagnostics** | `COR_ENABLE_PROFILING`, `COR_PROFILER`, `COR_PROFILER_PATH`, `CORECLR_ENABLE_PROFILING`, `CORECLR_PROFILER`, `CORECLR_PROFILER_PATH`, `DOTNET_STARTUP_HOOKS`, `DOTNET_ROOT`, `DOTNET_ROOT(x86)`, `DOTNET_HOST_PATH`, `DOTNET_BUNDLE_EXTRACT_BASE_DIR`, `DOTNET_ADDITIONAL_DEPS`, `DOTNET_SHARED_STORE`, `DOTNET_DiagnosticPorts`, `COMPlus_DiagnosticPorts`, `DOTNET_EnableDiagnostics`, `COMPlus_EnableDiagnostics`, `DOTNET_EnableDiagnostics_IPC`, `COMPlus_EnableDiagnostics_IPC`, `DOTNET_EnableDiagnostics_Profiler`, `COMPlus_EnableDiagnostics_Profiler`, `DOTNET_EnableEventPipe`, `COMPlus_EnableEventPipe`, `DOTNET_GCName`, `COMPlus_GCName`, `DOTNET_GCPath`, `COMPlus_GCPath`, `DOTNET_LegacyHostPolicy`, `COMPlus_LegacyHostPolicy`, `DOTNET_LegacyTransform`, `COMPlus_LegacyTransform`, `DOTNET_PerfMapEnabled`, `COMPlus_PerfMapEnabled`, `DOTNET_ZapDisable`, `COMPlus_ZapDisable`, `DOTNET_DbgEnableMiniDump`, `COMPlus_DbgEnableMiniDump`, `DOTNET_DbgMiniDumpName`, `COMPlus_DbgMiniDumpName`, `DOTNET_DbgMiniDumpType`, `COMPlus_DbgMiniDumpType` | Shuts down execution hijacking and process attachment pathways targeting legacy, modern, and cross-compiled `.NET`/`CoreCLR` runtimes. This blocks unauthorized remote diagnostic socket endpoint exposure (`DiagnosticPorts`), runtime profiler/assembly DLL injection setups, custom Garbage Collector (`GCPath`) hijacking vectors, and the redirection of sensitive process memory dumps (`DbgMiniDumpName`) to insecure disk areas. |
 | **Java Injection** | `JAVA_TOOL_OPTIONS`, `_JAVA_OPTIONS`, `JDK_JAVA_OPTIONS`, `JAVA_OPTS`, `JAVA_OPTIONS`, `CATALINA_OPTS`, `CATALINA_JAVA_OPTS`, `MAVEN_OPTS`, `M2_OPTS`, `GRADLE_OPTS`, `ANT_OPTS`, `JBOSS_JAVA_OPTS`, `WILDFLY_OPTS`, `CLASSPATH`, `JAVA_HOME`, `JRE_HOME`, `JDK_HOME` | Blocks execution exploits (such as malicious `-javaagent` arguments) loaded through native JVM diagnostics (`java.exe` launcher flags) or shell-wrapper scripts commonly deployed in enterprise application frameworks like Tomcat, JBoss, Maven, and Gradle. |
 | **Node.js & NPM Injection** | `NODE_OPTIONS`, `NODE_PATH`, `NODE_EXTRA_CA_CERTS`, `NPM_CONFIG_PREFIX`, `NPM_CONFIG_USERCONFIG`, `NPM_CONFIG_GLOBALCONFIG` | Defends Node.js runtime instances against preload option injections, local dependency resolution adjustments, rogue Certificate Authority additions (preventing Man-In-The-Middle traffic decryption), and npm registry config tampering. |
@@ -62,14 +80,26 @@ The current list includes:
 | **Python Injection** | `PYTHONSTARTUP`, `PYTHONPATH`, `PYTHONHOME`, `PYTHONUSERBASE`, `PYTHONEXECUTABLE` | Prevents arbitrary script parsing or site-package source location hijacking through specialized system initialization hooks, site library layout directories, or custom interpreter path redirections. |
 | **Ruby & Perl Injection** | `RUBYOPT`, `RUBYLIB`, `PERL5OPT`, `PERL5LIB`, `PERLLIB` | Disallows option mapping switches and internal code inclusion path manipulations within local Ruby and Perl execution setups. |
 | **PHP Injection** | `PHPRC`, `PHP_INI_SCAN_DIR` | Blocks attackers from supplying custom configuration directives or dynamically scanning arbitrary directories for malicious extension modules via modified initialization file search paths. |
-| **Global/Unix Fallback** | `LD_PRELOAD`, `LD_LIBRARY_PATH`, `LD_AUDIT` | Controls dynamic tracking or link-editor behaviors within Unix compatibility frameworks, MinGW subsystems, WSL boundaries, or Cygwin sandboxes to stop arbitrary binary instrumentation. |
-| **Windows AppCompat** | `__COMPAT_LAYER`, `SHIM_FILE_LOG`, `SHIM_DEBUG_LEVEL`, `_NT_SYMBOL_PATH`, `_NT_ALT_SYMBOL_PATH`, `_NT_SOURCE_PATH`, `MICROSOFT_TELEMETRY_ENV_OVERRIDE` | Hardens execution trees against debugging diagnostics vectors, system symbol repository redirections, and application compatibility shim injection layer techniques. |
-| **PowerShell Hardening Bypass** | `__PSLockDownPolicy`, `PSExecutionPolicyPreference` | Mitigates unauthorized administrative policy changes at process initialization by blocking programmatic overrides targeting Windows execution restrictions or the system LanguageMode. |
 
-If you need to extend `PATH` for the service process, modify the *system* `PATH` or use a custom variable name and reference it inside your application configuration.
+
+#### Overriding Tier 2 Runtime Variables
+
+If your application requires custom runtime options (such as custom heap memory limits in `JAVA_OPTS` or `CATALINA_OPTS` for Apache Tomcat), you can explicitly permit Tier 2 overrides for the service:
+
+* **Desktop Configurator UI:** Navigate to the **Advanced** tab -> check **`Allow Overriding Protected Runtime Variables`**.
+* **CLI:** Pass the `--allowOverriddenRuntimeVars` flag during installation or update:
+```cmd
+servy-cli install --name="TomcatService" --path="C:\Tomcat\bin\catalina.bat" --envVars="JAVA_HOME=C:\JDK21;CATALINA_OPTS=-Xmx2048m" --allowOverriddenRuntimeVars
+```
+
+When enabled, Servy logs an audit record upon service startup confirming that the runtime variable override was explicitly authorized:
+
+```text
+Security Audit: Override for protected runtime variable 'CATALINA_OPTS' permitted by service policy configuration.
+```
 
 > [!NOTE]
-> For Python executables Servy sets `PYTHONLEGACYWINDOWSSTDIO`, `PYTHONIOENCODING`, `PYTHONUTF8` and `PYTHONUNBUFFERED` when they are not already defined; see `ApplyLanguageFixes`.
+> Tier 1 Core System Variables (such as `PATH`, `SYSTEMROOT`, or `COMSPEC`) remain strictly protected and cannot be overridden even when `AllowOverriddenRuntimeVars` is enabled. If you need to extend `PATH` for a service, modify the System environment variables or reference custom paths directly in process parameters.
 
 ### Example of Expansion Logic
 If your system has `TEMP=C:\Windows\Temp` and you define:
