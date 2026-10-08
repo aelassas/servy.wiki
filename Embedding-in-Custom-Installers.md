@@ -11,7 +11,7 @@
 
 When packaging software into enterprise installers (such as WiX, Inno Setup, Advanced Installer, or InstallShield), background services are typically installed by writing registry keys or using built-in service tables. 
 
-Legacy wrappers like NSSM are not secure for production environments because NSSM stores service configurations and credentials in plaintext directly in the Windows Registry, where anyone can inspect them. In contrast, Servy protects all service data using DPAPI and AES-256 HMAC authenticated encryption, and services execute within a secure, isolated environment.
+Legacy wrappers like NSSM are not secure for production environments because NSSM stores service configurations and credentials in plaintext directly in the Windows Registry, where anyone can inspect them. In contrast, Servy protects all service data using DPAPI, HKDF and AES-256 HMAC authenticated encryption, and services execute within a secure, isolated environment.
 
 Servy functions as an enterprise service host rather than a standalone runner script. To maintain production stability, security, and real-time monitoring, Servy must be installed via its command-line tool (`servy-cli.exe`) during the installation phase and removed during the uninstallation phase.
 
