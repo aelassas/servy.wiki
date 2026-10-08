@@ -13,7 +13,7 @@ When packaging software into enterprise installers (such as WiX, Inno Setup, Adv
 
 Legacy wrappers like NSSM are not secure for production environments because NSSM stores service configurations and credentials in plaintext directly in the Windows Registry, where anyone can inspect them. In contrast, Servy protects all service data using DPAPI, HKDF and AES-256 HMAC authenticated encryption, and services execute within a secure, isolated environment.
 
-Servy functions as an enterprise service host rather than a standalone runner script. To maintain production stability, security, and real-time monitoring, Services must be installed via the command-line tool (`servy-cli.exe`) during the installation phase and removed during the uninstallation phase.
+Servy functions as an enterprise service host rather than a standalone runner script. To maintain production stability, security, and real-time monitoring, services must be installed via the command-line tool (`servy-cli.exe`) during the installation phase and removed during the uninstallation phase.
 
 The `servy-cli.exe` utility provides full access to all available features in Servy, including advanced process execution settings, environment variable management, logging, automated health recovery, pre/post lifecycle hooks, and IPC proxy boundaries.
 
