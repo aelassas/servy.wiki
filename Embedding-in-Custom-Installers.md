@@ -23,7 +23,7 @@ To include `servy-cli.exe` in your installer package:
 
 ## Why Servy Requires Automated Initialization
 
-Standard legacy wrappers (like `srvany` or NSSM) rely solely on static registry keys. Servy requires explicit initialization through `servy-cli install` and proper cleanup via `servy-cli uninstall` because it automatically configures:
+Standard legacy wrappers (like `srvany` or NSSM) rely solely on static registry keys. Servy requires explicit initialization through `servy-cli install`, immediate startup via `servy-cli start`, and proper cleanup via `servy-cli uninstall` because it automatically configures:
 
 - **Central Host Windows Service (`Servy`):** Provisions and links the central background management host.
 - **Encrypted Vault & SQLite Database:** Sets up local data stores for status tracking, service configuration, and logging metadata.
@@ -43,8 +43,11 @@ Place `servy-cli.exe` alongside your application binaries, then configure your `
 
   <Fragment>
     <DirectoryRef Id="INSTALLFOLDER">
-      <!-- 1. Define command lines for silent installation and uninstallation -->
+      <!-- 1. Define command lines for silent installation, starting, and uninstallation -->
       <SetProperty Before="InstallServyService" Id="InstallServyService" Value="&quot;[INSTALLFOLDER]servy-cli.exe&quot; install --name=&quot;MyService&quot; --path=&quot;[INSTALLFOLDER]myapp.exe&quot; --startupDir=&quot;[INSTALLFOLDER]&quot; --startupType=&quot;Automatic&quot;"/>
+
+      <!-- Command line to start the service immediately after registration -->
+      <SetProperty Before="StartServyService" Id="StartServyService" Value="&quot;[INSTALLFOLDER]servy-cli.exe&quot; start --name=&quot;MyService&quot;"/>
 
       <!-- Command line to silently unregister and clean up the service on uninstall -->
       <SetProperty Before="UninstallServyService" Id="UninstallServyService" Value="&quot;[INSTALLFOLDER]servy-cli.exe&quot; uninstall --name=&quot;MyService&quot;"/>
@@ -53,13 +56,16 @@ Place `servy-cli.exe` alongside your application binaries, then configure your `
     <!-- 2. Declare elevated Quiet Execution Custom Actions -->
     <CustomAction BinaryKey="WixCA" DllEntry="CAQuietExec" Execute="deferred" Id="InstallServyService" Impersonate="no" Return="check"/>
 
+    <CustomAction BinaryKey="WixCA" DllEntry="CAQuietExec" Execute="deferred" Id="StartServyService" Impersonate="no" Return="ignore"/>
+
     <!-- Executed during uninstallation to cleanly unregister the service -->
     <CustomAction BinaryKey="WixCA" DllEntry="CAQuietExec" Execute="deferred" Id="UninstallServyService" Impersonate="no" Return="ignore"/>
 
     <!-- 3. Sequence execution during install and uninstall -->
     <InstallExecuteSequence>
-      <!-- Execute installation pass after files are copied to disk -->
+      <!-- Execute installation and start passes after files are copied to disk -->
       <Custom Action="InstallServyService" After="InstallFiles">NOT Installed AND NOT PATCH</Custom>
+      <Custom Action="StartServyService" After="InstallServyService">NOT Installed AND NOT PATCH</Custom>
 
       <!-- Execute uninstallation pass before files are deleted from disk -->
       <Custom Action="UninstallServyService" Before="RemoveFiles">REMOVE="ALL"</Custom>
@@ -90,6 +96,12 @@ Filename: "{app}\servy-cli.exe"; \
   Flags: runhidden waituntilterminated; \
   StatusMsg: "Registering background service..."
 
+; Silently start the service immediately after registration
+Filename: "{app}\servy-cli.exe"; \
+  Parameters: "start --name=""MyService"""; \
+  Flags: runhidden waituntilterminated; \
+  StatusMsg: "Starting background service..."
+
 [UninstallRun]
 ; Silently unregister and clean up the service during uninstallation
 Filename: "{app}\servy-cli.exe"; \
@@ -97,8 +109,7 @@ Filename: "{app}\servy-cli.exe"; \
   Flags: runhidden waituntilterminated; \
   RunOnceId: "UninstallMyService"
 ```
-
-Using `Flags: runhidden waituntilterminated` ensures that installation and uninstallation wait for complete vault generation and service cleanup without showing console windows to the user.
+Using `Flags: runhidden waituntilterminated` ensures that installation and uninstallation wait for complete vault generation and service startup without showing console windows to the user.
 
 ## Advanced Installer & InstallShield
 
@@ -112,7 +123,12 @@ Using `Flags: runhidden waituntilterminated` ensures that installation and unins
    install --name="MyService" --path="[APPDIR]myapp.exe" --startupDir="[APPDIR]" --startupType="Automatic"
    ```
 5. Set **Execution Options** to **Deferred with no impersonation** (to ensure administrative elevation) and check **Hide console window**.
-6. Repeat the step under the `Uninstall` sequence with the unregistration command:
+6. Add a second **Launch File** action right after installation to start the service:
+   ```text
+   # Command line to start the service immediately after install
+   start --name="MyService"
+   ```
+7. Repeat the step under the `Uninstall` sequence with the unregistration command:
    ```text
    # Command line to silently unregister the service on uninstall
    uninstall --name="MyService"
@@ -127,21 +143,26 @@ Using `Flags: runhidden waituntilterminated` ensures that installation and unins
    ```text
    install --name="MyService" --path="[INSTALLDIR]myapp.exe" --startupDir="[INSTALLDIR]" --startupType="Automatic"
    ```
-5. Set **Command Line Arguments** (Uninstallation sequence):
+5. Add a second custom action to start the service:
+   ```text
+   # Command line to start the service immediately after install
+   start --name="MyService"
+   ```
+6. Set **Command Line Arguments** (Uninstallation sequence):
    ```text
    # Command line to silently unregister the service on uninstall
    uninstall --name="MyService"
    ```
-6. Set **In-Script Execution** to **Deferred Execution in System Context**.
+7. Set **In-Script Execution** to **Deferred Execution in System Context**.
 
 ## Verification & Troubleshooting
 
-After running your custom installer, verify that both setup and removal succeed cleanly:
+After running your custom installer, verify that setup, startup, and removal succeed cleanly:
 
-1. **Verify SCM Registration:** Run `sc query MyService` or check `services.msc` to confirm the service status after installation.
+1. **Verify SCM Registration & Running State:** Run `sc query MyService` or check `services.msc` to confirm the service is registered and currently in the `RUNNING` state after installation.
 2. **Verify Uninstallation:** Uninstall the application via Add/Remove Programs and run `sc query MyService` to ensure the service is completely removed without leaving orphaned entries.
-3. **Verify Vault Initialization:** Confirm that `Servy` Windows service is running and that the local vault files are created in `%ProgramData%\Servy` with appropriate administrative ACLs.
-4. **Review Installer Logs:** If the service fails to register or unregister during MSI installation, run the installer with logging enabled:
+3. **Verify Vault Initialization:** Confirm that the `Servy` Windows service is running and that the local vault files are created in `%ProgramData%\Servy` with appropriate administrative ACLs.
+4. **Review Installer Logs:** If the service fails to register, start, or unregister during MSI installation, run the installer with logging enabled:
    ```cmd
    msiexec /i MySetup.msi /l*v install.log
    ```
