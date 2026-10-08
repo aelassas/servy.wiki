@@ -89,7 +89,6 @@ These variables control framework execution options, classpaths, diagnostic atta
 | **Ruby & Perl Injection** | `RUBYOPT`, `RUBYLIB`, `PERL5OPT`, `PERL5LIB`, `PERLLIB` | Disallows option mapping switches and internal code inclusion path manipulations within local Ruby and Perl execution setups. |
 | **PHP Injection** | `PHPRC`, `PHP_INI_SCAN_DIR` | Blocks attackers from supplying custom configuration directives or dynamically scanning arbitrary directories for malicious extension modules via modified initialization file search paths. |
 
-
 #### Overriding Tier 2 Runtime Variables
 
 If your application requires custom runtime options (such as custom heap memory limits in `JAVA_OPTS` or `CATALINA_OPTS` for Apache Tomcat), you can explicitly permit Tier 2 overrides for the service:
