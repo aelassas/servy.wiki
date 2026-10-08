@@ -25,6 +25,7 @@
 
 **Automation & Production**
 * [Servy Automation & CI/CD](./Servy-Automation-&-CI-CD)
+* [Embedding in Custom Installers](./Embedding-in-Custom-Installers)
 * [Integration with Monitoring Tools](./Integration-with-Monitoring-Tools)
 * [Service Event Notifications](./Service-Event-Notifications)
 * [Backup / Restore & VM Cloning](./Backup-Restore-&-VM-Cloning)

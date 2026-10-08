@@ -1,0 +1,148 @@
+## Table of Contents
+
+1. [Overview](#overview)
+1. [Why Servy Requires Automated Initialization](#why-servy-requires-automated-initialization)
+1. [WiX Toolset (MSI) Integration](#wix-toolset-msi-integration)
+1. [Inno Setup Integration](#inno-setup-integration)
+1. [Advanced Installer & InstallShield](#advanced-installer--installshield)
+1. [Verification & Troubleshooting](#verification--troubleshooting)
+
+## Overview
+
+When packaging software into enterprise installers (such as WiX, Inno Setup, Advanced Installer, or InstallShield), background services are typically installed by writing registry keys or using built-in service tables. 
+
+Legacy wrappers like NSSM are not secure for production environments because NSSM stores service configurations and credentials in plaintext directly in the Windows Registry, where anyone can inspect them. In contrast, Servy protects all service data using DPAPI and AES-256 HMAC authenticated encryption, and services execute within a secure, isolated environment.
+
+Servy functions as an enterprise service host rather than a standalone runner script. To maintain production stability, security, and real-time monitoring, Servy must be installed via its command-line tool (`servy-cli.exe`) during the installation phase and removed during the uninstallation phase.
+
+The `servy-cli.exe` utility provides full access to all available features in Servy, including advanced process execution settings, environment variable management, logging, automated health recovery, pre/post lifecycle hooks, and IPC proxy boundaries.
+
+To include `servy-cli.exe` in your installer package:
+- Extract `servy-cli.exe` directly from the modern build portable package (`servy-x.x-x64-portable.7z` or `servy-x.x-arm64-portable.7z`).
+- **`servy-cli.exe` is completely self-contained** and does not require any external runtime dependencies or pre-installed frameworks (.NET runtime is embedded), making it ideal for clean, standalone installer distributions.
+
+## Why Servy Requires Automated Initialization
+
+Standard legacy wrappers (like `srvany` or NSSM) rely solely on static registry keys. Servy requires explicit initialization through `servy-cli install` and proper cleanup via `servy-cli uninstall` because it automatically configures:
+
+- **Central Host Windows Service (`Servy`):** Provisions and links the central background management host.
+- **Encrypted Vault & SQLite Database:** Sets up local data stores for status tracking, service configuration, and logging metadata.
+- **DPAPI & AES-256 Key Material:** Generates isolated, per-service machine/user encryption keys for secret management.
+- **Directory & Pipe ACL Hardening:** Applies strict Windows Access Control Lists (ACLs) to the binaries, log paths, and Named Pipe IPC endpoints to prevent unauthorized access or squatting.
+
+Attempting to register or remove `Servy.Service.exe` directly via raw registry writes or static `ServiceInstall` tables bypasses these steps, causing service launch or uninstallation failures.
+
+## WiX Toolset (MSI) Integration
+
+To bundle Servy into a WiX installer without opening command prompt windows for the user, use deferred, elevated **Quiet Execution Custom Actions** (`CAQuietExec` or `WixQuietExec`).
+
+Place `servy-cli.exe` alongside your application binaries, then configure your `.wxs` source file as follows:
+
+```xml
+<Wix xmlns="[http://schemas.microsoft.com/wix/2006/wi](http://schemas.microsoft.com/wix/2006/wi)" xmlns:util="[http://schemas.microsoft.com/wix/UtilExtension](http://schemas.microsoft.com/wix/UtilExtension)">
+
+  <Fragment>
+    <DirectoryRef Id="INSTALLFOLDER">
+      <!-- 1. Define command lines for silent installation and uninstallation -->
+      <SetProperty Before="InstallServyService" Id="InstallServyService" Value="&quot;[INSTALLFOLDER]servy-cli.exe&quot; install --name=&quot;MyService&quot; --path=&quot;[INSTALLFOLDER]myapp.exe&quot; --startupDir=&quot;[INSTALLFOLDER]&quot; --startupType=&quot;Automatic&quot;"/>
+
+      <!-- Command line to silently unregister and clean up the service on uninstall -->
+      <SetProperty Before="UninstallServyService" Id="UninstallServyService" Value="&quot;[INSTALLFOLDER]servy-cli.exe&quot; uninstall --name=&quot;MyService&quot;"/>
+    </DirectoryRef>
+
+    <!-- 2. Declare elevated Quiet Execution Custom Actions -->
+    <CustomAction BinaryKey="WixCA" DllEntry="CAQuietExec" Execute="deferred" Id="InstallServyService" Impersonate="no" Return="check"/>
+
+    <!-- Executed during uninstallation to cleanly unregister the service -->
+    <CustomAction BinaryKey="WixCA" DllEntry="CAQuietExec" Execute="deferred" Id="UninstallServyService" Impersonate="no" Return="ignore"/>
+
+    <!-- 3. Sequence execution during install and uninstall -->
+    <InstallExecuteSequence>
+      <!-- Execute installation pass after files are copied to disk -->
+      <Custom Action="InstallServyService" After="InstallFiles">NOT Installed AND NOT PATCH</Custom>
+
+      <!-- Execute uninstallation pass before files are deleted from disk -->
+      <Custom Action="UninstallServyService" Before="RemoveFiles">REMOVE="ALL"</Custom>
+    </InstallExecuteSequence>
+  </Fragment>
+</Wix>
+```
+
+> [!NOTE]
+> Setting `Impersonate="no"` ensures the installer executes `servy-cli` with full `LocalSystem` administrative privileges needed to construct DPAPI vaults and start or unregister Windows services.
+
+## Inno Setup Integration
+
+Inno Setup supports executing administrative commands directly using the `[Run]` and `[UninstallRun]` directives.
+
+Add the following sections to your `.iss` script:
+
+```iss
+[Files]
+; Include servy-cli binaries in the installation package
+Source: "bin\servy-cli.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "bin\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
+
+[Run]
+; Silently register and initialize the service during installation
+Filename: "{app}\servy-cli.exe"; \
+  Parameters: "install --name=""MyService"" --path=""{app}\myapp.exe"" --startupDir=""{app}"" --startupType=""Automatic"""; \
+  Flags: runhidden waituntilterminated; \
+  StatusMsg: "Registering background service..."
+
+[UninstallRun]
+; Silently unregister and clean up the service during uninstallation
+Filename: "{app}\servy-cli.exe"; \
+  Parameters: "uninstall --name=""MyService"""; \
+  Flags: runhidden waituntilterminated; \
+  RunOnceId: "UninstallMyService"
+```
+
+Using `Flags: runhidden waituntilterminated` ensures that installation and uninstallation wait for complete vault generation and service cleanup without showing console windows to the user.
+
+## Advanced Installer & InstallShield
+
+### Advanced Installer
+
+1. Go to the **Custom Actions** page.
+2. Add a new **Launch File** action under `InstallExecuteSequence` -> `Add Resources`.
+3. Set **File Path** to `[#servy-cli.exe]`.
+4. Set **Command Line** (Installation):
+   ```text
+   install --name="MyService" --path="[APPDIR]myapp.exe" --startupDir="[APPDIR]" --startupType="Automatic"
+   ```
+5. Set **Execution Options** to **Deferred with no impersonation** (to ensure administrative elevation) and check **Hide console window**.
+6. Repeat the step under the `Uninstall` sequence with the unregistration command:
+   ```text
+   # Command line to silently unregister the service on uninstall
+   uninstall --name="MyService"
+   ```
+
+### InstallShield
+
+1. Navigate to **Behavior and Logic** -> **Custom Actions and Sequences**.
+2. Right-click **Custom Actions** and select **New Executable** -> **Stored in Binary Table** (or Installed with Product).
+3. Set **Target** to `[INSTALLDIR]servy-cli.exe`.
+4. Set **Command Line Arguments** (Installation):
+   ```text
+   install --name="MyService" --path="[INSTALLDIR]myapp.exe" --startupDir="[INSTALLDIR]" --startupType="Automatic"
+   ```
+5. Set **Command Line Arguments** (Uninstallation sequence):
+   ```text
+   # Command line to silently unregister the service on uninstall
+   uninstall --name="MyService"
+   ```
+6. Set **In-Script Execution** to **Deferred Execution in System Context**.
+
+## Verification & Troubleshooting
+
+After running your custom installer, verify that both setup and removal succeed cleanly:
+
+1. **Verify SCM Registration:** Run `sc query MyService` or check `services.msc` to confirm the service status after installation.
+2. **Verify Uninstallation:** Uninstall the application via Add/Remove Programs and run `sc query MyService` to ensure the service is completely removed without leaving orphaned entries.
+3. **Verify Vault Initialization:** Confirm that `Servy` Windows service is running and that the local vault files are created in `%ProgramData%\Servy` with appropriate administrative ACLs.
+4. **Review Installer Logs:** If the service fails to register or unregister during MSI installation, run the installer with logging enabled:
+   ```cmd
+   msiexec /i MySetup.msi /l*v install.log
+   ```
+   Search `install.log` for `CAQuietExec` or `servy-cli` output to inspect the underlying exit code.
