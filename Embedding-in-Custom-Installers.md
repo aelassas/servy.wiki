@@ -23,7 +23,7 @@ To include `servy-cli.exe` in your installer package:
 
 ## Why Servy Requires Automated Initialization
 
-Standard legacy wrappers (like `srvany` or NSSM) rely solely on static registry keys. Servy requires explicit initialization through `servy-cli install`, immediate startup via `servy-cli start`, and proper cleanup via `servy-cli uninstall` because it automatically configures:
+Standard legacy wrappers (like `srvany` or NSSM) rely solely on static registry keys. Servy requires explicit initialization through `servy-cli install`, immediate startup via `servy-cli start`, clean shutdown via `servy-cli stop`, and proper cleanup via `servy-cli uninstall` because it automatically configures:
 
 - **Central Host Windows Service (`Servy`):** Provisions and links the central background management host.
 - **Encrypted Vault & SQLite Database:** Sets up local data stores for status tracking, service configuration, and logging metadata.
@@ -43,11 +43,14 @@ Place `servy-cli.exe` alongside your application binaries, then configure your `
 
   <Fragment>
     <DirectoryRef Id="INSTALLFOLDER">
-      <!-- 1. Define command lines for silent installation, starting, and uninstallation -->
-      <SetProperty Before="InstallServyService" Id="InstallServyService" Value="&quot;[INSTALLFOLDER]servy-cli.exe&quot; install --name=&quot;MyService&quot; --path=&quot;[INSTALLFOLDER]myapp.exe&quot; --startupDir=&quot;[INSTALLFOLDER]&quot; --startupType=&quot;Automatic&quot;"/>
+      <!-- 1. Define command lines for silent installation, starting, stopping, and uninstallation -->
+      <SetProperty Before="InstallServyService" Id="InstallServyService" Value="&quot;[INSTALLFOLDER]servy-cli.exe&quot; install --name=&quot;MyService&quot; --path=&quot;[INSTALLFOLDER]myapp.exe&quot; --startupDir=&quot;[INSTALLFOLDER]&quot; --startupType=&quot;Automatic&quot; --params=&quot;--port 8080 --env production&quot;"/>
 
       <!-- Command line to start the service immediately after registration -->
       <SetProperty Before="StartServyService" Id="StartServyService" Value="&quot;[INSTALLFOLDER]servy-cli.exe&quot; start --name=&quot;MyService&quot;"/>
+
+      <!-- Stop the service prior to unregistration to release file locks -->
+      <SetProperty Before="StopServyService" Id="StopServyService" Value="&quot;[INSTALLFOLDER]servy-cli.exe&quot; stop --name=&quot;MyService&quot;"/>
 
       <!-- Command line to silently unregister and clean up the service on uninstall -->
       <SetProperty Before="UninstallServyService" Id="UninstallServyService" Value="&quot;[INSTALLFOLDER]servy-cli.exe&quot; uninstall --name=&quot;MyService&quot;"/>
@@ -55,8 +58,11 @@ Place `servy-cli.exe` alongside your application binaries, then configure your `
 
     <!-- 2. Declare elevated Quiet Execution Custom Actions -->
     <CustomAction BinaryKey="WixCA" DllEntry="CAQuietExec" Execute="deferred" Id="InstallServyService" Impersonate="no" Return="check"/>
-
+    <!-- Executed during installation to start the service immediately after registration -->
     <CustomAction BinaryKey="WixCA" DllEntry="CAQuietExec" Execute="deferred" Id="StartServyService" Impersonate="no" Return="ignore"/>
+    
+    <!-- Executed during uninstallation to stop the service before unregistration -->
+    <CustomAction BinaryKey="WixCA" DllEntry="CAQuietExec" Execute="deferred" Id="StopServyService" Impersonate="no" Return="ignore"/>
 
     <!-- Executed during uninstallation to cleanly unregister the service -->
     <CustomAction BinaryKey="WixCA" DllEntry="CAQuietExec" Execute="deferred" Id="UninstallServyService" Impersonate="no" Return="ignore"/>
@@ -67,6 +73,8 @@ Place `servy-cli.exe` alongside your application binaries, then configure your `
       <Custom Action="InstallServyService" After="InstallFiles">NOT Installed AND NOT PATCH</Custom>
       <Custom Action="StartServyService" After="InstallServyService">NOT Installed AND NOT PATCH</Custom>
 
+      <!-- Stop the service process first, then unregister before files are removed -->
+      <Custom Action="StopServyService" Before="UninstallServyService">REMOVE="ALL"</Custom>
       <!-- Execute uninstallation pass before files are deleted from disk -->
       <Custom Action="UninstallServyService" Before="RemoveFiles">REMOVE="ALL"</Custom>
     </InstallExecuteSequence>
@@ -75,7 +83,7 @@ Place `servy-cli.exe` alongside your application binaries, then configure your `
 ```
 
 > [!NOTE]
-> Setting `Impersonate="no"` ensures the installer executes `servy-cli` with full `LocalSystem` administrative privileges needed to construct DPAPI vaults and start or unregister Windows services.
+> Setting `Impersonate="no"` ensures the installer executes `servy-cli` with full `LocalSystem` administrative privileges needed to construct DPAPI vaults and start, stop, or unregister Windows services.
 
 ## Inno Setup Integration
 
@@ -92,7 +100,7 @@ Source: "bin\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 [Run]
 ; Silently register and initialize the service during installation
 Filename: "{app}\servy-cli.exe"; \
-  Parameters: "install --name=""MyService"" --path=""{app}\myapp.exe"" --startupDir=""{app}"" --startupType=""Automatic"""; \
+  Parameters: "install --name=""MyService"" --path=""{app}\myapp.exe"" --startupDir=""{app}"" --startupType=""Automatic"" --params=""--port 8080"""; \
   Flags: runhidden waituntilterminated; \
   StatusMsg: "Registering background service..."
 
@@ -103,13 +111,20 @@ Filename: "{app}\servy-cli.exe"; \
   StatusMsg: "Starting background service..."
 
 [UninstallRun]
+; Stop the active service process first to release file locks
+Filename: "{app}\servy-cli.exe"; \
+  Parameters: "stop --name=""MyService"""; \
+  Flags: runhidden waituntilterminated; \
+  RunOnceId: "StopMyService"
+
 ; Silently unregister and clean up the service during uninstallation
 Filename: "{app}\servy-cli.exe"; \
   Parameters: "uninstall --name=""MyService"""; \
   Flags: runhidden waituntilterminated; \
   RunOnceId: "UninstallMyService"
 ```
-Using `Flags: runhidden waituntilterminated` ensures that installation and uninstallation wait for complete vault generation and service startup without showing console windows to the user.
+
+Using `Flags: runhidden waituntilterminated` ensures that installation and uninstallation wait for complete vault generation and service management tasks without showing console windows to the user.
 
 ## Advanced Installer & InstallShield
 
@@ -119,18 +134,20 @@ Using `Flags: runhidden waituntilterminated` ensures that installation and unins
 2. Add a new **Launch File** action under `InstallExecuteSequence` -> `Add Resources`.
 3. Set **File Path** to `[#servy-cli.exe]`.
 4. Set **Command Line** (Installation):
-   ```text
-   install --name="MyService" --path="[APPDIR]myapp.exe" --startupDir="[APPDIR]" --startupType="Automatic"
-   ```
+```text
+install --name="MyService" --path="[APPDIR]myapp.exe" --startupDir="[APPDIR]" --startupType="Automatic" --params="--port 8080"
+```
 5. Set **Execution Options** to **Deferred with no impersonation** (to ensure administrative elevation) and check **Hide console window**.
 6. Add a second **Launch File** action right after installation to start the service:
    ```text
    # Command line to start the service immediately after install
    start --name="MyService"
    ```
-7. Repeat the step under the `Uninstall` sequence with the unregistration command:
+7. Under the `Uninstall` sequence, configure two actions in sequence:
    ```text
-   # Command line to silently unregister the service on uninstall
+   # 1. Stop the active service process
+   stop --name="MyService"
+   # 2. Silently unregister the service on uninstall
    uninstall --name="MyService"
    ```
 
@@ -141,7 +158,7 @@ Using `Flags: runhidden waituntilterminated` ensures that installation and unins
 3. Set **Target** to `[INSTALLDIR]servy-cli.exe`.
 4. Set **Command Line Arguments** (Installation):
    ```text
-   install --name="MyService" --path="[INSTALLDIR]myapp.exe" --startupDir="[INSTALLDIR]" --startupType="Automatic"
+   install --name="MyService" --path="[INSTALLDIR]myapp.exe" --startupDir="[INSTALLDIR]" --startupType="Automatic" --params="--port 8080"
    ```
 5. Add a second custom action to start the service:
    ```text
@@ -150,7 +167,9 @@ Using `Flags: runhidden waituntilterminated` ensures that installation and unins
    ```
 6. Set **Command Line Arguments** (Uninstallation sequence):
    ```text
-   # Command line to silently unregister the service on uninstall
+   # Action 1: Stop the service process
+   stop --name="MyService"
+   # Action 2: Silently unregister the service on uninstall
    uninstall --name="MyService"
    ```
 7. Set **In-Script Execution** to **Deferred Execution in System Context**.
@@ -162,7 +181,8 @@ After running your custom installer, verify that setup, startup, and removal suc
 1. **Verify SCM Registration & Running State:** Run `sc query MyService` or check `services.msc` to confirm the service is registered and currently in the `RUNNING` state after installation.
 2. **Verify Uninstallation:** Uninstall the application via Add/Remove Programs and run `sc query MyService` to ensure the service is completely removed without leaving orphaned entries.
 3. **Verify Vault Initialization:** Confirm that the `Servy` Windows service is running and that the local vault files are created in `%ProgramData%\Servy` with appropriate administrative ACLs.
-4. **Review Installer Logs:** If the service fails to register, start, or unregister during MSI installation, run the installer with logging enabled:
+4. **Check for Locked Files (`DELETE_PENDING`):** Ensure `servy-cli stop` is executed prior to `servy-cli uninstall` so the service stops cleanly and binaries in the application folder can be removed without requiring a system reboot.
+5. **Review Installer Logs:** If the service fails to register, start, or unregister during MSI installation, run the installer with logging enabled:
    ```cmd
    msiexec /i MySetup.msi /l*v install.log
    ```
