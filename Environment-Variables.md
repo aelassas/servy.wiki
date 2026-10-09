@@ -98,7 +98,7 @@ If your application requires custom runtime options (such as custom heap memory 
 * **Desktop Configurator UI:** Navigate to the **Advanced** tab -> check **Allow Overridden Runtime Environment Variables (e.g., JAVA_HOME, JAVA_OPTS)**. The **See list of runtime variables.** link below it opens this section.
 * **CLI:** Pass the `--allowOverriddenRuntimeVars` flag when installing the service (to change the setting on an existing service, run `install` again):
 ```cmd
-servy-cli install --name="TomcatService" --path="C:\Tomcat\bin\catalina.bat" --params="run" --envVars="JAVA_HOME=C:\JDK21;CATALINA_OPTS=-Xmx2048m" --allowOverriddenRuntimeVars
+servy-cli install --name="TomcatService" --path="cmd.exe" --params="/c C:\Tomcat\bin\catalina.bat run" --envVars="JAVA_HOME=C:\JDK21;CATALINA_OPTS=-Xmx2048m" --allowOverriddenRuntimeVars
 ```
 * **PowerShell:** Pass the `-AllowOverriddenRuntimeVars` switch to `Install-ServyService`.
 * **Import/Export:** Set `AllowOverriddenRuntimeVars` to `true` in the XML or JSON configuration (see [Export/Import Services](./Export-Import-Services)).
