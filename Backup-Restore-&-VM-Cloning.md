@@ -249,8 +249,10 @@ before relying on a restored clone being identical to its template:
 | `PreviousStopTimeout` | Silently ignored | Recovery tuning is not carried over |
 | `ActiveStdoutPath` | Silently ignored | The resolved log destination is re-derived on the clone |
 | `ActiveStderrPath` | Silently ignored | As above |
+| `RestartAttempts` | Silently ignored | The restart attempts counter starts empty on the clone; recovery counts from zero |
+| `RestartAttemptsUpdatedAtTicks` | Silently ignored | As above (the time the counter was last written) |
 
-A warning is written to the log when a custom identity is discarded on import. The four
+A warning is written to the log when a custom identity is discarded on import. The six
 silently-ignored fields produce no warning at all, so check them explicitly if your
 template depends on them.
 
