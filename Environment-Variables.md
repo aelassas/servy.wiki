@@ -44,6 +44,8 @@ Servy uses a sophisticated expansion engine that allows variables to reference e
 
 For security reasons, Servy restricts `--envVars` / `-EnvVars` and `--preLaunchEnv` / `-PreLaunchEnv` from overriding a core set of variables that would otherwise enable privilege escalation, runtime injection (DLL/JIT profiler hijacking, debugger probes, search-path attacks, etc.), or process hijacking.
 
+While a user with sufficient privileges to install services already has full system access, blocking overrides of protected variables provides an additional layer of safety, improves auditability, and helps prevent unintended side effects. If an attacker has enough privileges to compromise the system, they are forced to make changes through standard Windows administration tools that trigger standard system logs and EDR alerts. **They cannot use Servy as a silent, stealthy mechanism for local process injection or persistence.**
+
 Variables are divided into two distinct security tiers:
 1. **Immutable Core System Variables (Tier 1):** Essential operating system integrity boundaries that **can never be overridden** under any circumstances.
 2. **Overridable Runtime Variables (Tier 2):** Application, framework, and diagnostic variables blocked by default to prevent injection, but which can be overridden on a per-service basis if explicitly permitted by configuration policy (`AllowOverriddenRuntimeVars`).
