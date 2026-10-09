@@ -16,7 +16,7 @@ Legacy wrappers like NSSM are not secure for production environments because NSS
 
 Servy functions as an enterprise service host rather than a standalone runner script. To maintain production stability, security, and real-time monitoring, services must be installed via the command-line tool (`servy-cli.exe`) during the installation phase and removed during the uninstallation phase.
 
-The `servy-cli.exe` utility provides complete service configuration and management, including process execution settings, environment variables, logging and log rotation, health monitoring and automated recovery, service dependencies, the service account, and pre/post launch and stop hooks. See [Servy CLI](./Servy-CLI#install-command) for every `install` option.
+The `servy-cli.exe` utility provides complete service configuration, including process execution settings, environment variables, logging and log rotation, health monitoring and automated recovery, service dependencies, the service account, and pre/post launch and stop hooks. See [Servy CLI](./Servy-CLI#install-command) for every `install` option.
 
 To include `servy-cli.exe` in your installer package:
 - Extract `servy-cli.exe` directly from the modern (.NET 10.0+) build portable package (`servy-x.x-x64-portable.7z` or `servy-x.x-arm64-portable.7z`), choosing the one that matches the architecture of the target machines. Servy is built for x64 and ARM64 only; there is no 32-bit build.
