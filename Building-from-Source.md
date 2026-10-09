@@ -45,7 +45,7 @@ To build and run either version locally, you will need:
 5. Build the solution
 
 > [!IMPORTANT]
-> On `main`, the executable projects (`Servy`, `Servy.CLI`, `Servy.Manager`, `Servy.Restarter`, `Servy.Service`) declare `<RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>`; the shared libraries (`Servy.Core`, `Servy.Infrastructure`, `Servy.UI`) do not pin a RID. Select the desired RID (e.g. `win-x64`) when publishing.
+> On `main`, the executable projects (`Servy`, `Servy.CLI`, `Servy.Host`, `Servy.Manager`, `Servy.Restarter`, `Servy.Service`) declare `<RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>`; the shared libraries (`Servy.Core`, `Servy.Infrastructure`, `Servy.UI`) do not pin a RID. Select the desired RID (e.g. `win-x64`) when publishing.
 >
 > On `net48`, **x64** is mandatory because `SourceGear.sqlite3` does not provide an **Any CPU** build.
 
