@@ -206,6 +206,9 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
   --heartbeatUrl                  Absolute URL for out-of-band diagnostic heartbeat
                                   pings. Only used when health monitoring is enabled.
+                                  SECURITY WARNING: Use the SERVY_HEARTBEAT_URL
+                                  environment variable instead to avoid exposing
+                                  sensitive parameters in OS process listings.
 
   --heartbeatUrlTimeoutSeconds    Timeout in seconds for external heartbeat URL
                                   requests. Must be between 2 and 30 seconds. Defaults
