@@ -532,92 +532,94 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
 ### One service
 
-Pass `--name` (or `-n`) to print every stored setting of a single service, grouped by category. The service name comes first, then its live status and process id, then the rest. A category whose section trigger or path is unconfigured is omitted entirely, so features or hooks you never configured cost no screen space. Categories with active feature triggers (such as `Logs`, `Recovery`, and the hook sections) render all of their rows, displaying `-` for unset fields. The categories built only from optional paths and values: `Logs` (when stdout/stderr are blank), `Recovery` (when health monitoring is disabled), `Failure Program`, `Environment`, `Pre-Launch`, `Post-Launch`, `Pre-Stop` and `Post-Stop`, are omitted when inactive. Every on/off setting reads `Yes` or `No`; `Status`, `Startup Type`, `Priority`, `Rotation Period` and `Recovery` are printed as invariant enum names that are never localized, so they stay safe to parse. `Status` uses the same tokens the [`status`](#additional-commands) command prints.
+Pass `--name` (or `-n`) to print every stored setting of a single service, grouped by category. The service name comes first, then its live status and process id, then the rest. A category whose section trigger or path is unconfigured is omitted entirely, so features or hooks you never configured cost no screen space. Categories with active feature triggers (such as `Logs`, `Recovery`, and the hook sections) render all of their rows, displaying `-` for unset fields. The categories built only from optional paths and values: `Logs` (when stdout/stderr are blank), `Recovery` (when health monitoring is disabled), `Failure Program`, `Pre-Launch`, `Post-Launch`, `Pre-Stop` and `Post-Stop`, are omitted when inactive. Every on/off setting reads `Yes` or `No`; `Status`, `Startup Type`, `Priority`, `Rotation Period` and `Recovery` are printed as invariant enum names that are never localized, so they stay safe to parse. `Status` uses the same tokens the [`status`](#additional-commands) command prints.
 
 ```text
 PS> servy-cli show -n telegraf
-Name                    : telegraf
-Status                  : Running
-Pid                     : 7312
-Display Name            : Telegraf Agent
-Description             : Metrics collection agent
-Startup Type            : AutomaticDelayedStart
-Priority                : Normal
-Executable              : C:\Program Files\telegraf\telegraf.exe
-Startup Dir             : C:\Program Files\telegraf
-Parameters              : ********
+Name                            : telegraf
+Status                          : Running
+Pid                             : 7312
+Display Name                    : Telegraf Agent
+Description                     : Metrics collection agent
+Startup Type                    : AutomaticDelayedStart
+Priority                        : Normal
+Executable                      : C:\Program Files\telegraf\telegraf.exe
+Startup Dir                     : C:\Program Files\telegraf
+Parameters                      : ********
 
 Account
-  Local System          : No
-  User Account          : .\telegraf-svc
-  Password              : ********
+  Local System                  : No
+  User Account                  : .\telegraf-svc
+  Password                      : ********
 
 Logs
-  Stdout                : C:\Program Files\telegraf\log\out.log
-  Stderr                : C:\Program Files\telegraf\log\err.log
-  Active Stdout         : -
-  Active Stderr         : -
-  Size Rotation         : Yes
-  Rotation Size         : 10 MB
-  Date Rotation         : Yes
-  Rotation Period       : Daily
-  Max Files             : 7
-  Local Time            : No
+  Stdout                        : C:\Program Files\telegraf\log\out.log
+  Stderr                        : C:\Program Files\telegraf\log\err.log
+  Active Stdout                 : -
+  Active Stderr                 : -
+  Size Rotation                 : Yes
+  Rotation Size                 : 10 MB
+  Date Rotation                 : Yes
+  Rotation Period               : Daily
+  Max Files                     : 7
+  Local Time                    : No
 
 Timeouts
-  Start                 : 10s
-  Stop                  : 5s
+  Start                         : 10s
+  Stop                          : 5s
 
 Environment
-  Environment Variables : ********
+  Environment Variables         : ********
+  Allow Overridden Runtime Vars : Yes
 
 Other
-  Console UI            : No
-  Debug Logs            : No
+  Console UI                    : No
+  Debug Logs                    : No
 ```
 
 Pass `--decrypt` (or `-d`) to read the masked fields. Only run it when you actually need the values, and treat the output the way you would treat an export file:
 
 ```text
 PS> servy-cli show -n telegraf --decrypt
-Name                    : telegraf
-Status                  : Running
-Pid                     : 7312
-Display Name            : Telegraf Agent
-Description             : Metrics collection agent
-Startup Type            : AutomaticDelayedStart
-Priority                : Normal
-Executable              : C:\Program Files\telegraf\telegraf.exe
-Startup Dir             : C:\Program Files\telegraf
-Parameters              : --config telegraf.conf --config-directory telegraf.d
+Name                            : telegraf
+Status                          : Running
+Pid                             : 7312
+Display Name                    : Telegraf Agent
+Description                     : Metrics collection agent
+Startup Type                    : AutomaticDelayedStart
+Priority                        : Normal
+Executable                      : C:\Program Files\telegraf\telegraf.exe
+Startup Dir                     : C:\Program Files\telegraf
+Parameters                      : --config telegraf.conf --config-directory telegraf.d
 
 Account
-  Local System          : No
-  User Account          : .\telegraf-svc
-  Password              : ********
+  Local System                  : No
+  User Account                  : .\telegraf-svc
+  Password                      : ********
 
 Logs
-  Stdout                : C:\Program Files\telegraf\log\out.log
-  Stderr                : C:\Program Files\telegraf\log\err.log
-  Active Stdout         : -
-  Active Stderr         : -
-  Size Rotation         : Yes
-  Rotation Size         : 10 MB
-  Date Rotation         : Yes
-  Rotation Period       : Daily
-  Max Files             : 7
-  Local Time            : No
+  Stdout                        : C:\Program Files\telegraf\log\out.log
+  Stderr                        : C:\Program Files\telegraf\log\err.log
+  Active Stdout                 : -
+  Active Stderr                 : -
+  Size Rotation                 : Yes
+  Rotation Size                 : 10 MB
+  Date Rotation                 : Yes
+  Rotation Period               : Daily
+  Max Files                     : 7
+  Local Time                    : No
 
 Timeouts
-  Start                 : 10s
-  Stop                  : 5s
+  Start                         : 10s
+  Stop                          : 5s
 
 Environment
-  Environment Variables : API_TOKEN=9f3c1a; API_HOST=example.internal
+  Environment Variables         : API_TOKEN=9f3c1a; API_HOST=example.internal
+  Allow Overridden Runtime Vars : Yes
 
 Other
-  Console UI            : No
-  Debug Logs            : No
+  Console UI                    : No
+  Debug Logs                    : No
 ```
 
 The categories are `Account`, `Logs`, `Timeouts`, `Recovery`, `Failure Program`, `Environment`, `Pre-Launch`, `Post-Launch`, `Pre-Stop`, `Post-Stop` and `Other`.
