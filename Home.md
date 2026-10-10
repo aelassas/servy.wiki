@@ -22,7 +22,6 @@ A Windows service wrapper registers an ordinary executable with the Windows Serv
 
 See [examples and recipes](./Examples-&-Recipes) for real-world usage and configurations across different environments.
 
-
 ## Core Problems Servy Solves
 
 Servy covers the basics of running an executable as a service, plus the operational tasks that usually come with it.
