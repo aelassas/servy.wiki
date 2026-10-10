@@ -72,7 +72,7 @@ If health-monitoring is disabled, the failure program will run when the **child 
 - `--recoveryAction`: Recovery action on failure. Options: `None`, `RestartService`, `RestartProcess`, `RestartComputer`.
 - `--recoveryOnCleanExit`: Enable recovery actions even if the process exits with a clean exit code (0). (*Available starting from Servy 8.4*)
 - `--maxRestartAttempts`: Maximum restart attempts on failure.
-- `--heartbeatUrl`: Absolute URL for out-of-band diagnostic heartbeat pings. This is a sensitive option: prefer the `SERVY_HEARTBEAT_URL` environment variable, which takes precedence over `--heartbeatUrl` when both are set (see [Security](https://github.com/aelassas/servy/wiki/Security) for the full list of sensitive fields).
+- `--heartbeatUrl`: Absolute URL for out-of-band diagnostic heartbeat pings. This is a sensitive option: prefer the `SERVY_HEARTBEAT_URL` environment variable (v10.4+), which takes precedence over `--heartbeatUrl` when both are set (see [Security](https://github.com/aelassas/servy/wiki/Security) for the full list of sensitive fields).
 - `--heartbeatUrlTimeoutSeconds`: Timeout in seconds for the heartbeat URL request.
 - `--enableHeartbeatUrlFlags`: Appends `/start` when the service starts and `/fail` when recovery fails, to the Heartbeat URL.
 - `--failureProgramPath`: Path to an optional program to execute if all recovery attempts fail.
@@ -116,7 +116,7 @@ The following parameters are the PowerShell equivalents of the CLI health monito
 - `-RecoveryAction`: Recovery action on failure. Valid values: `None`, `RestartService`, `RestartProcess`, `RestartComputer`.
 - `-RecoveryOnCleanExit`: Switch parameter to trigger recovery actions even on a clean process exit (exit code 0). (*Available starting from Servy 8.4*)
 - `-MaxRestartAttempts`: Maximum number of recovery attempts before the service is stopped.
-- `-HeartbeatUrl`: String, optional. Absolute HTTP/HTTPS URL (e.g. `https://hc-ping.com/uuid`) for heartbeat pings. `Install-ServyService` passes it to `servy-cli` through the `SERVY_HEARTBEAT_URL` environment variable of the child process, not on the command line, so it is not visible in the process list. If `-HeartbeatUrl` is omitted, a `SERVY_HEARTBEAT_URL` already set in the PowerShell session is passed on.
+- `-HeartbeatUrl`: String, optional. Absolute HTTP/HTTPS URL (e.g. `https://hc-ping.com/uuid`) for heartbeat pings. `Install-ServyService` passes it to `servy-cli` (v10.4+) through the `SERVY_HEARTBEAT_URL` environment variable of the child process, not on the command line, so it is not visible in the process list. If `-HeartbeatUrl` is omitted, a `SERVY_HEARTBEAT_URL` already set in the PowerShell session is passed on.
 - `-HeartbeatUrlTimeoutSeconds`: Timeout in seconds for the heartbeat URL request.
 - `-EnableHeartbeatUrlFlags`: Switch parameter, optional. Appends `/start` when the service starts and `/fail` when recovery fails, to the Heartbeat URL.
 - `-FailureProgramPath`: Path to an optional program to execute after all recovery attempts have failed.

@@ -147,7 +147,7 @@ The following parameters are considered sensitive and should be provided via env
 | `--postLaunchParams` | `SERVY_POST_LAUNCH_PARAMETERS` | Arguments for the post-launch executable. |
 | `--preStopParams` | `SERVY_PRE_STOP_PARAMETERS` | Arguments for the pre-stop executable. |
 | `--postStopParams` | `SERVY_POST_STOP_PARAMETERS` | Arguments for the post-stop executable. |
-| `--heartbeatUrl` | `SERVY_HEARTBEAT_URL` | Heartbeat ping URL. Monitoring endpoints such as `https://hc-ping.com/<uuid>` are capability URLs: anyone who learns the path can fake a "service is alive" ping. Servy masks the URL in its own logs. |
+| `--heartbeatUrl` | `SERVY_HEARTBEAT_URL` | Heartbeat ping URL. Monitoring endpoints such as `https://hc-ping.com/<uuid>` are capability URLs: anyone who learns the path can fake a "service is alive" ping. Servy masks the URL in its own logs. Available from v10.4; earlier versions ignore the variable, so pass `--heartbeatUrl` there. |
 
 ##### PowerShell Example:
 
