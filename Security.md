@@ -64,7 +64,7 @@ To reconcile this with the source code, auditors can refer to the following logi
 * **Runtime (`SecurityHelper.cs`):** The `ApplySecurityRules` method adds an explicit Full Control ACE for the current user **only when the process is running non-elevated and is not the LocalSystem account** (elevated admins and SYSTEM are already covered by the mandatory Administrators/SYSTEM ACEs). Any non-elevated runtime process invoking vault creation triggers this path.
 
 #### Subdirectory Inheritance Note
-While the root vault (`%ProgramData%\Servy`) has inheritance explicitly broken, all internal child folders such as `db`, `security` and `logs` are created with inheritance enabled relative to the vault root. This ensures the three-principal "Locked Room" security model is maintained consistently throughout the entire data structure without redundant ACL writes.
+While the root vault (`%ProgramData%\Servy`) has inheritance explicitly broken, all internal child folders such as `db`, `security` and `logs` are created with inheritance enabled relative to the vault root. This ensures the same "Locked Room" model (`SYSTEM` and `Administrators`, plus the installing user only in the non-elevated case described above) is maintained consistently throughout the entire data structure without redundant ACL writes.
 
 ## How Servy Protects Your Data
 
