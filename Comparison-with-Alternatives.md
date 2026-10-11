@@ -27,7 +27,7 @@ A service wrapper is not just a starter script. In production, it is the heartbe
 
 The table below shows a feature comparison between Servy, NSSM, and WinSW.
 
-Servy provides enterprise-grade per-service isolation between custom accounts, authenticated encryption, and automated vault ACL hardening. All releases feature signed binaries, SBOMs, and continuous vulnerability scanning. See [Security](./Security) and [Architecture](./Architecture) for details.
+Servy provides enterprise-grade per-service isolation between custom accounts, authenticated encryption, and automated ACL hardening. All releases feature signed binaries, SBOMs, and continuous vulnerability scanning. See [Security](./Security) and [Architecture](./Architecture) for details.
 
 **Legend:** ✅ Full Support &nbsp;·&nbsp; ⚪ Partial / Basic Support &nbsp;·&nbsp; ❌ Not Supported
 
