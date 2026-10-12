@@ -16,6 +16,8 @@ Enter each service this service depends on by its service name (not the display 
 
 This ensures that your service starts in the correct order and avoids errors if required services are not yet running.
 
+Servy always adds its own `Servy` host service to the list, so you never need to enter it; it appears in the dependency tree of every service Servy installs (see [Architecture](./Architecture#servyhost-servy-service)).
+
 ## GUI
 
 The advanced tab provides additional configuration options such as service dependencies.
