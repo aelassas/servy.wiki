@@ -84,7 +84,7 @@ servy-cli install `
   --enableHealth
 ```
 
-This creates a service named `NodeApp` that runs your Node.js server in the background, starts automatically with Windows, and has [health monitoring](./Health-Monitoring-&-Recovery) enabled.
+This creates a service named `NodeApp` that runs a Node.js server in the background, starts automatically with Windows, and has [health monitoring](./Health-Monitoring-&-Recovery) enabled.
 
 Then start the service:
 
