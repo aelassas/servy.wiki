@@ -502,9 +502,9 @@ The `show` command prints the service configuration held in Servy's database in 
 `show` requires Administrator privileges: the records live under `%ProgramData%\Servy` and describe how privileged processes are launched.
 
 > [!NOTE]
-> **Encrypted fields are masked by default.** Servy encrypts nine columns at rest - the four parameter fields, both pre/post-stop parameter fields, both environment-variable fields, and the password. `show` prints each of them as `********` unless you ask for the values, and without `--decrypt` it does not even decrypt them, so the plaintext is never produced. A masked row still tells you the field is set: an unset column is left out entirely.
+> **Encrypted fields are masked by default.** Servy encrypts ten columns at rest - the four parameter fields, both pre/post-stop parameter fields, both environment-variable fields, the heartbeat URL, and the password. `show` prints each of them as `********` unless you ask for the values, and without `--decrypt` it does not even decrypt them, so the plaintext is never produced. A masked row still tells you the field is set: an unset column is left out entirely.
 >
-> **`--decrypt` (`-d`) reveals eight of the nine.** The stored password is the exception and stays masked even with the flag, exactly as an exported XML or JSON file never contains it.
+> **`--decrypt` (`-d`) reveals nine of the ten.** The stored password is the exception and stays masked even with the flag, exactly as an exported XML or JSON file never contains it.
 >
 > `--decrypt` requires `--name`. The all-services list renders none of the encrypted columns, so there is nothing there to reveal.
 
@@ -519,9 +519,9 @@ Copyright © 2026 Akram El Assas. All rights reserved.
   -s, --search    Filter the service list by a keyword matched against the
                   service name or description. Cannot be combined with --name.
 
-  -d, --decrypt   Show the encrypted fields (parameters and environment
-                  variables) in clear text instead of masked. Requires --name.
-                  The stored password stays masked.
+  -d, --decrypt   Show the encrypted fields (parameters, environment variables
+                  and the heartbeat URL) in clear text instead of masked.
+                  Requires --name. The stored password stays masked.
 
   -q, --quiet     Suppress spinner and run in non-interactive mode.
 

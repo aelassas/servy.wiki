@@ -34,7 +34,7 @@ Starting from v10.2, Servy is built for enterprise use. Every protection below i
 * **Automatic DACL on the named pipe:** the `Servy` service's named pipe is open only to the accounts of the services Servy manages, and the list is rebuilt whenever a service is installed, moved to another account or removed. See [Architectural Design & Runtime Permissions](#architectural-design--runtime-permissions).
 * **Signed binaries, SBOM and scanned releases.** See [Supply Chain and Trust](#supply-chain-and-trust).
 
-Servy acts as a secure vault for your Windows service configurations. Servy encrypts sensitive data, including passwords, environment variables, and all execution arguments (`Parameters`, `Password`, `EnvironmentVariables`, `FailureProgramParameters`, `PreLaunchParameters`, `PreLaunchEnvironmentVariables`, `PostLaunchParameters`, `PreStopParameters`, and `PostStopParameters`), using industry-standard AES-256 encryption. If the database is compromised, your actual secrets remain unreadable text.
+Servy acts as a secure vault for your Windows service configurations. Servy encrypts sensitive data, including passwords, environment variables, and all execution arguments (`Parameters`, `Password`, `EnvironmentVariables`, `FailureProgramParameters`, `PreLaunchParameters`, `PreLaunchEnvironmentVariables`, `PostLaunchParameters`, `PreStopParameters`, and `PostStopParameters`), and the heartbeat URL (`HeartbeatUrl`, a capability URL that may carry a token; values stored in clear text by an earlier version are encrypted by the database migration on the first start), using industry-standard AES-256 encryption. If the database is compromised, your actual secrets remain unreadable text.
 
 ### The Double-Lock System
 
@@ -147,7 +147,7 @@ The following parameters are considered sensitive and should be provided via env
 | `--postLaunchParams` | `SERVY_POST_LAUNCH_PARAMETERS` | Arguments for the post-launch executable. |
 | `--preStopParams` | `SERVY_PRE_STOP_PARAMETERS` | Arguments for the pre-stop executable. |
 | `--postStopParams` | `SERVY_POST_STOP_PARAMETERS` | Arguments for the post-stop executable. |
-| `--heartbeatUrl` | `SERVY_HEARTBEAT_URL` | Heartbeat ping URL. Monitoring endpoints such as `https://hc-ping.com/<uuid>` are capability URLs: anyone who learns the path can fake a "service is alive" ping. Servy masks the URL in its own logs. Available from v10.4; earlier versions ignore the variable, so pass `--heartbeatUrl` there. |
+| `--heartbeatUrl` | `SERVY_HEARTBEAT_URL` | Heartbeat ping URL. Monitoring endpoints such as `https://hc-ping.com/<uuid>` are capability URLs: anyone who learns the path can fake a "service is alive" ping. Servy masks the URL in its own logs and encrypts it at rest in its database. Available from v10.4; earlier versions ignore the variable, so pass `--heartbeatUrl` there. |
 
 ##### PowerShell Example:
 
