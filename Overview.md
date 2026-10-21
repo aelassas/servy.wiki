@@ -89,13 +89,13 @@ This creates a service named `NodeApp` that runs a Node.js server in the backgro
 Then start the service:
 
 ```powershell
-servy-cli start --name="MyService"
+servy-cli start --name="NodeApp"
 ```
 
 Or from an **elevated** Command Prompt:
 
 ```cmd
-sc.exe start MyService
+sc.exe start NodeApp
 ```
 
 Explore more [examples and recipes](./Examples-&-Recipes) for Python, Java, Go, and other popular frameworks.
