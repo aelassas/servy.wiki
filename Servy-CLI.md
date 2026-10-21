@@ -477,7 +477,7 @@ servy-cli install `
   --preLaunchPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
   --preLaunchStartupDir="C:\Scripts" `
   --preLaunchParams="-File C:\Scripts\GenerateConfig.ps1 -VaultUrl https://vault.example.com -SecretName AppSecrets" `
-  --preLaunchEnv="ENV=production;API_KEY=abcdef123" `
+  --preLaunchEnv="ENV=production;CONFIG_MODE=strict" `
   --preLaunchStdout="C:\Logs\prelaunch_stdout.log" `
   --preLaunchStderr="C:\Logs\prelaunch_stderr.log" `
   --preLaunchTimeout=60 `

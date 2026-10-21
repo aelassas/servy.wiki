@@ -89,7 +89,7 @@ servy-cli install `
   --preLaunchPath="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" `
   --preLaunchStartupDir="C:\Scripts" `
   --preLaunchParams="-File C:\Scripts\GenerateConfig.ps1 -VaultUrl https://vault.example.com" `
-  --preLaunchEnv="ENV=production;API_KEY=abcdef123" `
+  --preLaunchEnv="ENV=production;CONFIG_MODE=strict" `
   --preLaunchStdout="C:\Logs\prelaunch_stdout.log" `
   --preLaunchStderr="C:\Logs\prelaunch_stderr.log" `
   --preLaunchTimeout="60" `
@@ -112,7 +112,7 @@ $installParams = @{
     PreLaunchPath            = "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
     PreLaunchStartupDir      = "C:\Scripts"
     PreLaunchParams          = "-File C:\Scripts\GenerateConfig.ps1 -VaultUrl https://vault.example.com"
-    PreLaunchEnv             = "ENV=production;API_KEY=abcdef123"
+    PreLaunchEnv             = "ENV=production;CONFIG_MODE=strict"
     PreLaunchStdout          = "C:\Logs\prelaunch_stdout.log"
     PreLaunchStderr          = "C:\Logs\prelaunch_stderr.log"
     PreLaunchTimeout         = 60
