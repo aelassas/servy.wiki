@@ -145,8 +145,6 @@ For detailed information about service dependencies, check out the [Service Depe
 
 Configure service execution accounts including `LocalSystem`, built-in service accounts, domain accounts, and gMSAs. See [Security](./Security).
 
-<img alt="servy-config-logon" src="https://github.com/user-attachments/assets/e1d8e4cd-dcbb-4126-8928-a0428566a6dc" />
-
 <img alt="servy-config-logon" src="https://github.com/user-attachments/assets/ecc48683-9744-4156-aa9e-c40ac9368586" />
 
 You can also run the service under:
