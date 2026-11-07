@@ -359,7 +359,7 @@ To move Servy to a new PC, use [Servy-Dump.ps1 and Servy-Restore.ps1](https://gi
     1. Do **not** delete or replace `aes_key.dat` or `aes_iv.dat`: a new key can never decrypt the existing database.
     2. Restore `%ProgramData%\Servy\security\aes_key.dat` and `aes_iv.dat` from a backup of **this** machine, then restart Servy.
     3. Otherwise, copy `%ProgramData%\Servy\db\Servy.db` back to the original machine and export the service configurations to XML or JSON there. You can use [`Servy-Dump.ps1`](./Backup-Restore-&-VM-Cloning) to perform the batch export.
-    4. Only then, on this machine, back up and delete `%ProgramData%\Servy\security` and `%ProgramData%\Servy\db`, and import the exported configurations (per *Critical Warning: Machine Migration*). Usernames and passwords are not exported and must be re-entered. You can use [`Servy-Restore.ps1`](./Backup-Restore-&-VM-Cloning) to perform the batch import.
+    4. Only then, on this machine, back up and delete `%ProgramData%\Servy\security` and `%ProgramData%\Servy\db`, and import the exported configurations (per *Critical Warning: Machine Migration*). Passwords, and the user names of accounts that need one, are not exported and must be re-entered; passwordless accounts (LocalService, NetworkService, `NT SERVICE\...`, `IIS APPPOOL\...`, gMSA) are restored as they were. You can use [`Servy-Restore.ps1`](./Backup-Restore-&-VM-Cloning) to perform the batch import.
 
 Servy v7.9+ automates the routine parts of Windows security - Access Control Lists (ACLs) and machine-bound key derivation - so a locked-down setup is the default rather than a manual checklist.
 
