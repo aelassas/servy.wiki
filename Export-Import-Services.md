@@ -35,7 +35,7 @@ Passwords are securely encrypted using AES with a key protected via Windows DPAP
 
 ## Export
 
-Password is never exported. UserAccount is exported only for a passwordless account (LocalService, NetworkService, `NT SERVICE\<name>`, `IIS APPPOOL\<pool>` or a gMSA (`DOMAIN\name$`)); an account that needs a password is not exported, and must be re-entered after import for security reasons.
+Password is never exported. UserAccount is exported only for a passwordless account (LocalService, NetworkService, `NT SERVICE\<name>`, `IIS APPPOOL\<pool>` or a gMSA (`DOMAIN\name$`)), or for a local user account with no stored password (one configured with a blank password); an account that needs a password is not exported, and must be re-entered after import for security reasons.
 
 ### GUI
 * Open Servy
@@ -87,7 +87,7 @@ If the specified service is not found in Servy's database, the PowerShell cmdlet
 
 ## Import
 > [!NOTE]
-> A passwordless account (LocalService, NetworkService, `NT SERVICE\<name>`, `IIS APPPOOL\<pool>` or a gMSA (`DOMAIN\name$`)) in the file is imported as it is, and the service runs under it. Any other account is discarded and the service is reset to **LocalSystem**: if a password and user are needed, they must be re-entered after import.
+> A passwordless account (LocalService, NetworkService, `NT SERVICE\<name>`, `IIS APPPOOL\<pool>` or a gMSA (`DOMAIN\name$`)) in the file is imported as it is, and the service runs under it. A local user account (`.\name` or `MACHINE\name`) with a blank password is treated the same way, but only when `LimitBlankPasswordUse` is `0` on the importing machine and a blank-password logon for the account succeeds there; setting `LimitBlankPasswordUse` to `0` is not recommended (see [Local Accounts with a Blank Password](./Security#7-local-accounts-with-a-blank-password-limitblankpassworduse)). Any other account is discarded and the service is reset to **LocalSystem**: if a password and user are needed, they must be re-entered after import.
 
 ### Security Note
 
@@ -145,7 +145,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | EnvironmentVariables | string? | No | Optional environment variables, in `key=value` format separated by semicolons. |
 | AllowOverriddenRuntimeVars | bool? | No | Whether the environment variables may override protected runtime (Tier 2) variables such as `JAVA_HOME` or `JAVA_OPTS` (see [Protected Variables](./Environment-Variables#protected-variables)). Defaults to `false`. |
 | ServiceDependencies | string? | No | Optional names of the services this service depends on, separated by semicolons. |
-| UserAccount | string? | No | Optional logon account. Imported and exported only when it is passwordless: LocalService, NetworkService, `NT SERVICE\<name>`, `IIS APPPOOL\<pool>` or a gMSA (`DOMAIN\name$`). Any other account is discarded on import and the service runs as LocalSystem. |
+| UserAccount | string? | No | Optional logon account. Imported and exported only when it is passwordless: LocalService, NetworkService, `NT SERVICE\<name>`, `IIS APPPOOL\<pool>` or a gMSA (`DOMAIN\name$`), or a local user account with a blank password (imported only when `LimitBlankPasswordUse` is `0` on the importing machine and a blank-password logon succeeds; see [Local Accounts with a Blank Password](./Security#7-local-accounts-with-a-blank-password-limitblankpassworduse)). Any other account is discarded on import and the service runs as LocalSystem. |
 | PreLaunchExecutablePath | string? | No | Optional path to an executable that runs before the service starts. |
 | PreLaunchStartupDirectory | string? | No | Optional startup directory for the pre-launch executable. |
 | PreLaunchParameters | string? | No | Optional parameters for the pre-launch executable. |
@@ -168,7 +168,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | PostStopParameters | string? | No | Optional parameters for the post-stop executable. |
 
 > [!IMPORTANT]
-> `Password` and `RunAsLocalSystem` are never exported or imported. `UserAccount` is exported only for a passwordless account (LocalService, NetworkService, `NT SERVICE\<name>`, `IIS APPPOOL\<pool>` or a gMSA (`DOMAIN\name$`)) on a service that does not run as LocalSystem. On import, a passwordless `UserAccount` is **kept** and the service runs under it; any other account in the file is **discarded** (the service is reset to a password-less **LocalSystem** baseline). Either way an informational notice is logged; re-enter an account that needs a password manually after import. When the service already exists, an imported passwordless account replaces its stored account and password; otherwise the stored account and password are kept. `Pid`, `PreviousStopTimeout`, `ActiveStdoutPath`, `ActiveStderrPath`, `RestartAttempts` and `RestartAttemptsUpdatedAtTicks` are silently ignored and cannot be set through an import file.
+> `Password` and `RunAsLocalSystem` are never exported or imported. `UserAccount` is exported only for a passwordless account (LocalService, NetworkService, `NT SERVICE\<name>`, `IIS APPPOOL\<pool>` or a gMSA (`DOMAIN\name$`)), or a local user account with no stored password, on a service that does not run as LocalSystem. On import, a passwordless `UserAccount` is **kept** and the service runs under it. A local user account (`.\name` or `MACHINE\name`) with a blank password is treated the same way, but only when `LimitBlankPasswordUse` is `0` on the importing machine and a blank-password logon for the account succeeds there; setting `LimitBlankPasswordUse` to `0` is not recommended (see [Local Accounts with a Blank Password](./Security#7-local-accounts-with-a-blank-password-limitblankpassworduse)). Any other account in the file is **discarded** (the service is reset to a password-less **LocalSystem** baseline). Either way an informational notice is logged; re-enter an account that needs a password manually after import. When the service already exists, an imported passwordless account replaces its stored account and password; otherwise the stored account and password are kept. `Pid`, `PreviousStopTimeout`, `ActiveStdoutPath`, `ActiveStderrPath`, `RestartAttempts` and `RestartAttemptsUpdatedAtTicks` are silently ignored and cannot be set through an import file.
 
 #### StartupType
 

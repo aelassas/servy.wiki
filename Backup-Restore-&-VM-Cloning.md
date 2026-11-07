@@ -226,7 +226,7 @@ For the .NET Framework 4.8 build, the scripts can be downloaded directly from th
 >
 > For security reasons, Servy does not export Windows Service Account passwords, nor the user name of an account that needs one. Restoring configurations via `Servy-Restore.ps1`, `servy-cli`, or Servy Manager resets those service logon identities to `LocalSystem`.
 >
-> Passwordless accounts (LocalService, NetworkService, `NT SERVICE\<name>`, `IIS APPPOOL\<pool>` or a gMSA (`DOMAIN\name$`)) are exported and restored as they are, so a service that ran under one keeps it.
+> Passwordless accounts (LocalService, NetworkService, `NT SERVICE\<name>`, `IIS APPPOOL\<pool>` or a gMSA (`DOMAIN\name$`)) are exported and restored as they are, so a service that ran under one keeps it. A local user account with a blank password is exported too, and restored only when the target machine has `LimitBlankPasswordUse` set to `0` and the account still logs on there with a blank password. Setting `LimitBlankPasswordUse` to `0` is not recommended; see [Local Accounts with a Blank Password](./Security#7-local-accounts-with-a-blank-password-limitblankpassworduse).
 >
 > **Post-Restore Action Required:**
 >
@@ -245,7 +245,7 @@ before relying on a restored clone being identical to its template:
 
 | Field | Behavior on import | Operational impact |
 | --- | --- | --- |
-| `UserAccount` | Exported and kept for a passwordless account; otherwise not exported and reset to `LocalSystem` | Re-enter for every service using an account with a password |
+| `UserAccount` | Exported and kept for a passwordless account; a local account with a blank password is exported and kept only when the target allows it (`LimitBlankPasswordUse` = `0`); otherwise not exported and reset to `LocalSystem` | Re-enter for every service using an account with a password |
 | `Password` | Not exported; reset to empty | Re-enter alongside `UserAccount` |
 | `RunAsLocalSystem` | Not exported; `false` for a kept passwordless account, otherwise forced to the `LocalSystem` baseline | This is the field that causes the reset above |
 | `Pid` | Silently ignored | Runtime state; expected |

@@ -9,6 +9,7 @@
    1. [Authenticated Encryption (v6.5+)](#4-authenticated-encryption-v65)
    1. [In-Memory Defense (Memory Zeroing)](#5-in-memory-defense-memory-zeroing)
    1. [Sensitive Command-Line Arguments & Service Account Credentials](#6-sensitive-command-line-arguments--service-account-credentials)
+   1. [Local Accounts with a Blank Password (LimitBlankPasswordUse)](#7-local-accounts-with-a-blank-password-limitblankpassworduse)
 1. [Infiltration Guard: Local Import Enforcement](#infiltration-guard-local-import-enforcement)
    1. [Mitigation: Defense-in-Depth Pipeline](#mitigation-defense-in-depth-pipeline)
 1. [Supply Chain and Trust](#supply-chain-and-trust)
@@ -163,6 +164,42 @@ servy-cli install --name="MySecureService" --path="C:\App\app.exe" --user="DOMAI
 Remove-Item Env:SERVY_PASSWORD
 Remove-Item Env:SERVY_ENVIRONMENT_VARIABLES
 ```
+
+### 7. Local Accounts with a Blank Password (LimitBlankPasswordUse)
+
+Windows does not let a service log on with a local user account that has a blank password unless the registry value `LimitBlankPasswordUse` is `0`:
+
+```powershell
+# Read the current value (1, the Windows default, also applies when the value is absent)
+Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Lsa" -Name "LimitBlankPasswordUse"
+
+# What the setting below does is NOT recommended - read this section first
+Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Lsa" -Name "LimitBlankPasswordUse" -Value 0
+```
+
+The value is the security policy **Accounts: Limit local account use of blank passwords to console logon only** (`1` = Enabled).
+
+**How Servy handles such an account.** When `LimitBlankPasswordUse` is `0` and a logon with a blank password succeeds for a local user account (`.\name` or `MACHINE\name`), Servy treats the account as passwordless, like LocalService, NetworkService, `NT SERVICE\...`, `IIS APPPOOL\...` and gMSA:
+
+* **Import (XML/JSON, from the Desktop App, Servy Manager, `servy-cli` and the PowerShell module):** the account is kept only when both conditions hold on the importing machine. Otherwise it is discarded and the service is reset to `LocalSystem`.
+* **Export:** a local account is written when no password is stored for it, which only happens when it was configured with a blank password. No logon is attempted during an export; the importing machine performs the check above.
+
+> [!WARNING]
+> **Setting `LimitBlankPasswordUse` to `0` is not recommended.**
+>
+> * **It is machine-wide.** It does not apply to one account or one service: it lifts the restriction for every local account with a blank password on the machine, including accounts created by other software, test accounts, and accounts whose password was cleared by mistake.
+> * **It opens network logon without a password.** With the default (`1`), a local account with a blank password can only log on at the console. With `0`, it can also log on over the network - file shares (SMB), remote management such as WinRM / PowerShell remoting, and remote desktop where the account is allowed to use it. Anyone who knows or guesses the account name (local account names are easy to enumerate) can then authenticate as it with no password at all.
+> * **It helps lateral movement.** An attacker who reaches the machine over the network can use that account to read or change whatever it can access, including the files, logs and configuration of the service that runs under it.
+> * **There is no accountability.** A blank password is shared by everyone, so a logon with it proves nothing about who logged on.
+> * **It fails security baselines.** The CIS Benchmarks and the Microsoft security baselines require the policy above to be Enabled (`1`), and vulnerability scanners and audits flag `0`.
+>
+> **Use instead:**
+>
+> * a **virtual account**, `NT SERVICE\<ServiceName>`: a dedicated identity per service, with no password to manage, that cannot be used to log on interactively or over the network, and that survives export and import;
+> * a **gMSA** in a domain, whose password Active Directory manages and rotates;
+> * a **local account with a strong password**, re-entered after an import.
+>
+> If you still set it to `0`, keep the account out of the Administrators group, deny it network and remote desktop logon (user rights **Deny access to this computer from the network** and **Deny log on through Remote Desktop Services**), and set the value back to `1` as soon as it is no longer needed.
 
 ## Infiltration Guard: Local Import Enforcement
 
@@ -359,7 +396,7 @@ To move Servy to a new PC, use [Servy-Dump.ps1 and Servy-Restore.ps1](https://gi
     1. Do **not** delete or replace `aes_key.dat` or `aes_iv.dat`: a new key can never decrypt the existing database.
     2. Restore `%ProgramData%\Servy\security\aes_key.dat` and `aes_iv.dat` from a backup of **this** machine, then restart Servy.
     3. Otherwise, copy `%ProgramData%\Servy\db\Servy.db` back to the original machine and export the service configurations to XML or JSON there. You can use [`Servy-Dump.ps1`](./Backup-Restore-&-VM-Cloning) to perform the batch export.
-    4. Only then, on this machine, back up and delete `%ProgramData%\Servy\security` and `%ProgramData%\Servy\db`, and import the exported configurations (per *Critical Warning: Machine Migration*). Passwords, and the user names of accounts that need one, are not exported and must be re-entered; passwordless accounts (LocalService, NetworkService, `NT SERVICE\...`, `IIS APPPOOL\...`, gMSA) are restored as they were. You can use [`Servy-Restore.ps1`](./Backup-Restore-&-VM-Cloning) to perform the batch import.
+    4. Only then, on this machine, back up and delete `%ProgramData%\Servy\security` and `%ProgramData%\Servy\db`, and import the exported configurations (per *Critical Warning: Machine Migration*). Passwords, and the user names of accounts that need one, are not exported and must be re-entered; passwordless accounts (LocalService, NetworkService, `NT SERVICE\...`, `IIS APPPOOL\...`, gMSA) are restored as they were, and so is a local account with a blank password when this machine allows it (see [Local Accounts with a Blank Password](#7-local-accounts-with-a-blank-password-limitblankpassworduse)). You can use [`Servy-Restore.ps1`](./Backup-Restore-&-VM-Cloning) to perform the batch import.
 
 Servy v7.9+ automates the routine parts of Windows security - Access Control Lists (ACLs) and machine-bound key derivation - so a locked-down setup is the default rather than a manual checklist.
 
