@@ -140,7 +140,7 @@ The `Servy` service (`Servy.Host.exe`, or `Servy.Host.Net48.exe` in the .NET Fra
 
 | Setting | Default | Description |
 | :--- | :--- | :--- |
-| `RestartTimeoutSeconds` | `120` | Maximum time, in seconds, that the Restarter waits for the service to stop and start again before giving up. Bounded to `[1, 86400]`. **Values above 240 are not reachable in practice:** the Servy host service force-kills `Servy.Restarter.exe` after 240 seconds (4 minutes), and the Restarter logs a warning at startup when the configured value exceeds it. |
+| `RestartTimeoutSeconds` | `120` | Maximum time, in seconds, that the Restarter waits for the service to stop and start again before giving up. Bounded to `[1, 86400]`. **Values above 240 are not reachable in practice:** the service wrapper (`Servy.Service.exe`) that starts `Servy.Restarter.exe` force-kills it after 240 seconds (4 minutes), and the Restarter logs a warning at startup when the configured value exceeds it. |
 | `General Logging` | - | Uses the settings from the **General Logging** section above. |
 
 ### Desktop App Settings
