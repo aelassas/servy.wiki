@@ -132,7 +132,7 @@ Both require an elevated session, and neither ever prints the stored password.
 # One service, full configuration - encrypted fields masked
 Show-ServyService -Name "WexflowServer"
 
-# Same, with the parameters and environment variables in clear text
+# Same, with the parameters, environment variables and heartbeat URL in clear text
 Show-ServyService -Name "WexflowServer" -Decrypt
 
 # Every service in the Servy database
