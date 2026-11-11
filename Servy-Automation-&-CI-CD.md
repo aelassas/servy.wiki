@@ -196,7 +196,7 @@ servy-cli start --name="MyApp"
   $status = servy-cli status --name="MyApp" --quiet | Select-Object -Last 1
   if ($status -notmatch '\bRunning$') { Write-Error "MyApp is not running: $status"; exit 1 }
   ```
-  The token is invariant (`Running`, `Stopped`, `NotInstalled`, `Unknown`); only the surrounding message is localized.
+  The token is invariant (`NotInstalled`, `Stopped`, `StartPending`, `StopPending`, `Running`, `ContinuePending`, `PausePending`, `Paused` or `Unknown`); only the surrounding message is localized.
 - **Exit Codes:** Servy CLI returns standard exit codes (`0` for success, non-zero for failure). Ensure your CI/CD platform is configured to fail the build on non-zero returns. A non-zero exit from `status` means the query itself failed, not that the service is down.
 - **Shutdown Handling:** For CI/CD environments that use ephemeral runners or auto-scaling groups, ensure your services are installed with **Servy v6.2+** to take advantage of `SERVICE_CONTROL_PRESHUTDOWN` for graceful teardowns.
 - **Quote Parameters:** In PowerShell, double-quoted strings expand `$variable` and `$(...)` before the CLI receives them. Use single quotes (`'...'`) when you need the CLI to receive the literal `$`/`` ` ``/`"` characters - for example: `--params='Set-Item Env:Foo "$bar"'`. Use double quotes when you actually want PowerShell to substitute, e.g. `--path="$env:ProgramFiles\MyApp\app.exe"`.
