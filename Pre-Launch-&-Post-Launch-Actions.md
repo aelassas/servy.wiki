@@ -53,7 +53,7 @@ Additionally, Servy supports running an optional script or executable after the 
 *Servy tracks processes launched during startup to ensure that if the main service crashes, all setup scripts are also terminated.*
 
 > [!NOTE]
-> While a synchronous hook is running, Servy periodically notifies the Windows Service Control Manager that the service is still active, so the SCM's own start timeout does not kill the service while a long-running hook is still within its configured timeout. See `Timing:ScmAdditionalTimeMs` in [Advanced Configuration](./Advanced-Configuration#servy-service).
+> While a synchronous hook is running, Servy periodically notifies the Windows Service Control Manager that the service is still active, so the SCM's own start timeout does not kill the service while a long-running hook is still within its configured timeout. See `Timing:ScmAdditionalTimeMs` in [Advanced Configuration](./Advanced-Configuration#servy-windows-service).
 
 ## Pre-Launch
 ### Pre-Launch Settings
