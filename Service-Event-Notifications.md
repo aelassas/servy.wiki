@@ -75,7 +75,7 @@ You can test or run the notification script manually in a PowerShell window:
 The script will automatically parse the Event Log for the latest Servy errors and display a toast containing the service name and the specific error message.
 
 > [!NOTE]
-> The scheduled tasks are unaffected by the machine's PowerShell execution policy - they run through `ServyFailureNotification.vbs`, which invokes PowerShell with `-ExecutionPolicy Bypass`. Only this manual invocation is subject to it. If it is blocked, run the script the same way the task does rather than changing the machine policy:
+> The scheduled tasks are unaffected by the machine's PowerShell execution policy - each runs through its own launcher (`ServyFailureNotification.vbs` for toasts, `ServyFailureEmail.vbs` for email), which invokes PowerShell with `-ExecutionPolicy Bypass`. Only this manual invocation is subject to it. If it is blocked, run the script the same way the task does rather than changing the machine policy:
 > ```powershell
 > powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Program Files\Servy\taskschd\ServyFailureNotification.ps1"
 > ```
