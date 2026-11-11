@@ -233,7 +233,7 @@ Execute service operations directly via command-line arguments or configuration 
 
 ### PowerShell
 
-Manage services natively using PowerShell cmdlets and pipeline objects. See [Servy PowerShell Module](./Servy-PowerShell-Module).
+Manage services from PowerShell with the functions of the Servy module, which wrap `servy-cli` and print its output as text. See [Servy PowerShell Module](./Servy-PowerShell-Module).
 
 <img alt="servy-powershell" src="https://github.com/user-attachments/assets/7c3684ee-7337-4967-bf70-d3056a54d8c7" />
 
