@@ -124,27 +124,27 @@ If you face any issues, enable logging by adding the following option:
 
 To install the CLI only, use these options:
 ```text
-/SetupType=custom /Components=install_cli
+/TYPE=custom /COMPONENTS=install_cli
 ```
 
 To install the desktop app only, use these options:
 ```text
-/SetupType=custom /Components=install_main_app
+/TYPE=custom /COMPONENTS=install_main_app
 ```
 
 To install the manager app only, use these options:
 ```text
-/SetupType=custom /Components=install_manager
+/TYPE=custom /COMPONENTS=install_manager
 ```
 
 To install the desktop app and CLI only, use these options:
 ```text
-/SetupType=custom /Components=install_main_app,install_cli
+/TYPE=custom /COMPONENTS=install_main_app,install_cli
 ```
 
 To install the manager app and CLI only, use these options:
 ```text
-/SetupType=custom /Components=install_manager,install_cli
+/TYPE=custom /COMPONENTS=install_manager,install_cli
 ```
 
 #### Custom Installation Directory
