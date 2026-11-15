@@ -289,8 +289,8 @@ The CLI is designed as a lightweight, script-friendly alternative to the WPF int
 Acts as the shared UI infrastructure and component library. It provides the "glue" that allows `Servy` (Desktop App) and `Servy.Manager` (Manager App) to share a consistent architecture, behavior, and visual style.
 
 **Key Responsibilities:**
-* **AppBootstrapper:** Orchestrates the application lifecycle, manages the `CancellationTokenSource` for application shutdown, and handles dependency injection (DI) registration for UI-specific services.
-* **MVVM Infrastructure:** Provides the foundational implementations for the Model-View-ViewModel pattern, including `ViewModelBase`, `RelayCommand`, and the `AsyncCommand` with `IsBusy` signaling.
+* **AppBootstrapper:** Orchestrates the application lifecycle and manages the `CancellationTokenSource` for application shutdown. Dependency injection (DI) registration is done by each application's `App` class, which passes the services it needs to the bootstrapper.
+* **MVVM Infrastructure:** Provides the foundational implementations for the Model-View-ViewModel pattern, including `ViewModelBase`, `RelayCommand`, and `AsyncCommand`, which reports `CanExecute` as `false` while it is running so a command cannot be started twice.
 * **WPF Services:** Contains shared abstractions for UI-specific interactions that cannot live in the Core library, such as `IFileDialogService` (File/Save dialogs), `IMessageBoxService` (modal prompts), `IHelpService`, `ICursorService`, and `IUiDispatcher` (UI-thread marshalling).
 * **Value Converters:** Hosts `InverseBooleanConverter`, the one converter both apps share. The Manager's display converters (CPU and RAM usage, localized status, startup type, PID and log level) live in `Servy.Manager/Converters`.
 * **Design-Time Mocking:** Provides design-time data providers that allow XAML designers to visualize complex layouts without requiring a live connection to the Service Control Manager (SCM) or the SQLite database.
