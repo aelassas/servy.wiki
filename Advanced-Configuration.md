@@ -147,7 +147,7 @@ The `Servy` service (`Servy.Host.exe`, or `Servy.Host.Net48.exe` in the .NET Fra
 
 | Setting | Default | Description |
 | :--- | :--- | :--- |
-| `ManagerAppPublishPath` | `.\Servy.Manager.exe` | Path to the Servy Manager app launched from the Desktop app. Resolved relative to the Desktop app's base directory if not absolute. |
+| `ManagerAppPublishPath` | `.\Servy.Manager.exe` | Path to the Servy Manager app launched from the Desktop app. A relative path is resolved against the Desktop app's directory. The resolved path must stay inside that directory: a path outside it, a UNC path, or a path through a junction or symbolic link is refused, a `Security refusal` warning is written to `Servy.log`, and the Manager is treated as unavailable. |
 | `General Logging` | - | Uses the settings from the **General Logging** section above. |
 
 ### Manager App Settings
@@ -162,7 +162,7 @@ The `Servy` service (`Servy.Host.exe`, or `Servy.Host.Net48.exe` in the .NET Fra
 | `MaxBulkOperationParallelism` | `8` | Maximum concurrent SCM operations during bulk tasks. Bounded to `[1, 64]`. |
 | `SearchDebounceDelayMs` | `300` | Debounce window, in milliseconds, before the search box re-runs the filter in the Console tab. Bounded to `[100, 2000]`. |
 | `LogsWindowDays` | `3` | Number of days of Windows Event Log history shown in the Logs tab. Bounded to `[1, 30]`. |
-| `DesktopAppPublishPath` | `.\Servy.exe` | Path to the Servy desktop app launched from the Manager. Resolved relative to the Manager's base directory if not absolute. |
+| `DesktopAppPublishPath` | `.\Servy.exe` | Path to the Servy desktop app launched from the Manager. A relative path is resolved against the Manager's directory. The resolved path must stay inside that directory: a path outside it, a UNC path, or a path through a junction or symbolic link is refused, a `Security refusal` warning is written to `Servy.Manager.log`, and the desktop app is treated as unavailable. |
 | `ServicesHiddenColumns` | `""` | Comma-separated list of services-grid column headers hidden in the Manager's Services tab, for example `Description,Log On As`. The Manager rewrites it when a column is shown or hidden from the column-header context menu; an empty value shows every column. Entries are matched case-insensitively against the column header text (Display Name, Description, Status, Startup Type, Log On As, PID, CPU, RAM). The Display Name column is hidden by default: the first start of the Manager adds `Display Name` to this value. |
 | `LogsHiddenColumns` | `""` | Comma-separated list of logs-grid column headers hidden in the Manager's Logs tab, for example `Event ID,Level`. The Manager rewrites it when a column is shown or hidden from the column-header context menu; an empty value shows every column. Entries are matched case-insensitively against the column header text (`Time`, `Level`, `Event ID`). |
 | `IsDisplayNameColumnMigrated` | `false` | One-time migration flag the Manager manages itself. While it is `false`, the next start adds `Display Name` to `ServicesHiddenColumns` and then sets it to `true`. There is no need to edit it; setting it back to `false` hides the Display Name column again on the next start. |
