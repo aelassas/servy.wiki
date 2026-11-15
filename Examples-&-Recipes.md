@@ -302,6 +302,9 @@ servy-cli install `
 
 Running the Windows port of Nginx as a service ensures the web server persists across reboots.
 
+> [!NOTE]
+> The recipes on this page that put double quotes inside a single-quoted `--params` value (the two Nginx recipes, Elixir and the PowerShell script) are written for PowerShell 7.3 or later. Windows PowerShell 5.1 and PowerShell 7.0-7.2 drop those inner quotes when they start `servy-cli.exe`, so the parameters arrive truncated. In those shells, escape each inner double quote with a backslash, for example `--params='-g \"daemon off;\"'`.
+
 ```powershell
 servy-cli install `
   --name="Nginx" `
@@ -500,7 +503,7 @@ servy-cli install `
   --name="MyElixirService" `
   --description="Elixir background worker" `
   --path="C:\Windows\System32\cmd.exe" `
-  --params='/c "C:\Program Files\Elixir\bin\elixir.bat C:\apps\elixir\worker.exs"' `
+  --params='/c ""C:\Program Files\Elixir\bin\elixir.bat" C:\apps\elixir\worker.exs"' `
   --startupDir="C:\apps\elixir" `
   --startupType="Automatic"
 ```
