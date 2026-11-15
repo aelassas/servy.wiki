@@ -19,6 +19,7 @@
 1. [Build Configuration Examples](#build-configuration-examples)
    1. [Modern Build (.NET 10.0+)](#modern-build-net-100)
    1. [Legacy Build (.NET Framework 4.8)](#legacy-build-net-framework-48)
+   1. [Servy Host Service (.NET 10.0+ and .NET Framework 4.8)](#servy-host-service-net-100-and-net-framework-48)
 1. [See Also](#see-also)
 
 ## Introduction
@@ -112,7 +113,7 @@ The keys below were configurable up to v10.1. Since v10.2 Servy **ignores** them
 | `LogRollingInterval` | `None` | Date-based rotation interval: `Daily`, `Weekly`, `Monthly`, or `None`. See the Log Rolling Interval section above. Available from Servy v7.8+. |
 
 > [!NOTE]
-> The `EnableEventLog` setting is primarily respected by the **Servy Windows Service** wrapper and **Servy Windows Service Restarter** utility. Setting this in the **CLI**, **Desktop App**, or **Manager App** configuration has no effect.
+> The `EnableEventLog` setting is respected by the **Servy Windows Service** wrapper, the **Servy host service** and the **Servy Windows Service Restarter** utility. Setting this in the **CLI**, **Desktop App**, or **Manager App** configuration has no effect.
 
 > [!WARNING]
 > **Side Effect of `EnableEventLog: false` on Service Failure Diagnostics**
