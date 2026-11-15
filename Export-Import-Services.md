@@ -249,7 +249,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <EnvironmentVariables>APP_ENV=production;APP_CONFIG=C:\Apps\App\config.json</EnvironmentVariables>
   <AllowOverriddenRuntimeVars>false</AllowOverriddenRuntimeVars>
   <ServiceDependencies>ServiceA;ServiceB</ServiceDependencies>
-  <UserAccount>NT SERVICE\TestService</UserAccount>
+  <UserAccount>NT SERVICE\MyTestService</UserAccount>
   <PreLaunchExecutablePath>C:\Program Files\TestService\PreLaunch.exe</PreLaunchExecutablePath>
   <PreLaunchStartupDirectory>C:\Program Files\TestService</PreLaunchStartupDirectory>
   <PreLaunchParameters>-preArg1 -preArg2</PreLaunchParameters>
@@ -313,7 +313,7 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "EnvironmentVariables": "APP_ENV=production;APP_CONFIG=C:\\Apps\\App\\config.json",
   "AllowOverriddenRuntimeVars": false,
   "ServiceDependencies": "ServiceA;ServiceB",
-  "UserAccount": "NT SERVICE\\TestService",
+  "UserAccount": "NT SERVICE\\MyTestService",
   "PreLaunchExecutablePath": "C:\\Program Files\\TestService\\PreLaunch.exe",
   "PreLaunchStartupDirectory": "C:\\Program Files\\TestService",
   "PreLaunchParameters": "-preArg1 -preArg2",
