@@ -326,7 +326,7 @@ Configure these fields in your service settings:
 
 * **Heartbeat URL:** Set your monitoring endpoint (e.g., `https://hc-ping.com/your-uuid`).
 * **Heartbeat URL Timeout:** Set the HTTP request timeout between 2 and 30 seconds (default is 10 seconds).
-* **Heartbeat URL Flags:** Enable this option to append `/start` when the service starts and `/fail` when process recovery fails.
+* **Heartbeat URL Flags:** Enable this option to append `/start` when the service starts or becomes healthy again after failed checks, and `/fail` when the process fails (right before any recovery action runs, or when the service stops on an error exit).
 
 When configured, Servy handles pings automatically:
 * **Startup:** Sends a GET request to `https://hc-ping.com/your-uuid/start` (if flags are enabled).
