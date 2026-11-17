@@ -209,3 +209,4 @@ Get-Content C:\servy_env.txt | Select-String "MY_LOGS"
 # Clean up when you are done
 servy-cli uninstall --name="EnvTest"
 ```
+
