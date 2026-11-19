@@ -181,7 +181,7 @@ The value is the security policy **Accounts: Limit local account use of blank pa
 
 **How Servy handles such an account.** When `LimitBlankPasswordUse` is `0` and a logon with a blank password succeeds for a local user account (`.\name` or `MACHINE\name`), Servy treats the account as passwordless, like LocalService, NetworkService, `NT SERVICE\...`, `IIS APPPOOL\...` and gMSA:
 
-* **Import (XML/JSON, from the Desktop App, Servy Manager, `servy-cli` and the PowerShell module):** the account is kept only when both conditions hold on the importing machine. Otherwise it is discarded and the service is reset to `LocalSystem`.
+* **Import (XML/JSON, from the Desktop App, Servy Manager, `servy-cli` and the PowerShell module):** the account is kept only when both conditions hold on the importing machine. Otherwise it is discarded and the service is reset to `LocalSystem`, unless the service already exists with a stored account that has a password, which a `servy-cli`, PowerShell module or Servy Manager import keeps.
 * **Export:** a local account is written when no password is stored for it, which only happens when it was configured with a blank password. No logon is attempted during an export; the importing machine performs the check above.
 
 > [!WARNING]
