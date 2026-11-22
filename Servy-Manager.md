@@ -79,7 +79,7 @@ Choose the language in one of two ways:
 - **Language menu:** pick **Follow system language**, **English** or **简体中文 (Chinese, Simplified)**. Servy Manager asks for confirmation first, because it restarts to apply the language and any input that is not saved is lost. Choose **Yes** to save the language and restart, or **No** to keep the current language; nothing is saved then.
 - **`--lang` option:** start the app with `Servy.Manager.exe --lang zh-CN`, `Servy.Manager.exe --lang en` or `Servy.Manager.exe --lang system`. The form `--lang=zh-CN` works too. The option takes precedence over the saved choice and replaces it, so later starts without the option use the same language. It does not restart anything: the app simply starts in that language. An unsupported value is ignored and reported as a warning in `Servy.Manager.log`.
 
-The language is shared with the Servy Desktop App: a change made here, from the menu or with `--lang`, is saved for both apps, so they always display the same language. The other app picks it up the next time it starts.
+The language is shared with the Servy Desktop App: a change made here, from the menu or with `--lang`, is saved for both apps, so they display the same language. If the setting cannot be saved for the other app, a warning is written to the log and only this app changes. The other app picks it up the next time it starts.
 
 **Follow system language** uses the Windows display language of the signed-in user: a Simplified Chinese display language gives Simplified Chinese, any other display language gives English.
 
