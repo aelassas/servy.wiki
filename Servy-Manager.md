@@ -7,6 +7,7 @@
    1. [Dependencies](#dependencies)
    1. [Logs](#logs)
 1. [Features](#features)
+1. [Display Language](#display-language)
 1. [Availability](#availability)
 1. [Usage](#usage)
 1. [Keyboard Shortcuts](#keyboard-shortcuts)
@@ -68,6 +69,19 @@ Servy writes logs to both the Windows Event Log and log files in `%ProgramData%\
 - **Live log tailing:** Stream standard output (`stdout`) and standard error (`stderr`) logs in real time.
 - **Dependency tree:** Preview and inspect service dependencies.
 - **Logs:** Quickly search logs by log level, date, and keyword.
+
+## Display Language
+
+Servy Manager is available in English and in Simplified Chinese. The CLI, the PowerShell module, the log files, the Windows Event Log entries and the installer are in English only.
+
+Choose the language in one of two ways:
+
+- **Language menu:** pick **Follow system language**, **English** or **简体中文 (Chinese, Simplified)**. The choice is saved and applies the next time Servy Manager starts.
+- **`--lang` option:** start the app with `Servy.Manager.exe --lang zh-CN`, `Servy.Manager.exe --lang en` or `Servy.Manager.exe --lang system`. The form `--lang=zh-CN` works too. The option takes precedence over the saved choice and replaces it, so later starts without the option use the same language. An unsupported value is ignored and reported as a warning in `Servy.Manager.log`.
+
+**Follow system language** uses the Windows display language of the signed-in user: a Simplified Chinese display language gives Simplified Chinese, any other display language gives English.
+
+The choice is stored in the `Language` setting (`system`, `en` or `zh-CN`) of `appsettings.manager.json` (`Servy.Manager.exe.config` for the .NET Framework 4.8 build), see [Manager App Settings](Advanced-Configuration#manager-app-settings). Changing the language does not change how numbers and dates are formatted: they keep following the Windows regional format.
 
 ## Availability
 

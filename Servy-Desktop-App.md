@@ -12,6 +12,7 @@
    1. [Pre-Stop](#pre-stop)
    1. [Post-Stop](#post-stop)
 1. [Features](#features)
+1. [Display Language](#display-language)
 1. [Availability](#availability)
 1. [Usage](#usage)
 1. [See Also](#see-also)
@@ -135,6 +136,19 @@ For detailed information about the post-stop hook, check out the [Pre-Stop & Pos
 - **Secure Credentials:** Encrypted storage of service account passwords using industry-standard AES.
 - **Real-time Monitoring:** Integrated CPU and RAM performance tracking.
 - **Dependency Mapping:** Visual dependency trees to troubleshoot startup sequences.
+
+## Display Language
+
+The Servy Desktop App is available in English and in Simplified Chinese. The CLI, the PowerShell module, the log files, the Windows Event Log entries and the installer are in English only.
+
+Choose the language in one of two ways:
+
+- **Language menu:** pick **Follow system language**, **English** or **简体中文 (Chinese, Simplified)**. The choice is saved and applies the next time the Servy Desktop App starts.
+- **`--lang` option:** start the app with `Servy.exe --lang zh-CN`, `Servy.exe --lang en` or `Servy.exe --lang system`. The form `--lang=zh-CN` works too. The option takes precedence over the saved choice and replaces it, so later starts without the option use the same language. An unsupported value is ignored and reported as a warning in `Servy.log`.
+
+**Follow system language** uses the Windows display language of the signed-in user: a Simplified Chinese display language gives Simplified Chinese, any other display language gives English.
+
+The choice is stored in the `Language` setting (`system`, `en` or `zh-CN`) of `appsettings.desktop.json` (`Servy.exe.config` for the .NET Framework 4.8 build), see [Desktop App Settings](Advanced-Configuration#desktop-app-settings). Changing the language does not change how numbers and dates are formatted: they keep following the Windows regional format.
 
 ## Availability
 
