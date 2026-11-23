@@ -139,7 +139,7 @@ For detailed information about the post-stop hook, check out the [Pre-Stop & Pos
 
 ## Display Language
 
-The Servy Desktop App is available in English and in Simplified Chinese. The CLI, the PowerShell module, the log files, the Windows Event Log entries and the installer are in English only.
+The Servy Desktop App is available in English and in Simplified Chinese. The CLI, the PowerShell module, the log files and the Windows Event Log entries are in English only. The installer is available in English and in Simplified Chinese, see [Installer Language](Installation-Guide#installer-language).
 
 Choose the language in one of two ways:
 

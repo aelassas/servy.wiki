@@ -72,7 +72,7 @@ Servy writes logs to both the Windows Event Log and log files in `%ProgramData%\
 
 ## Display Language
 
-Servy Manager is available in English and in Simplified Chinese. The CLI, the PowerShell module, the log files, the Windows Event Log entries and the installer are in English only.
+Servy Manager is available in English and in Simplified Chinese. The CLI, the PowerShell module, the log files and the Windows Event Log entries are in English only. The installer is available in English and in Simplified Chinese, see [Installer Language](Installation-Guide#installer-language).
 
 Choose the language in one of two ways:
 

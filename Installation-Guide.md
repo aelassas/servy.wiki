@@ -6,6 +6,7 @@
    1. [Quick Install](#quick-install)
    1. [Add Servy to PATH](#add-servy-to-path)
    1. [Manual Installation](#manual-installation)
+   1. [Installer Language](#installer-language)
    1. [Silent Install/Uninstall](#silent-installuninstall)
       1. [Silent Install](#silent-install)
       1. [Custom Silent Install](#custom-silent-install)
@@ -76,6 +77,14 @@ The installer's **Add Servy to PATH** option (Additional Options page, enabled b
 1. [Download the latest release](https://github.com/aelassas/servy/releases/latest).
 2. Run the installer (you will be prompted for admin rights).
 3. Launch Servy from the Start Menu or desktop shortcut.
+
+### Installer Language
+
+Starting from v11.0, the installer is available in English and in Simplified Chinese (简体中文). When it starts, it asks for the setup language in a **Select Setup Language** dialog, with the language that matches the Windows display language preselected. The wizard pages, the component and option names, the installer's messages and the name of the **Uninstall** shortcut in the Start Menu use the selected language.
+
+The installer language does not set the display language of the Servy Desktop App or Servy Manager: each app follows its own `Language` setting, see [Display Language](Servy-Desktop-App#display-language).
+
+In a silent install the dialog is not shown. To choose the language, pass `/LANG=english` or `/LANG=chinesesimplified`.
 
 ### Silent Install/Uninstall
 
@@ -178,6 +187,7 @@ You can uninstall Servy silently (without any UI) from an administrator command 
 | `/SP-` | Disables the "This will install..." startup prompt. |
 | `/CLOSEAPPLICATIONS` | Asks running apps to close if they block files. |
 | `/NOCANCEL` | Prevents the user from canceling the installation. |
+| `/LANG=<language>` | Selects the installer language without showing the **Select Setup Language** dialog: `english` or `chinesesimplified`. |
 
 ## Security & Antivirus Setup
 
