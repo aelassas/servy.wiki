@@ -72,7 +72,7 @@ If health-monitoring is disabled, the failure program will run when the **child 
 - `--recoveryAction`: Recovery action on failure. Options: `None`, `RestartService`, `RestartProcess`, `RestartComputer`.
 - `--recoveryOnCleanExit`: Enable recovery actions even if the process exits with a clean exit code (0). (*Available starting from Servy 8.4*)
 - `--maxRestartAttempts`: Maximum restart attempts on failure.
-- `--heartbeatUrl`: Absolute URL for out-of-band diagnostic heartbeat pings. This is a sensitive option: prefer the `SERVY_HEARTBEAT_URL` environment variable (v10.4+), which takes precedence over `--heartbeatUrl` when both are set (see [Security](https://github.com/aelassas/servy/wiki/Security) for the full list of sensitive fields).
+- `--heartbeatUrl`: Absolute URL for out-of-band diagnostic heartbeat pings. This is a sensitive option: prefer the `SERVY_HEARTBEAT_URL` environment variable (v10.4+), which takes precedence over `--heartbeatUrl` when both are set (see [Security](./Security) for the full list of sensitive fields).
 - `--heartbeatUrlTimeoutSeconds`: Timeout in seconds for the heartbeat URL request.
 - `--enableHeartbeatUrlFlags`: Appends `/start` to the Heartbeat URL when the service starts and when the process is healthy again after failed checks, and `/fail` when the process fails (right before any recovery action runs, or when the service stops on an error exit).
 - `--failureProgramPath`: Path to an optional program to execute if all recovery attempts fail.

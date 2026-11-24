@@ -380,7 +380,7 @@ The `aes_iv.dat` file holds the static IV used by the legacy v1 cipher format (S
 
 Because the encryption is tied to your specific Windows installation, you cannot copy the `.dat` files to a new server.
 
-To move Servy to a new PC, use [Servy-Dump.ps1 and Servy-Restore.ps1](https://github.com/aelassas/servy/wiki/Backup-Restore-&-VM-Cloning) to export and import your service configurations. If you attempt to copy the `.dat` files to a new machine, Servy will fail to decrypt any of the sensitive fields.
+To move Servy to a new PC, use [Servy-Dump.ps1 and Servy-Restore.ps1](./Backup-Restore-&-VM-Cloning) to export and import your service configurations. If you attempt to copy the `.dat` files to a new machine, Servy will fail to decrypt any of the sensitive fields.
 
 ## Best Practices
 
