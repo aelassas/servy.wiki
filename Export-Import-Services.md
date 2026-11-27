@@ -396,4 +396,4 @@ If the file is missing, malformed, blocked by the local-path guard, or contains 
 
 If the configuration is valid, it is saved to the Servy database and the service is installed if the `-Install` switch is provided.
 
-Under the same conditions the cmdlet throws; wrap the call in `try/catch` as with `Export-ServyServiceConfig`.
+If the file is missing, malformed, blocked by the local-path guard, or contains an invalid field, no service is created and the cmdlet throws; wrap the call in `try/catch` as with `Export-ServyServiceConfig`.
