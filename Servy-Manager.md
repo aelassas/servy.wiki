@@ -72,18 +72,18 @@ Servy writes logs to both the Windows Event Log and log files in `%ProgramData%\
 
 ## Display Language
 
-Servy Manager is available in English and in Simplified Chinese. The CLI, the PowerShell module, the log files and the Windows Event Log entries are in English only. The installer is available in English and in Simplified Chinese, see [Installer Language](Installation-Guide#installer-language).
+Servy Manager is available in English, Simplified Chinese, French, German, Spanish and Japanese. The CLI, the PowerShell module, the log files and the Windows Event Log entries are in English only. The installer is available in the same languages, see [Installer Language](Installation-Guide#installer-language).
 
 Choose the language in one of two ways:
 
-- **Language menu:** pick **Follow system language**, **English** or **简体中文 (Chinese, Simplified)**. Servy Manager asks for confirmation first, because it restarts to apply the language and any input that is not saved is lost. Choose **Yes** to save the language and restart, or **No** to keep the current language; nothing is saved then.
-- **`--lang` option:** start the app with `Servy.Manager.exe --lang zh-CN`, `Servy.Manager.exe --lang en` or `Servy.Manager.exe --lang system`. The form `--lang=zh-CN` works too. The option takes precedence over the saved choice and replaces it, so later starts without the option use the same language. It does not restart anything: the app simply starts in that language. An unsupported value is ignored and reported as a warning in `Servy.Manager.log`.
+- **Language menu:** pick **Follow system language**, **English**, **简体中文 (Chinese, Simplified)**, **Français (French)**, **Deutsch (German)**, **Español (Spanish)** or **日本語 (Japanese)**. Servy Manager asks for confirmation first, because it restarts to apply the language and any input that is not saved is lost. Choose **Yes** to save the language and restart, or **No** to keep the current language; nothing is saved then.
+- **`--lang` option:** start the app with `Servy.Manager.exe --lang zh-CN`, `Servy.Manager.exe --lang fr`, `Servy.Manager.exe --lang de`, `Servy.Manager.exe --lang es`, `Servy.Manager.exe --lang ja`, `Servy.Manager.exe --lang en` or `Servy.Manager.exe --lang system`. A regional culture name selects its language too (`--lang fr-CA`, `--lang de-AT`, `--lang es-MX`). The form `--lang=zh-CN` works too. The option takes precedence over the saved choice and replaces it, so later starts without the option use the same language. It does not restart anything: the app simply starts in that language. An unsupported value is ignored and reported as a warning in `Servy.Manager.log`.
 
 The language is shared with the Servy Desktop App: a change made here, from the menu or with `--lang`, is saved for both apps, so they display the same language. If the setting cannot be saved for the other app, a warning is written to the log and only this app changes. The other app picks it up the next time it starts. When this app opens the Servy Desktop App to create or edit a service, it passes the language saved in its own settings with `--lang`, and **Open Manager** in the Desktop App does the same for this app, so the app that opens shows the same language even when the two apps are not in the same folder.
 
-**Follow system language** uses the Windows display language of the signed-in user: a Simplified Chinese display language gives Simplified Chinese, any other display language gives English.
+**Follow system language** uses the Windows display language of the signed-in user: a Simplified Chinese, French, German, Spanish or Japanese display language gives that language, whatever its region (`fr-FR`, `fr-CA`, `de-DE`, `de-AT`, `de-CH`, `es-ES`, `es-MX`, `es-419`, `ja-JP`, ...), and any other display language gives English.
 
-The choice is stored in the `Language` setting (`system`, `en` or `zh-CN`) of `appsettings.manager.json` (`Servy.Manager.exe.config` for the .NET Framework 4.8 build), see [Manager App Settings](Advanced-Configuration#manager-app-settings). Changing the language does not change how numbers and dates are formatted: they keep following the Windows regional format.
+The choice is stored in the `Language` setting (`system`, `en`, `zh-CN`, `fr`, `de`, `es` or `ja`) of `appsettings.manager.json` (`Servy.Manager.exe.config` for the .NET Framework 4.8 build), see [Manager App Settings](Advanced-Configuration#manager-app-settings). Changing the language does not change how numbers and dates are formatted: they keep following the Windows regional format.
 
 ## Availability
 
