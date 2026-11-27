@@ -371,7 +371,7 @@ Yes. When the service receives a stop request, Servy sends a `Ctrl+C` console co
 
 ### Does Servy make requests for additional service shutdown time?
 
-Yes. Servy explicitly requests extra time from the SCM when the configured start/stop timeout exceeds a threshold (configurable) using the standard `RequestAdditionalTime` mechanism.
+Yes. While a service stops, Servy keeps asking the SCM for more time with the standard `RequestAdditionalTime` mechanism for as long as it is still waiting: for a synchronous pre-stop hook, for the child process tree to exit, and for leftover hook processes. Each request is `Timing:ScmAdditionalTimeMs` long (default 15000 ms, see [Advanced Configuration](./Advanced-Configuration)). At startup, Servy asks once for the Start Timeout plus 10 seconds when the Start Timeout is longer than 20 seconds; that 20-second threshold is fixed, not configurable.
 
 ### When exactly does the Pre-Shutdown signal occur?
 
