@@ -17,7 +17,7 @@ Applications written in Node.js, Python, Java, Go, PHP, Ruby, Rust, or similar e
 
 * **Logoff:** When the user logs off, Windows ends all processes in that session, including the application.
 * **Reboot:** After a restart, the application does not run until someone logs in and starts it manually.
-* **Crashes and hangs:** If the process exits unexpectedly or stops responding, nothing restarts it.
+* **Crashes:** If the process exits unexpectedly, nothing restarts it.
 * **Output growth:** If console output is redirected to a file, the file grows without limit unless something rotates it.
 
 A Windows service wrapper registers an ordinary executable with the Windows Service Control Manager (SCM) and runs it as a service. The application then starts at boot, runs without a logged-in user, and is restarted on failure, without any change to its source code.
@@ -31,7 +31,7 @@ Servy covers the basics of running an executable as a service, plus the operatio
 | Problem | How Servy addresses it |
 | --- | --- |
 | **Application stops at logoff or does not start after reboot** | Runs the application as a Windows service in Session 0. It starts at boot, before any user logs in, on both x64 and ARM64. |
-| **Application crashes or hangs** | Monitors the process with health checks and heartbeats, restarts it according to a configurable recovery policy, and sends failure alerts through Windows notifications or email. |
+| **Application crashes or exits** | Monitors the process with health checks and heartbeats, restarts it according to a configurable recovery policy, and sends failure alerts through Windows notifications or email. |
 | **Child processes left running after a stop** | Stops the application with a `Ctrl+C` or close-window signal, forwards the stop request to its child processes, and terminates any that remain. |
 | **Log files that grow without limit** | Writes stdout and stderr to files and rotates them by size or by date. |
 | **Limited visibility into running services** | Servy Manager shows CPU and RAM usage graphs, live console output, the status of service dependencies, and searchable logs. |
@@ -51,7 +51,7 @@ Servy covers the basics of running an executable as a service, plus the operatio
 
 **Reliability**
 
-* Restart the process automatically when it crashes, hangs, or stops, based on health checks.
+* Restart the process automatically when it crashes or stops, based on health checks.
 * Send heartbeat pings to an external URL such as [healthchecks.io](https://healthchecks.io/).
 * Stop processes cleanly: `Ctrl+C` for console apps, a close request for GUI apps, `Ctrl+C` propagation to child processes, and force termination when a process does not respond.
 * Terminate the whole process tree on stop so that no orphaned processes remain.
