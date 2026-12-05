@@ -298,7 +298,7 @@ Yes, Servy can redirect `stdout/stderr` to log files with automatic rotation bas
 
 ### Is there a way to view service logs in real time?
 
-Yes, Servy Manager includes a log viewer with filtering and search, so you can quickly diagnose issues without leaving the app.
+Yes. The **Console** tab of Servy Manager streams a service's `stdout` and `stderr` live, after loading recent history, and has a filter box. The **Logs** tab searches the Servy entries in the Windows Event Log by level, date range and keyword; press **F5** to re-run the search. See [Servy Manager](./Servy-Manager#console).
 
 ### Can Servy send notifications or emails on service failures or restarts?
 
