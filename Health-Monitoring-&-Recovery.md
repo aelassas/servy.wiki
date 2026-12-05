@@ -24,7 +24,7 @@ Servy includes **built-in health monitoring** to ensure that your services are r
 
 If you are getting started, here are the core behaviors of the Servy health monitor:
 
-- **Heartbeats are Liveness Checks:** Servy checks if your process is running and responding every **30 seconds** (default).
+- **Heartbeats are Liveness Checks:** Servy checks if your process is still running every **30 seconds** (default).
 - **Consecutive Failures Only:** Recovery is only triggered if the service fails $N$ times **in a row**. A single successful heartbeat resets the transient failure counter to zero.
 - **The "Flapping" Protection:** Servy doesn't forget failures immediately. The persistent restart counter only resets to zero after the service has been stable (running without issue) for a specific **Probationary Period**.
 - **Reboot Persistence:** If Servy restarts the computer to fix a service, it **remembers** how many times it has tried to fix it across reboots. This prevents your machine from entering an infinite reboot loop.
@@ -38,7 +38,7 @@ The "Recovery" tab in the desktop app lets you configure automated health-monito
 
 Here are the available recovery options:
 
-  - **Heartbeat Interval**: optional, default is 30 seconds. This is the frequency at which Servy checks if the service is responsive. A heartbeat is an internal liveness check (process existence and state), not an application-level health probe. Minimum is 5 seconds, maximum is 86400 seconds (24 hours).
+  - **Heartbeat Interval**: optional, default is 30 seconds. This is the frequency at which Servy checks if the child process is still running. A heartbeat is an internal liveness check (process existence and state), not an application-level health probe. Minimum is 5 seconds, maximum is 86400 seconds (24 hours).
   - **Max Failed Checks**: optional, default is 3. The number of consecutive failed checks allowed before triggering a recovery action. Minimum is 1, maximum is 100000.
   - **Recovery Action**: optional. Defines what happens when health checks fail. Options:
     - `RestartService` (default): restart the service
@@ -169,7 +169,7 @@ The service monitors the child process using a periodic heartbeat timer to filte
 - **Failed Checks:** If the process is missing, has crashed, or exited cleanly while `RecoveryOnCleanExit` is enabled, a memory-based counter (`_failedChecks`) increments. (By default, a clean exit code of 0 stops the service intentionally).
 - **Transient Reset:** If the process returns to a healthy state and the current failure count is greater than 0, the memory counter is immediately reset to `0`. This ensures that occasional missed heartbeats do not accumulate over long periods; recovery is only triggered by **consecutive** failures.
 - **Persistence Sync:** When the process is healthy, the persistent `restartAttempts` counter is reset to `0` only if it is determined to be **expired**. A counter is considered expired if the time it was last written (the last recorded failure) is longer ago than the calculated **Adaptive Stability Window**. This ensures that the failure history is only cleared after a proven period of consistent uptime, rather than being wiped by a single "lucky" heartbeat from a "flapping" service.
-- **Threshold:** Recovery is only triggered after the number of consecutive failures reaches `MaxFailedChecks`. This prevents unnecessary restarts due to momentary OS hiccups or slow process responses.
+- **Threshold:** Recovery is only triggered after the number of consecutive failures reaches `MaxFailedChecks`. This prevents unnecessary restarts due to momentary OS hiccups.
 - **Purpose:** This dual-reset strategy ensures the watchdog is sensitive to immediate crashes but forgiving of intermittent, non-critical hiccups.
 
 ### Recovery Orchestration (The Gatekeeper)
@@ -254,7 +254,7 @@ For example, if a service has a **1-minute detection window** ($60\text{s}$), it
 For every heartbeat cycle, Servy follows this decision-making process:
 
 1. **The Heartbeat Check**
-   - Servy checks the liveness of the child process (process existence and responsiveness).
+   - Servy checks the liveness of the child process (whether it still exists and has not exited).
 
 2. **IF HEALTHY:**
    - **Transient Reset:** The memory-based `_failedChecks` counter is immediately reset to `0`.
