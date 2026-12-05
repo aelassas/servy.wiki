@@ -52,7 +52,7 @@ This view is especially useful for understanding startup and shutdown order, dia
 
 ### Logs
 
-Servy writes logs to both the Windows Event Log and log files in `%ProgramData%\Servy\logs`, and its built-in log viewer lets you inspect them in real time directly from the GUI.
+The Servy services write their logs to both the Windows Event Log and log files in `%ProgramData%\Servy\logs`. The Logs tab searches the Servy entries in the Windows Event Log by level, date range and keyword; press **F5** to re-run the search. It does not show the log files.
 
 <img alt="servy-manager-logs" src="https://github.com/user-attachments/assets/53eba82a-a879-4aa6-8af8-68928fa5aa5a" />
 
