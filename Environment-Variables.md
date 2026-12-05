@@ -27,7 +27,7 @@ This makes it possible to reference existing system variables, user-defined vari
 
 ## Environment Variable Expansion
 
-Servy uses a sophisticated expansion engine that allows variables to reference each other. The resolution follows this specific order:
+Variables can reference each other. Servy resolves them in this order:
 
 1. **System Environment:** All current system and process environment variables are loaded first. Since v10.2, the service first brings them up to date with the System variables in the registry (`HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Environment`), so a System variable **added or changed** in Windows is seen without restarting the machine (a removed one is dropped by the apps only, not by the service) - see the note below.
 2. **Custom Overrides:** Variables defined in the **Environment Variables** field (or `--envVars`) are added next. If a custom variable has the same name as a system variable, the **custom value wins**.
