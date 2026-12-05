@@ -81,13 +81,12 @@ Possible causes & fixes:
 
 ## Health Checks Failing Too Soon
 
-This happens when Servy thinks the app is unhealthy even though it's slow to start or performs heavy initialization.
+This happens when the heartbeat reports failures soon after the service starts. The heartbeat only checks whether the wrapped process is still running, so a slow start or a long initialization never fails a check by itself.
 
 Possible causes & fixes:
 
 * **Wrapped process exiting on startup:** Servy's heartbeat checks whether the wrapped process is still running, not an HTTP health endpoint. If the heartbeat trips, it almost always means the process crashed or exited. Check `stdout`/`stderr` logs for the actual error.
-* **Startup time exceeds initialization window:** Default is `30s × 3 = 90s` before recovery fires. If your app needs longer, increase `HeartbeatInterval` or `MaxFailedChecks`.
-* **Slow warm-up or initialization:** If your app fails to come up within the heartbeat budget because of a heavy initialization step (loading ML models, opening a SQL connection pool, etc.), move that step to a Pre-Launch hook so it completes BEFORE the main process is considered started.
+* **Process exits until a dependency is ready:** If the app exits when a database or another service is not reachable yet, make the app retry instead of exiting, or add the other service as a dependency (see [Service Dependencies](./Service-Dependencies)).
 
 ## Process Starts but Exits Immediately
 
