@@ -126,7 +126,7 @@ By default, services are installed to run under the **LocalSystem** account.
 Keep in mind:
 * Network access may differ from your user account
 * Mapped drives are not available
-* Environment variables must be system-wide
+* User environment variables of your own account are not visible to the service; define what the app needs with `--envVars` (see [Environment Variables](./Environment-Variables)) or as System variables
 
 If your application needs access to network shares, databases, or restricted folders, configure a **dedicated service account** instead of running under the default **LocalSystem** account.
 
@@ -827,7 +827,7 @@ Once Kopia is running as a service (server mode), use Kopia's internal Policy sy
 * Uses mapped network drives
 * Insufficient NTFS permissions
 
-**Fix:** Use a dedicated service account and system-wide environment variables.
+**Fix:** Use a dedicated service account, and define the variables the app needs with `--envVars` or as System variables.
 
 ### No logs are produced
 * App logs to relative paths
@@ -842,7 +842,7 @@ If your application can be started from the command line, Servy can run it as a 
 
 If it cannot, Servy will not hide the problem. It will surface it clearly through logs and exit codes.
 
-* **Environment Variables:** If your application relies on specific environment variables (like `JAVA_HOME`), ensure they are set as System variables, as services run under the SYSTEM account by default.
+* **Environment Variables:** If your application relies on specific environment variables (like `JAVA_HOME`), ensure they are defined for the service with `--envVars` or set as System variables, as services run under the SYSTEM account by default.
 * **Logging:** Use the Servy Desktop App (or `--stdout`, `--stderr` and the rotation options of `servy-cli install`) to capture `stdout`/`stderr` and configure log rotation, and the Console tab of Servy Manager to follow the output live. See [Logging & Log Rotation](./Logging-&-Log-Rotation).
 * **Permissions:** Ensure the service account has NTFS **Modify** permissions for the application's startup directory. Servy gives it the access it needs under `%ProgramData%\Servy` automatically when the service is installed (v10.2+). See [Executable Permission Hardening](./Security#executable-permission-hardening).
 
