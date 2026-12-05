@@ -103,7 +103,7 @@ The main use case is running non-service apps as proper Windows services in a re
 
 This is useful when you have background apps like web servers, workers, schedulers, or long-running tools written in Node.js, Python, Go, or .NET. For example, an internal REST API, a background job processor, a file watcher that syncs data, a message queue consumer, a local build agent, a monitoring or metrics collector, or an automation tool that needs to run continuously in the background.
 
-These types of applications usually need to start automatically on boot, restart if they crash or hang, run under specific local or domain accounts, expose logs for troubleshooting, and shut down cleanly during reboots or deployments without leaving orphaned processes behind.
+These types of applications usually need to start automatically on boot, restart if they crash or stop, run under specific local or domain accounts, expose logs for troubleshooting, and shut down cleanly during reboots or deployments without leaving orphaned processes behind.
 
 Servy is intended for developers, IT administrators, and power users who want more control and visibility than basic service wrappers provide, especially around logging, lifecycle hooks, health checks, and monitoring.
 
