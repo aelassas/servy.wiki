@@ -49,7 +49,7 @@ This guide explains how to fine-tune the Servy ecosystem, from application refre
 
 ## Logging Configuration
 
-Servy uses a dual-channel logging engine that writes to both the **Windows Event Log** (for high-level monitoring) and **local flat files** (for detailed diagnostics).
+The Servy Windows service wrapper, the Servy host service and the Restarter write to both the **Windows Event Log** (for high-level monitoring) and **local flat files** (for detailed diagnostics). The Desktop App, Servy Manager and the CLI write their log to a local file only.
 
 **Log Directory:** `%ProgramData%\Servy\logs\`
 
@@ -63,6 +63,8 @@ Determines output verbosity. Values are case-insensitive.
 | **WARN** | **Both** | Logs non-fatal issues like slow shutdowns or configuration typos. |
 | **ERROR** | **Both** | Logs critical failures, crashes, or access denied errors. |
 | **NONE** | **None** | Disables the logging engine entirely. |
+
+The **Target** column applies to the three services. In the Desktop App, Manager and CLI every level is written to the log file only.
 
 ### Log Rolling Interval (`LogRollingInterval`)
 Determines how often a new log file is created. Available from Servy v7.8+.
