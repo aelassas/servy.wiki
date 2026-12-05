@@ -89,7 +89,7 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-If your app runs correctly from a terminal, it will run correctly as a service using this pattern.
+If your app runs correctly from a terminal, this pattern is usually all it needs; see [Works in terminal but not as a service](#works-in-terminal-but-not-as-a-service) for the cases where the service account makes a difference.
 
 ### Example: Run a simple HTTP server
 
@@ -102,7 +102,7 @@ servy-cli install `
   --startupType="Automatic"
 ```
 
-If `node server.js` works in your terminal, this service will work.
+If `node server.js` works in your terminal under the same account, this service runs it the same way.
 
 ## How Servy Runs Your App
 
@@ -354,7 +354,7 @@ servy-cli install `
 
 ### Run a PocketBase Instance as a Service
 
-PocketBase is a single-file backend that is highly effective when run as a service.
+PocketBase is a single-file backend, so it needs no other process to run as a service.
 
 ```powershell
 servy-cli install `
@@ -778,7 +778,7 @@ servy-cli install `
 This way, you can run either scripts or compiled OCaml apps as Windows services using Servy.
 
 ### Run Kopia as a Service
-Setting up Kopia as a Windows service is a smart move. It ensures your backups run in the background without needing a user to be logged in, and using Servy makes the process straightforward.
+Running Kopia as a Windows service keeps your backups running in the background without a logged-on user, and Servy makes the setup straightforward.
 
 To keep your backup server credentials safe from being exposed in command-line histories, logs, or process enumeration tools, pass the startup parameters securely using the `SERVY_PROCESS_PARAMETERS` environment variable (starting from Servy v8.5):
 
