@@ -53,6 +53,9 @@ The Servy Windows service wrapper, the Servy host service and the Restarter writ
 
 **Log Directory:** `%ProgramData%\Servy\logs\`
 
+> [!NOTE]
+> The log directory is inside the Servy vault, which only `SYSTEM` and `Administrators` can access. Open the log files from an elevated editor or PowerShell session; access granted through Windows Explorer's **Continue** prompt is removed the next time the Desktop App or Servy Manager starts. See [Why does my editor show "not authorized" / "Access is denied" for `%ProgramData%\Servy\logs`?](./FAQ#why-does-my-editor-show-not-authorized--access-is-denied-for-programdataservylogs-after-opening-servy-or-servy-manager)
+
 ### Logging Levels (`LogLevel`)
 Determines output verbosity. Values are case-insensitive.
 

@@ -54,6 +54,7 @@
 
 1. [Can I capture stdout and stderr logs?](#can-i-capture-stdout-and-stderr-logs)
 1. [Is there a way to view service logs in real time?](#is-there-a-way-to-view-service-logs-in-real-time)
+1. [Why does my editor show "not authorized" / "Access is denied" for `%ProgramData%\Servy\logs` after opening Servy or Servy Manager?](#why-does-my-editor-show-not-authorized--access-is-denied-for-programdataservylogs-after-opening-servy-or-servy-manager)
 1. [Can Servy send notifications or emails on service failures or restarts?](#can-servy-send-notifications-or-emails-on-service-failures-or-restarts)
 1. [Does Servy provide CPU and RAM monitoring?](#does-servy-provide-cpu-and-ram-monitoring)
 1. [How do I monitor my service using a Heartbeat URL?](#how-do-i-monitor-my-service-using-a-heartbeat-url)
@@ -299,6 +300,32 @@ Yes, Servy can redirect `stdout/stderr` to log files with automatic rotation bas
 ### Is there a way to view service logs in real time?
 
 Yes. The **Console** tab of Servy Manager streams a service's `stdout` and `stderr` live, after loading recent history, and has a filter box. The **Logs** tab searches the Servy entries in the Windows Event Log by level, date range and keyword; press **F5** to re-run the search. See [Servy Manager](./Servy-Manager#console).
+
+### Why does my editor show "not authorized" / "Access is denied" for `%ProgramData%\Servy\logs` after opening Servy or Servy Manager?
+
+**Cause:**
+Servy hardens its vault, `%ProgramData%\Servy` (which holds `db\`, `security\` and `logs\`), so that only `NT AUTHORITY\SYSTEM` and `BUILTIN\Administrators` have access to it. A service account gets nothing on the vault root, `db\`, `security\` or `logs\`: it can only read Servy's binaries and settings files and write in its own service log folder, `logs\services\<ServiceName>\` (see [Executable Permission Hardening](./Security#executable-permission-hardening)).
+
+Because Windows UAC runs desktop apps with a split token, unelevated processes - such as Windows Explorer or a normal VS Code window - do not have the `BUILTIN\Administrators` group enabled. When you open `%ProgramData%\Servy` in Windows Explorer and click **Continue**, Explorer changes the NTFS permissions by adding an explicit `Allow` entry for your personal user account. Every time the Servy Desktop App (`Servy.exe`) or Servy Manager (`Servy.Manager.exe`) starts, and on every elevated start of the Servy CLI, Servy secures the vault again: it removes every explicit entry for a principal other than `Administrators` and `Local System` from the vault and everything in it, then grants each service account its access again. That removes the entry Explorer added, and an unelevated editor loses access to the log files.
+
+**How to view or live-tail logs reliably:**
+
+1. **Launch a dedicated elevated VS Code instance (recommended if you already have normal VS Code windows open):**
+   Open **PowerShell** or **Windows Terminal as Administrator** and run:
+   ```powershell
+   code --user-data-dir="$env:TEMP\vscode-admin" "$env:ProgramData\Servy\logs"
+   ```
+   *Why `--user-data-dir` is needed:* VS Code routes new windows to an existing main process per user data directory. If an unelevated VS Code instance is already running, launching `code` without `--user-data-dir` hands the window off to the unelevated instance. Passing a separate directory keeps an isolated elevated instance that keeps its access across Servy restarts. (To open another window in that same elevated instance, pass `-n` with the same `--user-data-dir`.)
+
+2. **Tail logs directly in an elevated PowerShell session:**
+   ```powershell
+   Get-Content "$env:ProgramData\Servy\logs\Servy.Manager.log" -Wait -Tail 50
+   ```
+   The other log files in the same folder are `Servy.log` (Desktop App), `Servy.CLI.log`, `Servy.Service.log` and `Servy.Host.log`; each service's own logs are under `logs\services\<ServiceName>\`.
+
+3. **Launch another editor as Administrator** (for example, Notepad++ via **Run as administrator**) and open the log file from there.
+
+*(Avoid using Windows Explorer's **Continue** prompt on `%ProgramData%\Servy`: it grants your unelevated user account access to the whole vault, `security\` and `db\` included, until Servy next secures the vault.)*
 
 ### Can Servy send notifications or emails on service failures or restarts?
 
