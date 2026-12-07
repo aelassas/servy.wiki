@@ -321,7 +321,7 @@ Because Windows UAC runs desktop apps with a split token, unelevated processes -
    ```powershell
    Get-Content "$env:ProgramData\Servy\logs\Servy.Manager.log" -Wait -Tail 50
    ```
-   The other log files in the same folder are `Servy.log` (Desktop App), `Servy.CLI.log`, `Servy.Service.log` and `Servy.Host.log`; each service's own logs are under `logs\services\<ServiceName>\`.
+   The other log files in the same folder are `Servy.log` (Desktop App), `Servy.CLI.log` and `Servy.Host.log`. Each service's own logs, `Servy.Service.log` (the service wrapper) and `Servy.Restarter.log`, are under `logs\services\<ServiceName>\`.
 
 3. **Launch another editor as Administrator** (for example, Notepad++ via **Run as administrator**) and open the log file from there.
 
