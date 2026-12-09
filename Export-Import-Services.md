@@ -116,6 +116,8 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 | StartupDirectory | string? | No | Optional startup directory for the service executable. |
 | Parameters | string? | No | Optional parameters to pass to the service executable. |
 | StartupType | int? | No | Startup type of the service (integer value from [StartupType](#startuptype) table). |
+| PreserveServiceState | bool? | No | When true, the service's Windows startup type follows its Start, Restart and Stop actions through Servy (the `PreservedStartupType` while it runs, `Manual` while it is stopped), so it comes back after a reboot in the state it was last left in through Servy. See [Preserve Service State Across System Reboots](./Servy-Desktop-App#preserve-service-state-across-system-reboots). Default is false. |
+| PreservedStartupType | int? | No | The automatic startup type applied when the service is started or restarted through Servy while `PreserveServiceState` is true: `2` (Automatic) or `5` (AutomaticDelayedStart) from the [StartupType](#startuptype) table. Default is `2`. |
 | Priority | int? | No | Process priority of the service (integer value from [Priority](#priority) table). |
 | CpuAffinity | string? | No | Logical CPUs the process may run on, as a core list/range or hex mask (e.g. `0-3,8` or `0xFF00`). |
 | StdoutPath | string? | No | Optional path for the standard output log. |
@@ -170,6 +172,9 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
 > [!IMPORTANT]
 > `Password` and `RunAsLocalSystem` are never exported or imported. `UserAccount` is exported only for a passwordless account (LocalService, NetworkService, `NT SERVICE\<name>`, `IIS APPPOOL\<pool>` or a gMSA (`DOMAIN\name$`)), or a local user account with no stored password, on a service that does not run as LocalSystem. On import, a passwordless `UserAccount` is **kept** and the service runs under it. A local user account (`.\name` or `MACHINE\name`) with a blank password is treated the same way, but only when `LimitBlankPasswordUse` is `0` on the importing machine and a blank-password logon for the account succeeds there; setting `LimitBlankPasswordUse` to `0` is not recommended (see [Local Accounts with a Blank Password](./Security#7-local-accounts-with-a-blank-password-limitblankpassworduse)). Any other account in the file is **discarded** (the service is reset to a password-less **LocalSystem** baseline). Either way an informational notice is logged; re-enter an account that needs a password manually after import. When the service already exists, an imported passwordless account replaces its stored account and password. When the file names no such account, a stored passwordless account (one an export would have written) is cleared and the service is reset to LocalSystem, while a stored account that has a password is kept together with its password. `Pid`, `PreviousStopTimeout`, `ActiveStdoutPath`, `ActiveStderrPath`, `RestartAttempts` and `RestartAttemptsUpdatedAtTicks` are silently ignored and cannot be set through an import file.
 
+> [!NOTE]
+> On import, any `PreservedStartupType` other than `5` becomes `2`. When `PreserveServiceState` is true and `PreservedStartupType` is missing, an automatic `StartupType` (`2` or `5`) is used for it, and `StartupType` is replaced by the preserved type, which is what an export of such a service writes. When the import installs or updates the service, a new service is created with the `Manual` startup type, and an existing one gets the preserved type while it is running and `Manual` while it is stopped (unchanged while it is starting, stopping or paused).
+
 #### StartupType
 
 | Value | Name      | Description |
@@ -220,6 +225,8 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   <StartupDirectory>C:\Program Files\TestService</StartupDirectory>
   <Parameters>-arg1 -arg2</Parameters>
   <StartupType>2</StartupType>
+  <PreserveServiceState>false</PreserveServiceState>
+  <PreservedStartupType>2</PreservedStartupType>
   <Priority>1</Priority>
   <CpuAffinity>0-3,8</CpuAffinity>
   <StdoutPath>C:\Logs\TestService_out.log</StdoutPath>
@@ -284,6 +291,8 @@ Only the **Name** and **ExecutablePath** fields are required; all others are opt
   "StartupDirectory": "C:\\Program Files\\TestService",
   "Parameters": "-arg1 -arg2",
   "StartupType": 2,
+  "PreserveServiceState": false,
+  "PreservedStartupType": 2,
   "Priority": 1,
   "CpuAffinity": "0-3,8",
   "StdoutPath": "C:\\Logs\\TestService_out.log",

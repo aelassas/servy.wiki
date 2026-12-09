@@ -123,6 +123,23 @@ Copyright © 2026 Akram El Assas. All rights reserved.
                                   AutomaticDelayedStart, Manual, Disabled. Defaults to
                                   Automatic.
 
+  --preserveServiceState          Preserve the service state across system reboots.
+                                  When enabled, starting or restarting the service
+                                  through Servy sets its startup type to the one given
+                                  by --preservedStartupType, and stopping it through
+                                  Servy sets it to Manual, so after a reboot the
+                                  service runs only if it was running before. A new
+                                  service is installed with the Manual startup type,
+                                  and --startupType is not used. Starts and stops from
+                                  services.msc or sc.exe, crashes and OS shutdowns
+                                  leave the startup type unchanged. Default is false.
+
+  --preservedStartupType          The automatic startup type applied when the service
+                                  is started or restarted through Servy while
+                                  --preserveServiceState is enabled. Options:
+                                  Automatic, AutomaticDelayedStart. Defaults to
+                                  Automatic.
+
   --priority                      Process priority level. Options: Idle, BelowNormal,
                                   Normal, AboveNormal, High, RealTime. Defaults to
                                   Normal.
@@ -532,7 +549,7 @@ Copyright © 2026 Akram El Assas. All rights reserved.
 
 ### One service
 
-Pass `--name` (or `-n`) to print every stored setting of a single service, grouped by category. The service name comes first, then its live status and process id, then the rest. A category whose section trigger or path is unconfigured is omitted entirely, so features or hooks you never configured cost no screen space. Categories with active feature triggers (such as `Logs`, `Recovery`, and the hook sections) render all of their rows, displaying `-` for unset fields. The categories built only from optional paths and values: `Logs` (when stdout/stderr are blank), `Recovery` (when health monitoring is disabled), `Failure Program`, `Pre-Launch`, `Post-Launch`, `Pre-Stop` and `Post-Stop`, are omitted when inactive. Every on/off setting reads `Yes` or `No`; `Status`, `Startup Type`, `Priority`, `Rotation Period` and `Recovery` are printed as invariant enum names that are never localized, so they stay safe to parse. `Status` uses the same tokens the [`status`](#additional-commands) command prints.
+Pass `--name` (or `-n`) to print every stored setting of a single service, grouped by category. The service name comes first, then its live status and process id, then the rest. A category whose section trigger or path is unconfigured is omitted entirely, so features or hooks you never configured cost no screen space. Categories with active feature triggers (such as `Logs`, `Recovery`, and the hook sections) render all of their rows, displaying `-` for unset fields. The categories built only from optional paths and values: `Logs` (when stdout/stderr are blank), `Recovery` (when health monitoring is disabled), `Failure Program`, `Pre-Launch`, `Post-Launch`, `Pre-Stop` and `Post-Stop`, are omitted when inactive. Every on/off setting reads `Yes` or `No`; `Status`, `Startup Type`, `Preserved Startup Type`, `Priority`, `Rotation Period` and `Recovery` are printed as invariant enum names that are never localized, so they stay safe to parse. `Status` uses the same tokens the [`status`](#additional-commands) command prints.
 
 ```text
 PS> servy-cli show -n telegraf
@@ -542,6 +559,8 @@ Pid                             : 7312
 Display Name                    : Telegraf Agent
 Description                     : Metrics collection agent
 Startup Type                    : AutomaticDelayedStart
+Preserve Service State          : No
+Preserved Startup Type          : Automatic
 Priority                        : Normal
 Executable                      : C:\Program Files\telegraf\telegraf.exe
 Startup Dir                     : C:\Program Files\telegraf
@@ -587,6 +606,8 @@ Pid                             : 7312
 Display Name                    : Telegraf Agent
 Description                     : Metrics collection agent
 Startup Type                    : AutomaticDelayedStart
+Preserve Service State          : No
+Preserved Startup Type          : Automatic
 Priority                        : Normal
 Executable                      : C:\Program Files\telegraf\telegraf.exe
 Startup Dir                     : C:\Program Files\telegraf
@@ -666,6 +687,8 @@ backup-agent  Backup Agent  Nightly backup job  Manual        Stopped  -
 * `import`: Import a Windows service configuration into Servy's database and optionally install it.
 * `show`: Show a Servy Windows service configuration in a human-readable form, or list all services when no name is given. Encrypted fields are masked unless `--decrypt` is passed.
 * `--version`: Show CLI version (it's a global flag).
+
+For a service installed with `--preserveServiceState`, `start` and `restart` set the startup type given by `--preservedStartupType` before the service starts and set it back to `Manual` if the start fails, and `stop` sets `Manual` once the service has stopped (a stop that fails or times out leaves it unchanged). `restart` never sets `Manual` in its stop phase. `start` and `restart` also start such a service when it was set to `Disabled` outside Servy, which they refuse for any other service. Starts and stops through `services.msc` or `sc.exe`, and crashes, leave the startup type unchanged, and the option does not change dependent services. See [Preserve Service State Across System Reboots](./Servy-Desktop-App#preserve-service-state-across-system-reboots).
 
 ## Tips
 * Always run the CLI with Administrator privileges when executing commands that modify Windows services.

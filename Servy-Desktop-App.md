@@ -44,6 +44,25 @@ This tab lets you configure the main service properties such as name, descriptio
 
 For more details on CPU affinity, see the [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy).
 
+#### Preserve Service State Across System Reboots
+
+Check **Preserve service state across system reboots**, directly under **Startup Type**, to have a service come back after a reboot in the state it was last left in through Servy: running if it was running, stopped if it was stopped. While the box is checked, the **Startup Type** combo box is disabled, and the combo box under the box (tooltip: **Startup type applied when the service is started**) selects the automatic startup type the service gets whenever it is started: **Automatic (default)** or **Automatic (delayed start)**. The info button next to it summarizes the rules below.
+
+With the option on, Servy sets the Windows Startup Type of the service as follows:
+
+- **Install:** a new service is created with the **Manual** startup type. Installing over an existing service sets the selected automatic type if the service is running and **Manual** if it is stopped. While it is starting, stopping or paused, its startup type is left unchanged.
+- **Start:** sets the selected automatic type before the service is started, and sets **Manual** again if the start fails. A service that was set to **Disabled** outside Servy is started the same way instead of being refused.
+- **Stop:** sets **Manual** once the service has stopped. A stop that fails or times out leaves the startup type unchanged.
+- **Restart:** never sets **Manual** while the service stops, and sets the selected automatic type before it starts again (**Manual** again if that start fails). A stopped **Manual** service that you restart therefore ends up running with its automatic type.
+
+If the startup type cannot be changed after a successful start or stop, the operation still succeeds and a warning is written to the log. The same rules apply to Start, Stop and Restart in [Servy Manager](./Servy-Manager), to `servy-cli start`, `stop` and `restart` (see [Servy CLI](./Servy-CLI)), and to `Start-ServyService`, `Stop-ServyService` and `Restart-ServyService` (see [Servy PowerShell Module](./Servy-PowerShell-Module)). With the option off, these actions leave the startup type alone, as before.
+
+Limits of the option:
+
+- **Only Start, Restart and Stop actions initiated through Servy update the Startup Type.** Starting or stopping the service through `services.msc`, `sc.exe` or `net stop`, a crash, an OS shutdown or reboot, the restarts done by recovery actions and the pause during a Servy update all leave it unchanged. After a reboot the service is therefore in the state it was last set to through Servy.
+- **The option applies only to this service.** Its dependent services are not changed, and Windows can still start this service at boot if another service set to **Automatic** depends on it. See [Stopped Service Starts Again After Reboot](./Troubleshooting#stopped-service-starts-again-after-reboot).
+- **Two startup types are kept.** Servy's database, exports and `servy-cli show` keep the selected automatic type as the service's startup type, while Windows (`services.msc`) shows the live type: the automatic type while the service runs through Servy and **Manual** after a stop through Servy.
+
 ### Logging
 
 This tab lets you configure `stdout` and `stderr` logging, including size-based log rotation, date-based log rotation, the maximum number of rotated log files to retain, and additional options such as enabling debug logs.

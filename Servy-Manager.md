@@ -26,6 +26,8 @@ The Manager provides a central place to view all installed services, their statu
 
 <img alt="servy-manager-services" src="https://github.com/user-attachments/assets/bed472ea-35b5-4b78-9f19-3377f2a73342" />
 
+**Start**, **Stop** and **Restart**, and **Start Selected**, **Stop Selected** and **Restart Selected** for several services at once, follow each service's **Preserve service state across system reboots** option (see [Preserve Service State Across System Reboots](./Servy-Desktop-App#preserve-service-state-across-system-reboots)). For a service with the option on, Start and Restart set its configured automatic startup type before the service starts (and **Manual** again if the start fails), and Stop sets **Manual** once the service has stopped, so it comes back after a reboot in the state you left it in. Such a service is started even if it was set to **Disabled** outside Servy. The **Startup Type** column shows the live Windows startup type (**Manual** after a stop), while Servy's database keeps the configured automatic type. Starts and stops outside Servy (`services.msc`, `sc.exe`, crashes) do not change the startup type, and a service that another **Automatic** service depends on can still be started at boot.
+
 ### Performance
 
 Monitor CPU & RAM usage in real time from the Performance tab with live graphs.

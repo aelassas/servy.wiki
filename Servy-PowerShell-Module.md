@@ -278,6 +278,8 @@ Uninstall-ServyService @uninstallParams
 | `-StartupDir` | string | No | Working directory for the service process |
 | `-Params` | string | No | Additional parameters passed to the executable |
 | `-StartupType` | string | No | Options: `Automatic`, `AutomaticDelayedStart`, `Manual`, `Disabled` |
+| `-PreserveServiceState` | switch | No | Preserve the service state across system reboots: `Start-ServyService` and `Restart-ServyService` set the startup type given by `-PreservedStartupType`, and `Stop-ServyService` sets `Manual`, so after a reboot the service runs only if it was running before. A new service is installed with the `Manual` startup type, and `-StartupType` is not used. Starts and stops from `services.msc` or `sc.exe`, crashes and OS shutdowns leave the startup type unchanged, and dependent services are not changed. See [Preserve Service State Across System Reboots](./Servy-Desktop-App#preserve-service-state-across-system-reboots) |
+| `-PreservedStartupType` | string | No | Options: `Automatic`, `AutomaticDelayedStart` (default: `Automatic`). The automatic startup type applied when the service is started or restarted through Servy while `-PreserveServiceState` is enabled |
 | `-Priority` | string | No | Options: `Idle`, `BelowNormal`, `Normal`, `AboveNormal`, `High`, `RealTime` |
 | `-CpuAffinity` | string | No | Logical CPUs allowed (e.g., `'0-3,8'` or `'0xFF00'`) |
 | `-User` | string | No | Service account username (`.\username` or `DOMAIN\username`) |

@@ -12,6 +12,7 @@
 1. [High CPU or Memory Usage](#high-cpu-or-memory-usage)
 1. [Changes Not Applying After Updating Configuration](#changes-not-applying-after-updating-configuration)
 1. [Service Using a Domain Account Does Not Start After Reboot](#service-using-a-domain-account-does-not-start-after-reboot)
+1. [Stopped Service Starts Again After Reboot](#stopped-service-starts-again-after-reboot)
 1. [Servy "Check for Updates..." Not Working on Windows 7](#servy-check-for-updates-not-working-on-windows-7)
 
 ## Introduction
@@ -140,6 +141,17 @@ If the server is not joined to a domain, you can configure the setting locally u
 When this issue occurs, Windows records the failure in Event Viewer (`eventvwr.msc`) under Windows Logs, System, with the source set to Service Control Manager. The log entry typically states that the service could not log on because the user does not have the requested logon type on the computer. This confirms that the issue is related to Windows security policy rather than Servy itself.
 
 Also, check the Servy log for the automatic hardening of the domain account (v10.2+); it is what gives the account write access to the log folder of its own services under `%ProgramData%\Servy\logs\services\` and read access to the binaries and configuration files it needs. See [Executable Permission Hardening](./Security#executable-permission-hardening).
+
+## Stopped Service Starts Again After Reboot
+
+Windows decides whether a service starts at boot from its Startup Type alone, not from whether it was running before the reboot. To keep a stopped service stopped across reboots, enable **Preserve service state across system reboots** on it (`--preserveServiceState` in the CLI, `-PreserveServiceState` in PowerShell, `PreserveServiceState` in an import file). Servy then sets the Startup Type to the configured automatic type when you start or restart the service through Servy, and to **Manual** when you stop it through Servy. See [Preserve Service State Across System Reboots](./Servy-Desktop-App#preserve-service-state-across-system-reboots).
+
+If a service with the option on still starts after a reboot, check the following:
+
+* **Another Automatic service depends on it:** The option applies only to this service and does not change its dependent services. When Windows starts a service set to **Automatic** at boot, it first starts the services that service depends on, whatever their own Startup Type. Run `sc.exe enumdepend <ServiceName>` to list the services that depend on it, and set those to **Manual** as well (or, for services managed by Servy, enable the option on them too and stop them through Servy).
+* **It was stopped outside Servy:** Only Start, Restart and Stop actions initiated through Servy update the Startup Type. Stopping the service through `services.msc`, `sc.exe` or `net stop`, or a crash, leaves the automatic type set by the last start through Servy, so the service starts at the next boot. Stop it again through the Desktop App, Servy Manager, `servy-cli stop` or `Stop-ServyService`.
+* **The stop did not complete:** A stop that fails or times out leaves the Startup Type unchanged. Check the Servy log and the Windows Event Log for the stop error.
+* **The Startup Type could not be changed:** If Windows refuses the change after a successful stop, the stop still succeeds and a warning is written to the log. Check the Startup Type in `services.msc`.
 
 ## Servy "Check for Updates..." Not Working on Windows 7
 
