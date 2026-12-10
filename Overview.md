@@ -108,7 +108,7 @@ The [Servy Desktop App](./Servy-Desktop-App) provides an intuitive graphical int
 
 Configure core service properties including name, description, executable path, arguments, working directory, and startup type. See [Servy Desktop App](./Servy-Desktop-App#service-details).
 
-<img alt="servy-config-main" src="https://github.com/user-attachments/assets/ada585ff-1f6a-487f-ac37-4779137dd6b4" />
+<img alt="servy-config-main" src="https://github.com/user-attachments/assets/4e9eaad9-8303-412d-8700-d235ea16a942" />
 
 For more details on CPU affinity, see the [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy).
 
