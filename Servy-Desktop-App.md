@@ -40,7 +40,7 @@ The following sections illustrate the key components of the Desktop App, showing
 
 This tab lets you configure the main service properties such as name, description, executable path, arguments, startup directory, and startup type.
 
-<img alt="servy-config-main" src="https://github.com/user-attachments/assets/ada585ff-1f6a-487f-ac37-4779137dd6b4" />
+<img alt="servy-config-main" src="https://github.com/user-attachments/assets/4e9eaad9-8303-412d-8700-d235ea16a942" />
 
 For more details on CPU affinity, see the [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy).
 
