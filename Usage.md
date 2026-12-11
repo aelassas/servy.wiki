@@ -39,6 +39,7 @@ Servy is a service wrapper that transforms any executable, script, or runtime (N
 * **Startup Directory**: The working directory for the process. Defaults to the executable's folder.
 * **Process Parameters**: Command-line arguments passed to the executable.
 * **Startup Type**: Choose between `Automatic (default)`, `Automatic (delayed start)`, `Manual`, or `Disabled`.
+* **Preserve service state across system reboots**: When checked, Servy sets the startup type on each install, start, stop and restart it performs, so after a reboot the service comes back running only if it was running before. The **Startup Type** box is then disabled, and you choose the automatic type applied on start: `Automatic (default)` or `Automatic (delayed start)`. See [Preserve Service State Across System Reboots](./Servy-Desktop-App#preserve-service-state-across-system-reboots).
 * **Process Priority**: Choose between `Idle`, `Below Normal`, `Normal (default)`, `Above Normal`, `High`, or `Real Time (use with caution)`.
 * **CPU Affinity**: Logical CPUs the process may run on (e.g., `0-3,8` or `0xFF00`). See this [FAQ](./FAQ#how-and-why-should-i-use-cpu-affinity-with-servy) for further details.
 * **Timeouts**:
