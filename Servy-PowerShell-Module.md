@@ -380,6 +380,12 @@ For more details on CPU affinity, see the [FAQ](./FAQ#how-and-why-should-i-use-c
    * Requirement: Use the `Key=Value` format, separated by semicolons.
    * Example: `-EnvVars "NODE_ENV=production;PORT=3000"`
 
+1. Non-ASCII Characters Displayed as `?`
+
+   The module decodes `servy-cli` output as UTF-8, so the strings it returns keep Chinese, Japanese, Korean and other non-ASCII characters. When such a string is printed to an interactive console window, Windows uses the console's active output code page, typically an OEM code page such as 437 or 850, and characters outside it are displayed as `?`.
+   * Solution (Windows 10 and Windows 11): Run `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8` in the session before printing module output, or add it to `$PROFILE`.
+   * Windows 7: Do not change `[Console]::OutputEncoding` in a `conhost.exe` console window; under code page `65001` it can crash the window when writing multi-byte CJK characters. Use **Windows PowerShell ISE**, or keep the values in variables. See [Non-ASCII Characters in the Console](./Servy-CLI#non-ascii-characters-in-the-console).
+
 ## See Also
 * [Export/Import Services](./Export-Import-Services)
 

@@ -14,6 +14,7 @@
 1. [Service Using a Domain Account Does Not Start After Reboot](#service-using-a-domain-account-does-not-start-after-reboot)
 1. [Stopped Service Starts Again After Reboot](#stopped-service-starts-again-after-reboot)
 1. [Servy "Check for Updates..." Not Working on Windows 7](#servy-check-for-updates-not-working-on-windows-7)
+1. [Non-ASCII Characters Displayed as `?` in the Console](#non-ascii-characters-displayed-as--in-the-console)
 
 ## Introduction
 
@@ -185,3 +186,7 @@ Windows Registry Editor Version 5.00
 ```
 
 Then reboot your machine.
+
+## Non-ASCII Characters Displayed as `?` in the Console
+
+`servy-cli` writes redirected output as UTF-8 (v11.2 and later), but an interactive PowerShell or Command Prompt window displays text with its active output code page, so Chinese, Japanese, Korean and other characters outside that code page appear as `?`. On Windows 10 and Windows 11, run `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8` (PowerShell) or `chcp 65001` (Command Prompt) first. Do not do this in a Windows 7 `conhost.exe` window; see [Non-ASCII Characters in the Console](./Servy-CLI#non-ascii-characters-in-the-console) for the Windows 7 caveat and safe alternatives.

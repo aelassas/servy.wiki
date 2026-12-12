@@ -6,6 +6,7 @@
 1. [Install Command](#install-command)
 1. [Show Command](#show-command)
 1. [Additional Commands](#additional-commands)
+1. [Non-ASCII Characters in the Console](#non-ascii-characters-in-the-console)
 1. [Tips](#tips)
 1. [See Also](#see-also)
 
@@ -689,6 +690,35 @@ backup-agent  Backup Agent  Nightly backup job  Manual        Stopped  -
 * `--version`: Show CLI version (it's a global flag).
 
 For a service installed with `--preserveServiceState`, `start` and `restart` set the startup type given by `--preservedStartupType` before the service starts and set it back to `Manual` if the start fails, and `stop` sets `Manual` once the service has stopped (a stop that fails or times out leaves it unchanged). `restart` never sets `Manual` in its stop phase. `start` and `restart` also start such a service when it was set to `Disabled` outside Servy, which they refuse for any other service. Starts and stops through `services.msc` or `sc.exe`, and crashes, leave the startup type unchanged, and the option does not change dependent services. See [Preserve Service State Across System Reboots](./Servy-Desktop-App#preserve-service-state-across-system-reboots).
+
+## Non-ASCII Characters in the Console
+
+Since v11.2, when its standard output or standard error is redirected (to a file, a pipe or the [PowerShell Module](./Servy-PowerShell-Module)), `servy-cli` writes that stream as UTF-8 without a BOM, so non-ASCII text such as Chinese, Japanese or Korean service names and descriptions arrives intact.
+
+When `servy-cli` writes directly to an interactive PowerShell or Command Prompt window, Windows uses the console's active output code page, typically an OEM code page such as 437 or 850 on Western locales, and characters outside that code page are displayed as `?`. `servy-cli` does not change `Console.OutputEncoding` itself, because changing the code page from a child process changes it for the whole parent terminal session and can crash legacy consoles.
+
+**Windows 10 and Windows 11:** switch the session's console output to UTF-8 before running `servy-cli`:
+
+* PowerShell (can also be added to `$PROFILE`):
+  ```powershell
+  [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+  ```
+* Command Prompt (`cmd.exe`):
+  ```bat
+  chcp 65001
+  ```
+
+> [!WARNING]
+> **Windows 7:** do not set `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8` or run `chcp 65001` in a Windows 7 `conhost.exe` console window. Legacy `conhost.exe` and .NET Framework 2.0/3.5 (`powershell.exe` 2.0) have known bugs under code page `65001` that can crash the console window when writing multi-byte CJK characters.
+
+Safe alternatives on Windows 7:
+
+* Run PowerShell commands in **Windows PowerShell ISE**, which uses a WPF output pane rather than `conhost.exe` and renders Unicode characters without changing `[Console]::OutputEncoding`.
+* Redirect the output to a file, which is written as UTF-8 without a BOM, and open the file in a UTF-8 editor:
+  ```text
+  servy-cli show -n "My Service" > status.txt
+  ```
+* Read service properties into PowerShell variables with the [PowerShell Module](./Servy-PowerShell-Module), which keeps the text as UTF-8 in memory, or manage services through [Servy Manager](./Servy-Manager) or the [Servy Desktop App](./Servy-Desktop-App).
 
 ## Tips
 * Always run the CLI with Administrator privileges when executing commands that modify Windows services.
