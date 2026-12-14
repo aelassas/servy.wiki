@@ -14,7 +14,6 @@
 1. [Recommended VMware / Golden Image Deployment Workflow](#recommended-vmware--golden-image-deployment-workflow)
    * [Automation Steps](#automation-steps)
 1. [Automatic Database Backup Before Schema Migrations](#automatic-database-backup-before-schema-migrations)
-   * [Restoring the Database from a Backup](#restoring-the-database-from-a-backup)
 1. [See Also](#see-also)
 
 ## Introduction
@@ -398,31 +397,12 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
 
 ## Automatic Database Backup Before Schema Migrations
 
-Starting with v11.2, when a new Servy version opens an existing `Servy.db` that needs a schema migration, it first writes a backup copy of the database. The backup is taken before any migration runs, so it holds the database exactly as the previous Servy version left it. It is the database to go back to if you need to downgrade Servy: an older Servy version refuses to open a database that a newer version has migrated (see [Database Created by a Newer Version of Servy](./Troubleshooting#database-created-by-a-newer-version-of-servy)).
-
-* **When:** only for an existing database file that needs a migration, that is, a database at an older schema version or an unversioned database from an early release. No backup is written for a new database, for a database that is already at the current schema version, or for an in-memory database.
-* **Where and name:** in the same folder as the database, so it has the same permissions, named `<database file>.v<schema version>_<yyyyMMddHHmmss>.bak`, with the time in UTC. For the default database this is, for example, `%ProgramData%\Servy\db\Servy.db.v12_20261214213000.bak`. An unversioned database is backed up as `v0`.
-* **One file:** the backup is made with SQLite's online backup API, so it includes the changes still in the live database's `-wal` file. It uses SQLite's rollback journal mode instead of WAL, so it is one self-contained file with no `-wal` or `-shm` file next to it.
-* **On failure:** if the backup cannot be written, Servy logs the error, deletes the incomplete backup file, and stops before any migration runs. The database is left as it was found.
-* **Retention:** Servy never deletes these backups. Remove old ones yourself once you no longer need them.
-
-The backup is a copy of the database only. The sensitive fields in it are encrypted with the key in `%ProgramData%\Servy\security\`, so it can be restored only on the machine that wrote it, with that key in place. To move services to another machine, use [Servy-Dump.ps1 and Servy-Restore.ps1](#backup--restore-utility-scripts).
-
-### Restoring the Database from a Backup
-
-1. Stop every Servy-managed service, then stop the `Servy` host service, and close the Servy Desktop App and Servy Manager, so that no process has `Servy.db` open.
-2. Open `%ProgramData%\Servy\db\` from an elevated PowerShell or Command Prompt window.
-3. Move the current `Servy.db` to another folder, in case you need it again.
-4. Delete `Servy.db-wal` and `Servy.db-shm` if they are present. They belong to the database you just moved, and SQLite would apply them to the restored file.
-5. Copy the backup (for example `Servy.db.v12_20261214213000.bak`) to `Servy.db`.
-6. If you are going back to an older Servy version, install it now.
-7. Start the `Servy` host service and your services again, or open the Servy Desktop App or Servy Manager.
-
-Any change made after the backup was taken, such as a service installed or edited with the newer version, is not in the restored database.
+Starting with v11.2, Servy backs up `Servy.db` before it migrates the database to a newer schema version. When the backup is written, where it is stored, and how to restore it are described in [Automatic Database Backup Before Schema Migrations](./Database#automatic-database-backup-before-schema-migrations) on the [Database](./Database) page.
 
 ## See Also
 
 * [Export & Import Services](./Export-Import-Services) - configuration file format and field reference
+* [Database](./Database) - schema versions, migrations and the automatic pre-migration backup
 * [Security](./Security) - the vault, key material, and executable hardening
 * [Servy PowerShell Module](./Servy-PowerShell-Module) - `Export-ServyServiceConfig` and `Import-ServyServiceConfig`
 * [Troubleshooting](./Troubleshooting) - DPAPI decryption failures after a restore

@@ -33,6 +33,7 @@
 **Reference & Support**
 * [Examples & Recipes](./Examples-&-Recipes)
 * [Security](./Security)
+* [Database](./Database)
 * [Architecture](./Architecture)
 * [Comparison with Alternatives](./Comparison-with-Alternatives)
 * [Building from Source](./Building-from-Source)
