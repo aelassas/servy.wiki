@@ -46,7 +46,7 @@ Servy covers the basics of running an executable as a service, plus the operatio
 
 * Set the name, display name, description, startup type, process priority, CPU affinity, working directory, parameters, environment variables with expansion, and dependencies of each service.
 * Use environment variables in parameters, process paths, and startup directories.
-- Run services under local, domain, virtual, or Managed Service Accounts (sMSA, gMSA, dMSA).
+* Run services under local, domain, virtual, or Managed Service Accounts (sMSA, gMSA, dMSA).
 * Run pre-launch, post-launch, pre-stop, and post-stop hooks, with retries, timeouts, and failure handling.
 
 **Reliability**
