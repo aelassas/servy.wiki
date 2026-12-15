@@ -399,10 +399,13 @@ To avoid DPAPI decryption failures across cloned virtual machines, do **not** at
 
 Starting with v11.2, Servy backs up `Servy.db` before it migrates the database to a newer schema version. When the backup is written, where it is stored, and how to restore it are described in [Automatic Database Backup Before Schema Migrations](./Database#automatic-database-backup-before-schema-migrations) on the [Database](./Database) page.
 
+To recover services created with a very old Servy release that do not start after a direct upgrade, combine that backup with `Servy-Dump.ps1` and `Servy-Restore.ps1` as described in [Upgrading from Very Old Versions](./Upgrading-from-Very-Old-Versions).
+
 ## See Also
 
 * [Export & Import Services](./Export-Import-Services) - configuration file format and field reference
 * [Database](./Database) - schema versions, migrations and the automatic pre-migration backup
+* [Upgrading from Very Old Versions](./Upgrading-from-Very-Old-Versions) - recovering and migrating services after a direct upgrade from a very old release
 * [Security](./Security) - the vault, key material, and executable hardening
 * [Servy PowerShell Module](./Servy-PowerShell-Module) - `Export-ServyServiceConfig` and `Import-ServyServiceConfig`
 * [Troubleshooting](./Troubleshooting) - DPAPI decryption failures after a restore

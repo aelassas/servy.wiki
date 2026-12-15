@@ -53,6 +53,8 @@ Possible causes & fixes:
   Open Servy Manager: Logs, check the rotating log files, or check `%ProgramData%\Servy\logs\services\<ServiceName>\Servy.Service.log`. You'll usually see the exception there.
 * **App crashes with Console/UI handle errors:**
   If your app tries to visually update the command prompt (like clearing the screen or moving the cursor), it will crash when running as a background service since services don't have visible windows. To fix this without changing your code, enable the `--enableConsoleUI` option in the service configuration when installing your service.
+* **Service created with a very old Servy release:**
+  If the service stopped starting after a direct upgrade from a very old Servy release to the latest version, export its configuration from the old version and import and install it again on the latest version. See [Upgrading from Very Old Versions](./Upgrading-from-Very-Old-Versions).
 * **Environment variables missing:**
   If your app relies on variables like `PATH`, `NODE_ENV`, `ASPNETCORE_ENVIRONMENT`, etc., define them in the service config.
 

@@ -87,9 +87,12 @@ The backup is a copy of the database only. The sensitive fields in it are encryp
 
 Any change made after the backup was taken, such as a service installed or edited with the newer version, is not in the restored database.
 
+If services created with a very old Servy release do not start after a direct upgrade to the latest version, this backup is the first step of the recovery: see [Upgrading from Very Old Versions](./Upgrading-from-Very-Old-Versions) for the full procedure, from restoring the backup to importing and reinstalling the services on the latest version.
+
 ## See Also
 
 * [Security](./Security) - encryption at rest, the vault and its permissions
 * [Architecture](./Architecture) - the Infrastructure layer and the `Servy` service
 * [Backup / Restore & VM Cloning](./Backup-Restore-&-VM-Cloning) - moving service configurations to another machine
+* [Upgrading from Very Old Versions](./Upgrading-from-Very-Old-Versions) - recovering and migrating services after a direct upgrade from a very old release
 * [Troubleshooting](./Troubleshooting) - a database created by a newer version of Servy
