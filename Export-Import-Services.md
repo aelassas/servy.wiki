@@ -356,7 +356,7 @@ If valid, the configuration is displayed in the UI. If the service is installed,
 
 If the file is rejected, an error dialog names the reason and nothing is written to the database.
 
-If the only problem is that executables or startup directories in the file do not exist on this machine, for example because the configuration was exported on another server and the binaries are not deployed here yet, Servy lists those paths and asks whether to import anyway. Click **Yes** to load the configuration with the paths as they are, so you can check or update them; Servy Manager saves it to the database with the paths as they are. Click **No** to cancel the import. **Install** and **Start** still check the paths, so the service cannot be installed or started until the files exist.
+If the only problem is that executables or startup directories in the file do not exist on this machine, for example because the configuration was exported on another server and the binaries are not deployed here yet, Servy lists those paths and asks whether to import anyway. Click **Yes** to load the configuration with the paths as they are, so you can check or update them; Servy Manager saves it to the database with the paths as they are. Click **No** to cancel the import. The service can be installed with the paths as they are, but it does not start until the files exist: only starting the service checks them.
 
 ### CLI
 * Run the following command to import in XML format:
@@ -382,7 +382,7 @@ If the only problem is that executables or startup directories in the file do no
 
 If valid, the configuration is saved to the database and the service is installed if `--install` option is supplied.
 
-By default every executable and startup directory in the file must exist. With `--skipPathValidation` they only have to be absolute paths: the configuration is saved with the paths as they are and a warning lists the ones that do not exist on this machine. An empty executable path and a relative path are still rejected. Installing and starting the service still check the paths, so `--install` fails while the executable is missing.
+By default every executable and startup directory in the file must exist. With `--skipPathValidation` they only have to be absolute paths: the configuration is saved with the paths as they are and a warning lists the ones that do not exist on this machine. An empty executable path and a relative path are still rejected. Only starting the service checks the paths: with `--install` the service is installed, but it does not start until the files exist.
 
 If the file is missing, malformed, blocked by the local-path guard, or contains an invalid field, no service is created and the CLI terminates with an exit code of 1.
 
