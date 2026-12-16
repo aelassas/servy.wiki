@@ -98,7 +98,7 @@ The keys below were configurable up to v10.1. Since v10.2 Servy **ignores** them
 
 | Setting (ignored since v10.2) | Fixed value | Description |
 | :--- | :--- | :--- |
-| `ConnectionStrings:DefaultConnection` (`DefaultConnection` in `.exe.config`) | `Data Source=%ProgramData%\Servy\db\Servy.db;Busy Timeout=5000;Journal Mode=WAL;Pooling=True;` | SQLite connection string of the configuration database. |
+| `ConnectionStrings:DefaultConnection` (`DefaultConnection` in `.exe.config`) | `Data Source=%ProgramData%\Servy\db\Servy.db;BusyTimeout=5000;Journal Mode=WAL;Pooling=True;` | SQLite connection string of the configuration database. |
 | `Security:AESKeyFilePath` | `%ProgramData%\Servy\security\aes_key.dat` | AES encryption key file used to protect sensitive service settings such as passwords. |
 | `Security:AESIVFilePath` | `%ProgramData%\Servy\security\aes_iv.dat` | **(Legacy)** Static AES Initialization Vector (IV) file used by the v1 cipher format (Servy < 6.5). Unused in current builds (`AllowLegacyV1Decryption = false`). |
 
