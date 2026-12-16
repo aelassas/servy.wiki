@@ -188,7 +188,7 @@ Servy Desktop App is distributed in multiple editions to cover modern and older 
 1. **Launch:** Run the Servy Desktop App (`Servy.exe`).
 1. **Configure:** Enter your application path and service details in the "Service Details" (Main) tab.
 1. **Options:** Customize your environment variables, logging preferences, and recovery actions in the respective tabs.
-1. **Install:** Click the "Install" button to register the service with the Windows Service Control Manager (SCM).
+1. **Install:** Click the "Install" button to register the service with the Windows Service Control Manager (SCM). If the executables or startup directories of the configuration do not exist on this machine yet, for example before the binaries are deployed on a new server or a cloned VM, Servy lists those paths and asks whether to install anyway. Click **Yes** to install the service with the paths as they are, or **No** to go back to the form. Every other check still blocks the install. The service does not start until the files exist: only starting it checks the paths.
 1. **Manage:** Use Servy Manager to monitor the performance of your new service and browse logs.
 
 ## See Also
