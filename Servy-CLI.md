@@ -685,7 +685,7 @@ backup-agent  Backup Agent  Nightly backup job  Manual        Stopped  -
 * `restart`: Restart a Windows service by name.
 * `status`: Get a Windows service status by name.
 * `export`: Export a Servy Windows service configuration to a configuration file.
-* `import`: Import a Windows service configuration into Servy's database and optionally install it.
+* `import`: Import a Windows service configuration into Servy's database and optionally install it. Pass `--skipPathValidation` to import a configuration whose executables or startup directories do not exist on this machine yet; see [Export/Import Services](./Export-Import-Services#cli-1).
 * `show`: Show a Servy Windows service configuration in a human-readable form, or list all services when no name is given. Encrypted fields are masked unless `--decrypt` is passed.
 * `--version`: Show CLI version (it's a global flag).
 

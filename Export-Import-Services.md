@@ -356,6 +356,8 @@ If valid, the configuration is displayed in the UI. If the service is installed,
 
 If the file is rejected, an error dialog names the reason and nothing is written to the database.
 
+If the only problem is that executables or startup directories in the file do not exist on this machine, for example because the configuration was exported on another server and the binaries are not deployed here yet, Servy lists those paths and asks whether to import anyway. Click **Yes** to load the configuration with the paths as they are, so you can check or update them; Servy Manager saves it to the database with the paths as they are. Click **No** to cancel the import. **Install** and **Start** still check the paths, so the service cannot be installed or started until the files exist.
+
 ### CLI
 * Run the following command to import in XML format:
   ```cmd
@@ -373,8 +375,14 @@ If the file is rejected, an error dialog names the reason and nothing is written
   ```cmd
   servy-cli import --config="json" --path="C:\MyRegisteredService.json" --install
   ```
+* Run the following command to import an XML whose executables or startup directories do not exist on this machine yet:
+  ```cmd
+  servy-cli import --config="xml" --path="C:\MyRegisteredService.xml" --skipPathValidation
+  ```
 
 If valid, the configuration is saved to the database and the service is installed if `--install` option is supplied.
+
+By default every executable and startup directory in the file must exist. With `--skipPathValidation` they only have to be absolute paths: the configuration is saved with the paths as they are and a warning lists the ones that do not exist on this machine. An empty executable path and a relative path are still rejected. Installing and starting the service still check the paths, so `--install` fails while the executable is missing.
 
 If the file is missing, malformed, blocked by the local-path guard, or contains an invalid field, no service is created and the CLI terminates with an exit code of 1.
 
@@ -403,6 +411,13 @@ If the file is missing, malformed, blocked by the local-path guard, or contains 
   Import-ServyServiceConfig -ConfigFileType Json -Path "C:\MyRegisteredService.json" -Install
   ```
 
+* Import service configuration from XML whose executables or startup directories do not exist on this machine yet:
+  ```powershell
+  Import-ServyServiceConfig -ConfigFileType Xml -Path "C:\MyRegisteredService.xml" -SkipPathValidation
+  ```
+
 If the configuration is valid, it is saved to the Servy database and the service is installed if the `-Install` switch is provided.
+
+`-SkipPathValidation` passes `--skipPathValidation` to `servy-cli import`: the configuration is saved with paths that do not exist on this machine, as described in the [CLI](#cli-1) section.
 
 If the file is missing, malformed, blocked by the local-path guard, or contains an invalid field, no service is created and the cmdlet throws; wrap the call in `try/catch` as with `Export-ServyServiceConfig`.
