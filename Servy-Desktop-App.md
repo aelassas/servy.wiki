@@ -174,7 +174,7 @@ The choice is stored in the `Language` setting (`system`, `en`, `zh-CN`, `fr`, `
 
 ## Window Height
 
-The Servy Desktop App remembers the height of its window: when you close it, the height is saved and the next start opens the window at that height. If the window is minimized or maximized when you close it, its normal height is saved. The width of the window is fixed and its position is not saved, so Windows places the window as usual.
+The Servy Desktop App remembers the height of its window: the height is saved shortly after you resize the window and again when you close it, and the next start opens the window at that height. If the window is minimized or maximized when you close it, its normal height is saved. The width of the window is fixed and its position is not saved, so Windows places the window as usual.
 
 At start the saved height is fitted to the usable work area of the monitor, so the window is never taller than the screen without the taskbar, even after a change of monitor or display scaling, and it is moved up if needed to stay inside the work area. On a small work area the minimum height of the window is lowered as well.
 
