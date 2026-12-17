@@ -13,6 +13,7 @@
    1. [Post-Stop](#post-stop)
 1. [Features](#features)
 1. [Display Language](#display-language)
+1. [Window Height](#window-height)
 1. [Availability](#availability)
 1. [Usage](#usage)
 1. [See Also](#see-also)
@@ -170,6 +171,16 @@ The language is shared with Servy Manager: a change made here, from the menu or 
 **Follow system language** uses the Windows display language of the signed-in user: a French, German, Spanish, Italian, Simplified Chinese, Japanese or Korean display language gives that language, whatever its region (`fr-FR`, `fr-CA`, `de-DE`, `de-AT`, `de-CH`, `es-ES`, `es-MX`, `es-419`, `ja-JP`, `it-IT`, `it-CH`, `ko-KR`, ...). A Portuguese display language gives Brazilian Portuguese for `pt-BR` and the neutral `pt`, and European Portuguese for `pt-PT` and every other region (`pt-AO`, `pt-MZ`, ...). Any other display language gives English.
 
 The choice is stored in the `Language` setting (`system`, `en`, `zh-CN`, `fr`, `de`, `es`, `ja`, `it`, `pt-PT`, `pt-BR` or `ko`) of `appsettings.desktop.json` (`Servy.exe.config` for the .NET Framework 4.8 build), see [Desktop App Settings](Advanced-Configuration#desktop-app-settings). Changing the language does not change how numbers and dates are formatted: they keep following the Windows regional format.
+
+## Window Height
+
+The Servy Desktop App remembers the height of its window: when you close it, the height is saved and the next start opens the window at that height. If the window is minimized or maximized when you close it, its normal height is saved. The width of the window is fixed and its position is not saved, so Windows places the window as usual.
+
+At start the saved height is fitted to the usable work area of the monitor, so the window is never taller than the screen without the taskbar, even after a change of monitor or display scaling, and it is moved up if needed to stay inside the work area. On a small work area the minimum height of the window is lowered as well.
+
+- **View > Reset window layout:** forgets the saved height, restores the window if it is minimized or maximized, and gives it the default height for the monitor it is on, centered vertically in the work area. Unless you resize the window afterwards, closing it saves nothing, so the next start uses the default height too.
+
+The height is stored in the `MainWindowHeight` setting of `appsettings.desktop.json` (`Servy.exe.config` for the .NET Framework 4.8 build), see [Desktop App Settings](Advanced-Configuration#desktop-app-settings).
 
 ## Availability
 
