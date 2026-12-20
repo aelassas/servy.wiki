@@ -13,6 +13,7 @@
    1. [Post-Stop](#post-stop)
 1. [Features](#features)
 1. [Display Language](#display-language)
+1. [Theme](#theme)
 1. [Window Height](#window-height)
 1. [Availability](#availability)
 1. [Usage](#usage)
@@ -171,6 +172,16 @@ The language is shared with Servy Manager: a change made here, from the menu or 
 **Follow system language** uses the Windows display language of the signed-in user: a French, German, Spanish, Italian, Simplified Chinese, Japanese or Korean display language gives that language, whatever its region (`fr-FR`, `fr-CA`, `de-DE`, `de-AT`, `de-CH`, `es-ES`, `es-MX`, `es-419`, `ja-JP`, `it-IT`, `it-CH`, `ko-KR`, ...). A Portuguese display language gives Brazilian Portuguese for `pt-BR` and the neutral `pt`, and European Portuguese for `pt-PT` and every other region (`pt-AO`, `pt-MZ`, ...). Any other display language gives English.
 
 The choice is stored in the `Language` setting (`system`, `en`, `zh-CN`, `fr`, `de`, `es`, `ja`, `it`, `pt-PT`, `pt-BR` or `ko`) of `appsettings.desktop.json` (`Servy.exe.config` for the .NET Framework 4.8 build), see [Desktop App Settings](Advanced-Configuration#desktop-app-settings). Changing the language does not change how numbers and dates are formatted: they keep following the Windows regional format.
+
+## Theme
+
+In the .NET 10 build, the Servy Desktop App can show a light or a dark theme. The .NET Framework 4.8 build keeps its current look and has no **Theme** menu.
+
+Choose the theme from the **Theme** menu, next to the **Language** menu: **System**, **Light** or **Dark**. **System**, the default, follows the Windows app mode (light or dark). When Windows High Contrast is on, it takes precedence over the chosen theme. Windows dialogs such as message boxes and the open, save and folder dialogs follow the Windows app mode, not this setting.
+
+Picking a different theme asks for confirmation, because the Servy Desktop App restarts to apply it and any input that is not saved is lost. If you decline, nothing changes. The theme is shared with Servy Manager: the choice is saved for both apps. If the setting cannot be saved for the other app, a warning is written to the log and only this app changes. If it cannot be saved at all, an error is shown and the theme stays as it was.
+
+The choice is stored in the `Theme` setting (`system`, `light` or `dark`) of `appsettings.desktop.json`, see [Desktop App Settings](Advanced-Configuration#desktop-app-settings).
 
 ## Window Height
 

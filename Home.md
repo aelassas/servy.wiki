@@ -69,6 +69,7 @@ Servy covers the basics of running an executable as a service, plus the operatio
 * Manage services with the desktop app, the Manager app, the CLI (`servy-cli`), the PowerShell module (`Servy.psm1`), or [embedded installers](./Embedding-in-Custom-Installers).
 * Script deployments and use Servy in CI/CD pipelines.
 * Export and import service configurations for backup and migration.
+* Use the desktop app and the Manager app in a light or dark theme, or follow the Windows app mode (.NET 10 build).
 * Use the desktop app, the Manager app, and the installer in English, French (Français), German (Deutsch), Spanish (Español), Brazilian Portuguese (Português, Brasil), European Portuguese (Português, Portugal), Italian (Italiano), Simplified Chinese (简体中文, since v11.0), Japanese (日本語), or Korean (한국어). The CLI, the PowerShell module, and the logs remain in English. See [Display Language](./Servy-Desktop-App#display-language).
 
 **Security**
