@@ -9,6 +9,7 @@
 1. [Features](#features)
 1. [Display Language](#display-language)
 1. [Theme](#theme)
+1. [Information Messages](#information-messages)
 1. [Availability](#availability)
 1. [Usage](#usage)
 1. [Keyboard Shortcuts](#keyboard-shortcuts)
@@ -97,6 +98,16 @@ Choose the theme from the **Theme** menu, next to the **Language** menu: **Syste
 Picking a different theme asks for confirmation, because Servy Manager restarts to apply it and any input that is not saved is lost. If you decline, nothing changes. The theme is shared with the Servy Desktop App: the choice is saved for both apps. If the setting cannot be saved for the other app, a warning is written to the log and only this app changes. If it cannot be saved at all, an error is shown and the theme stays as it was.
 
 The choice is stored in the `Theme` setting (`system`, `light` or `dark`) of `appsettings.manager.json`, see [Manager App Settings](Advanced-Configuration#manager-app-settings).
+
+## Information Messages
+
+By default, Servy Manager shows an information message each time a service state change succeeds: a service was installed, started, stopped or restarted, or a bulk operation on the selected services completed successfully. Each message has to be closed before you continue.
+
+To turn these messages off, uncheck **Settings > Show Info Dialogs** (the **Settings** menu comes after the **Theme** menu, or after the **Language** menu in the .NET Framework 4.8 build). The change applies at once, without a restart. Check the item again to turn the messages back on. Warnings, errors and confirmation prompts are always shown, and so are the other information messages, such as the result of an import or an export.
+
+The setting is shared with the Servy Desktop App: the choice is saved for both apps, and the other app uses it the next time it starts. If the setting cannot be saved for the other app, a warning is written to the log and only this app changes. If it cannot be saved at all, an error is shown and the setting stays as it was.
+
+The choice is stored in the `ShowInfoDialogs` setting (`true` or `false`, default `true`) of `appsettings.manager.json` (`Servy.Manager.exe.config` for the .NET Framework 4.8 build), see [Manager App Settings](Advanced-Configuration#manager-app-settings).
 
 ## Availability
 
