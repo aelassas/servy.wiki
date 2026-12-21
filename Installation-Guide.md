@@ -80,11 +80,11 @@ The installer's **Add Servy to PATH** option (Additional Options page, enabled b
 
 ### Installer Language
 
-The installer is available in English, French (Français), German (Deutsch), Spanish (Español), Brazilian Portuguese (Português, Brasil), European Portuguese (Português, Portugal), Italian (Italiano), Simplified Chinese (简体中文, since v11.0), Japanese (日本語), and Korean (한국어). When it starts, it asks for the setup language in a **Select Setup Language** dialog, with the language that matches the Windows display language preselected. The wizard pages, the component and option names, the installer's messages and the name of the **Uninstall** shortcut in the Start Menu use the selected language.
+The installer is available in English, French (Français), German (Deutsch), Spanish (Español), Brazilian Portuguese (Português, Brasil), European Portuguese (Português, Portugal), Italian (Italiano), Simplified Chinese (简体中文, since v11.0), Traditional Chinese (繁體中文), Japanese (日本語), and Korean (한국어). When it starts, it asks for the setup language in a **Select Setup Language** dialog, with the language that matches the Windows display language preselected. The wizard pages, the component and option names, the installer's messages and the name of the **Uninstall** shortcut in the Start Menu use the selected language.
 
 The installer language does not set the display language of the Servy Desktop App or Servy Manager: each app follows its own `Language` setting, see [Display Language](Servy-Desktop-App#display-language).
 
-In a silent install the dialog is not shown. To choose the language, pass `/LANG=english`, `/LANG=french`, `/LANG=german`, `/LANG=spanish`, `/LANG=brazilianportuguese`, `/LANG=portuguese` (European Portuguese), `/LANG=italian`, `/LANG=chinesesimplified`, `/LANG=japanese` or `/LANG=korean`.
+In a silent install the dialog is not shown. To choose the language, pass `/LANG=english`, `/LANG=french`, `/LANG=german`, `/LANG=spanish`, `/LANG=brazilianportuguese`, `/LANG=portuguese` (European Portuguese), `/LANG=italian`, `/LANG=chinesesimplified`, `/LANG=chinesetraditional`, `/LANG=japanese` or `/LANG=korean`.
 
 ### Silent Install/Uninstall
 
@@ -187,7 +187,7 @@ You can uninstall Servy silently (without any UI) from an administrator command 
 | `/SP-` | Disables the "This will install..." startup prompt. |
 | `/CLOSEAPPLICATIONS` | Asks running apps to close if they block files. |
 | `/NOCANCEL` | Prevents the user from canceling the installation. |
-| `/LANG=<language>` | Selects the installer language without showing the **Select Setup Language** dialog: `english`, `french`, `german`, `spanish`, `brazilianportuguese`, `portuguese` (European Portuguese), `italian`, `chinesesimplified`, `japanese` or `korean`. |
+| `/LANG=<language>` | Selects the installer language without showing the **Select Setup Language** dialog: `english`, `french`, `german`, `spanish`, `brazilianportuguese`, `portuguese` (European Portuguese), `italian`, `chinesesimplified`, `chinesetraditional`, `japanese` or `korean`. |
 
 ## Security & Antivirus Setup
 

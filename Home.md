@@ -6,7 +6,7 @@ The modern build supports **Windows 10 (1809+)**, **Windows 11**, and **Windows 
 
 Starting from v10.2, Servy provides enterprise-grade per-service isolation between custom accounts, authenticated encryption, and automated ACL hardening. All releases feature signed binaries, SBOMs, and continuous vulnerability scanning. See [Security](./Security) and [Architecture](./Architecture) for details.
 
-The Servy Desktop App, Servy Manager, and the installer are available in English, French (Français), German (Deutsch), Spanish (Español), Brazilian Portuguese (Português, Brasil), European Portuguese (Português, Portugal), Italian (Italiano), Simplified Chinese (简体中文, since v11.0), Japanese (日本語), and Korean (한국어). The CLI, the PowerShell module, and the logs remain in English, so that scripts, automation, and log searches see the same text on every machine, whatever its display language.
+The Servy Desktop App, Servy Manager, and the installer are available in English, French (Français), German (Deutsch), Spanish (Español), Brazilian Portuguese (Português, Brasil), European Portuguese (Português, Portugal), Italian (Italiano), Simplified Chinese (简体中文, since v11.0), Traditional Chinese (繁體中文), Japanese (日本語), and Korean (한국어). The CLI, the PowerShell module, and the logs remain in English, so that scripts, automation, and log searches see the same text on every machine, whatever its display language.
 
 > [!TIP]
 > Use the sidebar to browse installation guides, configuration options, and more.
@@ -70,7 +70,7 @@ Servy covers the basics of running an executable as a service, plus the operatio
 * Script deployments and use Servy in CI/CD pipelines.
 * Export and import service configurations for backup and migration.
 * Use the desktop app and the Manager app in a light or dark theme, or follow the Windows app mode (.NET 10 build).
-* Use the desktop app, the Manager app, and the installer in English, French (Français), German (Deutsch), Spanish (Español), Brazilian Portuguese (Português, Brasil), European Portuguese (Português, Portugal), Italian (Italiano), Simplified Chinese (简体中文, since v11.0), Japanese (日本語), or Korean (한국어). The CLI, the PowerShell module, and the logs remain in English. See [Display Language](./Servy-Desktop-App#display-language).
+* Use the desktop app, the Manager app, and the installer in English, French (Français), German (Deutsch), Spanish (Español), Brazilian Portuguese (Português, Brasil), European Portuguese (Português, Portugal), Italian (Italiano), Simplified Chinese (简体中文, since v11.0), Traditional Chinese (繁體中文), Japanese (日本語), or Korean (한국어). The CLI, the PowerShell module, and the logs remain in English. See [Display Language](./Servy-Desktop-App#display-language).
 
 **Security**
 
