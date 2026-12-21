@@ -188,7 +188,7 @@ The choice is stored in the `Theme` setting (`system`, `light` or `dark`) of `ap
 
 By default, the Servy Desktop App shows an information message each time a service state change succeeds: a service was installed, removed, started, stopped or restarted. Each message has to be closed before you continue.
 
-To turn these messages off, uncheck **Settings > Show Info Dialogs** (the **Settings** menu comes after the **Theme** menu, or after the **Language** menu in the .NET Framework 4.8 build). The change applies at once, without a restart. Check the item again to turn the messages back on. Warnings, errors and confirmation prompts are always shown, and so are the other information messages, such as the result of an import or an export.
+To turn these messages off, uncheck **Settings > Show Info Dialogs** (the **Settings** menu comes after the **Theme** menu, or after the **Language** menu in the .NET Framework 4.8 build). Changing it asks for confirmation, because the Servy Desktop App restarts to apply it and any input that is not saved is lost. If you decline, nothing changes and the item keeps its check mark as it was. Check the item again to turn the messages back on. Warnings, errors and confirmation prompts are always shown, and so are the other information messages, such as the result of an import or an export.
 
 The setting is shared with Servy Manager: the choice is saved for both apps, and the other app uses it the next time it starts. If the setting cannot be saved for the other app, a warning is written to the log and only this app changes. If it cannot be saved at all, an error is shown and the setting stays as it was.
 
