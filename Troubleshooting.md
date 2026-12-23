@@ -114,6 +114,7 @@ Possible causes & fixes:
 Possible causes & fixes:
 
 * **Active process locks:** Another tool (Task Manager, monitoring agent, antivirus) might still be holding a handle to the process. Stop the service manually first.
+* **Not a Servy service:** `servy-cli uninstall` and `Uninstall-ServyService` report `Service '<name>' was not found in the repository.` for a Windows service that is not in Servy's database and does not run a Servy service executable. Servy leaves it untouched; check the name.
 * **Insufficient privileges:** Run Servy Manager in administrator mode.
 * **Service marked for deletion:** Check if Windows marked the service for deletion; if so, a reboot is required before it can be reinstalled.
 

@@ -679,7 +679,7 @@ backup-agent  Backup Agent  Nightly backup job  Manual        Stopped  -
 > A dash (`-`) in any field means the value is not set. The `STATUS` column reports `NotInstalled` for a service that is in Servy's database but no longer registered with the Windows Service Control Manager, and `Unknown` for one that is registered but whose status cannot be read. Status and startup-type values are invariant enum names that are never localized, so they stay safe to parse in scripts; the status values are the same tokens the [`status`](#additional-commands) command prints.
 
 ## Additional Commands
-* `uninstall`: Uninstall an existing service by name.
+* `uninstall`: Uninstall an existing service by name. A Windows service that is not in Servy's database is removed only if it runs a Servy service executable; any other service is refused and left untouched.
 * `start`: Start a Windows service by name.
 * `stop`: Stop a Windows service by name.
 * `restart`: Restart a Windows service by name.
