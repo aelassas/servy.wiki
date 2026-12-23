@@ -54,9 +54,9 @@ Check **Preserve service state across system reboots**, directly under **Startup
 With the option on, Servy sets the Windows Startup Type of the service as follows:
 
 - **Install:** a new service is created with the **Manual** startup type. Installing over an existing service sets the selected automatic type if the service is running and **Manual** if it is stopped. While it is starting, stopping or paused, its startup type is left unchanged.
-- **Start:** sets the selected automatic type before the service is started, and sets **Manual** again if the start fails. A service that was set to **Disabled** outside Servy is started the same way instead of being refused.
+- **Start:** sets the selected automatic type before the service is started, and sets **Manual** again if the start fails. A start that times out while the service is still starting keeps the automatic type, because the service can still reach the running state. A service that was set to **Disabled** outside Servy is started the same way instead of being refused.
 - **Stop:** sets **Manual** once the service has stopped. A stop that fails or times out leaves the startup type unchanged.
-- **Restart:** never sets **Manual** while the service stops, and sets the selected automatic type before it starts again (**Manual** again if that start fails). A stopped **Manual** service that you restart therefore ends up running with its automatic type.
+- **Restart:** never sets **Manual** while the service stops, and sets the selected automatic type before it starts again (**Manual** again if that start fails, but not if it times out while the service is still starting). A stopped **Manual** service that you restart therefore ends up running with its automatic type.
 
 If the startup type cannot be changed after a successful start or stop, the operation still succeeds and a warning is written to the log. The same rules apply to Start, Stop and Restart in [Servy Manager](./Servy-Manager), to `servy-cli start`, `stop` and `restart` (see [Servy CLI](./Servy-CLI)), and to `Start-ServyService`, `Stop-ServyService` and `Restart-ServyService` (see [Servy PowerShell Module](./Servy-PowerShell-Module)). With the option off, these actions leave the startup type alone, as before.
 
