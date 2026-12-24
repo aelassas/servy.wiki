@@ -22,6 +22,10 @@ Servy provides flexible logging to monitor your services in real time, capturing
 - **Logs Tab**: Quickly search logs by log level, date, and keyword for easy monitoring and troubleshooting.
 - **Message Format**: Each log entry starts with `[ServiceName]` followed by the message.
   - Example: `[MyService] Health monitoring started.`
+- **Console Tab**: Follow a service's `stdout` and `stderr` logs live. See [Console](./Servy-Manager#console).
+
+> [!NOTE]
+> A paused Console tab is tied to the log files it was reading. If one of them is cleared, truncated, rotated, deleted or cannot be opened, the pause ends and the console goes back to live output. To check this, Servy Manager opens the file and compares its size and creation time; it does not read the log again. A log that is emptied in place and then grows past its previous size before the check is not noticed.
 
 ## Event IDs
 

@@ -44,6 +44,19 @@ The Console view automatically loads recent log history, continues tailing live 
 
 You can filter logs instantly, pause updates while selecting or copying text, and resume live streaming without losing context.
 
+The pause belongs to one service. When you select another service while the console is paused, that service shows its own live output, and a return to the paused service brings back its scroll position, selected logs and **Resume** button. **Resume** ends only the pause of the service that is shown, and reloads its logs.
+
+Servy Manager keeps the paused state of up to 10 services in memory by default. When there are more, the least recently used one is dropped, and that service opens with live output the next time you select it. The `ConsoleMaxPausedServices` setting changes the limit, and `0` turns this off (see [Manager App Settings](./Advanced-Configuration#manager-app-settings)).
+
+The paused state is also dropped, and the **Resume** button disappears, when:
+
+- the service is stopped, restarted (it has a new PID) or uninstalled,
+- the path of one of its logs changes,
+- one of its logs is cleared, rotated or deleted,
+- one of its logs cannot be opened or read, for example because it is locked or access is denied.
+
+The console then shows the live output again, or stays empty if the service is not running. For the service that is shown, this is checked while the console is paused. For the other services it is checked when you select them again.
+
 <img alt="servy-manager-console" src="https://github.com/user-attachments/assets/8734acde-b59c-478c-b4af-797ea99d5884" />
 
 ### Dependencies
