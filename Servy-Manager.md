@@ -34,6 +34,12 @@ The Manager provides a central place to view all installed services, their statu
 
 Monitor CPU & RAM usage in real time from the Performance tab with live graphs.
 
+When you select another service, the graphs of the previous one are kept. When you return to it, its CPU and RAM graphs and values are shown again right away, and new samples are added to them. Servy Manager does not collect samples for a service that is not shown, so the time in between is missing from the graphs.
+
+The graphs of up to 10 services are kept in memory by default, besides those of the service that is shown. When there are more, the least recently used one is dropped, and its graphs start again the next time you select it. The `PerformanceMaxCachedServices` setting changes the limit, and `0` turns this off (see [Manager App Settings](./Advanced-Configuration#manager-app-settings)).
+
+The graphs of a service start again after it was stopped, restarted (it has a new PID) or uninstalled. For the service that is shown, this is checked at every update. For the other services it is checked when you select them again, so the old graphs can be visible until the first update. Selecting a stopped service does not affect the graphs of the other services.
+
 <img alt="servy-manager-performance" src="https://github.com/user-attachments/assets/82ad2034-eb74-49fd-aabd-f68e9bac7394" />
 
 ### Console
