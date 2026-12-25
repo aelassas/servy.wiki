@@ -71,6 +71,10 @@ The Dependencies tab provides a visual representation of a service dependency tr
 
 This view is especially useful for understanding startup and shutdown order, diagnosing why a service fails to start, and quickly identifying stopped or missing dependencies that may impact service availability.
 
+When you first select a service, only the top node of its tree is expanded. When you select another service, the expanded and collapsed nodes of the previous one are kept, and they are shown the same way when you return to it. The dependencies themselves are always read again from Windows, so the tree is never out of date: a new dependency starts collapsed, and the state of a dependency that was removed or moved to another branch is dropped. A service that appears in several branches keeps its own state in each branch. Refreshing the tree (`F5`) also keeps the expanded and collapsed nodes, but it opens the top node again.
+
+The state of up to 100 services is kept in memory by default, besides that of the service that is shown. When there are more, the least recently used one is dropped, and its tree opens in the default state the next time you select it. The `DependenciesMaxCachedServices` setting changes the limit, and `0` turns this off (see [Manager App Settings](./Advanced-Configuration#manager-app-settings)). The state is not kept after Servy Manager is closed.
+
 <img alt="servy-manager-dependencies" src="https://github.com/user-attachments/assets/9d69b45c-4059-4dd1-86f8-a9a5f9a35427" />
 
 ### Logs
