@@ -1,1 +1,1 @@
-Copyright © Akram El Assas. All rights reserved.
+Copyright © 2026 Akram El Assas | [Servy on GitHub](https://github.com/aelassas/servy) | [Issues](https://github.com/aelassas/servy/issues) | Licensed under the [MIT License](https://github.com/aelassas/servy/blob/main/LICENSE.txt)
